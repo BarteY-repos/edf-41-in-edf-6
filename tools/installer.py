@@ -95,18 +95,25 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
 
     if not (edf41 / "EDF41.exe").is_file():
         errors.append(f"EDF41.exe not found in: {edf41}")
-    dlc_found = []
-    for sub in ("DLC", "dlc", "."):
-        base = edf41 / sub
-        if base.is_dir():
-            for cp in base.rglob("*.cpk"):
-                name = cp.name.casefold()
-                if "mp01" in name or "mp02" in name:
-                    dlc_found.append(cp.name)
-    if not any("mp01" in n.casefold() for n in dlc_found):
-        warnings.append("DLC1 (mp01) CPK not detected via quick scan — build will fail if Mission Pack 1 is missing.")
-    if not any("mp02" in n.casefold() for n in dlc_found):
-        warnings.append("DLC2 (mp02) CPK not detected via quick scan — build will fail if Mission Pack 2 is missing.")
+    dlc_ok = False
+    try:
+        sys.path.insert(0, str(ROOT / "source" / "components" / "missions" / "tools"))
+        import edf41dlc  # type: ignore
+        found = edf41dlc.find(str(edf41))
+        if set(found) >= {"mp01", "mp02"}:
+            print("  [OK] Both EDF 4.1 Mission Pack DLCs detected (mp01, mp02).")
+            dlc_ok = True
+        else:
+            warnings.append(f"Expected DLCs mp01 & mp02, detected: {sorted(found)}")
+            dlc_ok = True
+    except Exception:
+        pass
+    if not dlc_ok:
+        dlc_cpks = list((edf41 / "dlc").rglob("dlc.cpk")) if (edf41 / "dlc").is_dir() else []
+        if dlc_cpks:
+            print(f"  [OK] Detected {len(dlc_cpks)} DLC CPK archive(s) under dlc\\.")
+        else:
+            warnings.append("No DLC CPK archives detected under dlc\\ — MP1/MP2 build will fail if missing.")
 
     edf6_dll = edf6 / "EDF.dll"
     if not edf6_dll.is_file():
@@ -125,11 +132,22 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
     if not (edf6 / "Mods").is_dir():
         warnings.append(f"Mods folder not found in {edf6} — make sure EDF 6 Mod Platform is installed.")
 
-    for pkg, pip_name in (("PIL", "Pillow"), ("numpy", "numpy")):
+    for pkg, pip_name in (("PIL", "Pillow"), ("numpy", "numpy"), ("scipy", "scipy")):
         if not check_module(pkg):
-            errors.append(f"Missing Python package '{pip_name}'. Run: python -m pip install Pillow numpy")
+            errors.append(f"Missing Python package '{pip_name}'. Run: python -m pip install Pillow numpy scipy")
         else:
             print(f"  [OK] Python package available: {pip_name}")
+    if check_module("shapely"):
+        print("  [OK] Python package available: shapely")
+    else:
+        warnings.append("Optional package 'shapely' not installed (needed for active NAV polygon splitting). Run: python -m pip install shapely")
+
+    col_backend = ROOT / "source" / "components" / "maps" / "collision_backend" / "sk_field_collision.py"
+    nav_backend = ROOT / "source" / "components" / "maps" / "nav_backend" / "fresh_navmesh_multitile_bundle.py"
+    if col_backend.is_file() and nav_backend.is_file():
+        print("  [OK] Collision backend (incl. sk_field_collision.py) & active NAV backend present.")
+    else:
+        warnings.append("Missing collision_backend or nav_backend modules inside source/components/maps/.")
 
     prebuilt_dll = ROOT / "plugins" / "EDF41Compatibility.dll"
     has_cmake = shutil.which("cmake") is not None
@@ -147,8 +165,9 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
     warnings.append(
         "ALPHA NOTE: build_original_147_from_install.py generates all 147 mission scripts, "
         "metadata, weather, map scenes, visuals, objects, audio, shaders, and EDF41Compatibility.dll. "
-        "Automatic regeneration of the 16-map .MAD collision and 32-pair active HUMAN/BIG NAV "
-        "(.HKT/.NVMD) files is not yet wired into this v0.1.0-alpha launcher."
+        "Collision & NAV backend source modules are now included in the repo, and --build-sk-mad "
+        "can build the 7 SK_*.MAD files directly; full zero-cache active HUMAN/BIG NAV regeneration "
+        "is still pending integration into this single .bat launcher."
     )
 
     return len(errors) == 0, errors, warnings
@@ -184,6 +203,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=ROOT / "output", help="Output folder for local build stage")
     parser.add_argument("--install-to-edf6", action="store_true", help="Target EDF 6 Mods\\MissionBundles\\EDF41_Standalone")
     parser.add_argument("--preflight-only", action="store_true", help="Validate environment and paths without building")
+    parser.add_argument("--build-sk-mad", action="store_true", help="Also build the 7 SK_*.MAD collision files from EDF 4.1 CPKs")
     parser.add_argument("--update-dll-only", action="store_true", help="Only copy prebuilt EDF41Compatibility.dll into existing EDF41_Standalone")
     args = parser.parse_args()
 
@@ -261,6 +281,23 @@ def main() -> int:
 
     print()
     print(f"[OK] Source-stage build completed: {stage_out}")
+    if args.build_sk_mad:
+        sk_levels = [
+            "SK_CRATER01", "SK_HEIGEN02", "SK_KAIGAN01",
+            "SK_SANGAKU01", "SK_SANGAKU02", "SK_STEPMOUNTAIN01", "SK_VALLEY01",
+        ]
+        sk_out = output_root / f"sk_mad_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        sk_script = ROOT / "bundle_tools" / "build_sk_collision_from_shfb.py"
+        sk_cmd = [sys.executable, "-B", str(sk_script), "--edf41", str(edf41), "--output", str(sk_out)]
+        for lvl in sk_levels:
+            sk_cmd.extend(["--level", lvl])
+        print()
+        print("=== Building 7 SK_*.MAD Collision Files ===")
+        sk_res = subprocess.run(sk_cmd, check=False)
+        if sk_res.returncode != 0:
+            print(f"[FAIL] SK MAD build exited with code {sk_res.returncode}.")
+            return sk_res.returncode
+        print(f"[OK] SK MAD build completed: {sk_out}")
     if install_direct:
         print()
         print("[NOTE] Direct MissionBundle installation requires the assembled 16-map .MAD collision")

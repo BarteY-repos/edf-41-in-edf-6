@@ -1,5 +1,15 @@
 # Changelog
 
+## `v0.1.1-alpha` (2026-12-21)
+
+- **Restored & preserved full collision and NAV backends in repository:**
+  - Added `source/components/maps/collision_backend/` (32 files: non-SK `r219` HAVOK 2020 MAD writer + recovered `sk_field_collision.py` & `build_edf41_source_only_mad_sk.py`).
+  - Added `source/components/maps/nav_backend/` (34 files: `fresh_navmesh_*` backend with updated active-NAV `fresh_navmesh_multitile.py` & `fresh_navmesh_multitile_bundle.py`).
+  - Added `bundle_tools/build_sk_collision_from_shfb.py` and `bundle_tools/verify_full_sk_collision.py` with clean repo-relative import paths.
+- **Improved `tools/installer.py`:**
+  - Fixed EDF 4.1 DLC detection (`edf41dlc.find()` / `dlc/*/dlc.cpk`) — eliminates false warnings on Steam installs.
+  - Added `scipy` check, optional `shapely` check, backend presence verification, and `--build-sk-mad` option.
+
 ## `v0.1.0-alpha` (2026-12-21)
 
 First public **alpha** snapshot of **EDF 4.1 in EDF 6** (source tree, installer launcher, documentation, known issues, untested list, and credits).
