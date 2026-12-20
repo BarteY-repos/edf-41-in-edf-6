@@ -1,0 +1,2202 @@
+{
+  "schema": "EDF41_MISSION_OBJECT_CLOSURE_V1",
+  "object_count": 114,
+  "file_count": 333,
+  "object_files": 280,
+  "weapon_files": 53,
+  "weapon_scope": "NPC_PLUS_FIDELITY_VEHICLE",
+  "source_roots": [
+    "VEHICLE301_TANK_AI.SGO",
+    "AIARMYSOLDIER_AF.SGO",
+    "AIARMYSOLDIER_AF_LEADER.SGO",
+    "AIARMYSOLDIER_FL.SGO",
+    "AIARMYSOLDIER_FL_LEADER.SGO",
+    "AIARMYSOLDIER_RL.SGO",
+    "AIARMYSOLDIER_RL_LEADER.SGO",
+    "AIARMYSOLDIER_SG.SGO",
+    "AIARMYSOLDIER_SG_LEADER.SGO",
+    "AIARMYSOLDIER_SN.SGO",
+    "AIARMYSOLDIER_SN_LEADER.SGO",
+    "AIHEAVYARMOR_SC.SGO",
+    "AIHEAVYARMOR_SC_LEADER.SGO",
+    "AIHEAVYARMOR_SMC.SGO",
+    "AIHEAVYARMOR_SMC_LEADER.SGO",
+    "AIHEAVYARMOR_SP.SGO",
+    "AIHEAVYARMOR_SP_LEADER.SGO",
+    "AIPALEWING_IZN.SGO",
+    "AIPALEWING_IZN_LEADER.SGO",
+    "AIPALEWING_LANCE.SGO",
+    "AIPALEWING_LANCE_LEADER.SGO",
+    "AIPALEWING_LR.SGO",
+    "AIPALEWING_LR_LEADER.SGO",
+    "AIPALEWING_MS.SGO",
+    "AIPALEWING_MS_LEADER.SGO",
+    "AIPALEWING_TB.SGO",
+    "AIPALEWING_TB_LEADER.SGO",
+    "ANTHILL301.SGO",
+    "DEIROI401.SGO",
+    "DEIROI401S.SGO",
+    "DEIROI401_2.SGO",
+    "DEIROI401L.SGO",
+    "DEIROI401_3.SGO",
+    "ALIENTRAILER401.SGO",
+    "ALIENTRAILER401_L.SGO",
+    "ALIENTRAILER401_FIXED.SGO",
+    "ALIENTRAILER401_FIXEDXL.SGO",
+    "ALIENTRAILER401_XL.SGO",
+    "AIARMYSOLDIER_OMG.SGO",
+    "AIARMYSOLDIER_OMG_LEADER.SGO",
+    "VEHICLE501_FORTRESSROBO.SGO",
+    "VEHICLE501_FORTRESSROBO_AI.SGO",
+    "UFOCARRIER301.SGO",
+    "UFOCARRIER401.SGO",
+    "UFO301.SGO",
+    "UFO301ACE.SGO",
+    "UFO401.SGO",
+    "TRANSPORTER401_FORMATION.SGO",
+    "HECTOR301CC.SGO",
+    "HECTOR301CG.SGO",
+    "HECTOR301CL.SGO",
+    "HECTOR301GC.SGO",
+    "HECTOR301GG.SGO",
+    "HECTOR301GL.SGO",
+    "HECTOR301LC.SGO",
+    "HECTOR301LG.SGO",
+    "HECTOR301LL.SGO",
+    "HECTOR401CC.SGO",
+    "HECTOR401CG.SGO",
+    "HECTOR401CS.SGO",
+    "HECTOR401GG.SGO",
+    "HECTOR401GL.SGO",
+    "HECTOR401LC.SGO",
+    "HECTOR401LG.SGO",
+    "HECTOR401LL.SGO",
+    "HECTOR401LS.SGO",
+    "HECTOR401SC.SGO",
+    "HECTOR401SG.SGO",
+    "HECTOR401SS.SGO",
+    "ALIEN4LEGTANK301.SGO",
+    "DRAGONBIG401.SGO",
+    "EDF41_DRAGONSMALL401.SGO",
+    "EDF41_REDSMALLDRAGON.SGO",
+    "EDF41_YERROWSMALLDRAGON.SGO",
+    "UFOMOTHER301.SGO",
+    "UFOMOTHER401.SGO",
+    "UFOMOTHER401M009.SGO",
+    "UFOMOTHER401M012.SGO",
+    "UFOMOTHER401M019.SGO",
+    "UFOMOTHER401M201.SGO",
+    "UFOMOTHER401M412.SGO",
+    "UFOMOTHER401M550.SGO",
+    "UFOMOTHER401M551.SGO",
+    "UFOMOTHER401M552.SGO",
+    "UFOMOTHER401M553.SGO",
+    "UFOMOTHER401M554.SGO",
+    "UFOMOTHER401M555.SGO",
+    "UFOMOTHER401M556.SGO",
+    "UFOMOTHER401M557.SGO",
+    "UFOMOTHER401M602.SGO",
+    "UFOROBO401.SGO",
+    "EDF41MP01/GIANTANT04.SGO",
+    "EDF41MP01/GIANTANT04SB.SGO",
+    "EDF41MP01/GIANTBEEQUEEN02.SGO",
+    "EDF41MP01/ANTHILL301UG.SGO",
+    "EDF41MP01/NEPHILA02L.SGO",
+    "EDF41MP01/SPIDERNET160_FIT.SGO",
+    "EDF41MP01/SPIDERNET80_FIT.SGO",
+    "EDF41MP01/DRAGONSMALL401_HS.SGO",
+    "EDF41MP01/REDSMALLDRAGON_HS.SGO",
+    "EDF41MP01/YERROWSMALLDRAGON_HS.SGO",
+    "EDF41MP02/ANTHILL301LARGEMP02.SGO",
+    "EDF41MP02/ANTHILL301UGMP02.SGO",
+    "EDF41MP02/GIANTANT04.SGO",
+    "EDF41MP02/GIANTANT04SBMP02.SGO",
+    "EDF41MP02/GIANTBEEQUEEN02.SGO",
+    "EDF41MP02/NEPHILA02L.SGO",
+    "EDF41MP02/NEPHILA03L.SGO",
+    "EDF41MP02/UFO401ACE.SGO",
+    "EDF41MP02/UFOMOTHER401_DLC_M809.SGO",
+    "EDF41MP02/UFOMOTHER401_DLC_MP503.SGO",
+    "VEHICLE402_ROCKET_AI.SGO",
+    "VEHICLE403_TANK_AI.SGO",
+    "VEHICLE404_BIGTANK_AI.SGO"
+  ],
+  "objects": [
+    {
+      "source_root": "VEHICLE301_TANK_AI.SGO",
+      "object": "OBJECT/VEHICLE301_TANK_AI.SGO",
+      "class": "Vehicle601_Tank",
+      "missions": 13,
+      "files": [
+        "OBJECT/VEHICLE301_TANK.RAB",
+        "OBJECT/EDF41_V301_RECOIL.CAS",
+        "OBJECT/VEHICLE301_TANK.SHKT",
+        "OBJECT/VEHICLE301_TANK_AI.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_AF.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_AF.SGO",
+      "class": "AssultSoldier",
+      "missions": 73,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_AF.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_ASSAULT_AF14.RAB",
+        "WEAPON/EDF41_NPC/S_ASSAULT_AF14.CAS",
+        "WEAPON/EDF41_NPC/AISOLDIERRIFLE01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_AF_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_AF_LEADER.SGO",
+      "class": "AssultSoldier",
+      "missions": 56,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_AF_LEADER.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_ASSAULT_AF14.RAB",
+        "WEAPON/EDF41_NPC/S_ASSAULT_AF14.CAS",
+        "WEAPON/EDF41_NPC/AISOLDIERRIFLE01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_FL.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_FL.SGO",
+      "class": "AssultSoldier",
+      "missions": 4,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_FL.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_FLAMETHROWER_FLAMETHROWER01.RAB",
+        "WEAPON/EDF41_NPC/S_FLAMETHROWER_FLAMETHROWER01.CAS",
+        "WEAPON/EDF41_NPC/AISOLDIERFLAMETHROWER01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_FL_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_FL_LEADER.SGO",
+      "class": "AssultSoldier",
+      "missions": 3,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_FL_LEADER.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_FLAMETHROWER_FLAMETHROWER01.RAB",
+        "WEAPON/EDF41_NPC/S_FLAMETHROWER_FLAMETHROWER01.CAS",
+        "WEAPON/EDF41_NPC/AISOLDIERFLAMETHROWER01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_RL.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_RL.SGO",
+      "class": "AssultSoldier",
+      "missions": 23,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_RL.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_ROCKET_STINGRAY01.RAB",
+        "WEAPON/EDF41_NPC/AISOLDIERROCKETLAUNCHER01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_RL_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_RL_LEADER.SGO",
+      "class": "AssultSoldier",
+      "missions": 21,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_RL_LEADER.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_ROCKET_STINGRAY01.RAB",
+        "WEAPON/EDF41_NPC/AISOLDIERROCKETLAUNCHER01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_SG.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_SG.SGO",
+      "class": "AssultSoldier",
+      "missions": 31,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_SG.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_SHOTGUN_BUFFALO01.RAB",
+        "WEAPON/EDF41_NPC/S_SHOTGUN_BUFFALO01.CAS",
+        "WEAPON/EDF41_NPC/AISOLDIERSHOTGUN01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_SG_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_SG_LEADER.SGO",
+      "class": "AssultSoldier",
+      "missions": 35,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_SG_LEADER.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_SHOTGUN_BUFFALO01.RAB",
+        "WEAPON/EDF41_NPC/S_SHOTGUN_BUFFALO01.CAS",
+        "WEAPON/EDF41_NPC/AISOLDIERSHOTGUN01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_SN.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_SN.SGO",
+      "class": "AssultSoldier",
+      "missions": 18,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_SN.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/SHELLCASE401.RAB",
+        "WEAPON/EDF41_NPC/S_SNIPER_MMF01.RAB",
+        "WEAPON/EDF41_NPC/S_SNIPER_MMF01.CAS",
+        "WEAPON/EDF41_NPC/SHELLCASE401.SHKT",
+        "WEAPON/EDF41_NPC/AISOLDIERSNIPERRIFLE02.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_SN_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIARMYSOLDIER_SN_LEADER.SGO",
+      "class": "AssultSoldier",
+      "missions": 14,
+      "files": [
+        "OBJECT/EDF41/AIARMYSOLDIER_SN_LEADER.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/SHELLCASE401.RAB",
+        "WEAPON/EDF41_NPC/S_SNIPER_MMF01.RAB",
+        "WEAPON/EDF41_NPC/S_SNIPER_MMF01.CAS",
+        "WEAPON/EDF41_NPC/SHELLCASE401.SHKT",
+        "WEAPON/EDF41_NPC/AISOLDIERSNIPERRIFLE02.SGO"
+      ]
+    },
+    {
+      "source_root": "AIHEAVYARMOR_SC.SGO",
+      "object": "OBJECT/EDF41/AIHEAVYARMOR_SC.SGO",
+      "class": "HeavyArmor",
+      "missions": 11,
+      "files": [
+        "OBJECT/EDF41/AIHEAVYARMOR_SC.SGO",
+        "OBJECT/HEAVYARMOR.MRAB",
+        "OBJECT/HEAVYARMOR.CAS",
+        "OBJECT/HEAVYARMOR.SHKT",
+        "WEAPON/EDF41_NPC/SHELLCASE401L.RAB",
+        "WEAPON/EDF41_NPC/H_CANNON_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_CANNON_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/SHELLCASE401L.SHKT",
+        "WEAPON/EDF41_NPC/AIHEAVYCANNON01.SGO",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/AIHEAVYSHIELD01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIHEAVYARMOR_SC_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIHEAVYARMOR_SC_LEADER.SGO",
+      "class": "HeavyArmor",
+      "missions": 11,
+      "files": [
+        "OBJECT/EDF41/AIHEAVYARMOR_SC_LEADER.SGO",
+        "OBJECT/HEAVYARMOR.MRAB",
+        "OBJECT/HEAVYARMOR.CAS",
+        "OBJECT/HEAVYARMOR.SHKT",
+        "WEAPON/EDF41_NPC/SHELLCASE401L.RAB",
+        "WEAPON/EDF41_NPC/H_CANNON_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_CANNON_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/SHELLCASE401L.SHKT",
+        "WEAPON/EDF41_NPC/AIHEAVYCANNON01.SGO",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/AIHEAVYSHIELD01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIHEAVYARMOR_SMC.SGO",
+      "object": "OBJECT/EDF41/AIHEAVYARMOR_SMC.SGO",
+      "class": "HeavyArmor",
+      "missions": 11,
+      "files": [
+        "OBJECT/EDF41/AIHEAVYARMOR_SMC.SGO",
+        "OBJECT/HEAVYARMOR.MRAB",
+        "OBJECT/HEAVYARMOR.CAS",
+        "OBJECT/HEAVYARMOR.SHKT",
+        "WEAPON/EDF41_NPC/SHELLCASE401.RAB",
+        "WEAPON/EDF41_NPC/H_CANNON_TITANIANORMAL01.RAB",
+        "WEAPON/EDF41_NPC/SHELLCASE401.SHKT",
+        "WEAPON/EDF41_NPC/AIHEABYMIDDLECANNON01.SGO",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/AIHEAVYSHIELD01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIHEAVYARMOR_SMC_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIHEAVYARMOR_SMC_LEADER.SGO",
+      "class": "HeavyArmor",
+      "missions": 10,
+      "files": [
+        "OBJECT/EDF41/AIHEAVYARMOR_SMC_LEADER.SGO",
+        "OBJECT/HEAVYARMOR.MRAB",
+        "OBJECT/HEAVYARMOR.CAS",
+        "OBJECT/HEAVYARMOR.SHKT",
+        "WEAPON/EDF41_NPC/SHELLCASE401.RAB",
+        "WEAPON/EDF41_NPC/H_CANNON_TITANIANORMAL01.RAB",
+        "WEAPON/EDF41_NPC/SHELLCASE401.SHKT",
+        "WEAPON/EDF41_NPC/AIHEABYMIDDLECANNON01.SGO",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/AIHEAVYSHIELD01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIHEAVYARMOR_SP.SGO",
+      "object": "OBJECT/EDF41/AIHEAVYARMOR_SP.SGO",
+      "class": "HeavyArmor",
+      "missions": 29,
+      "files": [
+        "OBJECT/EDF41/AIHEAVYARMOR_SP.SGO",
+        "OBJECT/HEAVYARMOR.MRAB",
+        "OBJECT/HEAVYARMOR.CAS",
+        "OBJECT/HEAVYARMOR.SHKT",
+        "WEAPON/EDF41_NPC/H_PILE_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_PILE_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/AIHEAVYPILEBANKER01.SGO",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/AIHEAVYSHIELD01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIHEAVYARMOR_SP_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIHEAVYARMOR_SP_LEADER.SGO",
+      "class": "HeavyArmor",
+      "missions": 24,
+      "files": [
+        "OBJECT/EDF41/AIHEAVYARMOR_SP_LEADER.SGO",
+        "OBJECT/HEAVYARMOR.MRAB",
+        "OBJECT/HEAVYARMOR.CAS",
+        "OBJECT/HEAVYARMOR.SHKT",
+        "WEAPON/EDF41_NPC/H_PILE_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_PILE_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/AIHEAVYPILEBANKER01.SGO",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.RAB",
+        "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.CAS",
+        "WEAPON/EDF41_NPC/AIHEAVYSHIELD01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_IZN.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_IZN.SGO",
+      "class": "PaleWing",
+      "missions": 7,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_IZN.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_THUNDER_IZUNA01.RAB",
+        "WEAPON/EDF41_NPC/P_THUNDER_IZUNA01.CAS",
+        "WEAPON/EDF41_NPC/AIIZNR01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_IZN_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_IZN_LEADER.SGO",
+      "class": "PaleWing",
+      "missions": 8,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_IZN_LEADER.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_THUNDER_IZUNA01.RAB",
+        "WEAPON/EDF41_NPC/P_THUNDER_IZUNA01.CAS",
+        "WEAPON/EDF41_NPC/AIIZNR02.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_LANCE.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_LANCE.SGO",
+      "class": "PaleWing",
+      "missions": 32,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_LANCE.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_LANCE_LAZERLANCE01.RAB",
+        "WEAPON/EDF41_NPC/AILASERLANCE01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_LANCE_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_LANCE_LEADER.SGO",
+      "class": "PaleWing",
+      "missions": 20,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_LANCE_LEADER.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_LANCE_LAZERLANCE01.RAB",
+        "WEAPON/EDF41_NPC/AILASERLANCE01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_LR.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_LR.SGO",
+      "class": "PaleWing",
+      "missions": 25,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_LR.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_LAZER_LAZR01.RAB",
+        "WEAPON/EDF41_NPC/AILAZR01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_LR_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_LR_LEADER.SGO",
+      "class": "PaleWing",
+      "missions": 17,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_LR_LEADER.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_LAZER_LAZR01.RAB",
+        "WEAPON/EDF41_NPC/AILAZR02.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_MS.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_MS.SGO",
+      "class": "PaleWing",
+      "missions": 2,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_MS.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_SNIPER_MONSTER02.RAB",
+        "WEAPON/EDF41_NPC/P_SNIPER_MONSTER01.CAS",
+        "WEAPON/EDF41_NPC/AIMNS01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_MS_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_MS_LEADER.SGO",
+      "class": "PaleWing",
+      "missions": 3,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_MS_LEADER.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_SNIPER_MONSTER02.RAB",
+        "WEAPON/EDF41_NPC/P_SNIPER_MONSTER01.CAS",
+        "WEAPON/EDF41_NPC/AIMNS01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_TB.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_TB.SGO",
+      "class": "PaleWing",
+      "missions": 3,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_TB.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_THUNDER_THUNDERBOW01.RAB",
+        "WEAPON/EDF41_NPC/P_THUNDER_THUNDERBOW01.CAS",
+        "WEAPON/EDF41_NPC/AITB01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIPALEWING_TB_LEADER.SGO",
+      "object": "OBJECT/EDF41/AIPALEWING_TB_LEADER.SGO",
+      "class": "PaleWing",
+      "missions": 6,
+      "files": [
+        "OBJECT/EDF41/AIPALEWING_TB_LEADER.SGO",
+        "OBJECT/PALEWING.MRAB",
+        "OBJECT/PALEWING.CAS",
+        "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/P_THUNDER_THUNDERBOW01.RAB",
+        "WEAPON/EDF41_NPC/P_THUNDER_THUNDERBOW01.CAS",
+        "WEAPON/EDF41_NPC/AITB02.SGO"
+      ]
+    },
+    {
+      "source_root": "ANTHILL301.SGO",
+      "object": "OBJECT/ANTHILL301.SGO",
+      "class": "AntHill",
+      "missions": 14,
+      "files": [
+        "OBJECT/ANTHILL301.SGO",
+        "OBJECT/ANTHILL301.RAB",
+        "OBJECT/ANTHILL301.CAS",
+        "OBJECT/RAGDOLL_ANTHILL301_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "DEIROI401.SGO",
+      "object": "OBJECT/DEIROI401.SGO",
+      "class": "Deiroi",
+      "missions": 9,
+      "files": [
+        "OBJECT/DEIROI401.SGO",
+        "OBJECT/DEIROI401.MRAB",
+        "OBJECT/DEIROI401.CAS",
+        "OBJECT/DEIROIFOOTPARTS_JOINT.SGO",
+        "OBJECT/DEIROIFOOTPARTS_BEAM.SGO",
+        "OBJECT/DEIROIFOOTPARTS_TOE.SGO",
+        "OBJECT/RAGDOLL_DEIROI401_HAS_HKA.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401JOINT.SHKT",
+        "OBJECT/DEIROI401JOINT_D.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM_D.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401FOOT_HAS_HKA.SHKT",
+        "OBJECT/DEIROI401FOOT_D.SHKT"
+      ]
+    },
+    {
+      "source_root": "DEIROI401S.SGO",
+      "object": "OBJECT/DEIROI401S.SGO",
+      "class": "Deiroi",
+      "missions": 6,
+      "files": [
+        "OBJECT/DEIROI401S.SGO",
+        "OBJECT/DEIROI401.MRAB",
+        "OBJECT/DEIROI401.CAS",
+        "OBJECT/DEIROIFOOTPARTS_JOINT.SGO",
+        "OBJECT/DEIROIFOOTPARTS_BEAM.SGO",
+        "OBJECT/DEIROIFOOTPARTS_TOE.SGO",
+        "OBJECT/RAGDOLL_DEIROI401_HAS_HKA.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401JOINT.SHKT",
+        "OBJECT/DEIROI401JOINT_D.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM_D.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401FOOT_HAS_HKA.SHKT",
+        "OBJECT/DEIROI401FOOT_D.SHKT"
+      ]
+    },
+    {
+      "source_root": "DEIROI401_2.SGO",
+      "object": "OBJECT/DEIROI401_2.SGO",
+      "class": "Deiroi",
+      "missions": 4,
+      "files": [
+        "OBJECT/DEIROI401_2.SGO",
+        "OBJECT/DEIROI401.MRAB",
+        "OBJECT/DEIROI401.CAS",
+        "OBJECT/DEIROIFOOTPARTS_JOINT.SGO",
+        "OBJECT/DEIROIFOOTPARTS_BEAM.SGO",
+        "OBJECT/DEIROIFOOTPARTS_TOE.SGO",
+        "OBJECT/RAGDOLL_DEIROI401_HAS_HKA.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401JOINT.SHKT",
+        "OBJECT/DEIROI401JOINT_D.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM_D.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401FOOT_HAS_HKA.SHKT",
+        "OBJECT/DEIROI401FOOT_D.SHKT"
+      ]
+    },
+    {
+      "source_root": "DEIROI401L.SGO",
+      "object": "OBJECT/DEIROI401L.SGO",
+      "class": "Deiroi",
+      "missions": 4,
+      "files": [
+        "OBJECT/DEIROI401L.SGO",
+        "OBJECT/DEIROI401.MRAB",
+        "OBJECT/DEIROI401.CAS",
+        "OBJECT/DEIROIFOOTPARTS_JOINT.SGO",
+        "OBJECT/DEIROIFOOTPARTS_BEAM.SGO",
+        "OBJECT/DEIROIFOOTPARTS_TOE.SGO",
+        "OBJECT/RAGDOLL_DEIROI401_HAS_HKA.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401JOINT.SHKT",
+        "OBJECT/DEIROI401JOINT_D.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM_D.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401FOOT_HAS_HKA.SHKT",
+        "OBJECT/DEIROI401FOOT_D.SHKT"
+      ]
+    },
+    {
+      "source_root": "DEIROI401_3.SGO",
+      "object": "OBJECT/DEIROI401_3.SGO",
+      "class": "Deiroi",
+      "missions": 2,
+      "files": [
+        "OBJECT/DEIROI401_3.SGO",
+        "OBJECT/DEIROI401.MRAB",
+        "OBJECT/DEIROI401.CAS",
+        "OBJECT/DEIROIFOOTPARTS_JOINT.SGO",
+        "OBJECT/DEIROIFOOTPARTS_BEAM.SGO",
+        "OBJECT/DEIROIFOOTPARTS_TOE.SGO",
+        "OBJECT/RAGDOLL_DEIROI401_HAS_HKA.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401JOINT.SHKT",
+        "OBJECT/DEIROI401JOINT_D.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM.SHKT",
+        "OBJECT/DEIROI401JOINTBEAM_D.SHKT",
+        "OBJECT/RAGDOLL_DEIROI401FOOT_HAS_HKA.SHKT",
+        "OBJECT/DEIROI401FOOT_D.SHKT"
+      ]
+    },
+    {
+      "source_root": "ALIENTRAILER401.SGO",
+      "object": "OBJECT/ALIENTRAILER401.SGO",
+      "class": "AlienTrailer",
+      "missions": 6,
+      "files": [
+        "OBJECT/ALIENTRAILER401.SGO",
+        "OBJECT/ALIENTRAILER401.MRAB",
+        "OBJECT/ALIENTRAILER401.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILERRADER401.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_L.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401.SHKT",
+        "OBJECT/ALIENTRAILER401_BARRIER.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_S.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_XL.SHKT"
+      ]
+    },
+    {
+      "source_root": "ALIENTRAILER401_L.SGO",
+      "object": "OBJECT/ALIENTRAILER401_L.SGO",
+      "class": "AlienTrailer",
+      "missions": 4,
+      "files": [
+        "OBJECT/ALIENTRAILER401_L.SGO",
+        "OBJECT/ALIENTRAILER401.MRAB",
+        "OBJECT/ALIENTRAILER401.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILERRADER401.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_LL.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401.SHKT",
+        "OBJECT/ALIENTRAILER401_BARRIER.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_S.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_L.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_XL.SHKT"
+      ]
+    },
+    {
+      "source_root": "ALIENTRAILER401_FIXED.SGO",
+      "object": "OBJECT/ALIENTRAILER401_FIXED.SGO",
+      "class": "AlienTrailer",
+      "missions": 3,
+      "files": [
+        "OBJECT/ALIENTRAILER401_FIXED.SGO",
+        "OBJECT/ALIENTRAILER401.MRAB",
+        "OBJECT/ALIENTRAILER401.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILERRADER401.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_L.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401.SHKT",
+        "OBJECT/ALIENTRAILER401_BARRIER.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_S.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_XL.SHKT"
+      ]
+    },
+    {
+      "source_root": "ALIENTRAILER401_FIXEDXL.SGO",
+      "object": "OBJECT/ALIENTRAILER401_FIXEDXL.SGO",
+      "class": "AlienTrailer",
+      "missions": 3,
+      "files": [
+        "OBJECT/ALIENTRAILER401_FIXEDXL.SGO",
+        "OBJECT/ALIENTRAILER401.MRAB",
+        "OBJECT/ALIENTRAILER401.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILERRADER401.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_XL.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401.SHKT",
+        "OBJECT/ALIENTRAILER401_BARRIER.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_S.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_L.SHKT"
+      ]
+    },
+    {
+      "source_root": "ALIENTRAILER401_XL.SGO",
+      "object": "OBJECT/ALIENTRAILER401_XL.SGO",
+      "class": "AlienTrailer",
+      "missions": 1,
+      "files": [
+        "OBJECT/ALIENTRAILER401_XL.SGO",
+        "OBJECT/ALIENTRAILER401.MRAB",
+        "OBJECT/ALIENTRAILER401.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILERRADER401.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_XL.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401.SHKT",
+        "OBJECT/ALIENTRAILER401_BARRIER.CAS",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_S.SHKT",
+        "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_L.SHKT"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_OMG.SGO",
+      "object": "OBJECT/AIARMYSOLDIER_OMG.SGO",
+      "class": "AssultSoldier",
+      "missions": 5,
+      "files": [
+        "OBJECT/AIARMYSOLDIER_OMG.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_ASSAULT_BLASTERRIFLENORMAL01.RAB",
+        "WEAPON/EDF41_NPC/AISOLDIERLASERRIFLE01.SGO"
+      ]
+    },
+    {
+      "source_root": "AIARMYSOLDIER_OMG_LEADER.SGO",
+      "object": "OBJECT/AIARMYSOLDIER_OMG_LEADER.SGO",
+      "class": "AssultSoldier",
+      "missions": 5,
+      "files": [
+        "OBJECT/AIARMYSOLDIER_OMG_LEADER.SGO",
+        "OBJECT/ARMYANDENGINEER.MRAB",
+        "OBJECT/ARMYSOLDIER.CAS",
+        "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+        "WEAPON/EDF41_NPC/S_ASSAULT_BLASTERRIFLENORMAL01.RAB",
+        "WEAPON/EDF41_NPC/AISOLDIERLASERRIFLE02.SGO"
+      ]
+    },
+    {
+      "source_root": "VEHICLE501_FORTRESSROBO.SGO",
+      "object": "OBJECT/VEHICLE501_FORTRESSROBO.SGO",
+      "class": "Vehicle501_FortressRobo",
+      "missions": 1,
+      "files": [
+        "OBJECT/VEHICLE501_FORTRESSROBO.SGO",
+        "OBJECT/VEHICLE501_FORTRESSROBO.RAB",
+        "OBJECT/VEHICLE501_FORTRESSROBO.CAS",
+        "OBJECT/VEHICLE501_FORTRESSROBO.SHKT",
+        "OBJECT/EDF41_RANGE_VEHICLE501_FORTRESSROBO.SGO"
+      ]
+    },
+    {
+      "source_root": "VEHICLE501_FORTRESSROBO_AI.SGO",
+      "object": "OBJECT/VEHICLE501_FORTRESSROBO_AI.SGO",
+      "class": "Vehicle501_FortressRobo",
+      "missions": 1,
+      "files": [
+        "OBJECT/VEHICLE501_FORTRESSROBO_AI.SGO",
+        "OBJECT/VEHICLE501_FORTRESSROBO.RAB",
+        "OBJECT/VEHICLE501_FORTRESSROBO.CAS",
+        "OBJECT/VEHICLE501_FORTRESSROBO.SHKT"
+      ]
+    },
+    {
+      "source_root": "UFOCARRIER301.SGO",
+      "object": "OBJECT/UFOCARRIER301.SGO",
+      "class": "UfoCarrier508",
+      "missions": 15,
+      "files": [
+        "OBJECT/UFOCARRIER301.SGO",
+        "OBJECT/CARRIER301.RAB",
+        "OBJECT/UFOCARRIER301.CAS",
+        "OBJECT/RAGDOLL_CARRIER301_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "UFOCARRIER401.SGO",
+      "object": "OBJECT/UFOCARRIER401.SGO",
+      "class": "UfoCarrier508",
+      "missions": 15,
+      "files": [
+        "OBJECT/UFOCARRIER401.SGO",
+        "OBJECT/CARRIER401.RAB",
+        "OBJECT/UFOCARRIER401.CAS",
+        "OBJECT/RAGDOLL_CARRIER401_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "UFO301.SGO",
+      "object": "OBJECT/UFO301.SGO",
+      "class": "UfoSmall515",
+      "missions": 18,
+      "files": [
+        "OBJECT/UFO301.SGO",
+        "OBJECT/UFO301.MRAB",
+        "OBJECT/UFO301.SHKT",
+        "OBJECT/UFO301.CAS"
+      ]
+    },
+    {
+      "source_root": "UFO301ACE.SGO",
+      "object": "OBJECT/UFO301ACE.SGO",
+      "class": "UfoSmall515",
+      "missions": 6,
+      "files": [
+        "OBJECT/UFO301ACE.SGO",
+        "OBJECT/UFO301.MRAB",
+        "OBJECT/UFO301.SHKT",
+        "OBJECT/UFO301ACE.CAS"
+      ]
+    },
+    {
+      "source_root": "UFO401.SGO",
+      "object": "OBJECT/UFO401.SGO",
+      "class": "UfoSmall507",
+      "missions": 15,
+      "files": [
+        "OBJECT/UFO401.SGO",
+        "OBJECT/UFO401.MRAB",
+        "OBJECT/RAGDOLL_UFO401_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "TRANSPORTER401_FORMATION.SGO",
+      "object": "OBJECT/TRANSPORTER401_FORMATION.SGO",
+      "class": "Transporter_Formation",
+      "missions": 4,
+      "files": [
+        "OBJECT/TRANSPORTER401_FORMATION.SGO",
+        "OBJECT/TRANSPORTER401.RAB",
+        "OBJECT/TRANSPORTER401.CAS"
+      ]
+    },
+    {
+      "source_root": "HECTOR301CC.SGO",
+      "object": "OBJECT/HECTOR301CC.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 14,
+      "files": [
+        "OBJECT/HECTOR301CC.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR301CG.SGO",
+      "object": "OBJECT/HECTOR301CG.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 10,
+      "files": [
+        "OBJECT/HECTOR301CG.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR301CL.SGO",
+      "object": "OBJECT/HECTOR301CL.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 4,
+      "files": [
+        "OBJECT/HECTOR301CL.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR301GC.SGO",
+      "object": "OBJECT/HECTOR301GC.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 5,
+      "files": [
+        "OBJECT/HECTOR301GC.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR301GG.SGO",
+      "object": "OBJECT/HECTOR301GG.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 6,
+      "files": [
+        "OBJECT/HECTOR301GG.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR301GL.SGO",
+      "object": "OBJECT/HECTOR301GL.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 8,
+      "files": [
+        "OBJECT/HECTOR301GL.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR301LC.SGO",
+      "object": "OBJECT/HECTOR301LC.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 3,
+      "files": [
+        "OBJECT/HECTOR301LC.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR301LG.SGO",
+      "object": "OBJECT/HECTOR301LG.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 4,
+      "files": [
+        "OBJECT/HECTOR301LG.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR301LL.SGO",
+      "object": "OBJECT/HECTOR301LL.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 7,
+      "files": [
+        "OBJECT/HECTOR301LL.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401CC.SGO",
+      "object": "OBJECT/HECTOR401CC.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 4,
+      "files": [
+        "OBJECT/HECTOR401CC.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401CG.SGO",
+      "object": "OBJECT/HECTOR401CG.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 1,
+      "files": [
+        "OBJECT/HECTOR401CG.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401CS.SGO",
+      "object": "OBJECT/HECTOR401CS.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 4,
+      "files": [
+        "OBJECT/HECTOR401CS.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401GG.SGO",
+      "object": "OBJECT/HECTOR401GG.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 4,
+      "files": [
+        "OBJECT/HECTOR401GG.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401GL.SGO",
+      "object": "OBJECT/HECTOR401GL.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 1,
+      "files": [
+        "OBJECT/HECTOR401GL.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401LC.SGO",
+      "object": "OBJECT/HECTOR401LC.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 1,
+      "files": [
+        "OBJECT/HECTOR401LC.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401LG.SGO",
+      "object": "OBJECT/HECTOR401LG.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 4,
+      "files": [
+        "OBJECT/HECTOR401LG.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401LL.SGO",
+      "object": "OBJECT/HECTOR401LL.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 2,
+      "files": [
+        "OBJECT/HECTOR401LL.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401LS.SGO",
+      "object": "OBJECT/HECTOR401LS.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 7,
+      "files": [
+        "OBJECT/HECTOR401LS.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401SC.SGO",
+      "object": "OBJECT/HECTOR401SC.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 2,
+      "files": [
+        "OBJECT/HECTOR401SC.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401SG.SGO",
+      "object": "OBJECT/HECTOR401SG.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 6,
+      "files": [
+        "OBJECT/HECTOR401SG.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "HECTOR401SS.SGO",
+      "object": "OBJECT/HECTOR401SS.SGO",
+      "class": "EDF6_Berserker_Large",
+      "missions": 2,
+      "files": [
+        "OBJECT/HECTOR401SS.SGO",
+        "OBJECT/HECTOR.CAS",
+        "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+        "OBJECT/HECTOR_VARIANTS.MRAB"
+      ]
+    },
+    {
+      "source_root": "ALIEN4LEGTANK301.SGO",
+      "object": "OBJECT/ALIEN4LEGTANK301.SGO",
+      "class": "MovingFortress",
+      "missions": 4,
+      "files": [
+        "OBJECT/ALIEN4LEGTANK301.SGO",
+        "OBJECT/ALIEN4LEGTANK301.MRAB",
+        "OBJECT/ALIEN4LEGTANK301.CAS",
+        "OBJECT/ALIEN4LEGTANK301_CANNON.SGO",
+        "OBJECT/ALIEN4LEGTANK301_GATLING.SGO",
+        "OBJECT/ALIEN4LEGTANK301_BIT.SGO",
+        "OBJECT/ALIEN4LEGTANK301BODY.SHKT",
+        "OBJECT/ALIEN4LEGTANK301SHIELD.SHKT",
+        "OBJECT/ALIEN4LEGTANK301GUN.SHKT",
+        "OBJECT/ALIEN4LEGTANK301BIT.SHKT",
+        "OBJECT/ALIEN4LEGTANK301_CANNON.MRAB"
+      ]
+    },
+    {
+      "source_root": "DRAGONBIG401.SGO",
+      "object": "OBJECT/DRAGONBIG401.SGO",
+      "class": "DragonSmall",
+      "missions": 1,
+      "files": [
+        "OBJECT/DRAGONBIG401.SGO",
+        "OBJECT/BIGDRAGON401BLUE.RAB",
+        "OBJECT/DRAGONBIG401.CAS",
+        "OBJECT/RAGDOLL_BIGDRAGON401BLUE_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41_DRAGONSMALL401.SGO",
+      "object": "OBJECT/EDF41_DRAGONSMALL401.SGO",
+      "class": "DragonSmall",
+      "missions": 14,
+      "files": [
+        "OBJECT/EDF41_DRAGONSMALL401.SGO",
+        "OBJECT/EDF41/DRAGONSMALL401.MRAB",
+        "OBJECT/EDF41/DRAGONSMALL401.CAS",
+        "OBJECT/RAGDOLL_SMALLDRAGON401_HAS_HKA.SHKT",
+        "OBJECT/EDF41/DRAGONSMALL401.SGO"
+      ]
+    },
+    {
+      "source_root": "EDF41_REDSMALLDRAGON.SGO",
+      "object": "OBJECT/EDF41_REDSMALLDRAGON.SGO",
+      "class": "DragonSmall",
+      "missions": 7,
+      "files": [
+        "OBJECT/EDF41_REDSMALLDRAGON.SGO",
+        "OBJECT/EDF41/EXSMALLDRAGON.MRAB",
+        "OBJECT/EDF41/REDSMALLDRAGON.CAS",
+        "OBJECT/RAGDOLL_REDSMALLDRAGON.SHKT",
+        "OBJECT/EDF41/REDSMALLDRAGON.SGO"
+      ]
+    },
+    {
+      "source_root": "EDF41_YERROWSMALLDRAGON.SGO",
+      "object": "OBJECT/EDF41_YERROWSMALLDRAGON.SGO",
+      "class": "DragonSmall",
+      "missions": 3,
+      "files": [
+        "OBJECT/EDF41_YERROWSMALLDRAGON.SGO",
+        "OBJECT/EDF41/EXSMALLDRAGON.MRAB",
+        "OBJECT/EDF41/YERROWSMALLDRAGON.CAS",
+        "OBJECT/RAGDOLL_YERROWSMALLDRAGON.SHKT",
+        "OBJECT/EDF41/YERROWSMALLDRAGON.SGO"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER301.SGO",
+      "object": "OBJECT/UFOMOTHER301.SGO",
+      "class": "UfoMother301",
+      "missions": 6,
+      "files": [
+        "OBJECT/UFOMOTHER301.SGO",
+        "OBJECT/UFOMOTHER301.MRAB",
+        "OBJECT/UFOMOTHER301.CAS",
+        "OBJECT/UFOMOTHER301_BIGCANNON.SGO",
+        "OBJECT/UFOMOTHER301_CANNON.SGO",
+        "OBJECT/UFOMOTHER301_HATCH.SGO",
+        "OBJECT/UFOMOTHER301_COVER.SGO",
+        "OBJECT/UFOMOTHER301_PANEL02.SGO",
+        "OBJECT/UFOMOTHER301_PANEL.SGO",
+        "OBJECT/MOTHERSHIP301BODY.SHKT",
+        "OBJECT/UFOMOTHER301_BIGCANNON.CAS",
+        "OBJECT/MOTHERSHIP301CANNON.SHKT",
+        "OBJECT/UFOMOTHER301_CANNON.CAS",
+        "OBJECT/MOTHERSHIP301TYUCANNON.SHKT",
+        "OBJECT/UFOMOTHER301_HATCH.CAS",
+        "OBJECT/MOTHERSHIP301HATCH.SHKT",
+        "OBJECT/UFOMOTHER301_COVER.CAS",
+        "OBJECT/MOTHERSHIP301COVER.SHKT",
+        "OBJECT/MOTHERSHIP301PANEL.SHKT"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401.SGO",
+      "object": "OBJECT/UFOMOTHER401.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401_COREPANEL.SGO",
+        "OBJECT/UFOMOTHER401_WEAKPANEL.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01S.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01SC.SGO",
+        "OBJECT/UFOMOTHER401_PANEL02B.SGO",
+        "OBJECT/UFOMOTHER401_PANEL02C.SGO",
+        "OBJECT/UFOMOTHER401_FINALCANNONPANELS.SGO",
+        "OBJECT/UFOMOTHER401_FINALCANNONPANELM.SGO",
+        "OBJECT/UFOMOTHER401_FINALCANNONPANELL.SGO",
+        "OBJECT/UFOMOTHER401_FINALGENERATORPANELL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CENTERSHAFT.SHKT",
+        "OBJECT/MOTHERSHIP401_WEAKPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_GB_SMALLCANNON01.SGO",
+        "OBJECT/UFOMOTHER401_GB_SMALLCANNON02.SGO",
+        "OBJECT/UFOMOTHER401_GB_MIDDLECANNON01.SGO",
+        "OBJECT/UFOMOTHER401_GB_MIDDLECANNON02.SGO",
+        "OBJECT/MOTHERSHIP401_STEPBASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_LASTPANELSMALL.SHKT",
+        "OBJECT/MOTHERSHIP401_LASTPANELMEDIUM.SHKT",
+        "OBJECT/MOTHERSHIP401_LASTPANELLARGE.SHKT",
+        "OBJECT/MOTHERSHIP401_SMALLCANNON1.SHKT",
+        "OBJECT/MOTHERSHIP401_SMALLCANNON2.SHKT",
+        "OBJECT/MOTHERSHIP401_MIDDLECANNON1.SHKT",
+        "OBJECT/MOTHERSHIP401_MIDDLECANNON2.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M009.SGO",
+      "object": "OBJECT/UFOMOTHER401M009.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M009.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M012.SGO",
+      "object": "OBJECT/UFOMOTHER401M012.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M012.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401_COREPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CENTERSHAFT.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M019.SGO",
+      "object": "OBJECT/UFOMOTHER401M019.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M019.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M201.SGO",
+      "object": "OBJECT/UFOMOTHER401M201.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M201.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_COREPANEL.SGO",
+        "OBJECT/UFOMOTHER401_WEAKPANEL.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01S.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01SC.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CENTERSHAFT.SHKT",
+        "OBJECT/MOTHERSHIP401_WEAKPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_GB_SMALLCANNON01.SGO",
+        "OBJECT/UFOMOTHER401_GB_SMALLCANNON02.SGO",
+        "OBJECT/UFOMOTHER401_GB_MIDDLECANNON01.SGO",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_SMALLCANNON1.SHKT",
+        "OBJECT/MOTHERSHIP401_SMALLCANNON2.SHKT",
+        "OBJECT/MOTHERSHIP401_MIDDLECANNON1.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M412.SGO",
+      "object": "OBJECT/UFOMOTHER401M412.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M412.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M550.SGO",
+      "object": "OBJECT/UFOMOTHER401M550.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M550.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M551.SGO",
+      "object": "OBJECT/UFOMOTHER401M551.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M551.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M552.SGO",
+      "object": "OBJECT/UFOMOTHER401M552.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M552.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M553.SGO",
+      "object": "OBJECT/UFOMOTHER401M553.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M553.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M554.SGO",
+      "object": "OBJECT/UFOMOTHER401M554.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M554.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M555.SGO",
+      "object": "OBJECT/UFOMOTHER401M555.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M555.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M556.SGO",
+      "object": "OBJECT/UFOMOTHER401M556.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M556.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M557.SGO",
+      "object": "OBJECT/UFOMOTHER401M557.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M557.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOMOTHER401M602.SGO",
+      "object": "OBJECT/UFOMOTHER401M602.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/UFOMOTHER401M602.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401_COREPANEL.SGO",
+        "OBJECT/UFOMOTHER401_WEAKPANEL.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01S.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01SC.SGO",
+        "OBJECT/UFOMOTHER401_PANEL02B.SGO",
+        "OBJECT/UFOMOTHER401_FINALCANNONPANELS.SGO",
+        "OBJECT/UFOMOTHER401_FINALCANNONPANELM.SGO",
+        "OBJECT/UFOMOTHER401_FINALCANNONPANELL.SGO",
+        "OBJECT/UFOMOTHER401_FINALGENERATORPANELL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CENTERSHAFT.SHKT",
+        "OBJECT/MOTHERSHIP401_WEAKPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_GB_SMALLCANNON01.SGO",
+        "OBJECT/UFOMOTHER401_GB_SMALLCANNON02.SGO",
+        "OBJECT/UFOMOTHER401_GB_MIDDLECANNON01.SGO",
+        "OBJECT/UFOMOTHER401_GB_MIDDLECANNON02.SGO",
+        "OBJECT/MOTHERSHIP401_STEPBASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_LASTPANELSMALL.SHKT",
+        "OBJECT/MOTHERSHIP401_LASTPANELMEDIUM.SHKT",
+        "OBJECT/MOTHERSHIP401_LASTPANELLARGE.SHKT",
+        "OBJECT/MOTHERSHIP401_SMALLCANNON1.SHKT",
+        "OBJECT/MOTHERSHIP401_SMALLCANNON2.SHKT",
+        "OBJECT/MOTHERSHIP401_MIDDLECANNON1.SHKT",
+        "OBJECT/MOTHERSHIP401_MIDDLECANNON2.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "UFOROBO401.SGO",
+      "object": "OBJECT/UFOROBO401.SGO",
+      "class": "UfoRobo",
+      "missions": 2,
+      "files": [
+        "OBJECT/UFOROBO401.SGO",
+        "OBJECT/UFOROBO401.RAB",
+        "OBJECT/UFOROBO401.CAS",
+        "OBJECT/RAGDOLL_UFOROBO401_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/GIANTANT04.SGO",
+      "object": "OBJECT/EDF41MP01/GIANTANT04.SGO",
+      "class": "GiantAnt",
+      "missions": 8,
+      "files": [
+        "OBJECT/EDF41MP01/GIANTANT04.SGO"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/GIANTANT04SB.SGO",
+      "object": "OBJECT/EDF41MP01/GIANTANT04SB.SGO",
+      "class": "GiantAnt",
+      "missions": 6,
+      "files": [
+        "OBJECT/EDF41MP01/GIANTANT04SB.SGO",
+        "OBJECT/EDF41MP01/ARI_HALF.RAB",
+        "OBJECT/EDF41MP01/GIANTANT04S.CAS",
+        "OBJECT/EDF41MP01/GIANTANT_HALF_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/GIANTBEEQUEEN02.SGO",
+      "object": "OBJECT/EDF41MP01/GIANTBEEQUEEN02.SGO",
+      "class": "GiantBee",
+      "missions": 2,
+      "files": [
+        "OBJECT/EDF41MP01/GIANTBEEQUEEN02.SGO"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/ANTHILL301UG.SGO",
+      "object": "OBJECT/EDF41MP01/ANTHILL301UG.SGO",
+      "class": "AntHill",
+      "missions": 1,
+      "files": [
+        "OBJECT/EDF41MP01/ANTHILL301UG.SGO",
+        "OBJECT/EDF41MP01/ANTHILLUG.RAB",
+        "OBJECT/ANTHILL301.CAS",
+        "OBJECT/RAGDOLL_ANTHILL301_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/NEPHILA02L.SGO",
+      "object": "OBJECT/EDF41MP01/NEPHILA02L.SGO",
+      "class": "Nephila",
+      "missions": 1,
+      "files": [
+        "OBJECT/EDF41MP01/NEPHILA02L.SGO",
+        "OBJECT/NEPHILA.RAB"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/SPIDERNET160_FIT.SGO",
+      "object": "OBJECT/EDF41MP01/SPIDERNET160_FIT.SGO",
+      "class": "SpiderNet",
+      "missions": 2,
+      "files": [
+        "OBJECT/EDF41MP01/SPIDERNET160_FIT.SGO"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/SPIDERNET80_FIT.SGO",
+      "object": "OBJECT/EDF41MP01/SPIDERNET80_FIT.SGO",
+      "class": "SpiderNet",
+      "missions": 1,
+      "files": [
+        "OBJECT/EDF41MP01/SPIDERNET80_FIT.SGO"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/DRAGONSMALL401_HS.SGO",
+      "object": "OBJECT/EDF41MP01/DRAGONSMALL401_HS.SGO",
+      "class": "DragonSmall",
+      "missions": 2,
+      "files": [
+        "OBJECT/EDF41MP01/DRAGONSMALL401_HS.SGO",
+        "OBJECT/EDF41MP01/DRAGONSMALL401.MRAB",
+        "OBJECT/EDF41MP01/DRAGONSMALL401.CAS",
+        "OBJECT/RAGDOLL_SMALLDRAGON401_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/REDSMALLDRAGON_HS.SGO",
+      "object": "OBJECT/EDF41MP01/REDSMALLDRAGON_HS.SGO",
+      "class": "DragonSmall",
+      "missions": 1,
+      "files": [
+        "OBJECT/EDF41MP01/REDSMALLDRAGON_HS.SGO",
+        "OBJECT/EDF41MP01/EXSMALLDRAGON.MRAB",
+        "OBJECT/EDF41MP01/REDSMALLDRAGON.CAS",
+        "OBJECT/RAGDOLL_REDSMALLDRAGON.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP01/YERROWSMALLDRAGON_HS.SGO",
+      "object": "OBJECT/EDF41MP01/YERROWSMALLDRAGON_HS.SGO",
+      "class": "DragonSmall",
+      "missions": 2,
+      "files": [
+        "OBJECT/EDF41MP01/YERROWSMALLDRAGON_HS.SGO",
+        "OBJECT/EDF41MP01/EXSMALLDRAGON.MRAB",
+        "OBJECT/EDF41MP01/YERROWSMALLDRAGON.CAS",
+        "OBJECT/RAGDOLL_YERROWSMALLDRAGON.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/ANTHILL301LARGEMP02.SGO",
+      "object": "OBJECT/EDF41MP02/ANTHILL301LARGEMP02.SGO",
+      "class": "BigNest",
+      "missions": 4,
+      "files": [
+        "OBJECT/EDF41MP02/ANTHILL301LARGEMP02.SGO",
+        "OBJECT/EDF41MP02/ANTHILL301LARGE.RAB",
+        "OBJECT/EDF41MP02/ANTHILL301LARGE.CAS",
+        "OBJECT/EDF41MP02/RAGDOLL_ANTHILL301LARGE.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/ANTHILL301UGMP02.SGO",
+      "object": "OBJECT/EDF41MP02/ANTHILL301UGMP02.SGO",
+      "class": "AntHill",
+      "missions": 1,
+      "files": [
+        "OBJECT/EDF41MP02/ANTHILL301UGMP02.SGO",
+        "OBJECT/EDF41MP02/ANTHILLUG.RAB",
+        "OBJECT/ANTHILL301.CAS",
+        "OBJECT/RAGDOLL_ANTHILL301_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/GIANTANT04.SGO",
+      "object": "OBJECT/EDF41MP02/GIANTANT04.SGO",
+      "class": "GiantAnt",
+      "missions": 5,
+      "files": [
+        "OBJECT/EDF41MP02/GIANTANT04.SGO"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/GIANTANT04SBMP02.SGO",
+      "object": "OBJECT/EDF41MP02/GIANTANT04SBMP02.SGO",
+      "class": "GiantAnt",
+      "missions": 2,
+      "files": [
+        "OBJECT/EDF41MP02/GIANTANT04SBMP02.SGO",
+        "OBJECT/EDF41MP02/ARI_HALF.RAB",
+        "OBJECT/EDF41MP02/GIANTANT04S.CAS",
+        "OBJECT/EDF41MP02/GIANTANT_HALF_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/GIANTBEEQUEEN02.SGO",
+      "object": "OBJECT/EDF41MP02/GIANTBEEQUEEN02.SGO",
+      "class": "GiantBee",
+      "missions": 3,
+      "files": [
+        "OBJECT/EDF41MP02/GIANTBEEQUEEN02.SGO"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/NEPHILA02L.SGO",
+      "object": "OBJECT/EDF41MP02/NEPHILA02L.SGO",
+      "class": "Nephila",
+      "missions": 1,
+      "files": [
+        "OBJECT/EDF41MP02/NEPHILA02L.SGO",
+        "OBJECT/NEPHILA.RAB"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/NEPHILA03L.SGO",
+      "object": "OBJECT/EDF41MP02/NEPHILA03L.SGO",
+      "class": "Nephila",
+      "missions": 1,
+      "files": [
+        "OBJECT/EDF41MP02/NEPHILA03L.SGO",
+        "OBJECT/NEPHILA.RAB"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/UFO401ACE.SGO",
+      "object": "OBJECT/EDF41MP02/UFO401ACE.SGO",
+      "class": "UfoSmall507",
+      "missions": 5,
+      "files": [
+        "OBJECT/EDF41MP02/UFO401ACE.SGO",
+        "OBJECT/UFO401.MRAB",
+        "OBJECT/RAGDOLL_UFO401_HAS_HKA.SHKT"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/UFOMOTHER401_DLC_M809.SGO",
+      "object": "OBJECT/EDF41MP02/UFOMOTHER401_DLC_M809.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_M809.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_PANEL01.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_CANNONPANEL.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GENERATORPANEL.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_COREPANEL.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_WEAKPANEL.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_PANELS01.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_PANELS02.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_PANEL02C.SGO",
+        "OBJECT/UFOMOTHER401_FINALCANNONPANELS.SGO",
+        "OBJECT/UFOMOTHER401_FINALCANNONPANELM.SGO",
+        "OBJECT/UFOMOTHER401_FINALCANNONPANELL.SGO",
+        "OBJECT/UFOMOTHER401_FINALGENERATORPANELL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CENTERSHAFT.SHKT",
+        "OBJECT/MOTHERSHIP401_WEAKPANEL.SHKT",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GB_SMALLCANNON01.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GB_SMALLCANNON02.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GB_MIDDLECANNON02.SGO",
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GB_MIDDLECANNON01.SGO",
+        "OBJECT/MOTHERSHIP401_STEPBASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_LASTPANELSMALL.SHKT",
+        "OBJECT/MOTHERSHIP401_LASTPANELMEDIUM.SHKT",
+        "OBJECT/MOTHERSHIP401_LASTPANELLARGE.SHKT",
+        "OBJECT/MOTHERSHIP401_SMALLCANNON1.SHKT",
+        "OBJECT/MOTHERSHIP401_SMALLCANNON2.SHKT",
+        "OBJECT/MOTHERSHIP401_MIDDLECANNON2.SHKT",
+        "OBJECT/MOTHERSHIP401_MIDDLECANNON1.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "EDF41MP02/UFOMOTHER401_DLC_MP503.SGO",
+      "object": "OBJECT/EDF41MP02/UFOMOTHER401_DLC_MP503.SGO",
+      "class": "UfoMother401",
+      "missions": 1,
+      "files": [
+        "OBJECT/EDF41MP02/UFOMOTHER401_DLC_MP503.SGO",
+        "OBJECT/UFOMOTHER401_PANEL01.SGO",
+        "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+        "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+        "OBJECT/UFOMOTHER401.MRAB",
+        "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+        "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+        "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+        "OBJECT/UFOMOTHER401_STILL.CAS"
+      ]
+    },
+    {
+      "source_root": "VEHICLE402_ROCKET_AI.SGO",
+      "object": "OBJECT/EDF41/VEHICLE402_ROCKET_AI.SGO",
+      "class": "Vehicle402_Rocket",
+      "missions": 8,
+      "files": [
+        "OBJECT/EDF41/VEHICLE402_ROCKET_AI.SGO",
+        "WEAPON/EDF41_VEHICLE/V_402ROCKET_ROCKETCANNON_AI.SGO"
+      ]
+    },
+    {
+      "source_root": "VEHICLE403_TANK_AI.SGO",
+      "object": "OBJECT/EDF41/VEHICLE403_TANK_AI.SGO",
+      "class": "Vehicle403_Tank",
+      "missions": 13,
+      "files": [
+        "OBJECT/EDF41/VEHICLE403_TANK_AI.SGO",
+        "WEAPON/EDF41_VEHICLE/V_403TANK_CANNON01.SGO",
+        "WEAPON/EDF41_VEHICLE/V_403TANK_MACHINEGUN.SGO"
+      ]
+    },
+    {
+      "source_root": "VEHICLE404_BIGTANK_AI.SGO",
+      "object": "OBJECT/EDF41/VEHICLE404_BIGTANK_AI.SGO",
+      "class": "Vehicle404_Tank",
+      "missions": 4,
+      "files": [
+        "OBJECT/EDF41/VEHICLE404_BIGTANK_AI.SGO",
+        "WEAPON/EDF41_VEHICLE/V_404BIGTANK_AI_MAINCANNON.SGO",
+        "WEAPON/EDF41_VEHICLE/V_404BIGTANK_MAINCANNON.SGO"
+      ]
+    }
+  ],
+  "files": [
+    "OBJECT/AIARMYSOLDIER_OMG.SGO",
+    "OBJECT/AIARMYSOLDIER_OMG_LEADER.SGO",
+    "OBJECT/ALIEN4LEGTANK301.CAS",
+    "OBJECT/ALIEN4LEGTANK301.MRAB",
+    "OBJECT/ALIEN4LEGTANK301.SGO",
+    "OBJECT/ALIEN4LEGTANK301BIT.SHKT",
+    "OBJECT/ALIEN4LEGTANK301BODY.SHKT",
+    "OBJECT/ALIEN4LEGTANK301GUN.SHKT",
+    "OBJECT/ALIEN4LEGTANK301SHIELD.SHKT",
+    "OBJECT/ALIEN4LEGTANK301_BIT.SGO",
+    "OBJECT/ALIEN4LEGTANK301_CANNON.MRAB",
+    "OBJECT/ALIEN4LEGTANK301_CANNON.SGO",
+    "OBJECT/ALIEN4LEGTANK301_GATLING.SGO",
+    "OBJECT/ALIENTRAILER401.CAS",
+    "OBJECT/ALIENTRAILER401.MRAB",
+    "OBJECT/ALIENTRAILER401.SGO",
+    "OBJECT/ALIENTRAILER401_BARRIER.CAS",
+    "OBJECT/ALIENTRAILER401_FIXED.SGO",
+    "OBJECT/ALIENTRAILER401_FIXEDXL.SGO",
+    "OBJECT/ALIENTRAILER401_L.SGO",
+    "OBJECT/ALIENTRAILER401_XL.SGO",
+    "OBJECT/ANTHILL301.CAS",
+    "OBJECT/ANTHILL301.RAB",
+    "OBJECT/ANTHILL301.SGO",
+    "OBJECT/ARMYANDENGINEER.MRAB",
+    "OBJECT/ARMYSOLDIER.CAS",
+    "OBJECT/BIGDRAGON401BLUE.RAB",
+    "OBJECT/CARRIER301.RAB",
+    "OBJECT/CARRIER401.RAB",
+    "OBJECT/DEIROI401.CAS",
+    "OBJECT/DEIROI401.MRAB",
+    "OBJECT/DEIROI401.SGO",
+    "OBJECT/DEIROI401FOOT_D.SHKT",
+    "OBJECT/DEIROI401JOINTBEAM.SHKT",
+    "OBJECT/DEIROI401JOINTBEAM_D.SHKT",
+    "OBJECT/DEIROI401JOINT_D.SHKT",
+    "OBJECT/DEIROI401L.SGO",
+    "OBJECT/DEIROI401S.SGO",
+    "OBJECT/DEIROI401_2.SGO",
+    "OBJECT/DEIROI401_3.SGO",
+    "OBJECT/DEIROIFOOTPARTS_BEAM.SGO",
+    "OBJECT/DEIROIFOOTPARTS_JOINT.SGO",
+    "OBJECT/DEIROIFOOTPARTS_TOE.SGO",
+    "OBJECT/DRAGONBIG401.CAS",
+    "OBJECT/DRAGONBIG401.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_AF.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_AF_LEADER.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_FL.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_FL_LEADER.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_RL.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_RL_LEADER.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_SG.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_SG_LEADER.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_SN.SGO",
+    "OBJECT/EDF41/AIARMYSOLDIER_SN_LEADER.SGO",
+    "OBJECT/EDF41/AIHEAVYARMOR_SC.SGO",
+    "OBJECT/EDF41/AIHEAVYARMOR_SC_LEADER.SGO",
+    "OBJECT/EDF41/AIHEAVYARMOR_SMC.SGO",
+    "OBJECT/EDF41/AIHEAVYARMOR_SMC_LEADER.SGO",
+    "OBJECT/EDF41/AIHEAVYARMOR_SP.SGO",
+    "OBJECT/EDF41/AIHEAVYARMOR_SP_LEADER.SGO",
+    "OBJECT/EDF41/AIPALEWING_IZN.SGO",
+    "OBJECT/EDF41/AIPALEWING_IZN_LEADER.SGO",
+    "OBJECT/EDF41/AIPALEWING_LANCE.SGO",
+    "OBJECT/EDF41/AIPALEWING_LANCE_LEADER.SGO",
+    "OBJECT/EDF41/AIPALEWING_LR.SGO",
+    "OBJECT/EDF41/AIPALEWING_LR_LEADER.SGO",
+    "OBJECT/EDF41/AIPALEWING_MS.SGO",
+    "OBJECT/EDF41/AIPALEWING_MS_LEADER.SGO",
+    "OBJECT/EDF41/AIPALEWING_TB.SGO",
+    "OBJECT/EDF41/AIPALEWING_TB_LEADER.SGO",
+    "OBJECT/EDF41/DRAGONSMALL401.CAS",
+    "OBJECT/EDF41/DRAGONSMALL401.MRAB",
+    "OBJECT/EDF41/DRAGONSMALL401.SGO",
+    "OBJECT/EDF41/EXSMALLDRAGON.MRAB",
+    "OBJECT/EDF41/REDSMALLDRAGON.CAS",
+    "OBJECT/EDF41/REDSMALLDRAGON.SGO",
+    "OBJECT/EDF41/YERROWSMALLDRAGON.CAS",
+    "OBJECT/EDF41/YERROWSMALLDRAGON.SGO",
+    "OBJECT/EDF41MP01/ANTHILL301UG.SGO",
+    "OBJECT/EDF41MP01/ANTHILLUG.RAB",
+    "OBJECT/EDF41MP01/ARI_HALF.RAB",
+    "OBJECT/EDF41MP01/DRAGONSMALL401.CAS",
+    "OBJECT/EDF41MP01/DRAGONSMALL401.MRAB",
+    "OBJECT/EDF41MP01/DRAGONSMALL401_HS.SGO",
+    "OBJECT/EDF41MP01/EXSMALLDRAGON.MRAB",
+    "OBJECT/EDF41MP01/GIANTANT04.SGO",
+    "OBJECT/EDF41MP01/GIANTANT04S.CAS",
+    "OBJECT/EDF41MP01/GIANTANT04SB.SGO",
+    "OBJECT/EDF41MP01/GIANTANT_HALF_HAS_HKA.SHKT",
+    "OBJECT/EDF41MP01/GIANTBEEQUEEN02.SGO",
+    "OBJECT/EDF41MP01/NEPHILA02L.SGO",
+    "OBJECT/EDF41MP01/REDSMALLDRAGON.CAS",
+    "OBJECT/EDF41MP01/REDSMALLDRAGON_HS.SGO",
+    "OBJECT/EDF41MP01/SPIDERNET160_FIT.SGO",
+    "OBJECT/EDF41MP01/SPIDERNET80_FIT.SGO",
+    "OBJECT/EDF41MP01/YERROWSMALLDRAGON.CAS",
+    "OBJECT/EDF41MP01/YERROWSMALLDRAGON_HS.SGO",
+    "OBJECT/EDF41MP02/ANTHILL301LARGE.CAS",
+    "OBJECT/EDF41MP02/ANTHILL301LARGE.RAB",
+    "OBJECT/EDF41MP02/ANTHILL301LARGEMP02.SGO",
+    "OBJECT/EDF41MP02/ANTHILL301UGMP02.SGO",
+    "OBJECT/EDF41MP02/ANTHILLUG.RAB",
+    "OBJECT/EDF41MP02/ARI_HALF.RAB",
+    "OBJECT/EDF41MP02/GIANTANT04.SGO",
+    "OBJECT/EDF41MP02/GIANTANT04S.CAS",
+    "OBJECT/EDF41MP02/GIANTANT04SBMP02.SGO",
+    "OBJECT/EDF41MP02/GIANTANT_HALF_HAS_HKA.SHKT",
+    "OBJECT/EDF41MP02/GIANTBEEQUEEN02.SGO",
+    "OBJECT/EDF41MP02/NEPHILA02L.SGO",
+    "OBJECT/EDF41MP02/NEPHILA03L.SGO",
+    "OBJECT/EDF41MP02/RAGDOLL_ANTHILL301LARGE.SHKT",
+    "OBJECT/EDF41MP02/UFO401ACE.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_CANNONPANEL.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_COREPANEL.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GB_MIDDLECANNON01.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GB_MIDDLECANNON02.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GB_SMALLCANNON01.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GB_SMALLCANNON02.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_GENERATORPANEL.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_M809.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_MP503.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_PANEL01.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_PANEL02C.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_PANELS01.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_PANELS02.SGO",
+    "OBJECT/EDF41MP02/UFOMOTHER401_DLC_WEAKPANEL.SGO",
+    "OBJECT/EDF41_DRAGONSMALL401.SGO",
+    "OBJECT/EDF41_RANGE_VEHICLE501_FORTRESSROBO.SGO",
+    "OBJECT/EDF41_REDSMALLDRAGON.SGO",
+    "OBJECT/EDF41_V301_RECOIL.CAS",
+    "OBJECT/EDF41_YERROWSMALLDRAGON.SGO",
+    "OBJECT/HEAVYARMOR.CAS",
+    "OBJECT/HEAVYARMOR.MRAB",
+    "OBJECT/HEAVYARMOR.SHKT",
+    "OBJECT/HECTOR.CAS",
+    "OBJECT/HECTOR301CC.SGO",
+    "OBJECT/HECTOR301CG.SGO",
+    "OBJECT/HECTOR301CL.SGO",
+    "OBJECT/HECTOR301GC.SGO",
+    "OBJECT/HECTOR301GG.SGO",
+    "OBJECT/HECTOR301GL.SGO",
+    "OBJECT/HECTOR301LC.SGO",
+    "OBJECT/HECTOR301LG.SGO",
+    "OBJECT/HECTOR301LL.SGO",
+    "OBJECT/HECTOR401CC.SGO",
+    "OBJECT/HECTOR401CG.SGO",
+    "OBJECT/HECTOR401CS.SGO",
+    "OBJECT/HECTOR401GG.SGO",
+    "OBJECT/HECTOR401GL.SGO",
+    "OBJECT/HECTOR401LC.SGO",
+    "OBJECT/HECTOR401LG.SGO",
+    "OBJECT/HECTOR401LL.SGO",
+    "OBJECT/HECTOR401LS.SGO",
+    "OBJECT/HECTOR401SC.SGO",
+    "OBJECT/HECTOR401SG.SGO",
+    "OBJECT/HECTOR401SS.SGO",
+    "OBJECT/HECTOR_VARIANTS.MRAB",
+    "OBJECT/MOTHERSHIP301BODY.SHKT",
+    "OBJECT/MOTHERSHIP301CANNON.SHKT",
+    "OBJECT/MOTHERSHIP301COVER.SHKT",
+    "OBJECT/MOTHERSHIP301HATCH.SHKT",
+    "OBJECT/MOTHERSHIP301PANEL.SHKT",
+    "OBJECT/MOTHERSHIP301TYUCANNON.SHKT",
+    "OBJECT/MOTHERSHIP401_BASEPANEL.SHKT",
+    "OBJECT/MOTHERSHIP401_CANNONL.SHKT",
+    "OBJECT/MOTHERSHIP401_CANNONPANEL.CAS",
+    "OBJECT/MOTHERSHIP401_CENTERSHAFT.SHKT",
+    "OBJECT/MOTHERSHIP401_FLATPANEL.CAS",
+    "OBJECT/MOTHERSHIP401_FLATPANEL.SHKT",
+    "OBJECT/MOTHERSHIP401_LASTPANELLARGE.SHKT",
+    "OBJECT/MOTHERSHIP401_LASTPANELMEDIUM.SHKT",
+    "OBJECT/MOTHERSHIP401_LASTPANELSMALL.SHKT",
+    "OBJECT/MOTHERSHIP401_MIDDLECANNON1.SHKT",
+    "OBJECT/MOTHERSHIP401_MIDDLECANNON2.SHKT",
+    "OBJECT/MOTHERSHIP401_SMALLCANNON1.SHKT",
+    "OBJECT/MOTHERSHIP401_SMALLCANNON2.SHKT",
+    "OBJECT/MOTHERSHIP401_STEPBASEPANEL.SHKT",
+    "OBJECT/MOTHERSHIP401_WEAKPANEL.SHKT",
+    "OBJECT/NEPHILA.RAB",
+    "OBJECT/PALEWING.CAS",
+    "OBJECT/PALEWING.MRAB",
+    "OBJECT/RAGDOLL_ALIENTRAILER401.SHKT",
+    "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_L.SHKT",
+    "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_LL.SHKT",
+    "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_S.SHKT",
+    "OBJECT/RAGDOLL_ALIENTRAILER401_BARRIER_XL.SHKT",
+    "OBJECT/RAGDOLL_ALIENTRAILERRADER401.SHKT",
+    "OBJECT/RAGDOLL_ANTHILL301_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_ARMYSOLDIER_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_BIGDRAGON401BLUE_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_CARRIER301_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_CARRIER401_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_DEIROI401FOOT_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_DEIROI401JOINT.SHKT",
+    "OBJECT/RAGDOLL_DEIROI401_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_HECTOR301_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_HECTOR401_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_PALEWING_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_REDSMALLDRAGON.SHKT",
+    "OBJECT/RAGDOLL_SMALLDRAGON401_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_UFO401_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_UFOROBO401_HAS_HKA.SHKT",
+    "OBJECT/RAGDOLL_YERROWSMALLDRAGON.SHKT",
+    "OBJECT/TRANSPORTER401.CAS",
+    "OBJECT/TRANSPORTER401.RAB",
+    "OBJECT/TRANSPORTER401_FORMATION.SGO",
+    "OBJECT/UFO301.CAS",
+    "OBJECT/UFO301.MRAB",
+    "OBJECT/UFO301.SGO",
+    "OBJECT/UFO301.SHKT",
+    "OBJECT/UFO301ACE.CAS",
+    "OBJECT/UFO301ACE.SGO",
+    "OBJECT/UFO401.MRAB",
+    "OBJECT/UFO401.SGO",
+    "OBJECT/UFOCARRIER301.CAS",
+    "OBJECT/UFOCARRIER301.SGO",
+    "OBJECT/UFOCARRIER401.CAS",
+    "OBJECT/UFOCARRIER401.SGO",
+    "OBJECT/UFOMOTHER301.CAS",
+    "OBJECT/UFOMOTHER301.MRAB",
+    "OBJECT/UFOMOTHER301.SGO",
+    "OBJECT/UFOMOTHER301_BIGCANNON.CAS",
+    "OBJECT/UFOMOTHER301_BIGCANNON.SGO",
+    "OBJECT/UFOMOTHER301_CANNON.CAS",
+    "OBJECT/UFOMOTHER301_CANNON.SGO",
+    "OBJECT/UFOMOTHER301_COVER.CAS",
+    "OBJECT/UFOMOTHER301_COVER.SGO",
+    "OBJECT/UFOMOTHER301_HATCH.CAS",
+    "OBJECT/UFOMOTHER301_HATCH.SGO",
+    "OBJECT/UFOMOTHER301_PANEL.SGO",
+    "OBJECT/UFOMOTHER301_PANEL02.SGO",
+    "OBJECT/UFOMOTHER401.MRAB",
+    "OBJECT/UFOMOTHER401.SGO",
+    "OBJECT/UFOMOTHER401M009.SGO",
+    "OBJECT/UFOMOTHER401M012.SGO",
+    "OBJECT/UFOMOTHER401M019.SGO",
+    "OBJECT/UFOMOTHER401M201.SGO",
+    "OBJECT/UFOMOTHER401M412.SGO",
+    "OBJECT/UFOMOTHER401M550.SGO",
+    "OBJECT/UFOMOTHER401M551.SGO",
+    "OBJECT/UFOMOTHER401M552.SGO",
+    "OBJECT/UFOMOTHER401M553.SGO",
+    "OBJECT/UFOMOTHER401M554.SGO",
+    "OBJECT/UFOMOTHER401M555.SGO",
+    "OBJECT/UFOMOTHER401M556.SGO",
+    "OBJECT/UFOMOTHER401M557.SGO",
+    "OBJECT/UFOMOTHER401M602.SGO",
+    "OBJECT/UFOMOTHER401_CANNONPANEL.SGO",
+    "OBJECT/UFOMOTHER401_COREPANEL.SGO",
+    "OBJECT/UFOMOTHER401_FINALCANNONPANELL.SGO",
+    "OBJECT/UFOMOTHER401_FINALCANNONPANELM.SGO",
+    "OBJECT/UFOMOTHER401_FINALCANNONPANELS.SGO",
+    "OBJECT/UFOMOTHER401_FINALGENERATORPANELL.SGO",
+    "OBJECT/UFOMOTHER401_GB_MIDDLECANNON01.SGO",
+    "OBJECT/UFOMOTHER401_GB_MIDDLECANNON02.SGO",
+    "OBJECT/UFOMOTHER401_GB_SMALLCANNON01.SGO",
+    "OBJECT/UFOMOTHER401_GB_SMALLCANNON02.SGO",
+    "OBJECT/UFOMOTHER401_GENERATORPANEL.SGO",
+    "OBJECT/UFOMOTHER401_PANEL01.SGO",
+    "OBJECT/UFOMOTHER401_PANEL01S.SGO",
+    "OBJECT/UFOMOTHER401_PANEL01SC.SGO",
+    "OBJECT/UFOMOTHER401_PANEL02B.SGO",
+    "OBJECT/UFOMOTHER401_PANEL02C.SGO",
+    "OBJECT/UFOMOTHER401_STILL.CAS",
+    "OBJECT/UFOMOTHER401_WEAKPANEL.SGO",
+    "OBJECT/UFOROBO401.CAS",
+    "OBJECT/UFOROBO401.RAB",
+    "OBJECT/UFOROBO401.SGO",
+    "OBJECT/VEHICLE301_TANK.RAB",
+    "OBJECT/VEHICLE301_TANK.SHKT",
+    "OBJECT/VEHICLE301_TANK_AI.SGO",
+    "OBJECT/VEHICLE501_FORTRESSROBO.CAS",
+    "OBJECT/VEHICLE501_FORTRESSROBO.RAB",
+    "OBJECT/VEHICLE501_FORTRESSROBO.SGO",
+    "OBJECT/VEHICLE501_FORTRESSROBO.SHKT",
+    "OBJECT/VEHICLE501_FORTRESSROBO_AI.SGO",
+    "WEAPON/EDF41_NPC/AIHEABYMIDDLECANNON01.SGO",
+    "WEAPON/EDF41_NPC/AIHEAVYCANNON01.SGO",
+    "WEAPON/EDF41_NPC/AIHEAVYPILEBANKER01.SGO",
+    "WEAPON/EDF41_NPC/AIHEAVYSHIELD01.SGO",
+    "WEAPON/EDF41_NPC/AIIZNR01.SGO",
+    "WEAPON/EDF41_NPC/AIIZNR02.SGO",
+    "WEAPON/EDF41_NPC/AILASERLANCE01.SGO",
+    "WEAPON/EDF41_NPC/AILAZR01.SGO",
+    "WEAPON/EDF41_NPC/AILAZR02.SGO",
+    "WEAPON/EDF41_NPC/AIMNS01.SGO",
+    "WEAPON/EDF41_NPC/AISOLDIERFLAMETHROWER01.SGO",
+    "WEAPON/EDF41_NPC/AISOLDIERLASERRIFLE01.SGO",
+    "WEAPON/EDF41_NPC/AISOLDIERLASERRIFLE02.SGO",
+    "WEAPON/EDF41_NPC/AISOLDIERRIFLE01.SGO",
+    "WEAPON/EDF41_NPC/AISOLDIERROCKETLAUNCHER01.SGO",
+    "WEAPON/EDF41_NPC/AISOLDIERSHOTGUN01.SGO",
+    "WEAPON/EDF41_NPC/AISOLDIERSNIPERRIFLE02.SGO",
+    "WEAPON/EDF41_NPC/AITB01.SGO",
+    "WEAPON/EDF41_NPC/AITB02.SGO",
+    "WEAPON/EDF41_NPC/H_CANNON_NORMAL01.CAS",
+    "WEAPON/EDF41_NPC/H_CANNON_NORMAL01.RAB",
+    "WEAPON/EDF41_NPC/H_CANNON_TITANIANORMAL01.RAB",
+    "WEAPON/EDF41_NPC/H_PILE_NORMAL01.CAS",
+    "WEAPON/EDF41_NPC/H_PILE_NORMAL01.RAB",
+    "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.CAS",
+    "WEAPON/EDF41_NPC/H_SHIELD_NORMAL01.RAB",
+    "WEAPON/EDF41_NPC/P_LANCE_LAZERLANCE01.RAB",
+    "WEAPON/EDF41_NPC/P_LAZER_LAZR01.RAB",
+    "WEAPON/EDF41_NPC/P_SNIPER_MONSTER01.CAS",
+    "WEAPON/EDF41_NPC/P_SNIPER_MONSTER02.RAB",
+    "WEAPON/EDF41_NPC/P_THUNDER_IZUNA01.CAS",
+    "WEAPON/EDF41_NPC/P_THUNDER_IZUNA01.RAB",
+    "WEAPON/EDF41_NPC/P_THUNDER_THUNDERBOW01.CAS",
+    "WEAPON/EDF41_NPC/P_THUNDER_THUNDERBOW01.RAB",
+    "WEAPON/EDF41_NPC/SHELLCASE401.RAB",
+    "WEAPON/EDF41_NPC/SHELLCASE401.SHKT",
+    "WEAPON/EDF41_NPC/SHELLCASE401L.RAB",
+    "WEAPON/EDF41_NPC/SHELLCASE401L.SHKT",
+    "WEAPON/EDF41_NPC/S_ASSAULT_AF14.CAS",
+    "WEAPON/EDF41_NPC/S_ASSAULT_AF14.RAB",
+    "WEAPON/EDF41_NPC/S_ASSAULT_BLASTERRIFLENORMAL01.RAB",
+    "WEAPON/EDF41_NPC/S_FLAMETHROWER_FLAMETHROWER01.CAS",
+    "WEAPON/EDF41_NPC/S_FLAMETHROWER_FLAMETHROWER01.RAB",
+    "WEAPON/EDF41_NPC/S_ROCKET_STINGRAY01.RAB",
+    "WEAPON/EDF41_NPC/S_SHOTGUN_BUFFALO01.CAS",
+    "WEAPON/EDF41_NPC/S_SHOTGUN_BUFFALO01.RAB",
+    "WEAPON/EDF41_NPC/S_SNIPER_MMF01.CAS",
+    "WEAPON/EDF41_NPC/S_SNIPER_MMF01.RAB",
+    "OBJECT/EDF41/VEHICLE402_ROCKET_AI.SGO",
+    "WEAPON/EDF41_VEHICLE/V_402ROCKET_ROCKETCANNON_AI.SGO",
+    "OBJECT/EDF41/VEHICLE403_TANK_AI.SGO",
+    "WEAPON/EDF41_VEHICLE/V_403TANK_CANNON01.SGO",
+    "WEAPON/EDF41_VEHICLE/V_403TANK_MACHINEGUN.SGO",
+    "OBJECT/EDF41/VEHICLE404_BIGTANK_AI.SGO",
+    "WEAPON/EDF41_VEHICLE/V_404BIGTANK_AI_MAINCANNON.SGO",
+    "WEAPON/EDF41_VEHICLE/V_404BIGTANK_MAINCANNON.SGO"
+  ]
+}

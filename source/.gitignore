@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+/components/maps/build/
+/components/compatibility/build-msvc/

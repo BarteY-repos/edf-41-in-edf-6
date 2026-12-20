@@ -1,0 +1,7 @@
+$$ Valley only. Set $t19 to the loaded EDF.dll base; verify the exact SHA in README.
+$$ Two execution breakpoints. The game performs the mask write itself.
+.expr /s masm
+.if (@$t19 == 0) { .echo VALLEY_PROBE_STOP missing_EDF_DLL_base }
+.if (@$t19 != 0) { ba e 1 /w "@edx == 0x137 && (@r8 & 0xff) == 1" @$t19+0xf39a0 "r @$t0 = poi(@rcx+0x28); .if (@$t0 != 0) { .if (dwo(@$t0+8) > 0x137) { r @$t1 = wo(@$t0+dwo(@$t0+0x10)+0x26e); .printf \"VALLEY_COLLAPSE world=%p nvmd=%p a_count=%u b_count=%u c_count=%u d_count=%u A311=%04x\\n\", @rcx, @$t0, dwo(@$t0+8), dwo(@$t0+0x14), dwo(@$t0+0x1c), dwo(@$t0+0x28), @$t1; .if ((@$t1 != 0xffff) & (@$t1 < qwo(@rcx+0x48))) { r @$t2 = @$t0+dwo(@$t0+0x18)+8*@$t1; .printf \"VALLEY_BEFORE world=%p B=%u mask=%u label=%u b_float_bits=%08x\\n\", @rcx, @$t1, by(poi(@rcx+0x38)+@$t1), dwo(@$t2), dwo(@$t2+4) } } }; gc" }
+.if (@$t19 != 0) { ba e 1 /w "@edx == 0x137 && (@r8 & 0xff) == 0" @$t19+0xf39d9 ".printf \"VALLEY_AFTER world=%p B=%u mask=%u\\n\", @rcx, @r9, by(@rax+@r9); gc" }
+.if (@$t19 != 0) { .echo VALLEY_PROBE_ARMED; bl }

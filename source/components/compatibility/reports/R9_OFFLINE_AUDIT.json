@@ -1,0 +1,40 @@
+{
+  "schema": "EDF41_COMPATIBILITY_R9_OFFLINE_AUDIT_V1",
+  "date": "2026-11-01",
+  "status": "PASS_OFFLINE_SOURCE_LINK_CLOSURE__WINDOWS_RUNTIME_PENDING",
+  "target": {
+    "edf6_dll_sha256": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916"
+  },
+  "runtime_build": {
+    "translation_units": 18,
+    "portable_winapi_shim_syntax_compile": "18/18 PASS",
+    "portable_object_link_internal_unresolved": "0 crew:: / edf41c:: symbols",
+    "cmake_configure": "PASS",
+    "real_msvc_link": "PENDING (requires Windows/MSVC)"
+  },
+  "regressions": {
+    "pure_cpp": "7/7 PASS",
+    "before_native_lite": "PASS against pinned EDF.dll",
+    "missioncmd3025_native_lite": "PASS against pinned EDF.dll"
+  },
+  "source_scope": {
+    "r7_source_common_include_files": 386,
+    "r9_compiler_derived_runtime_files": 59,
+    "removed_dead_or_unreachable_source_files": 327,
+    "audit_only_bvm41_module": 1,
+    "legacy_map_source_present": false,
+    "spawn_catalog_required": false
+  },
+  "r9_fixes": [
+    "crew.h mission-only guard prevents unrelated core/debug/map modules from being transitively included",
+    "edf41missioncmd.cpp explicitly qualifies edf41c::kDurabilityAt and edf41c::kMaxDurabilityAt",
+    "development-only Mother401 enemy-shoot tick is compiled to a no-op in mission-only build, eliminating the unrelated VisitEnemiesOf/heli.cpp link dependency",
+    "source package pruned to compiler-derived transitive closure",
+    "BEFORE static audit made self-contained by retaining audit-only pylib/bvm41.py"
+  ],
+  "not_claimed": [
+    "Windows PE DLL built",
+    "EDF6 runtime PASS",
+    "multiplayer runtime PASS"
+  ]
+}

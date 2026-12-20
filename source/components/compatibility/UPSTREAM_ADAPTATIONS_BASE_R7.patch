@@ -1,0 +1,35 @@
+--- upstream/src/edf41dragon.cpp
++++ r3/src/edf41dragon.cpp
+@@ -432,14 +432,15 @@
+     }
+     nextTick=reinterpret_cast<TickFn>(tick);
+     const bool t=PatchVtableSlot(vtable+kSlotTick,tick,reinterpret_cast<void*>(&TickHook));
+-    const bool control=t && enemy_native::RegisterControlledAiExtension(static_cast<std::uint32_t>(kVtable),static_cast<std::uint32_t>(kTick),
+-        &OwnsControlledTick,&ControlledTick,&ControlledSeed);
++    // MissionBundle scope: player Enemy Control is unrelated to EDF4.1 mission playback.
++    // Keep the native 4.1 dragon behavior hooks, but do not register a controllable-enemy extension.
++    const bool control=true;
+     bool changed=false;
+     int cruise=0;
+     for(const std::size_t site:kCruiseSites)
+         cruise+=RedirectCall(image+site,image+kCruise,reinterpret_cast<void*>(&CruiseHook),changed) ? 1 : 0;
+     const bool glide=RedirectCall(image+kGlideFireSite,image+kFireball,reinterpret_cast<void*>(&GlideFireHook),changed);
+-    Log("EDF41DRAGON hooked: tick=%d cruise=%d/2 glide fire=%d controlled lifecycle=%d",t ? 1 : 0,cruise,glide ? 1 : 0,control ? 1 : 0);
+-    return t && cruise==2 && glide && control;
++    Log("EDF41DRAGON hooked: tick=%d cruise=%d/2 glide fire=%d (MissionBundle Enemy Control disabled)",t ? 1 : 0,cruise,glide ? 1 : 0);
++    return t && cruise==2 && glide;
+ }
+ }  // namespace crew
+--- upstream/src/edf41mother.cpp
++++ r3/src/edf41mother.cpp
+@@ -2573,8 +2573,8 @@
+     const bool ok=AddFactory(L"UfoMother301",&CreateHull) && AddFactory(L"UfoMother301_Hatch",&CreatePart)
+         && AddFactory(L"UfoMother301_Panel",&CreatePart) && AddFactory(L"UfoMother301_Cannon",&CreatePart)
+         && AddFactory(L"UfoMother301_BigCannon",&CreatePart);
+-    const bool spawnProof=ok && RegisterControlledPvpSpawnResolver(&ResolveMother301Spawn);
+-    Log("EDF41MOTHER controlled spawn resource proof %s",spawnProof ? "registered" : "REFUSED");
++    // MissionBundle scope: no player-controlled/PVP enemy ownership bridge is installed.
++    // Normal native generator/spawn ownership and EDF41NET mission-coop remain active.
+     Log("EDF41MOTHER on: UfoMother301 and its four part classes %s (dev: Edf41MotherParts=%d, Edf41MotherForce=%d)",
+         ok ? "queued for the game's registration" : "NOT registered",Cfg().edf41MotherParts,Cfg().edf41MotherForce);
+     return ok;

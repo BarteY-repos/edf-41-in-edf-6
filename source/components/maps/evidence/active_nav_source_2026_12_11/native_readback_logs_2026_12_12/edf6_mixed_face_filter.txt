@@ -1,0 +1,210 @@
+[0.006s][warning][cds] Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "ghidra.GhidraClassLoader"). To use archived non-system classes, this property must not be set
+INFO  Using log config file: jar:file:/D:/EDF/EDF41_TO_EDF6_STANDALONE/ghidra_b01/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: work\edf6_mixed_face_filter.log (LoggingInitialization)  
+INFO  Loading user preferences: D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\settings\Bartek-ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (537 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1649 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 59 extension points (20 false positives) (ClassSearcher)  
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldOffset has been called by org.apache.felix.framework.util.SecureAction (file:/D:/EDF/EDF41_TO_EDF6_STANDALONE/ghidra_b01/ghidra_12.1.2_PUBLIC/Ghidra/Features/Base/lib/org.apache.felix.framework-7.0.5.jar)
+WARNING: Please consider reporting this to the maintainers of class org.apache.felix.framework.util.SecureAction
+WARNING: sun.misc.Unsafe::staticFieldOffset will be removed in a future release
+INFO  HEADLESS Script Paths:
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\project\EDF6_B01 (HeadlessAnalyzer)  
+INFO  Opening project: D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\project\EDF6_B01 (HeadlessProject)  
+INFO  REPORT: Processing read-only project file: /EDF.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: AuditShfbRuntime.java '0xF3E60' '0xEEF80'  (HeadlessAnalyzer)  
+INFO  SCRIPT: D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\scripts\AuditShfbRuntime.java (HeadlessAnalyzer)  
+INFO  AuditShfbRuntime.java> DIRECT 999008 (GhidraScript)  
+INFO  AuditShfbRuntime.java> DIRECT 978816 (GhidraScript)  
+INFO  AuditShfbRuntime.java> ENTRY f3e60 (GhidraScript)  
+INFO  AuditShfbRuntime.java> 
+bool FUN_1800f3e60(longlong param_1,longlong *param_2)
+
+{
+  longlong lVar1;
+  undefined4 *puVar2;
+  bool bVar3;
+  char cVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  uint uVar7;
+  uint uVar8;
+  float fVar9;
+  undefined1 auStack_38 [2];
+  short sStack_36;
+  float fStack_34;
+  char cStack_2e;
+  char cStack_2d;
+  undefined1 auStack_28 [2];
+  short sStack_26;
+  float fStack_24;
+  char cStack_1e;
+  char cStack_1d;
+  
+  fVar9 = 0.0;
+  bVar3 = true;
+  if (*(uint *)(param_2[1] + 4) != 0) {
+    lVar1 = *(longlong *)(param_1 + 0x80 + (ulonglong)(*(uint *)(param_2[1] + 4) & 0xffff) * 8);
+    fVar9 = *(float *)(lVar1 + 0x104);
+    bVar3 = true;
+    if ((*(byte *)(lVar1 + 0xe8) & 8) != 0) {
+      bVar3 = false;
+    }
+  }
+  puVar2 = *(undefined4 **)(param_2[2] + 0x70);
+  if (puVar2 == *(undefined4 **)(param_2[2] + 0x78)) {
+    return true;
+  }
+  FUN_1800eef80(param_1,auStack_38,*puVar2);
+  lVar1 = *(longlong *)(param_2[2] + 0x38);
+  if (lVar1 == 0) {
+    if (!bVar3) {
+      return (bool)cStack_2e;
+    }
+    if (cStack_2e == '\0') {
+      return false;
+    }
+    if (cStack_2d == '\0') {
+      return true;
+    }
+    return fStack_34 <= fVar9;
+  }
+  if (*(int *)(lVar1 + 8) == -1) {
+    return true;
+  }
+  uVar8 = *(uint *)(param_2[2] + 0x30);
+  uVar7 = uVar8 & 0x3fffff;
+  lVar1 = *(longlong *)
+           (*(longlong *)((ulonglong)(uVar8 >> 0x16) * 0xf0 + *(longlong *)(*param_2 + 0x38)) + 0x20
+           );
+  if ((int)uVar7 < *(int *)(lVar1 + 0x30)) {
+    uVar6 = (ulonglong)uVar7;
+    if (*(int *)(lVar1 + 0x78) != 0) {
+      uVar7 = *(uint *)(*(longlong *)(lVar1 + 0x70) + (ulonglong)uVar7 * 4);
+    }
+    if (uVar7 == 0xffffffff) {
+      lVar5 = *(longlong *)(lVar1 + 0x28) + uVar6 * 0x14;
+      goto LAB_1800f3f9f;
+    }
+    lVar5 = *(longlong *)(lVar1 + 0xc0);
+  }
+  else {
+    uVar7 = uVar7 - *(int *)(lVar1 + 0x30);
+    lVar5 = *(longlong *)(lVar1 + 0xe0);
+  }
+  lVar5 = lVar5 + (longlong)(int)uVar7 * 0x14;
+LAB_1800f3f9f:
+  uVar8 = *(uint *)(lVar5 + 0xc);
+  if (((*(byte *)(lVar5 + 0x10) & 0x40) == 0) && (uVar8 != 0xffffffff)) {
+    uVar8 = *(int *)(lVar1 + 0x17c) << 0x16 | uVar8 & 0x3fffff;
+  }
+  cVar4 = FUN_1800ef060(param_1,*param_2,auStack_28,uVar8);
+  if ((cVar4 != '\0') &&
+     (((cStack_2e == '\0' || (cStack_1e == '\0')) ||
+      (((bVar3 && (sStack_36 != sStack_26)) &&
+       (((cStack_2d != '\0' && (fVar9 < fStack_34)) || ((cStack_1d != '\0' && (fVar9 < fStack_24))))
+       )))))) {
+    return false;
+  }
+  return true;
+}
+
+ (GhidraScript)  
+INFO  AuditShfbRuntime.java> ENTRY eef80 (GhidraScript)  
+INFO  AuditShfbRuntime.java> 
+ushort * FUN_1800eef80(longlong param_1,ushort *param_2,uint param_3)
+
+{
+  ushort *puVar1;
+  char cVar2;
+  ushort uVar3;
+  ushort uVar4;
+  ushort uVar5;
+  longlong lVar6;
+  undefined1 uVar7;
+  ulonglong uVar8;
+  
+  lVar6 = *(longlong *)(param_1 + 0x28);
+  if ((param_3 < *(uint *)(lVar6 + 0x1c)) &&
+     (puVar1 = (ushort *)(lVar6 + *(int *)(lVar6 + 0x20) + (ulonglong)param_3 * 6),
+     puVar1 != (ushort *)0x0)) {
+    uVar3 = *puVar1;
+    uVar4 = puVar1[1];
+    uVar8 = (ulonglong)uVar4;
+    uVar5 = puVar1[2];
+    *param_2 = uVar3;
+    param_2[1] = uVar4;
+    param_2[4] = uVar5;
+    if (uVar3 == 0) {
+      uVar7 = 1;
+    }
+    else if ((ulonglong)uVar3 < *(ulonglong *)(param_1 + 0x48)) {
+      uVar7 = *(undefined1 *)((ulonglong)uVar3 + *(longlong *)(param_1 + 0x38));
+    }
+    else {
+      uVar7 = 1;
+    }
+    *(undefined1 *)(param_2 + 5) = uVar7;
+    if (uVar4 == 0) {
+      *(undefined1 *)((longlong)param_2 + 0xb) = 0;
+      param_2[2] = 0;
+      param_2[3] = 0;
+      return param_2;
+    }
+    if (*(ulonglong *)(param_1 + 0x48) <= uVar8) {
+      *(undefined1 *)((longlong)param_2 + 0xb) = 1;
+      param_2[2] = 0;
+      param_2[3] = 0;
+      return param_2;
+    }
+    cVar2 = *(char *)(uVar8 + *(longlong *)(param_1 + 0x38));
+    *(char *)((longlong)param_2 + 0xb) = cVar2;
+    if (((cVar2 != '\0') && ((uint)uVar4 < *(uint *)(lVar6 + 0x14))) &&
+       (lVar6 = *(int *)(lVar6 + 0x18) + lVar6 + uVar8 * 8, lVar6 != 0)) {
+      *(undefined4 *)(param_2 + 2) = *(undefined4 *)(lVar6 + 4);
+      return param_2;
+    }
+  }
+  else {
+    param_2[4] = 0;
+    param_2[5] = 1;
+    param_2[0] = 0;
+    param_2[1] = 0;
+  }
+  param_2[2] = 0;
+  param_2[3] = 0;
+  return param_2;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Discarding changes to the following read-only file: /EDF.dll (HeadlessAnalyzer)  

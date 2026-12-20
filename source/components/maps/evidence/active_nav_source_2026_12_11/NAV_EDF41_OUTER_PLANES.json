@@ -1,0 +1,301 @@
+{
+  "scope": "SOURCE_41_PLANE_SENSITIVITY_ONLY",
+  "production_ready": false,
+  "base_sha256": "d6fe2668b4f250e18cbd6fc0f9a352877e399dcffc8244b0654ab131c9579cd6",
+  "counts": {
+    "HUMAN_tested": 29115,
+    "reconstructed_already_outer": 102,
+    "BIG_tested": 7657,
+    "fallback_mixed_plane_offsets": 50,
+    "HUMAN_changed_gt_mm": 19
+  },
+  "columns": [
+    "MAPB",
+    "candidate_state",
+    "previous_group_height_m",
+    "alternate_group_height_m"
+  ],
+  "maps": {
+    "IG_CAVE01": {
+      "counts": {},
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "IG_HORNETCAVE01": {
+      "counts": {},
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "IG_WRECKTOWN01": {
+      "counts": {
+        "HUMAN_tested": 1751,
+        "reconstructed_already_outer": 1,
+        "BIG_tested": 77
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "NW_HILLYCITY_LIGHT": {
+      "counts": {
+        "HUMAN_tested": 7351,
+        "reconstructed_already_outer": 11,
+        "fallback_mixed_plane_offsets": 4,
+        "HUMAN_changed_gt_mm": 19,
+        "BIG_tested": 1532
+      },
+      "changes": {
+        "HUMAN": [
+          [
+            1549,
+            2,
+            3.3481197682274195,
+            3.3493006766943303
+          ],
+          [
+            2786,
+            2,
+            4.127526254634412,
+            4.1287330795444905
+          ],
+          [
+            2794,
+            2,
+            2.121324998856762,
+            2.1224509639847335
+          ],
+          [
+            2795,
+            2,
+            3.131527326169895,
+            3.1327345734417475
+          ],
+          [
+            2796,
+            2,
+            4.127495934047367,
+            4.128703175270932
+          ],
+          [
+            2800,
+            2,
+            1.1396183758814278,
+            1.1408252014196927
+          ],
+          [
+            2801,
+            2,
+            1.139618563579478,
+            1.1408253884895574
+          ],
+          [
+            2802,
+            2,
+            4.109866066823124,
+            4.110981538959215
+          ],
+          [
+            2803,
+            2,
+            1.120873878444166,
+            1.1219893505802565
+          ],
+          [
+            2804,
+            2,
+            3.113676705950466,
+            3.114792288817414
+          ],
+          [
+            2805,
+            2,
+            3.1135359636826743,
+            3.114651441866749
+          ],
+          [
+            2806,
+            2,
+            2.1185315549005845,
+            2.1196438624331138
+          ],
+          [
+            2809,
+            2,
+            4.091369565269257,
+            4.092372001409121
+          ],
+          [
+            2810,
+            2,
+            3.123345400719449,
+            3.1244687663324324
+          ],
+          [
+            2811,
+            2,
+            1.1166974850924065,
+            1.1177422412735136
+          ],
+          [
+            2812,
+            2,
+            1.1166974346816678,
+            1.117742189063057
+          ],
+          [
+            2813,
+            2,
+            2.1167924700684533,
+            2.1179840843441484
+          ],
+          [
+            2838,
+            2,
+            1.2476490543802663,
+            1.249896954351907
+          ],
+          [
+            2839,
+            2,
+            1.133653586365393,
+            1.1349595211415213
+          ]
+        ],
+        "BIG": []
+      }
+    },
+    "NW_KASENJIKI01": {
+      "counts": {
+        "reconstructed_already_outer": 29,
+        "fallback_mixed_plane_offsets": 24,
+        "HUMAN_tested": 3265,
+        "BIG_tested": 1220
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "NW_KOUSOUBLD01": {
+      "counts": {
+        "HUMAN_tested": 5677,
+        "reconstructed_already_outer": 21,
+        "fallback_mixed_plane_offsets": 1,
+        "BIG_tested": 896
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "NW_SINSUIKOUEN": {
+      "counts": {
+        "reconstructed_already_outer": 21,
+        "fallback_mixed_plane_offsets": 20,
+        "HUMAN_tested": 6335,
+        "BIG_tested": 1612
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "NW_SOUKOGAI01": {
+      "counts": {
+        "fallback_mixed_plane_offsets": 1,
+        "HUMAN_tested": 2540,
+        "reconstructed_already_outer": 19,
+        "BIG_tested": 926
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "NW_UNDERGROUND01": {
+      "counts": {
+        "HUMAN_tested": 263,
+        "BIG_tested": 2
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "SK_CRATER01": {
+      "counts": {
+        "HUMAN_tested": 242,
+        "BIG_tested": 111
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "SK_HEIGEN02": {
+      "counts": {
+        "HUMAN_tested": 243,
+        "BIG_tested": 243
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "SK_KAIGAN01": {
+      "counts": {
+        "HUMAN_tested": 259,
+        "BIG_tested": 173
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "SK_SANGAKU01": {
+      "counts": {
+        "HUMAN_tested": 168,
+        "BIG_tested": 168
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "SK_SANGAKU02": {
+      "counts": {
+        "HUMAN_tested": 276,
+        "BIG_tested": 276
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "SK_STEPMOUNTAIN01": {
+      "counts": {
+        "HUMAN_tested": 187,
+        "BIG_tested": 187
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    },
+    "SK_VALLEY01": {
+      "counts": {
+        "HUMAN_tested": 558,
+        "BIG_tested": 234
+      },
+      "changes": {
+        "HUMAN": [],
+        "BIG": []
+      }
+    }
+  }
+}

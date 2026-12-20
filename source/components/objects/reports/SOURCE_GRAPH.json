@@ -1,0 +1,231 @@
+{
+  "modules": [
+    "acb",
+    "bigmap",
+    "bvm41",
+    "cas_graft",
+    "cas_legacy",
+    "cas_pose",
+    "cpk",
+    "crilayla",
+    "dsgo",
+    "edf41_sound",
+    "edf41bike",
+    "edf41calls",
+    "edf41dlc",
+    "edf41friends",
+    "edf41heli",
+    "edf41kills",
+    "edf41mech",
+    "edf41tank",
+    "edf5port",
+    "edf6native",
+    "gamedir",
+    "hk2014",
+    "hkcms",
+    "hkcms_build",
+    "hkfile",
+    "hkshape",
+    "hktag",
+    "legacy_assets",
+    "legacy_sgo",
+    "mab_legacy",
+    "make_edf41_objects",
+    "mdb",
+    "mdb_jet",
+    "mdb_legacy",
+    "rabpool",
+    "ragdoll_fit",
+    "rootcpk",
+    "sgo",
+    "shkt_check"
+  ],
+  "edges": {
+    "make_edf41_objects": [
+      "acb",
+      "cas_graft",
+      "cas_pose",
+      "dsgo",
+      "edf41_sound",
+      "edf41bike",
+      "edf41dlc",
+      "edf41friends",
+      "edf41heli",
+      "edf41kills",
+      "edf41mech",
+      "edf41tank",
+      "edf5port",
+      "hk2014",
+      "legacy_assets",
+      "legacy_sgo",
+      "mab_legacy",
+      "mdb",
+      "rabpool",
+      "rootcpk",
+      "sgo",
+      "shkt_check"
+    ],
+    "shkt_check": [
+      "dsgo",
+      "hk2014",
+      "hkfile",
+      "hkshape",
+      "sgo"
+    ],
+    "sgo": [
+      "dsgo"
+    ],
+    "dsgo": [],
+    "hkshape": [
+      "hkcms_build",
+      "hkfile"
+    ],
+    "hkfile": [],
+    "hkcms_build": [
+      "bigmap",
+      "edf6native",
+      "hkcms",
+      "hkfile",
+      "hktag"
+    ],
+    "hktag": [
+      "hkfile"
+    ],
+    "hkcms": [
+      "hkshape",
+      "hktag"
+    ],
+    "edf6native": [],
+    "bigmap": [],
+    "hk2014": [],
+    "rootcpk": [
+      "cpk",
+      "crilayla",
+      "gamedir"
+    ],
+    "gamedir": [],
+    "crilayla": [
+      "edf6native"
+    ],
+    "cpk": [],
+    "rabpool": [
+      "mdb"
+    ],
+    "mdb": [
+      "edf6native",
+      "gamedir",
+      "mdb_jet",
+      "rootcpk"
+    ],
+    "mdb_jet": [
+      "gamedir",
+      "mdb"
+    ],
+    "mab_legacy": [
+      "sgo"
+    ],
+    "legacy_sgo": [
+      "dsgo",
+      "mab_legacy",
+      "sgo"
+    ],
+    "legacy_assets": [
+      "cas_legacy",
+      "mdb",
+      "mdb_legacy"
+    ],
+    "mdb_legacy": [
+      "mdb"
+    ],
+    "cas_legacy": [],
+    "edf5port": [
+      "dsgo",
+      "mab_legacy",
+      "sgo"
+    ],
+    "edf41tank": [
+      "cas_pose",
+      "dsgo",
+      "edf41calls",
+      "hk2014",
+      "legacy_assets",
+      "legacy_sgo",
+      "mab_legacy",
+      "mdb",
+      "ragdoll_fit",
+      "sgo"
+    ],
+    "ragdoll_fit": [
+      "hkfile",
+      "mdb",
+      "sgo"
+    ],
+    "edf41calls": [
+      "dsgo",
+      "edf41bike",
+      "edf5port",
+      "sgo"
+    ],
+    "edf41bike": [
+      "cas_graft",
+      "cas_legacy",
+      "cas_pose",
+      "dsgo",
+      "edf5port",
+      "hk2014",
+      "legacy_assets",
+      "legacy_sgo",
+      "mab_legacy",
+      "mdb",
+      "ragdoll_fit",
+      "sgo"
+    ],
+    "cas_pose": [
+      "mdb"
+    ],
+    "cas_graft": [
+      "cas_legacy",
+      "cas_pose"
+    ],
+    "edf41mech": [
+      "cas_legacy",
+      "cas_pose",
+      "dsgo",
+      "edf5port",
+      "hk2014",
+      "legacy_assets",
+      "legacy_sgo",
+      "mab_legacy",
+      "mdb",
+      "ragdoll_fit",
+      "sgo"
+    ],
+    "edf41kills": [],
+    "edf41heli": [
+      "cas_graft",
+      "cas_legacy",
+      "dsgo",
+      "legacy_assets",
+      "mab_legacy",
+      "mdb",
+      "sgo"
+    ],
+    "edf41friends": [
+      "bvm41"
+    ],
+    "bvm41": [],
+    "edf41dlc": [
+      "cpk",
+      "crilayla",
+      "edf41friends"
+    ],
+    "edf41_sound": [
+      "cas_graft",
+      "mab_legacy",
+      "sgo"
+    ],
+    "acb": [
+      "cpk"
+    ]
+  }
+}

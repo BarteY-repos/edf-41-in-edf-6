@@ -1,0 +1,1150 @@
+{
+  "native": {
+    "campaign_OFFLINE": [
+      147,
+      112
+    ],
+    "campaign_ONLINE": [
+      147,
+      112
+    ],
+    "dlc1_OFFLINE": [
+      19,
+      15
+    ],
+    "dlc1_ONLINE": [
+      19,
+      15
+    ],
+    "dlc2_OFFLINE": [
+      40,
+      14
+    ],
+    "dlc2_ONLINE": [
+      40,
+      14
+    ]
+  },
+  "packs": {
+    "campaign": {
+      "missions": [
+        [
+          1,
+          "M190",
+          "Reconvene",
+          "NW_KOUSOUBLD01",
+          "FINE"
+        ],
+        [
+          2,
+          "M515",
+          "Spreading Disaster",
+          "NW_HILLYCITY_LIGHT",
+          "EVENING"
+        ],
+        [
+          3,
+          "M191",
+          "Winged War Goddess",
+          "NW_KASENJIKI01",
+          "FINE"
+        ],
+        [
+          4,
+          "M192",
+          "Setting Sun",
+          "NW_KOUSOUBLD01",
+          "CLOUDY"
+        ],
+        [
+          5,
+          "M104",
+          "Wind Shear",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY2"
+        ],
+        [
+          6,
+          "M105",
+          "Underground Cave",
+          "NW_UNDERGROUND01",
+          "FINE"
+        ],
+        [
+          7,
+          "M106",
+          "Eruption",
+          "NW_KOUSOUBLD01",
+          "FINE"
+        ],
+        [
+          8,
+          "M107",
+          "Retaliation",
+          "NW_SINSUIKOUEN",
+          "FINE"
+        ],
+        [
+          9,
+          "M108",
+          "Beach Fear",
+          "NW_SOUKOGAI01",
+          "FINE"
+        ],
+        [
+          10,
+          "M016",
+          "The Return",
+          "NW_KASENJIKI01",
+          "CLOUDY"
+        ],
+        [
+          11,
+          "M110",
+          "Air Force",
+          "NW_KOUSOUBLD01",
+          "CLOUDY"
+        ],
+        [
+          12,
+          "M111_2",
+          "Day of the Demons",
+          "NW_HILLYCITY_LIGHT",
+          "FINE"
+        ],
+        [
+          13,
+          "M112",
+          "Takedown",
+          "NW_KASENJIKI01",
+          "EVENING"
+        ],
+        [
+          14,
+          "M123",
+          "Preventing Landfall",
+          "SK_KAIGAN01",
+          "SUNSET"
+        ],
+        [
+          15,
+          "M115",
+          "Land Collapse",
+          "NW_SINSUIKOUEN",
+          "FINE"
+        ],
+        [
+          16,
+          "M117",
+          "Fortress Siege",
+          "NW_KOUSOUBLD01",
+          "EVENING"
+        ],
+        [
+          17,
+          "M118",
+          "Valley Shadows",
+          "SK_VALLEY01",
+          "FINE"
+        ],
+        [
+          18,
+          "M113",
+          "Artillery",
+          "NW_SOUKOGAI01",
+          "EVENING"
+        ],
+        [
+          19,
+          "M015",
+          "Breaking Through",
+          "NW_KASENJIKI01",
+          "CLOUDY2"
+        ],
+        [
+          20,
+          "M008",
+          "Shining Stronghold",
+          "SK_STEPMOUNTAIN01",
+          "FINE"
+        ],
+        [
+          21,
+          "M116",
+          "Into the Depths",
+          "NW_UNDERGROUND01",
+          "FINE"
+        ],
+        [
+          22,
+          "M126",
+          "A Trap",
+          "IG_CAVE01",
+          "FINE"
+        ],
+        [
+          23,
+          "M131",
+          "Giant Robots",
+          "NW_KOUSOUBLD01",
+          "FINE"
+        ],
+        [
+          24,
+          "M410",
+          "Summit Ship",
+          "SK_STEPMOUNTAIN01",
+          "FINE"
+        ],
+        [
+          25,
+          "M130",
+          "Anchored",
+          "SK_SANGAKU02",
+          "FINECLOUD"
+        ],
+        [
+          26,
+          "M405",
+          "Silver City",
+          "NW_HILLYCITY_LIGHT",
+          "SUNSET"
+        ],
+        [
+          27,
+          "M120",
+          "Crimson",
+          "SK_KAIGAN01",
+          "FINE"
+        ],
+        [
+          28,
+          "MP001",
+          "Assault",
+          "NW_KASENJIKI01",
+          "FINE"
+        ],
+        [
+          29,
+          "M150",
+          "High-speed",
+          "NW_KASENJIKI01",
+          "FINE"
+        ],
+        [
+          30,
+          "M407",
+          "Bloody Mountain",
+          "SK_SANGAKU02",
+          "FINE"
+        ],
+        [
+          31,
+          "M119",
+          "Brute Force",
+          "SK_HEIGEN02",
+          "CLOUDY"
+        ],
+        [
+          32,
+          "M124",
+          "Charge Phase 1",
+          "NW_UNDERGROUND01",
+          "FINE"
+        ],
+        [
+          33,
+          "M147",
+          "Charge Phase 2",
+          "IG_CAVE01",
+          "FINE"
+        ],
+        [
+          34,
+          "M504",
+          "Dark Prisoner",
+          "NW_UNDERGROUND01",
+          "FINE"
+        ],
+        [
+          35,
+          "M127",
+          "Charge Phase 3",
+          "IG_CAVE01",
+          "FINE"
+        ],
+        [
+          36,
+          "M603",
+          "Thunder",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY"
+        ],
+        [
+          37,
+          "M309",
+          "Infiltration",
+          "NW_KOUSOUBLD01",
+          "CLOUDY"
+        ],
+        [
+          38,
+          "M206",
+          "Convergence",
+          "NW_KASENJIKI01",
+          "FINECLOUD"
+        ],
+        [
+          39,
+          "M153",
+          "Inferno",
+          "IG_WRECKTOWN01",
+          "CLOUDY2"
+        ],
+        [
+          40,
+          "M210",
+          "Starship",
+          "NW_SINSUIKOUEN",
+          "EVENING"
+        ],
+        [
+          41,
+          "M307",
+          "High Density",
+          "NW_SOUKOGAI01",
+          "FINE"
+        ],
+        [
+          42,
+          "MP002",
+          "Dozing Beast",
+          "NW_KOUSOUBLD01",
+          "CLOUDY2"
+        ],
+        [
+          43,
+          "M501",
+          "Crossing",
+          "SK_VALLEY01",
+          "FINE"
+        ],
+        [
+          44,
+          "M128",
+          "Search",
+          "NW_SINSUIKOUEN",
+          "CLOUDY2"
+        ],
+        [
+          45,
+          "M137",
+          "Waterside Bugs",
+          "NW_KASENJIKI01",
+          "FINE"
+        ],
+        [
+          46,
+          "M012",
+          "Annihilation",
+          "SK_SANGAKU02",
+          "CLOUDY2"
+        ],
+        [
+          47,
+          "M009",
+          "Natural Calamity",
+          "NW_KOUSOUBLD01",
+          "CLOUDY"
+        ],
+        [
+          48,
+          "M019",
+          "Steel Beast",
+          "NW_SINSUIKOUEN",
+          "FINECLOUD"
+        ],
+        [
+          49,
+          "M205",
+          "Void Ship",
+          "NW_SINSUIKOUEN",
+          "CLOUDY2"
+        ],
+        [
+          50,
+          "M129",
+          "Blue Fighters",
+          "NW_KASENJIKI01",
+          "EVENING"
+        ],
+        [
+          51,
+          "M135",
+          "Earth Defenders",
+          "SK_SANGAKU02",
+          "CLOUDY"
+        ],
+        [
+          52,
+          "M512",
+          "Fleet Attack",
+          "NW_KOUSOUBLD01",
+          "SUNSET"
+        ],
+        [
+          53,
+          "M516",
+          "Mountain Pass Trap",
+          "SK_SANGAKU02",
+          "SUNSET"
+        ],
+        [
+          54,
+          "M133",
+          "Fortress Frenzy",
+          "NW_KASENJIKI01",
+          "CLOUDY"
+        ],
+        [
+          55,
+          "M121",
+          "Pincer",
+          "SK_VALLEY01",
+          "FINECLOUD"
+        ],
+        [
+          56,
+          "M122",
+          "Ravages of War",
+          "NW_HILLYCITY_LIGHT",
+          "EVENING"
+        ],
+        [
+          57,
+          "MP003",
+          "Crash",
+          "NW_HILLYCITY_LIGHT",
+          "SUNSET"
+        ],
+        [
+          58,
+          "M312",
+          "Air Mobilization",
+          "NW_KOUSOUBLD01",
+          "CLOUDY"
+        ],
+        [
+          59,
+          "M132",
+          "Bug Invasion",
+          "IG_WRECKTOWN01",
+          "EVENING"
+        ],
+        [
+          60,
+          "M143",
+          "Transport Ship Surprise Attack",
+          "NW_SOUKOGAI01",
+          "CLOUDY2"
+        ],
+        [
+          61,
+          "M144",
+          "Bug King",
+          "NW_HILLYCITY_LIGHT",
+          "FINECLOUD"
+        ],
+        [
+          62,
+          "M602",
+          "Crazy Skies",
+          "NW_SINSUIKOUEN",
+          "SUNSET"
+        ],
+        [
+          63,
+          "M306",
+          "The Fleet Below",
+          "SK_STEPMOUNTAIN01",
+          "FINECLOUD"
+        ],
+        [
+          64,
+          "M162",
+          "Ill Omen",
+          "NW_KOUSOUBLD01",
+          "FINE"
+        ],
+        [
+          65,
+          "M164",
+          "City of Horror",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY2"
+        ],
+        [
+          66,
+          "M601",
+          "Mountains Ablaze",
+          "SK_SANGAKU01",
+          "SUNSET"
+        ],
+        [
+          67,
+          "M308",
+          "Breaking Through",
+          "NW_SINSUIKOUEN",
+          "CLOUDY2"
+        ],
+        [
+          68,
+          "M140",
+          "Bug Tower",
+          "SK_SANGAKU01",
+          "FINE"
+        ],
+        [
+          69,
+          "M134",
+          "Fortress Attack",
+          "NW_KOUSOUBLD01",
+          "SUNSET"
+        ],
+        [
+          70,
+          "M517",
+          "Mountain Liberation",
+          "SK_STEPMOUNTAIN01",
+          "EVENING"
+        ],
+        [
+          71,
+          "MP004",
+          "Battle of Giants",
+          "IG_WRECKTOWN01",
+          "EVENING"
+        ],
+        [
+          72,
+          "M305",
+          "Sniper Attack",
+          "NW_KOUSOUBLD01",
+          "FINE"
+        ],
+        [
+          73,
+          "M302",
+          "Mountain Giants",
+          "SK_SANGAKU02",
+          "EVENING"
+        ],
+        [
+          74,
+          "M414",
+          "Towering Beast",
+          "NW_KASENJIKI01",
+          "CLOUDY2"
+        ],
+        [
+          75,
+          "M417",
+          "Teeth of the Universe",
+          "SK_VALLEY01",
+          "CLOUDY"
+        ],
+        [
+          76,
+          "M007",
+          "Giant Ship",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY2"
+        ],
+        [
+          77,
+          "M145",
+          "Spearhead",
+          "SK_SANGAKU01",
+          "SUNSET"
+        ],
+        [
+          78,
+          "M141",
+          "Tower Siege",
+          "SK_SANGAKU01",
+          "FINECLOUD"
+        ],
+        [
+          79,
+          "M146",
+          "Den of Thieves",
+          "IG_HORNETCAVE01",
+          "FINE"
+        ],
+        [
+          80,
+          "M158",
+          "Death Queen",
+          "IG_HORNETCAVE01",
+          "FINE"
+        ],
+        [
+          81,
+          "M412",
+          "Machine Squad",
+          "NW_SOUKOGAI01",
+          "EVENING"
+        ],
+        [
+          82,
+          "M165",
+          "Monster Party",
+          "NW_SINSUIKOUEN",
+          "FINE"
+        ],
+        [
+          83,
+          "M017",
+          "Labyrinth of Light",
+          "NW_SOUKOGAI01",
+          "FINE"
+        ],
+        [
+          84,
+          "M142",
+          "City Flaws",
+          "NW_KOUSOUBLD01",
+          "SUNSET"
+        ],
+        [
+          85,
+          "M518",
+          "Monster Camp",
+          "SK_STEPMOUNTAIN01",
+          "SUNSET"
+        ],
+        [
+          86,
+          "M201",
+          "Fallen Flagship",
+          "SK_CRATER01",
+          "CLOUDY2"
+        ],
+        [
+          87,
+          "M304",
+          "Heaven's Army",
+          "NW_HILLYCITY_LIGHT",
+          "FINE"
+        ],
+        [
+          88,
+          "M138",
+          "Encircling",
+          "NW_KOUSOUBLD01",
+          "CLOUDY2"
+        ],
+        [
+          89,
+          "M166",
+          "Divine",
+          "NW_KASENJIKI01",
+          "FINECLOUD"
+        ],
+        [
+          90,
+          "M149",
+          "The Threat",
+          "IG_WRECKTOWN01",
+          "SUNSET"
+        ],
+        [
+          91,
+          "M310",
+          "Troubled Valley",
+          "SK_VALLEY01",
+          "CLOUDY2"
+        ],
+        [
+          92,
+          "M411",
+          "Battle to the Death",
+          "SK_KAIGAN01",
+          "CLOUDY"
+        ],
+        [
+          93,
+          "M204",
+          "Legion of Monsters",
+          "NW_KOUSOUBLD01",
+          "CLOUDY"
+        ],
+        [
+          94,
+          "M152",
+          "Massive Mobilization",
+          "IG_WRECKTOWN01",
+          "EVENING"
+        ],
+        [
+          95,
+          "M207",
+          "Scorching",
+          "IG_WRECKTOWN01",
+          "FINECLOUD"
+        ],
+        [
+          96,
+          "M208",
+          "Demon Army",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY"
+        ],
+        [
+          97,
+          "M209",
+          "Surrounded!",
+          "NW_KASENJIKI01",
+          "SUNSET"
+        ],
+        [
+          98,
+          "M018",
+          "Star Eaters",
+          "NW_KOUSOUBLD01",
+          "EVENING"
+        ]
+      ],
+      "lists": {
+        "OFFLINE": {
+          "changed_zero_based": [
+            [
+              97,
+              3
+            ]
+          ],
+          "planned_sha256": "378ac563f66a9df9f4ff0b97b1b219c053f789b89d839ce1f7b20a24864d8644"
+        },
+        "ONLINE": {
+          "changed_zero_based": [
+            [
+              97,
+              3
+            ]
+          ],
+          "planned_sha256": "378ac563f66a9df9f4ff0b97b1b219c053f789b89d839ce1f7b20a24864d8644"
+        }
+      }
+    },
+    "dlc1": {
+      "missions": [
+        [
+          1,
+          "M710",
+          "Air Offensive",
+          "NW_SINSUIKOUEN",
+          "FINE"
+        ],
+        [
+          2,
+          "M404",
+          "Giants Advance",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY2"
+        ],
+        [
+          3,
+          "M402",
+          "Recon",
+          "SK_SANGAKU02",
+          "CLOUDY"
+        ],
+        [
+          4,
+          "DM101",
+          "Dust Town",
+          "NW_KOUSOUBLD01",
+          "EVENING"
+        ],
+        [
+          5,
+          "M707",
+          "Defense Line",
+          "NW_SOUKOGAI01",
+          "CLOUDY2"
+        ],
+        [
+          6,
+          "M801",
+          "Underground Advance",
+          "NW_KOUSOUBLD01",
+          "FINECLOUD"
+        ],
+        [
+          7,
+          "M996",
+          "War Breed",
+          "NW_HILLYCITY_LIGHT",
+          "FINE"
+        ],
+        [
+          8,
+          "M418",
+          "Mountain Assault",
+          "SK_SANGAKU01",
+          "EVENING"
+        ],
+        [
+          9,
+          "M408",
+          "Enemy Camp Infiltration",
+          "SK_SANGAKU01",
+          "FINE"
+        ],
+        [
+          10,
+          "M802",
+          "Dark Arena",
+          "IG_CAVE01",
+          "FINE"
+        ],
+        [
+          11,
+          "M511",
+          "Beast Mountain",
+          "SK_SANGAKU02",
+          "FINECLOUD"
+        ],
+        [
+          12,
+          "M416",
+          "God's Army",
+          "NW_KOUSOUBLD01",
+          "CLOUDY"
+        ],
+        [
+          13,
+          "M403",
+          "The Gathering",
+          "NW_HILLYCITY_LIGHT",
+          "FINE"
+        ],
+        [
+          14,
+          "M995",
+          "Armored Species",
+          "NW_KOUSOUBLD01",
+          "CLOUDY2"
+        ],
+        [
+          15,
+          "M509",
+          "Iron Wall",
+          "NW_SINSUIKOUEN",
+          "FINE"
+        ],
+        [
+          16,
+          "M502",
+          "Silver Base",
+          "NW_SOUKOGAI01",
+          "FINECLOUD"
+        ],
+        [
+          17,
+          "M401",
+          "Shifting Mountain",
+          "SK_SANGAKU01",
+          "FINE"
+        ],
+        [
+          18,
+          "M805",
+          "Whirlwind of Death",
+          "NW_KOUSOUBLD01",
+          "CLOUDY"
+        ],
+        [
+          19,
+          "M803",
+          "Bugged City",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY2"
+        ],
+        [
+          20,
+          "M992",
+          "Toughness",
+          "NW_HILLYCITY_LIGHT",
+          "FINECLOUD"
+        ],
+        [
+          21,
+          "M994",
+          "Golden Darkness",
+          "IG_CAVE01",
+          "FINE"
+        ],
+        [
+          22,
+          "M800",
+          "True Sovereign",
+          "NW_HILLYCITY_LIGHT",
+          "FINE"
+        ],
+        [
+          23,
+          "M203",
+          "Final Impact",
+          "SK_HEIGEN02",
+          "CLOUDY2"
+        ],
+        [
+          24,
+          "M415",
+          "Floating Fleet",
+          "SK_HEIGEN02",
+          "SUNSET"
+        ],
+        [
+          25,
+          "M807",
+          "Into Destruction",
+          "NW_KOUSOUBLD01",
+          "CLOUDY"
+        ],
+        [
+          26,
+          "M993",
+          "Ship of Dragons",
+          "NW_KOUSOUBLD01",
+          "FINECLOUD"
+        ]
+      ],
+      "lists": {
+        "OFFLINE": {
+          "changed_zero_based": [
+            [
+              25,
+              3
+            ]
+          ],
+          "planned_sha256": "ba0a68b2f8b51645b7b4fb540764acdc00677025ae4f2c64e93a57794869b392"
+        },
+        "ONLINE": {
+          "changed_zero_based": [
+            [
+              25,
+              3
+            ]
+          ],
+          "planned_sha256": "ba0a68b2f8b51645b7b4fb540764acdc00677025ae4f2c64e93a57794869b392"
+        }
+      }
+    },
+    "dlc2": {
+      "missions": [
+        [
+          1,
+          "M709",
+          "Tracking Bogeys",
+          "NW_SINSUIKOUEN",
+          "CLOUDY"
+        ],
+        [
+          2,
+          "M991",
+          "Underground Complex",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY2"
+        ],
+        [
+          3,
+          "M706",
+          "Blocked Pass",
+          "SK_SANGAKU01",
+          "EVENING"
+        ],
+        [
+          4,
+          "M708",
+          "Close Formation",
+          "NW_HILLYCITY_LIGHT",
+          "SUNSET"
+        ],
+        [
+          5,
+          "M999",
+          "Dragon Ship Fleet",
+          "NW_SINSUIKOUEN",
+          "EVENING"
+        ],
+        [
+          6,
+          "M513",
+          "Heavy Artillery",
+          "SK_SANGAKU01",
+          "CLOUDY2"
+        ],
+        [
+          7,
+          "MP503",
+          "Overflight",
+          "NW_SINSUIKOUEN",
+          "CLOUDY2"
+        ],
+        [
+          8,
+          "M997",
+          "Dangerous Goldmines",
+          "NW_KASENJIKI01",
+          "FINE"
+        ],
+        [
+          9,
+          "M303",
+          "Beast Mobilization",
+          "IG_WRECKTOWN01",
+          "SUNSET"
+        ],
+        [
+          10,
+          "M301",
+          "Total Protection",
+          "SK_STEPMOUNTAIN01",
+          "CLOUDY2"
+        ],
+        [
+          11,
+          "M990",
+          "Bombs Away",
+          "IG_WRECKTOWN01",
+          "CLOUDY2"
+        ],
+        [
+          12,
+          "M998",
+          "King of Armor",
+          "NW_SOUKOGAI01",
+          "FINE"
+        ],
+        [
+          13,
+          "M510",
+          "Cannon Defenders",
+          "SK_CRATER01",
+          "SUNSET"
+        ],
+        [
+          14,
+          "M311",
+          "Bloody River",
+          "NW_KASENJIKI01",
+          "FINE"
+        ],
+        [
+          15,
+          "M010",
+          "Three Giants",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY2"
+        ],
+        [
+          16,
+          "M508",
+          "Traps from Behind",
+          "SK_KAIGAN01",
+          "CLOUDY2"
+        ],
+        [
+          17,
+          "M507",
+          "The Four Horsemen",
+          "SK_SANGAKU01",
+          "SUNSET"
+        ],
+        [
+          18,
+          "M506",
+          "Cross the Line",
+          "NW_KASENJIKI01",
+          "EVENING"
+        ],
+        [
+          19,
+          "MP501",
+          "Facing Off",
+          "NW_KOUSOUBLD01",
+          "FINECLOUD"
+        ],
+        [
+          20,
+          "M808",
+          "Crimson Lotus",
+          "IG_WRECKTOWN01",
+          "SUNSET"
+        ],
+        [
+          21,
+          "M806",
+          "Shivering Nexus",
+          "NW_SINSUIKOUEN",
+          "FINECLOUD"
+        ],
+        [
+          22,
+          "DM202",
+          "Last Bastion",
+          "NW_HILLYCITY_LIGHT",
+          "SUNSET"
+        ],
+        [
+          23,
+          "M809",
+          "Starry Prison",
+          "NW_HILLYCITY_LIGHT",
+          "CLOUDY2"
+        ]
+      ],
+      "lists": {
+        "OFFLINE": {
+          "changed_zero_based": [
+            [
+              22,
+              3
+            ]
+          ],
+          "planned_sha256": "b6594a86150a3cefe60441ec80cb77c70b57aef75f816b477146fc864cf7f2a1"
+        },
+        "ONLINE": {
+          "changed_zero_based": [
+            [
+              22,
+              3
+            ]
+          ],
+          "planned_sha256": "b6594a86150a3cefe60441ec80cb77c70b57aef75f816b477146fc864cf7f2a1"
+        }
+      }
+    }
+  },
+  "scope": "Read existing publication and check new LIST in memory. No game execution.",
+  "maps": [
+    "IG_CAVE01",
+    "IG_HORNETCAVE01",
+    "IG_WRECKTOWN01",
+    "NW_HILLYCITY_LIGHT",
+    "NW_KASENJIKI01",
+    "NW_KOUSOUBLD01",
+    "NW_SINSUIKOUEN",
+    "NW_SOUKOGAI01",
+    "NW_UNDERGROUND01",
+    "SK_CRATER01",
+    "SK_HEIGEN02",
+    "SK_KAIGAN01",
+    "SK_SANGAKU01",
+    "SK_SANGAKU02",
+    "SK_STEPMOUNTAIN01",
+    "SK_VALLEY01"
+  ]
+}

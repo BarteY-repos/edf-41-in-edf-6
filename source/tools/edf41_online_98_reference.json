@@ -1,0 +1,17 @@
+{
+  "schema": "EDF41_ONLINE_98_COMMUNITY_ORDER_REFERENCE_V1",
+  "source": "https://github.com/KCreator/Earth-Defence-Force-Documentation/wiki/EDF4.1-Mission-List",
+  "source_author": "mp-s, KCreator Earth-Defence-Force-Documentation Wiki, 2019-11-15",
+  "policy": "Reference order/titles only; BVM and RMPA MUST exist in the user's original EDF4.1 CPKs",
+  "nine": [
+    {"id": "M410", "after": "M131", "online_number": 24, "title_en": "Summit Ship", "title_ja": "頂の飛船"},
+    {"id": "M407", "after": "M150", "online_number": 30, "title_en": "Bloody Mountain", "title_ja": "赤く染まる山"},
+    {"id": "M504", "after": "M147", "online_number": 34, "title_en": "Dark Prisoner", "title_ja": "闇の捕縛者"},
+    {"id": "M512", "after": "M135", "online_number": 52, "title_en": "Fleet Attack", "title_ja": "船団奇襲作戦"},
+    {"id": "M302", "after": "M305", "online_number": 73, "title_en": "Mountain Giants", "title_ja": "魔山の巨人"},
+    {"id": "M310", "after": "M149", "online_number": 91, "title_en": "Troubled Valley", "title_ja": "糸編みの谷"},
+    {"id": "M204", "after": "M411", "online_number": 93, "title_en": "Legion of Monsters", "title_ja": "巨獣の群れ"},
+    {"id": "M208", "after": "M207", "online_number": 96, "title_en": "Demon Army", "title_ja": "魔軍"},
+    {"id": "M209", "after": "M208", "online_number": 97, "title_en": "Surrounded!", "title_ja": "絶対包囲"}
+  ]
+}

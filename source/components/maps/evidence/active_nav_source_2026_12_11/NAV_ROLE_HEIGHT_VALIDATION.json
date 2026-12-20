@@ -1,0 +1,992 @@
+{
+  "scope": "ACTIVE_HEIGHT_VS_LIVE_C_ROLE_1MM",
+  "totals": {
+    "NAVMESH_H_unused_correct": 16518,
+    "NAVMESH_H_obstruction_correct": 90824,
+    "NAVMESH_H_obstruction_off": 829,
+    "NAVMESH_H_obstruction_off_faces": 2916,
+    "NAVMESH_H_support_correct": 17248,
+    "NAVMESH_obstruction_correct": 16901,
+    "NAVMESH_unused_correct": 6151,
+    "NAVMESH_H_unused_off": 377,
+    "NAVMESH_H_unused_off_faces": 0,
+    "NAVMESH_H_support_off": 592,
+    "NAVMESH_H_support_off_faces": 29609,
+    "NAVMESH_obstruction_off": 368,
+    "NAVMESH_obstruction_off_faces": 2028,
+    "NAVMESH_unused_off": 315,
+    "NAVMESH_unused_off_faces": 0,
+    "NAVMESH_H_obstruction_unresolved": 3,
+    "NAVMESH_H_obstruction_unresolved_faces": 3,
+    "NAVMESH_H_unused_unresolved": 1,
+    "NAVMESH_H_unused_unresolved_faces": 0,
+    "NAVMESH_H_obstruction_clamp_fixed": 26
+  },
+  "profiles": {
+    "MAP/EDFROOM601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_unused_correct": 322,
+        "NAVMESH_H_obstruction_correct": 1246,
+        "NAVMESH_H_obstruction_off": 42,
+        "NAVMESH_H_obstruction_off_faces": 46
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_com_sk_woodenbox_m1.mdx": 25,
+        "obstruction_mdx_multi_com_sk_taiya_l01.mdx": 17
+      }
+    },
+    "MAP/EDFROOM601.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_2000MCITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 2194,
+        "NAVMESH_H_unused_correct": 49,
+        "NAVMESH_H_obstruction_correct": 1123
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_2000MCITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 2196,
+        "NAVMESH_unused_correct": 30
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_2000MCITY601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 2717,
+        "NAVMESH_H_unused_correct": 477,
+        "NAVMESH_H_obstruction_correct": 4792
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_2000MCITY601.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 2724,
+        "NAVMESH_unused_correct": 268
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_BASE502.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_unused_correct": 37,
+        "NAVMESH_H_support_correct": 8,
+        "NAVMESH_H_obstruction_correct": 334,
+        "NAVMESH_H_obstruction_off": 26,
+        "NAVMESH_H_obstruction_off_faces": 26
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_com_sk_woodenbox_m1.mdx": 26
+      }
+    },
+    "MAP/IG_BASE502.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE501.NAVMESH_H": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE501.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE503.NAVMESH_H": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE503.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE504.NAVMESH_H": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE504.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE601_2.NAVMESH_H": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE601_2.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE602_2.NAVMESH_H": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE602_2.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE603.NAVMESH_H": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE603.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE604_2.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 61,
+        "NAVMESH_H_unused_correct": 104
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE604_2.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE605.NAVMESH_H": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE605.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_CRATER601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_unused_correct": 581,
+        "NAVMESH_H_unused_off": 223,
+        "NAVMESH_H_unused_off_faces": 0,
+        "NAVMESH_H_support_off": 91,
+        "NAVMESH_H_support_off_faces": 1310,
+        "NAVMESH_H_support_correct": 166,
+        "NAVMESH_H_obstruction_correct": 456
+      },
+      "exceptions": {
+        "unused_mosb_multi_nw_map_bd1010_01.mosb": 4,
+        "support_mosb_multi_nw_map_bd1010_01.mosb": 1,
+        "support_mosb_multi_nw_map_bd1010_02.mosb": 2,
+        "unused_mosb_multi_nw_map_bd1010_02.mosb": 6,
+        "unused_mosb_multi_nw_map_bd1010_03.mosb": 4,
+        "unused_mosb_multi_nw_map_bd1020_01.mosb": 37,
+        "support_mosb_multi_nw_map_bd1020_01.mosb": 15,
+        "unused_mosb_multi_nw_map_bd1020_02.mosb": 27,
+        "support_mosb_multi_nw_map_bd1020_02.mosb": 10,
+        "unused_mosb_multi_nw_map_bd1020_03.mosb": 32,
+        "support_mosb_multi_nw_map_bd1020_03.mosb": 17,
+        "unused_mosb_multi_nw_map_bd1515kado_01.mosb": 15,
+        "support_mosb_multi_nw_map_bd1515kado_01.mosb": 2,
+        "unused_mosb_multi_nw_map_bd1515kado_02.mosb": 18,
+        "support_mosb_multi_nw_map_bd1515kado_02.mosb": 5,
+        "unused_mosb_multi_nw_map_bd1515kado_03.mosb": 7,
+        "support_mosb_multi_nw_map_bd1515kado_03.mosb": 3,
+        "support_mosb_multi_nw_map_bd2020_01.mosb": 11,
+        "unused_mosb_multi_nw_map_bd2020_01.mosb": 21,
+        "unused_mosb_multi_nw_map_bd2020_02.mosb": 15,
+        "support_mosb_multi_nw_map_bd2020_02.mosb": 5,
+        "unused_mosb_multi_nw_map_bd2020_03.mosb": 24,
+        "support_mosb_multi_nw_map_bd2020_03.mosb": 9,
+        "support_mosb_multi_nw_map_bd2020l_a-z.mosb": 1,
+        "unused_mosb_multi_nw_map_bd4030_01.mosb": 3,
+        "support_mosb_multi_nw_map_bd4030_01.mosb": 5,
+        "unused_mosb_multi_sk_map_bd3020_01.mosb": 10,
+        "support_mosb_multi_sk_map_bd3020_01.mosb": 1,
+        "support_mosb_multi_sk_map_bd3020_2020.mosb": 2,
+        "support_mosb_multi_hai_ym_bd3020za.mosb": 2
+      }
+    },
+    "MAP/IG_CRATER601.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 195,
+        "NAVMESH_obstruction_off": 100,
+        "NAVMESH_obstruction_off_faces": 183,
+        "NAVMESH_unused_off": 214,
+        "NAVMESH_unused_off_faces": 0,
+        "NAVMESH_unused_correct": 359
+      },
+      "exceptions": {
+        "obstruction_mosb_multi_nw_map_bd1010_01.mosb": 2,
+        "unused_mosb_multi_nw_map_bd1010_01.mosb": 3,
+        "obstruction_mosb_multi_nw_map_bd1010_02.mosb": 3,
+        "unused_mosb_multi_nw_map_bd1010_02.mosb": 5,
+        "obstruction_mosb_multi_nw_map_bd1010_03.mosb": 1,
+        "unused_mosb_multi_nw_map_bd1010_03.mosb": 3,
+        "unused_mosb_multi_nw_map_bd1020_01.mosb": 36,
+        "obstruction_mosb_multi_nw_map_bd1020_01.mosb": 16,
+        "unused_mosb_multi_nw_map_bd1020_02.mosb": 26,
+        "obstruction_mosb_multi_nw_map_bd1020_02.mosb": 11,
+        "unused_mosb_multi_nw_map_bd1020_03.mosb": 30,
+        "obstruction_mosb_multi_nw_map_bd1020_03.mosb": 19,
+        "unused_mosb_multi_nw_map_bd1515kado_01.mosb": 15,
+        "obstruction_mosb_multi_nw_map_bd1515kado_01.mosb": 2,
+        "unused_mosb_multi_nw_map_bd1515kado_02.mosb": 16,
+        "obstruction_mosb_multi_nw_map_bd1515kado_02.mosb": 7,
+        "unused_mosb_multi_nw_map_bd1515kado_03.mosb": 7,
+        "obstruction_mosb_multi_nw_map_bd1515kado_03.mosb": 3,
+        "obstruction_mosb_multi_nw_map_bd2020_01.mosb": 11,
+        "unused_mosb_multi_nw_map_bd2020_01.mosb": 21,
+        "unused_mosb_multi_nw_map_bd2020_02.mosb": 15,
+        "obstruction_mosb_multi_nw_map_bd2020_02.mosb": 5,
+        "unused_mosb_multi_nw_map_bd2020_03.mosb": 24,
+        "obstruction_mosb_multi_nw_map_bd2020_03.mosb": 9,
+        "obstruction_mosb_multi_nw_map_bd2020l_a-z.mosb": 1,
+        "unused_mosb_multi_nw_map_bd4030_01.mosb": 3,
+        "obstruction_mosb_multi_nw_map_bd4030_01.mosb": 5,
+        "unused_mosb_multi_sk_map_bd3020_01.mosb": 10,
+        "obstruction_mosb_multi_sk_map_bd3020_01.mosb": 1,
+        "obstruction_mosb_multi_sk_map_bd3020_2020.mosb": 2,
+        "obstruction_mosb_multi_hai_ym_bd3020za.mosb": 2
+      }
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 46,
+        "NAVMESH_H_unused_correct": 71,
+        "NAVMESH_H_obstruction_correct": 113,
+        "NAVMESH_H_obstruction_off": 3,
+        "NAVMESH_H_obstruction_off_faces": 5,
+        "NAVMESH_H_obstruction_unresolved": 1,
+        "NAVMESH_H_obstruction_unresolved_faces": 1
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_com_sk_woodenbox_m1.mdx": 3,
+        "obstruction_mdx_one_ya_bs6_p_metal_rackd1.mdx": 1
+      }
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 115
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_EDFROOM01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 834,
+        "NAVMESH_H_unused_correct": 45,
+        "NAVMESH_H_obstruction_off": 25,
+        "NAVMESH_H_obstruction_off_faces": 38
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_com_sk_woodenbox_m1.mdx": 25
+      }
+    },
+    "MAP/IG_EDFROOM01.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_EDFROOM02.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_unused_unresolved": 1,
+        "NAVMESH_H_unused_unresolved_faces": 0,
+        "NAVMESH_H_unused_correct": 36,
+        "NAVMESH_H_obstruction_correct": 635
+      },
+      "exceptions": {
+        "unused_mdx_one_ig_edfroom_breakceiling.mdx": 1
+      }
+    },
+    "MAP/IG_EDFROOM02.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_HAIKYO603.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 619,
+        "NAVMESH_H_unused_correct": 340,
+        "NAVMESH_H_obstruction_correct": 1327
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_HAIKYO603.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 625,
+        "NAVMESH_unused_correct": 320
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_HEIGEN507.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_unused_correct": 19,
+        "NAVMESH_H_support_correct": 138,
+        "NAVMESH_H_support_off": 36,
+        "NAVMESH_H_support_off_faces": 1025,
+        "NAVMESH_H_obstruction_correct": 13
+      },
+      "exceptions": {
+        "support_mdx_multi_sk_rock504a_set.mdx": 20,
+        "support_mdx_multi_sk_rock503a_set.mdx": 14,
+        "support_mdx_multi_sk_rock505a_set.mdx": 2
+      }
+    },
+    "MAP/IG_HEIGEN507.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_HEIGEN601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 112,
+        "NAVMESH_H_unused_correct": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_HEIGEN601.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_KAIGAN502.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 262,
+        "NAVMESH_H_support_off": 100,
+        "NAVMESH_H_support_off_faces": 3309,
+        "NAVMESH_H_unused_off": 5,
+        "NAVMESH_H_unused_off_faces": 0,
+        "NAVMESH_H_unused_correct": 57,
+        "NAVMESH_H_obstruction_correct": 110,
+        "NAVMESH_H_obstruction_off": 6,
+        "NAVMESH_H_obstruction_off_faces": 9
+      },
+      "exceptions": {
+        "support_mdx_multi_sk_rock502a_set.mdx": 42,
+        "support_mdx_multi_sk_rock505a_set.mdx": 10,
+        "unused_mdx_multi_sk_rock502a_set.mdx": 1,
+        "support_mdx_multi_sk_rock503a_set.mdx": 20,
+        "support_mdx_multi_sk_rock504a_set.mdx": 28,
+        "unused_mdx_multi_sk_rock503a_set.mdx": 2,
+        "unused_mdx_multi_sk_rock505a_set.mdx": 1,
+        "unused_mdx_multi_sk_rock504a_set.mdx": 1,
+        "obstruction_mdx_multi_com_sk_taiya_l01.mdx": 6
+      }
+    },
+    "MAP/IG_KAIGAN502.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 200,
+        "NAVMESH_H_obstruction_correct": 593,
+        "NAVMESH_H_unused_correct": 22,
+        "NAVMESH_H_support_off": 13,
+        "NAVMESH_H_support_off_faces": 1966,
+        "NAVMESH_H_unused_off": 3,
+        "NAVMESH_H_unused_off_faces": 0
+      },
+      "exceptions": {
+        "support_mdx_multi_oyu_ym_hbridge01.mdx": 8,
+        "support_mdx_multi_oyu_ym_hbridge02.mdx": 2,
+        "support_mdx_multi_oyu_ym_hbridge02b.mdx": 3,
+        "unused_mdx_multi_oyu_ym_hbridge02.mdx": 1,
+        "unused_mdx_multi_oyu_ym_hbridge01.mdx": 2
+      }
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 202,
+        "NAVMESH_obstruction_off": 3,
+        "NAVMESH_obstruction_off_faces": 26
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_oyu_ym_hbridge02b.mdx": 3
+      }
+    },
+    "MAP/IG_PLATEAU.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_off": 7,
+        "NAVMESH_H_support_off_faces": 84,
+        "NAVMESH_H_obstruction_correct": 48
+      },
+      "exceptions": {
+        "support_mosb_multi_com_ym_windturbine01.mosb": 7
+      }
+    },
+    "MAP/IG_PLATEAU.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_off": 7,
+        "NAVMESH_obstruction_off_faces": 13
+      },
+      "exceptions": {
+        "obstruction_mosb_multi_com_ym_windturbine01.mosb": 7
+      }
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 95,
+        "NAVMESH_H_unused_correct": 6
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_SANGAKU506.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 140,
+        "NAVMESH_H_unused_correct": 37,
+        "NAVMESH_H_support_off": 50,
+        "NAVMESH_H_support_off_faces": 2056,
+        "NAVMESH_H_unused_off": 5,
+        "NAVMESH_H_unused_off_faces": 0,
+        "NAVMESH_H_obstruction_correct": 188
+      },
+      "exceptions": {
+        "support_mdx_multi_sk_rock504a_set.mdx": 15,
+        "support_mdx_multi_sk_rock502a_set.mdx": 21,
+        "support_mdx_multi_sk_rock505a_set.mdx": 6,
+        "support_mdx_multi_sk_rock501a_set.mdx": 1,
+        "unused_mdx_multi_sk_rock503a_set.mdx": 3,
+        "unused_mdx_multi_sk_rock504a_set.mdx": 1,
+        "support_mdx_multi_sk_rock503a_set.mdx": 7,
+        "unused_mdx_multi_sk_rock502a_set.mdx": 1
+      }
+    },
+    "MAP/IG_SANGAKU506.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 64,
+        "NAVMESH_H_unused_correct": 2
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 38
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 608,
+        "NAVMESH_H_unused_correct": 31,
+        "NAVMESH_H_obstruction_correct": 233
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 639
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH_H": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH": {
+      "counts": {},
+      "exceptions": {}
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 614,
+        "NAVMESH_H_unused_correct": 29,
+        "NAVMESH_H_obstruction_correct": 229
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 637,
+        "NAVMESH_unused_correct": 2
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DANTI01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 746,
+        "NAVMESH_H_unused_correct": 1335,
+        "NAVMESH_H_obstruction_correct": 7236,
+        "NAVMESH_H_obstruction_off": 241,
+        "NAVMESH_H_obstruction_off_faces": 918,
+        "NAVMESH_H_unused_off": 1,
+        "NAVMESH_H_unused_off_faces": 0
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_dan_ym_oldtessaku01_6m.mdx": 209,
+        "unused_mdx_multi_dan_ym_oldtessaku01_6m.mdx": 1,
+        "obstruction_mdx_multi_dan_ym_oldtessaku01_20m.mdx": 32
+      }
+    },
+    "MAP/NW_DANTI01.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 874,
+        "NAVMESH_unused_correct": 525
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 758,
+        "NAVMESH_H_unused_correct": 1087,
+        "NAVMESH_H_obstruction_correct": 7472,
+        "NAVMESH_H_obstruction_off": 242,
+        "NAVMESH_H_obstruction_off_faces": 916
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_dan_ym_oldtessaku01_6m.mdx": 210,
+        "obstruction_mdx_multi_dan_ym_oldtessaku01_20m.mdx": 32
+      }
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 874,
+        "NAVMESH_unused_correct": 525
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DANTI601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_unused_correct": 1447,
+        "NAVMESH_H_obstruction_correct": 7140,
+        "NAVMESH_H_support_correct": 648,
+        "NAVMESH_H_obstruction_off": 208,
+        "NAVMESH_H_obstruction_off_faces": 764,
+        "NAVMESH_H_unused_off": 6,
+        "NAVMESH_H_unused_off_faces": 0
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_dan_ym_oldtessaku01_6m.mdx": 187,
+        "unused_mdx_multi_dan_ym_oldtessaku01_6m.mdx": 5,
+        "obstruction_mdx_multi_dan_ym_oldtessaku01_20m.mdx": 21,
+        "unused_mdx_multi_dan_ym_oldtessaku01_20m.mdx": 1
+      }
+    },
+    "MAP/NW_DANTI601.NAVMESH": {
+      "counts": {
+        "NAVMESH_unused_correct": 521,
+        "NAVMESH_obstruction_correct": 791
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DLCMAP601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 171,
+        "NAVMESH_H_unused_correct": 1736,
+        "NAVMESH_H_obstruction_correct": 4171
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DLCMAP601.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 261,
+        "NAVMESH_unused_correct": 284
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DLCMAP602.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 151,
+        "NAVMESH_H_unused_correct": 1735,
+        "NAVMESH_H_obstruction_correct": 4167
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DLCMAP602.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 242,
+        "NAVMESH_unused_correct": 284
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_EUROPE01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 353,
+        "NAVMESH_H_unused_correct": 495,
+        "NAVMESH_H_obstruction_correct": 1693
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_EUROPE01.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 415,
+        "NAVMESH_unused_correct": 336
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HAIKYO601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 3789,
+        "NAVMESH_H_unused_correct": 148,
+        "NAVMESH_H_support_off": 151,
+        "NAVMESH_H_support_off_faces": 13790,
+        "NAVMESH_H_support_correct": 165,
+        "NAVMESH_H_unused_off": 66,
+        "NAVMESH_H_unused_off_faces": 0,
+        "NAVMESH_H_obstruction_off": 16,
+        "NAVMESH_H_obstruction_off_faces": 73,
+        "NAVMESH_H_obstruction_clamp_fixed": 13,
+        "NAVMESH_H_obstruction_unresolved": 1,
+        "NAVMESH_H_obstruction_unresolved_faces": 1
+      },
+      "exceptions": {
+        "support_mosb_multi_hai_nw_bd1515kado_01.mosb": 18,
+        "unused_mosb_multi_hai_nw_bd1515kado_01.mosb": 1,
+        "support_mosb_multi_hai_ym_bd3020za.mosb": 87,
+        "support_mosb_multi_hai_sk_bd3020za.mosb": 2,
+        "unused_mosb_multi_hai_ym_bd3020za.mosb": 58,
+        "support_mosb_multi_hai_ym_bd3020za_down.mosb": 14,
+        "support_mosb_multi_hai_nw_bd1010_01.mosb": 19,
+        "unused_mosb_multi_hai_nw_bd1010_01.mosb": 1,
+        "support_mosb_multi_hai_nw_bd1020_01.mosb": 2,
+        "unused_mosb_multi_hai_nw_bd1020_02.mosb": 1,
+        "support_mosb_multi_hai_nw_bd1020_02.mosb": 6,
+        "support_mosb_multi_nw_map_bd2020_02.mosb": 2,
+        "unused_mosb_multi_sk_map_bd3020_01.mosb": 3,
+        "unused_mosb_multi_sk_map_bd3020_02.mosb": 1,
+        "obstruction_mosb_multi_hai_nw_dmtank_01.mosb": 4,
+        "support_mosb_multi_nw_map_bd4030_01.mosb": 1,
+        "obstruction_mdx_multi_sk_car_compact01_hk.mdx": 1,
+        "obstruction_mosb_multi_hai_nw_dmkeitra_01.mosb": 9,
+        "unused_mdx_multi_com_sk_woodenbox_m1.mdx": 1,
+        "obstruction_mdx_multi_com_sk_woodenbox_m1.mdx": 2,
+        "obstruction_mdx_one_ya_bs6_p_metal_rackd1.mdx": 1
+      }
+    },
+    "MAP/NW_HAIKYO601.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_off": 152,
+        "NAVMESH_obstruction_off_faces": 979,
+        "NAVMESH_obstruction_correct": 152,
+        "NAVMESH_unused_off": 64,
+        "NAVMESH_unused_off_faces": 0,
+        "NAVMESH_unused_correct": 40
+      },
+      "exceptions": {
+        "obstruction_mosb_multi_hai_nw_bd1515kado_01.mosb": 18,
+        "unused_mosb_multi_hai_nw_bd1515kado_01.mosb": 1,
+        "obstruction_mosb_multi_hai_ym_bd3020za.mosb": 88,
+        "obstruction_mosb_multi_hai_sk_bd3020za.mosb": 2,
+        "unused_mosb_multi_hai_ym_bd3020za.mosb": 57,
+        "obstruction_mosb_multi_hai_ym_bd3020za_down.mosb": 14,
+        "obstruction_mosb_multi_hai_nw_bd1010_01.mosb": 19,
+        "unused_mosb_multi_hai_nw_bd1010_01.mosb": 1,
+        "obstruction_mosb_multi_hai_nw_bd1020_01.mosb": 2,
+        "unused_mosb_multi_hai_nw_bd1020_02.mosb": 1,
+        "obstruction_mosb_multi_hai_nw_bd1020_02.mosb": 6,
+        "obstruction_mosb_multi_nw_map_bd2020_02.mosb": 2,
+        "unused_mosb_multi_sk_map_bd3020_01.mosb": 3,
+        "unused_mosb_multi_sk_map_bd3020_02.mosb": 1,
+        "obstruction_mosb_multi_nw_map_bd4030_01.mosb": 1
+      }
+    },
+    "MAP/NW_HAIKYO602.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 3464,
+        "NAVMESH_H_unused_correct": 410,
+        "NAVMESH_H_support_correct": 33,
+        "NAVMESH_H_support_off": 16,
+        "NAVMESH_H_support_off_faces": 2574,
+        "NAVMESH_H_unused_off": 2,
+        "NAVMESH_H_unused_off_faces": 0,
+        "NAVMESH_H_obstruction_off": 14,
+        "NAVMESH_H_obstruction_off_faces": 35,
+        "NAVMESH_H_obstruction_clamp_fixed": 13
+      },
+      "exceptions": {
+        "support_mosb_multi_hai_ym_bd3020za.mosb": 6,
+        "unused_mosb_multi_hai_ym_bd3020za.mosb": 2,
+        "support_mosb_multi_hai_ym_bd3020za_down.mosb": 10,
+        "obstruction_mosb_multi_hai_nw_dmtank_01.mosb": 4,
+        "obstruction_mdx_multi_sk_car_compact01_hk.mdx": 1,
+        "obstruction_mosb_multi_hai_nw_dmkeitra_01.mosb": 9
+      }
+    },
+    "MAP/NW_HAIKYO602.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 17,
+        "NAVMESH_obstruction_off": 17,
+        "NAVMESH_obstruction_off_faces": 671,
+        "NAVMESH_unused_off": 1,
+        "NAVMESH_unused_off_faces": 0,
+        "NAVMESH_unused_correct": 1
+      },
+      "exceptions": {
+        "obstruction_mosb_multi_hai_ym_bd3020za.mosb": 7,
+        "unused_mosb_multi_hai_ym_bd3020za.mosb": 1,
+        "obstruction_mosb_multi_hai_ym_bd3020za_down.mosb": 10
+      }
+    },
+    "MAP/NW_HENDEN.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 259,
+        "NAVMESH_H_unused_correct": 434,
+        "NAVMESH_H_obstruction_correct": 1694
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HENDEN.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 360,
+        "NAVMESH_unused_correct": 270
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 246,
+        "NAVMESH_H_unused_correct": 448,
+        "NAVMESH_H_obstruction_correct": 1693
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 359,
+        "NAVMESH_unused_correct": 271
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 938,
+        "NAVMESH_H_unused_correct": 558,
+        "NAVMESH_H_obstruction_correct": 4377
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 938,
+        "NAVMESH_unused_correct": 327
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 665,
+        "NAVMESH_H_unused_correct": 574,
+        "NAVMESH_H_obstruction_correct": 2156,
+        "NAVMESH_H_obstruction_off": 4,
+        "NAVMESH_H_obstruction_off_faces": 84
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_ktg_ym_ktsareaobj_frontgate01l.mdx": 1,
+        "obstruction_mdx_multi_ktg_ym_ktsareaobj_frontgate01r.mdx": 1,
+        "obstruction_mdx_multi_ktg_ym_ktsareaobj_gatehodo01r.mdx": 2
+      }
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 698,
+        "NAVMESH_unused_correct": 261
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 1065,
+        "NAVMESH_H_unused_correct": 850,
+        "NAVMESH_H_obstruction_correct": 5277
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 1262,
+        "NAVMESH_unused_correct": 290
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_unused_correct": 620,
+        "NAVMESH_H_support_correct": 268,
+        "NAVMESH_H_obstruction_correct": 3660,
+        "NAVMESH_H_unused_off": 3,
+        "NAVMESH_H_unused_off_faces": 0,
+        "NAVMESH_H_support_off": 1,
+        "NAVMESH_H_support_off_faces": 93,
+        "NAVMESH_H_obstruction_unresolved": 1,
+        "NAVMESH_H_obstruction_unresolved_faces": 1,
+        "NAVMESH_H_obstruction_off": 2,
+        "NAVMESH_H_obstruction_off_faces": 2
+      },
+      "exceptions": {
+        "unused_mdx_multi_ksm_nw_monostation.mdx": 2,
+        "support_mdx_multi_com_ym_gasstation01.mdx": 1,
+        "obstruction_mdx_one_ya_bs6_p_metal_rackd1.mdx": 1,
+        "obstruction_mdx_multi_com_sk_woodenbox_m1.mdx": 2,
+        "unused_mdx_multi_com_sk_woodenbox_m1.mdx": 1
+      }
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH": {
+      "counts": {
+        "NAVMESH_unused_correct": 245,
+        "NAVMESH_obstruction_correct": 352,
+        "NAVMESH_obstruction_off": 2,
+        "NAVMESH_obstruction_off_faces": 12,
+        "NAVMESH_unused_off": 1,
+        "NAVMESH_unused_off_faces": 0
+      },
+      "exceptions": {
+        "obstruction_mdx_multi_ksm_nw_monostation.mdx": 1,
+        "unused_mdx_multi_ksm_nw_monostation.mdx": 1,
+        "obstruction_mdx_multi_com_ym_gasstation01.mdx": 1
+      }
+    },
+    "MAP/NW_RINKAI01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 4493,
+        "NAVMESH_H_support_correct": 346,
+        "NAVMESH_H_unused_correct": 335
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_RINKAI01.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 333,
+        "NAVMESH_unused_correct": 147
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_RINKAI02.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 4338,
+        "NAVMESH_H_unused_correct": 342,
+        "NAVMESH_H_support_correct": 329
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_RINKAI02.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 334,
+        "NAVMESH_unused_correct": 150
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_SEIYU.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 3894,
+        "NAVMESH_H_unused_correct": 475,
+        "NAVMESH_H_support_correct": 919,
+        "NAVMESH_H_support_off": 67,
+        "NAVMESH_H_support_off_faces": 1849,
+        "NAVMESH_H_unused_off": 27,
+        "NAVMESH_H_unused_off_faces": 0
+      },
+      "exceptions": {
+        "support_mdx_multi_sei_ym_entotu160m.mdx": 4,
+        "unused_mdx_multi_sei_ym_entotu160m.mdx": 6,
+        "support_mdx_multi_sei_yy_reikyakutou.mdx": 54,
+        "unused_mdx_multi_sei_yy_reikyakutou.mdx": 12,
+        "support_mdx_multi_sei_ym_seiyutower01.mdx": 9,
+        "unused_mdx_multi_sei_ym_seiyutower01.mdx": 9
+      }
+    },
+    "MAP/NW_SEIYU.NAVMESH": {
+      "counts": {
+        "NAVMESH_unused_correct": 209,
+        "NAVMESH_obstruction_correct": 331,
+        "NAVMESH_unused_off": 23,
+        "NAVMESH_unused_off_faces": 0,
+        "NAVMESH_obstruction_off": 71,
+        "NAVMESH_obstruction_off_faces": 119
+      },
+      "exceptions": {
+        "unused_mdx_multi_sei_ym_entotu160m.mdx": 10,
+        "obstruction_mdx_multi_sei_yy_reikyakutou.mdx": 54,
+        "unused_mdx_multi_sei_yy_reikyakutou.mdx": 12,
+        "obstruction_mdx_multi_sei_ym_seiyutower01.mdx": 17,
+        "unused_mdx_multi_sei_ym_seiyutower01.mdx": 1
+      }
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_obstruction_correct": 3750,
+        "NAVMESH_H_unused_correct": 481,
+        "NAVMESH_H_support_correct": 970,
+        "NAVMESH_H_support_off": 14,
+        "NAVMESH_H_support_off_faces": 50,
+        "NAVMESH_H_unused_off": 14,
+        "NAVMESH_H_unused_off_faces": 0
+      },
+      "exceptions": {
+        "support_mdx_multi_sei_ym_entotu160m_bright.mdx": 4,
+        "unused_mdx_multi_sei_ym_entotu160m_bright.mdx": 6,
+        "support_mdx_multi_sei_ym_seiyutower01_bright.mdx": 10,
+        "unused_mdx_multi_sei_ym_seiyutower01_bright.mdx": 8
+      }
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH": {
+      "counts": {
+        "NAVMESH_unused_correct": 211,
+        "NAVMESH_obstruction_correct": 385,
+        "NAVMESH_unused_off": 12,
+        "NAVMESH_unused_off_faces": 0,
+        "NAVMESH_obstruction_off": 16,
+        "NAVMESH_obstruction_off_faces": 25
+      },
+      "exceptions": {
+        "unused_mdx_multi_sei_ym_entotu160m_bright.mdx": 10,
+        "obstruction_mdx_multi_sei_ym_seiyutower01_bright.mdx": 16,
+        "unused_mdx_multi_sei_ym_seiyutower01_bright.mdx": 2
+      }
+    },
+    "MAP/NW_SUIDEN.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_unused_correct": 69,
+        "NAVMESH_H_obstruction_correct": 371
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_SUIDEN.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 13,
+        "NAVMESH_unused_correct": 9
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_off": 46,
+        "NAVMESH_H_support_off_faces": 1503,
+        "NAVMESH_H_unused_off": 22,
+        "NAVMESH_H_unused_off_faces": 0,
+        "NAVMESH_H_unused_correct": 42,
+        "NAVMESH_H_support_correct": 17,
+        "NAVMESH_H_obstruction_correct": 61
+      },
+      "exceptions": {
+        "support_mdx_one_com_sk_basetent01.mdx": 2,
+        "support_mosb_multi_ug6_nw_tkg18seed1.mosb": 41,
+        "unused_mosb_multi_ug6_nw_tkg18seed1.mosb": 3,
+        "unused_mosb_one_ug6_nw_hottate1.mosb": 19,
+        "support_mosb_one_ug6_nw_hottate1.mosb": 3
+      }
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 83
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_TRAINCITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_support_correct": 489,
+        "NAVMESH_H_unused_correct": 631,
+        "NAVMESH_H_obstruction_correct": 3284
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_TRAINCITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_obstruction_correct": 493,
+        "NAVMESH_unused_correct": 266
+      },
+      "exceptions": {}
+    }
+  }
+}

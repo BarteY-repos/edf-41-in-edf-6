@@ -1,0 +1,325 @@
+{
+  "scope": "Source candidates only. Nearby is broad phase on prior neutral mesh. Not a path failure rate.",
+  "maps": {
+    "IG_CAVE01": {
+      "HUMAN": {
+        "b_count": 0,
+        "state1": 0,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 0,
+        "total_faces": 3117
+      },
+      "BIG": {
+        "b_count": 0,
+        "state1": 0,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 0,
+        "total_faces": 1566
+      }
+    },
+    "IG_HORNETCAVE01": {
+      "HUMAN": {
+        "b_count": 0,
+        "state1": 0,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 0,
+        "total_faces": 2413
+      },
+      "BIG": {
+        "b_count": 0,
+        "state1": 0,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 0,
+        "total_faces": 1352
+      }
+    },
+    "IG_WRECKTOWN01": {
+      "HUMAN": {
+        "b_count": 1751,
+        "state1": 77,
+        "state2": 1674,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 24889,
+        "total_faces": 214647
+      },
+      "BIG": {
+        "b_count": 77,
+        "state1": 77,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 3770,
+        "total_faces": 69372
+      }
+    },
+    "NW_HILLYCITY_LIGHT": {
+      "HUMAN": {
+        "b_count": 7351,
+        "state1": 1532,
+        "state2": 5819,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 126455,
+        "total_faces": 262761
+      },
+      "BIG": {
+        "b_count": 1532,
+        "state1": 1532,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 19326,
+        "total_faces": 99121
+      }
+    },
+    "NW_KASENJIKI01": {
+      "HUMAN": {
+        "b_count": 3265,
+        "state1": 1220,
+        "state2": 2045,
+        "sensitive": 34,
+        "sensitive_native_obstruction": 34,
+        "nearby_faces": 78063,
+        "total_faces": 86265
+      },
+      "BIG": {
+        "b_count": 1220,
+        "state1": 1220,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 19184,
+        "total_faces": 27214
+      }
+    },
+    "NW_KOUSOUBLD01": {
+      "HUMAN": {
+        "b_count": 5677,
+        "state1": 896,
+        "state2": 4781,
+        "sensitive": 233,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 220559,
+        "total_faces": 223545
+      },
+      "BIG": {
+        "b_count": 896,
+        "state1": 896,
+        "state2": 0,
+        "sensitive": 233,
+        "sensitive_native_obstruction": 233,
+        "nearby_faces": 99659,
+        "total_faces": 110699
+      }
+    },
+    "NW_SINSUIKOUEN": {
+      "HUMAN": {
+        "b_count": 6335,
+        "state1": 1612,
+        "state2": 4723,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 129909,
+        "total_faces": 191129
+      },
+      "BIG": {
+        "b_count": 1612,
+        "state1": 1612,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 24323,
+        "total_faces": 68253
+      }
+    },
+    "NW_SOUKOGAI01": {
+      "HUMAN": {
+        "b_count": 2540,
+        "state1": 926,
+        "state2": 1614,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 63806,
+        "total_faces": 92036
+      },
+      "BIG": {
+        "b_count": 926,
+        "state1": 926,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 23039,
+        "total_faces": 44097
+      }
+    },
+    "NW_UNDERGROUND01": {
+      "HUMAN": {
+        "b_count": 263,
+        "state1": 2,
+        "state2": 261,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 1362,
+        "total_faces": 7526
+      },
+      "BIG": {
+        "b_count": 2,
+        "state1": 2,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 7,
+        "total_faces": 2679
+      }
+    },
+    "SK_CRATER01": {
+      "HUMAN": {
+        "b_count": 242,
+        "state1": 111,
+        "state2": 131,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 3921,
+        "total_faces": 23567
+      },
+      "BIG": {
+        "b_count": 111,
+        "state1": 111,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 1794,
+        "total_faces": 11268
+      }
+    },
+    "SK_HEIGEN02": {
+      "HUMAN": {
+        "b_count": 243,
+        "state1": 243,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 3017,
+        "total_faces": 5411
+      },
+      "BIG": {
+        "b_count": 243,
+        "state1": 243,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 2839,
+        "total_faces": 4499
+      }
+    },
+    "SK_KAIGAN01": {
+      "HUMAN": {
+        "b_count": 259,
+        "state1": 173,
+        "state2": 86,
+        "sensitive": 34,
+        "sensitive_native_obstruction": 34,
+        "nearby_faces": 5085,
+        "total_faces": 54571
+      },
+      "BIG": {
+        "b_count": 173,
+        "state1": 173,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 2402,
+        "total_faces": 22000
+      }
+    },
+    "SK_SANGAKU01": {
+      "HUMAN": {
+        "b_count": 168,
+        "state1": 168,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 3386,
+        "total_faces": 144061
+      },
+      "BIG": {
+        "b_count": 168,
+        "state1": 168,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 2770,
+        "total_faces": 56224
+      }
+    },
+    "SK_SANGAKU02": {
+      "HUMAN": {
+        "b_count": 276,
+        "state1": 276,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 6790,
+        "total_faces": 88728
+      },
+      "BIG": {
+        "b_count": 276,
+        "state1": 276,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 4299,
+        "total_faces": 35388
+      }
+    },
+    "SK_STEPMOUNTAIN01": {
+      "HUMAN": {
+        "b_count": 187,
+        "state1": 187,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 3554,
+        "total_faces": 49116
+      },
+      "BIG": {
+        "b_count": 187,
+        "state1": 187,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 2628,
+        "total_faces": 18233
+      }
+    },
+    "SK_VALLEY01": {
+      "HUMAN": {
+        "b_count": 558,
+        "state1": 234,
+        "state2": 324,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 8295,
+        "total_faces": 121368
+      },
+      "BIG": {
+        "b_count": 234,
+        "state1": 234,
+        "state2": 0,
+        "sensitive": 0,
+        "sensitive_native_obstruction": 0,
+        "nearby_faces": 3422,
+        "total_faces": 43345
+      }
+    }
+  }
+}

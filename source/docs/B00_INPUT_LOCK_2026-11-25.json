@@ -1,0 +1,77 @@
+{
+  "schema": "EDF41_EDF6_B00_INPUT_LOCK_V1",
+  "status": "DONE",
+  "evidence_scope": "ORIGINAL_EDF41_MISSION_BVM_RMPA_AND_16_MAP_MAC_MAD_SHA_VERIFIED; NOT_GAMEPLAY",
+  "base": {
+    "name": "EDF41_R66_HF12_R68_WINDOWS_FULL147_BOTH_MODES_SOURCE_KIT_2026-11-18.zip",
+    "sha256": "b41b17563b3f3c6979bb811cde923d9d661e333b54d4c94b377eaf5d549f2a98",
+    "verified": true
+  },
+  "overlay": {
+    "name": "EDF41_R114_R185_M304_R58_MASKED_MAPB_DETOURS_CUMULATIVE_WIP67_2026-11-25.zip",
+    "sha256": "4754ec39300c1f6eb96be41e78c07097074656e501863aa214194b91a521d8e6",
+    "verified": true
+  },
+  "source_manifest": {
+    "existing_campaign_entries": 89,
+    "nine_online_only_original_ids": ["M410", "M407", "M504", "M512", "M302", "M310", "M204", "M208", "M209"],
+    "expected_campaign_original_total": 98,
+    "dlc1": 26,
+    "dlc2": 23,
+    "unique_original_mission_ids": 147,
+    "map_families": 16,
+    "sk_map_families": 7,
+    "non_sk_map_families": 9,
+    "source_weather_profile_names": 63,
+    "expected_primary_map_product_names": 245
+  },
+  "original_input_archives": [
+    {
+      "role": "campaign_98_original_BVM_RMPA",
+      "library_file_id": "libfile_860d64467bac81919d3f227338cbeb80",
+      "name": "EDF 4.1 MISSION.zip",
+      "sha256": "ebf385f3557c9fe9c0a94990b4052a882c65d808a338e9e62ccebeeb88dadd53",
+      "expected_pairs_verified": 98,
+      "zip_crc": "PASS"
+    },
+    {
+      "role": "DLC1_26_original_BVM_RMPA",
+      "library_file_id": "libfile_ce9c0e2c4ff48191866f1373b3380e63",
+      "name": "dlc.cpk_unpacked_2.zip",
+      "sha256": "73738f740bfe3c732c231576b9d8d96445852fb2f4dbf436c2778bb9088df78f",
+      "expected_pairs_verified": 26,
+      "zip_crc": "PASS"
+    },
+    {
+      "role": "DLC2_23_original_BVM_RMPA",
+      "library_file_id": "libfile_105dda82d0708191be5b83abb86034a2",
+      "name": "dlc.cpk_unpacked_1.zip",
+      "sha256": "7e494021ffb027b364a3f5f4e3b6983a2edd3ab1c8ac55ca5501da60f5e16b87",
+      "expected_pairs_verified": 23,
+      "zip_crc": "PASS"
+    },
+    {
+      "role": "all_16_project_map_families_plus_2_tests_MAC_MAD",
+      "library_file_id": "libfile_85656653056081919b3e0d8c39b6e583",
+      "name": "EDF41_MAP_RAW_MAC_MAD_18_FAMILIES_2026-11-15.zip",
+      "sha256": "d91cba823e79af45d19bd359a1f14d58af5affb463347a38c3e1348f0ed92577",
+      "source_manifest_library_file_id": "libfile_a39577bb04048191bba39428aeed2f58",
+      "expected_families_verified": 18,
+      "project_families_verified": 16,
+      "manifest_file_shas_verified": "37/37",
+      "zip_crc": "PASS"
+    }
+  ],
+  "workspace": "/workspace/scratch/8a0a3c897076/missionpack_work",
+  "source_inputs_workspace": "/workspace/scratch/8a0a3c897076/source_inputs",
+  "not_in_compact_map_archive": [
+    "Original map RAB files (99 omitted by design); resolve only as required by later B01/B02 source production",
+    "SK terrain FMB source follows a separate original extraction path"
+  ],
+  "later_runtime_pending": [
+    "EDF6 retail Windows/MSVC build",
+    "Native Havok/active NAV and observed gameplay PASS"
+  ],
+  "gate_b00_done": true,
+  "notes": "B00 plan PASS means pinned original source identity and manifest completeness, not a 147-mission Windows/gameplay test. Campaign 98 + DLC1 26 + DLC2 23 required BVM/RMPA pairs inspected directly within original ZIPs. R183 147/147 original source conversion is inherited evidence, not rerun. R38-R185 code not reimplemented."
+}

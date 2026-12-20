@@ -1,0 +1,74 @@
+--- /mnt/data/EDF41_COMPATIBILITY_R7_2026-11-01_SOURCE_ONLY/src/crew.h	2026-11-01 16:39:08.887282760 +0000
++++ /mnt/data/EDF41_COMPATIBILITY_R9_2026-11-01_SOURCE_ONLY/src/crew.h	2026-11-01 18:26:05.153191182 +0000
+@@ -1514,6 +1514,10 @@
+ bool DebugSpawnReadout(DebugSpawnCue* out) noexcept;   // any thread; false: nothing to show
+ }  // namespace crew
+ 
++// Full All Forces modules are unrelated to the mission-only EDF4.1 compatibility DLL.
++// Keep upstream behavior by default, but let the isolated compatibility build avoid
++// dragging debug spawn/map/PVP UI headers (and generated spawn_catalog.inc) into every TU.
++#ifndef EDF41_COMPAT_MISSION_ONLY
+ // The core modules' declarations (self-contained; every file that includes crew.h sees them as before).
+ #include "core.h"
+ #include "ground.h"
+@@ -1530,6 +1534,7 @@
+ #include "npcai.h"
+ #include "qmark.h"
+ #include "infantryscope.h"
++#endif
+ 
+ namespace crew {
+ bool InstallViewDepth() noexcept; bool ViewDepthReady() noexcept; void ViewWriteNear(void* camera,float value) noexcept;
+--- /mnt/data/EDF41_COMPATIBILITY_R7_2026-11-01_SOURCE_ONLY/src/edf41missioncmd.cpp	2026-11-01 17:55:14.657846528 +0000
++++ /mnt/data/EDF41_COMPATIBILITY_R9_2026-11-01_SOURCE_ONLY/src/edf41missioncmd.cpp	2026-11-01 18:27:15.651481818 +0000
+@@ -61,15 +61,15 @@
+     __try {
+         reinterpret_cast<void(__fastcall*)(const void*,ResolvedObject*)>(image+kObjectResolver)(wrapper,&resolved);
+         auto* object=static_cast<unsigned char*>(resolved.object);
+-        if(object && Readable(object+kMaxDurabilityAt,sizeof(float)) &&
+-           Readable(object+kDurabilityAt,sizeof(float),true)) {
++        if(object && Readable(object+edf41c::kMaxDurabilityAt,sizeof(float)) &&
++           Readable(object+edf41c::kDurabilityAt,sizeof(float),true)) {
+             // Keep SSE MINSS semantics used by the original BVM native: this is
+             // not SetObjectDurability and deliberately leaves max HP untouched.
+-            const __m128 current=_mm_load_ss(reinterpret_cast<const float*>(object+kDurabilityAt));
+-            const __m128 maxhp=_mm_load_ss(reinterpret_cast<const float*>(object+kMaxDurabilityAt));
++            const __m128 current=_mm_load_ss(reinterpret_cast<const float*>(object+edf41c::kDurabilityAt));
++            const __m128 maxhp=_mm_load_ss(reinterpret_cast<const float*>(object+edf41c::kMaxDurabilityAt));
+             const __m128 scale=_mm_set_ss(percent/100.0f);
+             const __m128 next=_mm_min_ss(_mm_mul_ss(current,scale),maxhp);
+-            _mm_store_ss(reinterpret_cast<float*>(object+kDurabilityAt),next);
++            _mm_store_ss(reinterpret_cast<float*>(object+edf41c::kDurabilityAt),next);
+         }
+     } __except(EXCEPTION_EXECUTE_HANDLER) {
+         Log("MissionCmd3025 resolver/update raised an exception");
+--- /mnt/data/EDF41_COMPATIBILITY_R7_2026-11-01_SOURCE_ONLY/src/edf41mother401.cpp	2026-11-01 16:39:08.856362892 +0000
++++ /mnt/data/EDF41_COMPATIBILITY_R9_2026-11-01_SOURCE_ONLY/src/edf41mother401.cpp	2026-11-01 18:30:31.840882204 +0000
+@@ -37,7 +37,9 @@
+ #include "enemy_control_legacy_mother.h"
+ #include "pvp_controlled.h"
+ #include "enemy_control_pvp_tree.h"
++#ifndef EDF41_COMPAT_MISSION_ONLY
+ #include "heli.h"
++#endif
+ #include "memory.h"
+ #include "online_authority.h"
+ 
+@@ -2133,6 +2135,7 @@
+ 
+ // Development bit 32768: Edf41DevShoot also shoots the mission's ordinary enemies (every live lockable hostile object that is not
+ // one of ours), so the scripts' kill counts / waits advance and a mission that creates the ship late gets there. Once a frame.
++#ifndef EDF41_COMPAT_MISSION_ONLY
+ void Edf41Mother401DevTick() noexcept {
+     static ULONGLONG lastFrame=~0ull;   // called from the on-foot frame and the riding frame: once per game frame
+     if(GameFrame()==lastFrame)return;
+@@ -2162,6 +2165,9 @@
+     static std::atomic<int> said{0};
+     if(c.n && said.fetch_add(1)<4)Log("EDF41M401 dev: shooting %d ordinary enemies",c.n);
+ }
++#else
++void Edf41Mother401DevTick() noexcept {}
++#endif
+ 
+ bool InstallEdf41Mother401() noexcept {
+     if(!Cfg().edf41Mother401) { Log("EDF41M401 off (ini Edf41Mother401=0)"); return false; }

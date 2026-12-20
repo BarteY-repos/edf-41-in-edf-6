@@ -1,0 +1,10 @@
+--- /mnt/data/EDF41_COMPATIBILITY_R7_2026-11-01_SOURCE_ONLY/CMakeLists.txt	2026-11-01 17:56:15.960598992 +0000
++++ /mnt/data/EDF41_COMPATIBILITY_R9_2026-11-01_SOURCE_ONLY/CMakeLists.txt	2026-11-01 18:26:05.856519876 +0000
+@@ -25,6 +25,7 @@
+   common/patch.cpp
+ )
+ target_include_directories(EDF41Compatibility PRIVATE src common include)
++target_compile_definitions(EDF41Compatibility PRIVATE EDF41_COMPAT_MISSION_ONLY=1)
+ if(MSVC)
+   target_compile_options(EDF41Compatibility PRIVATE /O2 /W4 /utf-8 /permissive- /Gy /Gw)
+   target_link_options(EDF41Compatibility PRIVATE /OPT:REF /OPT:ICF)

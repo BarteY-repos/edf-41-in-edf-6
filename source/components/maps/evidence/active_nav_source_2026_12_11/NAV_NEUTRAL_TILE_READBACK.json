@@ -1,0 +1,15 @@
+{
+  "scope": "OLD_NEUTRAL_READBACK_ONLY_INDEPENDENT_TAG_READER",
+  "profiles": {
+    "SK_VALLEY01.NAVMESH": {
+      "sha256": "8b7a421239b4c5fef85bcdd9c82d205d304800575debe74caf7eff510d9c1a57",
+      "faces": 43345,
+      "tiles": 273
+    },
+    "SK_VALLEY01.NAVMESH_H": {
+      "sha256": "8241ad69388d19884c96bf7bc6d54c2b6cf0e65bfb006ba3ab8ce5fd0d340b72",
+      "faces": 121368,
+      "tiles": 273
+    }
+  }
+}

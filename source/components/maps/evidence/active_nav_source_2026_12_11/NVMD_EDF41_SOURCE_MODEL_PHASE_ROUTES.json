@@ -1,0 +1,317 @@
+{
+  "scope": "ORIGINAL_EDF41_MODEL_COLLISION_ROUTES_FOR_BASE_DAMAGE_ELIGIBLE_PLACEMENTS",
+  "maps": {
+    "IG_CAVE01": {
+      "source_mac_sha256": "884b9134cd0ae38303970ca230afb6b0150766905f6dc9ad6d5e7b94ba6438fb",
+      "source_mad_sha256": "968e3507c6442bc4dbc5be6c87a3734fe8afae000f5b8bffc3bf0dd4813bcec3",
+      "counts": {},
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": []
+    },
+    "IG_HORNETCAVE01": {
+      "source_mac_sha256": "887262d4d4b1c94f5ac791957227016c70ab1368129468f5092fb792439e7377",
+      "source_mad_sha256": "a05c51792a7185abf90bd7dbf3ef0fa8d09d86d6114b579bef9188ad32414c25",
+      "counts": {},
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": []
+    },
+    "IG_WRECKTOWN01": {
+      "source_mac_sha256": "fc0652fd748976762cdd631652ae15c4e553106911b1e0eecb502efd054da996",
+      "source_mad_sha256": "605f42aec84c851e4558b8ca19201c3644c7233e472f900cfac9b5dc408d7ae5",
+      "counts": {
+        "base_damage_eligible": 1901,
+        "no_ordinary_model_request": 235,
+        "ordinary_model_one_exact_body": 1666
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": []
+    },
+    "NW_HILLYCITY_LIGHT": {
+      "source_mac_sha256": "328d5c9c85e4fbba683dedffe5401e4e2f9670aab609adcf48bc50e0a9eb3447",
+      "source_mad_sha256": "be7e575f6e672d9b7745d61e0f9d8072ef9b4ecb57e15ae74c3d8d0e5648f3a5",
+      "counts": {
+        "base_damage_eligible": 8683,
+        "no_ordinary_model_request": 4411,
+        "ordinary_model_one_exact_body": 4272
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": []
+    },
+    "NW_KASENJIKI01": {
+      "source_mac_sha256": "241cbae54e69a291969fedd345bbdaae832ffeeed93ee7c21ad4b161a4a0d81d",
+      "source_mad_sha256": "53f76e0fea08cc63fb87a5f98a4f88e2cf67454c43f8a123cd329278b55d67a6",
+      "counts": {
+        "base_damage_eligible": 5826,
+        "no_ordinary_model_request": 4293,
+        "ordinary_model_one_exact_body": 1523,
+        "ordinary_model_multiple_exact_bodies": 10,
+        "with_destroyed_model": 1,
+        "destroyed_model_exact_body": 1,
+        "destroyed_model_exact_mapo_entry": 1
+      },
+      "ordinary_names_without_unique_body": {
+        "sk_sat_supera_hand2.mdx": 10
+      },
+      "destroyed_model_counts": [
+        {
+          "name": "sk_sat_taiikukan01_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 1
+        }
+      ]
+    },
+    "NW_KOUSOUBLD01": {
+      "source_mac_sha256": "ba05aa46678240b5e95ebb5ac17c9a0ecfdce9ff2c33db3581368b2dea552c99",
+      "source_mad_sha256": "249a518483ac7db99ba634b482dbd84026218578896c2554de711929349f74c3",
+      "counts": {
+        "base_damage_eligible": 6285,
+        "no_ordinary_model_request": 2771,
+        "ordinary_model_one_exact_body": 3514
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": []
+    },
+    "NW_SINSUIKOUEN": {
+      "source_mac_sha256": "cea881759483f9c41fd19ad599d03ed371fc7bb9e664d92636ad48c3c8aa7cab",
+      "source_mad_sha256": "9a0f55c2484a52409e406ec450afa8452efb7a5119811b6ddc7b259e9b1de0ba",
+      "counts": {
+        "base_damage_eligible": 7689,
+        "no_ordinary_model_request": 3745,
+        "ordinary_model_one_exact_body": 3944,
+        "with_destroyed_model": 7,
+        "destroyed_model_exact_body": 7,
+        "destroyed_model_exact_mapo_entry": 7
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": [
+        {
+          "name": "ym_so_sou_gate01base10m.mdx",
+          "exact_source_bodies": 1,
+          "placements": 7
+        }
+      ]
+    },
+    "NW_SOUKOGAI01": {
+      "source_mac_sha256": "c5f873e0a7d895fb9eb00ec735e2d633bbd75b76c2772df9b1601cd20305c053",
+      "source_mad_sha256": "d25d273c0f62dd1293e1eb8a4f77ec1a3a8e9b9e9ad9ca1712eb7283345ee83b",
+      "counts": {
+        "base_damage_eligible": 3085,
+        "no_ordinary_model_request": 2034,
+        "with_destroyed_model": 30,
+        "destroyed_model_exact_body": 30,
+        "destroyed_model_exact_mapo_entry": 30,
+        "ordinary_model_one_exact_body": 1051
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": [
+        {
+          "name": "ym_so_sou_gate01base10m.mdx",
+          "exact_source_bodies": 1,
+          "placements": 12
+        },
+        {
+          "name": "ym_so_sou_gate01base20m.mdx",
+          "exact_source_bodies": 1,
+          "placements": 18
+        }
+      ]
+    },
+    "NW_UNDERGROUND01": {
+      "source_mac_sha256": "c0f8d84c0abde0492fff698789970ecd33f57c69f94f33bcfdc9128d97060b27",
+      "source_mad_sha256": "25f9630d07ba717880c5513d35ae7d469901e0f515853a17898a8cf0ef8689f4",
+      "counts": {
+        "base_damage_eligible": 249,
+        "ordinary_model_one_exact_body": 153,
+        "with_destroyed_model": 62,
+        "destroyed_model_exact_body": 62,
+        "destroyed_model_exact_mapo_entry": 62,
+        "no_ordinary_model_request": 96
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": [
+        {
+          "name": "nw_ugc_mainpole1_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 5
+        },
+        {
+          "name": "nw_ugc_sidepole1_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 57
+        }
+      ]
+    },
+    "SK_CRATER01": {
+      "source_mac_sha256": "fa1de610577b924800e812d81fa1ac5368fa707f0a9e27e8a60c0b38bc4d9438",
+      "source_mad_sha256": "b8175a05843038b18a2e915810c5aed3a71f6d29a9a61d39737540e199704fa8",
+      "counts": {
+        "base_damage_eligible": 242,
+        "ordinary_model_one_exact_body": 242,
+        "with_destroyed_model": 30,
+        "destroyed_model_exact_body": 30,
+        "destroyed_model_exact_mapo_entry": 30
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": [
+        {
+          "name": "sk_rockll01b_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 15
+        },
+        {
+          "name": "sk_rockll03b_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 15
+        }
+      ]
+    },
+    "SK_HEIGEN02": {
+      "source_mac_sha256": "4567f498291fce01faeba00d2480529905a56fb66a37706171979ac57ac4b6b9",
+      "source_mad_sha256": "ec82ff872ceb2d10cdb80032a5f16fa621871a67723b7296206050a0bfcc28e2",
+      "counts": {
+        "base_damage_eligible": 243,
+        "ordinary_model_one_exact_body": 243
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": []
+    },
+    "SK_KAIGAN01": {
+      "source_mac_sha256": "f1f87afdf4e8293b6057f646a6265939d223a797dddcb285582e507fa0441fc5",
+      "source_mad_sha256": "0236f16b711a065bcd980edc120684b6f4f47253a95a85e0fe35130663262655",
+      "counts": {
+        "base_damage_eligible": 260,
+        "ordinary_model_no_exact_body": 1,
+        "ordinary_model_one_exact_body": 168,
+        "with_destroyed_model": 40,
+        "destroyed_model_exact_body": 40,
+        "destroyed_model_exact_mapo_entry": 40,
+        "no_ordinary_model_request": 91
+      },
+      "ordinary_names_without_unique_body": {
+        "ig_kaigan01_shore.mdx": 1
+      },
+      "destroyed_model_counts": [
+        {
+          "name": "sk_rockll01_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 14
+        },
+        {
+          "name": "sk_rockll03_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 26
+        }
+      ]
+    },
+    "SK_SANGAKU01": {
+      "source_mac_sha256": "93a33ee4628c54229b8f6bbd92171fdbb493e06342c316e48068393d053340c4",
+      "source_mad_sha256": "38ac22ef2fcae6492893f054b88e3b9d0a381cb67c2505d8970d2cb434070a29",
+      "counts": {
+        "base_damage_eligible": 168,
+        "ordinary_model_one_exact_body": 166,
+        "with_destroyed_model": 4,
+        "destroyed_model_exact_body": 4,
+        "destroyed_model_exact_mapo_entry": 4,
+        "no_ordinary_model_request": 2
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": [
+        {
+          "name": "sk_rockll01_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 4
+        }
+      ]
+    },
+    "SK_SANGAKU02": {
+      "source_mac_sha256": "edc1a9a54252a88913182a4914964d8e04fd13f9937a80143392322c6ace063a",
+      "source_mad_sha256": "0f618dc1ea653516a6d1c87f9f141b1d6bf20f0c13cfbbb12397d28be71b5eb2",
+      "counts": {
+        "base_damage_eligible": 276,
+        "ordinary_model_one_exact_body": 257,
+        "with_destroyed_model": 80,
+        "destroyed_model_exact_body": 80,
+        "destroyed_model_exact_mapo_entry": 80,
+        "no_ordinary_model_request": 19
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": [
+        {
+          "name": "sk_rockll01_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 30
+        },
+        {
+          "name": "sk_rockll03_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 50
+        }
+      ]
+    },
+    "SK_STEPMOUNTAIN01": {
+      "source_mac_sha256": "ad1db677d52d128d0b88bba1fc8a109e2e3624cad3ae1ff21cd716003578154a",
+      "source_mad_sha256": "3c2a2cfa0c40aa66ef2c90499663d9e077f99bb5aa7417a0700eecaee53db1d9",
+      "counts": {
+        "base_damage_eligible": 187,
+        "ordinary_model_one_exact_body": 175,
+        "with_destroyed_model": 30,
+        "destroyed_model_exact_body": 30,
+        "destroyed_model_exact_mapo_entry": 30,
+        "no_ordinary_model_request": 12
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": [
+        {
+          "name": "sk_rockll01_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 11
+        },
+        {
+          "name": "sk_rockll03_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 19
+        }
+      ]
+    },
+    "SK_VALLEY01": {
+      "source_mac_sha256": "8518655e398725969c2f85c004a34563c9ec3cc28d819102b500eae04c010f35",
+      "source_mad_sha256": "34fbdaa2b8f02e2f3f2edef7a914233163242439985154fbdc59870b22b1aceb",
+      "counts": {
+        "base_damage_eligible": 558,
+        "ordinary_model_one_exact_body": 558,
+        "with_destroyed_model": 60,
+        "destroyed_model_exact_body": 60,
+        "destroyed_model_exact_mapo_entry": 60
+      },
+      "ordinary_names_without_unique_body": {},
+      "destroyed_model_counts": [
+        {
+          "name": "sk_rockll01_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 38
+        },
+        {
+          "name": "sk_rockll03_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 21
+        },
+        {
+          "name": "sk_valleybridge1_gr.mdx",
+          "exact_source_bodies": 1,
+          "placements": 1
+        }
+      ]
+    }
+  },
+  "totals": {
+    "base_damage_eligible": 35652,
+    "no_ordinary_model_request": 17709,
+    "ordinary_model_one_exact_body": 17932,
+    "ordinary_model_multiple_exact_bodies": 10,
+    "with_destroyed_model": 344,
+    "destroyed_model_exact_body": 344,
+    "destroyed_model_exact_mapo_entry": 344,
+    "ordinary_model_no_exact_body": 1
+  },
+  "active_nav_generated": false
+}

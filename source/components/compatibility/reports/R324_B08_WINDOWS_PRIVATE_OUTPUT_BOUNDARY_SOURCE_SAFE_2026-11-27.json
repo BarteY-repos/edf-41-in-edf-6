@@ -1,0 +1,40 @@
+{
+  "schema": "EDF41_R324_B08_WINDOWS_SOURCE_BUILD_INSTALLATION_ISOLATION_V1",
+  "date": "2026-11-27",
+  "purpose": "Fix an actual unsafe Windows build path where the R318 R5 audio writer or MSVC build could write under an original EDF4.1/EDF6 game installation despite an isolated final MissionBundle candidate.",
+  "scope": "R319->R318 isolated M146 Hornetcave/M304 HillyCity experimental menu smoke; no game modifications or package installation authorized",
+  "source_changes": {
+    "common_guard": "tools/guard_two_mission_private_paths_b08.ps1",
+    "r319_wrapper": "tools/rebuild_and_build_two_mission_windows_b08.ps1",
+    "r318_builder": "tools/build_two_mission_menu_smoke_windows_b08.ps1",
+    "r319_guards_before_original_input_conversion": ["PilotWorkRoot (must not exist)", "ResourceWorkRoot (must exist)", "OutputCandidate (must not exist)"],
+    "r318_guards_before_msvc_and_audio": ["ProjectSourceBuildRoot (must exist)", "OutputCandidate (must not exist)", "ResourceWorkRoot (must exist when WithSourceResources)"],
+    "protected_game_roots": ["EDF6 always", "EDF4.1 when WithSourceResources or R319 two-source wrapper"],
+    "blocked": ["paths inside either protected original game root", "Mods and MissionBundles descendants", "reparse point (symlink/junction) ancestors", "existing create-only output", "missing required resource work root"]
+  },
+  "verification": {
+    "linux_python_source_wiring_tests": {"passed": 4, "failed": 0},
+    "python_compileall": "PASS",
+    "native_windows_powershell_5_1_behavioral_suite": "PREPARED_NOT_EXECUTED_NO_WINDOWS_HOST",
+    "native_windows_behavioral_cases": "eight core cases plus optional junction; script is delivered for Windows execution",
+    "real_windows_msvc_build": "NOT_EXECUTED",
+    "real_edf41_edf6_game_writes": 0,
+    "physical_installable_MissionBundle": false,
+    "runtime_MENU_LOAD_pass": 0,
+    "runtime_NPC_CLEAR_RESTART_ONLINE_pass": 0
+  },
+  "source_sha256": {
+    "tools/guard_two_mission_private_paths_b08.ps1": "4f0fe4e8011e1898cb33caede3656f4f8c5c78991eb4b08152729581792d2e3c",
+    "tools/rebuild_and_build_two_mission_windows_b08.ps1": "abb9c6957c41749b1d3e10c2d3059d9dc372f6c118bc964c6a5bd3d40bd944c3",
+    "tools/build_two_mission_menu_smoke_windows_b08.ps1": "7d9b62b53b915c5711c73867180801e0810b675636ca1695e3e22bc22cf4ff8a",
+    "tools/test_r324_two_mission_windows_private_path_source_contract.py": "f5b0640ad7d9844d092ec9acdc7f88efec0879d9550e8315fe2262331201140d",
+    "tools/test_r324_two_mission_windows_private_path_runtime.ps1": "396691137c49bea1a7eb4e806dcc7757c86ca417a9ce15ed5548d0d0e07a1817"
+  },
+  "historical_prerequisites_unchanged": [
+    "R195b full original HillyCity native MAD SHA a8a55578... not physically available in current source rehydrate",
+    "R253 real EDF6 Root.cpk 5 SGO plus original EDF4.1 15 voice AWE cues",
+    "R256 source object 20 roots / 75 files and R5 source audio 4 groups / 10 files",
+    "R9 real MSVC x64 compatibility DLL and separately authorized Windows test bridge"
+  ],
+  "warnings": ["Static source wiring tests do not prove Windows PowerShell parsing or runtime behavior.", "Never install R321/R322/R323 preview or private source bundles into EDF6.", "B00-B16 execution phase gate status unchanged."]
+}

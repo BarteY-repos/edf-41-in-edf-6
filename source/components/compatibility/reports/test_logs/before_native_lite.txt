@@ -1,0 +1,1 @@
+PASS: BEFORE patch bytes, Before() loader, _DeleteAllMenuUi and fade-screen mapping verified

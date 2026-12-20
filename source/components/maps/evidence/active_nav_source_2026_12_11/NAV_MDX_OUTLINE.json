@@ -1,0 +1,1663 @@
+{
+  "scope": "EDF6_MDX_upright_field1_local_XZ_bounds_3cm",
+  "totals": {
+    "single_ok_unique": 20719,
+    "single_ok_absent": 37220,
+    "multi_off_unique": 81,
+    "multi_off_ambiguous": 23,
+    "multi_off_absent": 116,
+    "multi_ok_absent": 4087,
+    "multi_ok_ambiguous": 40,
+    "multi_ok_unique": 34,
+    "recovered": 1
+  },
+  "profiles": {
+    "MAP/EDFROOM601.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 562,
+        "single_ok_absent": 684,
+        "multi_off_unique": 24,
+        "multi_off_ambiguous": 17,
+        "multi_off_absent": 1
+      },
+      "off_examples": {
+        "com_sk_woodenbox_m1.mdx": [
+          1795,
+          0.2720000445842743,
+          [
+            [
+              "com_sk_woodenbox_m1.polymsh_detached",
+              0,
+              0.8160380643232548,
+              0.07626229840585103
+            ],
+            [
+              "com_sk_woodenbox_m1.polymsh_detached1",
+              0,
+              0.544037389624044,
+              0.02239360297439319
+            ],
+            [
+              "com_sk_woodenbox_m1.sk_WoodenBox_M1",
+              0,
+              0.2719999998807907,
+              0.1339791864156723
+            ]
+          ]
+        ],
+        "com_sk_taiya_l01.mdx": [
+          1810,
+          0.7496185898780823,
+          [
+            [
+              "com_sk_taiya_l01.polymsh",
+              0,
+              0.3735180785879493,
+              0.016434833587698372
+            ],
+            [
+              "com_sk_taiya_l01.polymsh1",
+              0,
+              0.7496185591444373,
+              0.05150546813884527
+            ],
+            [
+              "com_sk_taiya_l01.polymsh2",
+              0,
+              1.125719826668501,
+              0.016642902994397635
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/EDFROOM601.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_2000MCITY.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 930
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_2000MCITY.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_2000MCITY601.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 1939,
+        "single_ok_unique": 301
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_2000MCITY601.NAVMESH": {
+      "stats": {
+        "single_ok_unique": 2,
+        "multi_ok_absent": 2
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_BASE502.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 97,
+        "single_ok_absent": 133,
+        "multi_ok_absent": 4,
+        "multi_ok_ambiguous": 23,
+        "multi_off_unique": 26
+      },
+      "off_examples": {
+        "com_sk_woodenbox_m1.mdx": [
+          236,
+          0.2719998359680176,
+          [
+            [
+              "com_sk_woodenbox_m1.polymsh_detached",
+              0,
+              0.816038064324884,
+              0.07618593121502742
+            ],
+            [
+              "com_sk_woodenbox_m1.polymsh_detached1",
+              0,
+              0.5440373300199586,
+              0.022408830901330834
+            ],
+            [
+              "com_sk_woodenbox_m1.sk_WoodenBox_M1",
+              0,
+              0.2720000296831131,
+              0.13390283286571492
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/IG_BASE502.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE501.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE501.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE503.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE503.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE504.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE504.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE601_2.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE601_2.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE602_2.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE602_2.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE603.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE603.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE604_2.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 45
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE604_2.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE605.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CAVE605.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_CRATER601.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 355
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_CRATER601.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 95,
+        "multi_off_absent": 1,
+        "single_ok_absent": 17,
+        "multi_off_unique": 2
+      },
+      "off_examples": {
+        "com_sk_woodenbox_m1.mdx": [
+          192,
+          0.2720000445842743,
+          [
+            [
+              "com_sk_woodenbox_m1.polymsh_detached",
+              0,
+              0.816038064324884,
+              0.030465374937316325
+            ],
+            [
+              "com_sk_woodenbox_m1.polymsh_detached1",
+              0,
+              0.5440373300199586,
+              0.10658493278964287
+            ],
+            [
+              "com_sk_woodenbox_m1.sk_WoodenBox_M1",
+              0,
+              0.2720000296831131,
+              0.035166248679161016
+            ]
+          ]
+        ],
+        "ya_bs6_p_metal_rackd1.mdx": [
+          298,
+          2.780900716781616,
+          [
+            [
+              "ya_bs6_p_metal_rackd1.|ya_bs6_p_metal_rack_D1_COL|ya_bs6_p_metal_rack_D1_COL",
+              0,
+              2.780900700832676,
+              6.673857569795133e-06
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH": {
+      "stats": {
+        "single_ok_unique": 43,
+        "single_ok_absent": 3
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_EDFROOM01.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 280,
+        "single_ok_absent": 537,
+        "multi_off_unique": 24,
+        "multi_ok_ambiguous": 17,
+        "multi_off_absent": 1
+      },
+      "off_examples": {
+        "com_sk_woodenbox_m1.mdx": [
+          939,
+          0.2720000445842743,
+          [
+            [
+              "com_sk_woodenbox_m1.polymsh_detached",
+              0,
+              0.816038064324884,
+              0.07627748394940242
+            ],
+            [
+              "com_sk_woodenbox_m1.polymsh_detached1",
+              0,
+              0.5440373300199586,
+              0.022393572112268334
+            ],
+            [
+              "com_sk_woodenbox_m1.sk_WoodenBox_M1",
+              0,
+              0.2720000296831131,
+              0.13399438560008992
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/IG_EDFROOM01.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_EDFROOM02.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 449,
+        "single_ok_unique": 186
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_EDFROOM02.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_HAIKYO603.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 650
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_HAIKYO603.NAVMESH": {
+      "stats": {
+        "multi_ok_unique": 2
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_HEIGEN507.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_HEIGEN507.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_HEIGEN601.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_HEIGEN601.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_KAIGAN502.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 46,
+        "single_ok_unique": 26,
+        "multi_off_ambiguous": 6
+      },
+      "off_examples": {
+        "com_sk_taiya_l01.mdx": [
+          472,
+          0.3735198974609375,
+          [
+            [
+              "com_sk_taiya_l01.polymsh",
+              0,
+              0.3735180785879493,
+              0.016373798431448372
+            ],
+            [
+              "com_sk_taiya_l01.polymsh1",
+              0,
+              0.7496185591444373,
+              0.05149402404704839
+            ],
+            [
+              "com_sk_taiya_l01.polymsh2",
+              0,
+              1.125719826668501,
+              0.016421650552991385
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/IG_KAIGAN502.NAVMESH": {
+      "stats": {
+        "single_ok_absent": 1
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 241,
+        "single_ok_unique": 206
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH": {
+      "stats": {
+        "single_ok_absent": 25,
+        "multi_ok_unique": 1,
+        "single_ok_unique": 1,
+        "multi_off_absent": 3
+      },
+      "off_examples": {
+        "oyu_ym_hbridge02b.mdx": [
+          515,
+          38.500003814697266,
+          [
+            [
+              "oyu_ym_hbridge02b.ym_HBridge02B_C01",
+              0,
+              38.700001521478406,
+              0.3726169009834175
+            ],
+            [
+              "oyu_ym_hbridge02b.ym_HBridge02B_C02N",
+              0,
+              39.09999864261962,
+              1.60137031260021
+            ],
+            [
+              "oyu_ym_hbridge02b.ym_HBridge02B_C02N1",
+              0,
+              38.699989955685425,
+              4.101370654002964
+            ],
+            [
+              "oyu_ym_hbridge02b.ym_HBridge02B_C02N2",
+              0,
+              38.3999957261604,
+              2.2213705693643684
+            ],
+            [
+              "oyu_ym_hbridge02b.ym_HBridge02B_C02N3",
+              0,
+              38.699998813681304,
+              4.077382443086093
+            ],
+            [
+              "oyu_ym_hbridge02b.ym_HBridge02B_C02N4",
+              0,
+              38.500002983026214,
+              3.201370618240177
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/IG_PLATEAU.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_PLATEAU.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_SANGAKU506.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 102,
+        "single_ok_unique": 34
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_SANGAKU506.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 1
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 2
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 23,
+        "single_ok_absent": 28
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 29,
+        "single_ok_unique": 19
+      },
+      "off_examples": {}
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_DANTI01.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 1446,
+        "single_ok_absent": 1971,
+        "multi_ok_absent": 1390,
+        "multi_off_absent": 6
+      },
+      "off_examples": {
+        "dan_ym_oldtessaku01_6m.mdx": [
+          9693,
+          1.0030021667480469,
+          [
+            [
+              "dan_ym_oldtessaku01_6m.polymsh1",
+              0,
+              0.9989313581543056,
+              4.000754847797216
+            ],
+            [
+              "dan_ym_oldtessaku01_6m.polymsh2",
+              0,
+              1.0070737755785986,
+              4.003158696895802
+            ],
+            [
+              "dan_ym_oldtessaku01_6m.polymsh3",
+              0,
+              1.0030025075050546,
+              2.0031585776865133
+            ]
+          ]
+        ],
+        "dan_ym_oldtessaku01_20m.mdx": [
+          10639,
+          0.9877357482910156,
+          [
+            [
+              "dan_ym_oldtessaku01_20m.polymsh12",
+              0,
+              1.004138332366965,
+              12.001340238543287
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh13",
+              0,
+              1.006872123481204,
+              14.001340000124708
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh14",
+              0,
+              0.998670750790274,
+              12.000772326175747
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh15",
+              0,
+              1.0123397057096817,
+              18.001339523287548
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh16",
+              0,
+              1.0150734964980275,
+              20.001339523287548
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh17",
+              0,
+              1.0096059142695497,
+              16.001340000124706
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh18",
+              0,
+              1.0014044821369779,
+              10.001340119333998
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh19",
+              0,
+              0.9904693794029168,
+              18.00077161092001
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh20",
+              0,
+              0.993203169539476,
+              16.00077208775717
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh21",
+              0,
+              0.9959369603278216,
+              14.000772087757168
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh22",
+              0,
+              0.9877355886145712,
+              20.00077161092001
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/NW_DANTI01.NAVMESH": {
+      "stats": {
+        "single_ok_absent": 1
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 1536,
+        "single_ok_absent": 1997,
+        "multi_ok_absent": 1442,
+        "multi_off_absent": 6
+      },
+      "off_examples": {
+        "dan_ym_oldtessaku01_6m.mdx": [
+          9693,
+          1.0030021667480469,
+          [
+            [
+              "dan_ym_oldtessaku01_6m.polymsh1",
+              0,
+              0.9989313581543056,
+              4.000754847797216
+            ],
+            [
+              "dan_ym_oldtessaku01_6m.polymsh2",
+              0,
+              1.0070737755785986,
+              4.003158696895802
+            ],
+            [
+              "dan_ym_oldtessaku01_6m.polymsh3",
+              0,
+              1.0030025075050546,
+              2.0031585776865133
+            ]
+          ]
+        ],
+        "dan_ym_oldtessaku01_20m.mdx": [
+          10639,
+          0.9877357482910156,
+          [
+            [
+              "dan_ym_oldtessaku01_20m.polymsh12",
+              0,
+              1.004138332366965,
+              12.001340238543287
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh13",
+              0,
+              1.006872123481204,
+              14.001340000124708
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh14",
+              0,
+              0.998670750790274,
+              12.000772326175747
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh15",
+              0,
+              1.0123397057096817,
+              18.001339523287548
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh16",
+              0,
+              1.0150734964980275,
+              20.001339523287548
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh17",
+              0,
+              1.0096059142695497,
+              16.001340000124706
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh18",
+              0,
+              1.0014044821369779,
+              10.001340119333998
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh19",
+              0,
+              0.9904693794029168,
+              18.00077161092001
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh20",
+              0,
+              0.993203169539476,
+              16.00077208775717
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh21",
+              0,
+              0.9959369603278216,
+              14.000772087757168
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh22",
+              0,
+              0.9877355886145712,
+              20.00077161092001
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH": {
+      "stats": {
+        "single_ok_absent": 1
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_DANTI601.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 1626,
+        "single_ok_absent": 1888,
+        "multi_ok_absent": 1127,
+        "multi_off_absent": 6
+      },
+      "off_examples": {
+        "dan_ym_oldtessaku01_6m.mdx": [
+          9701,
+          1.0030021667480469,
+          [
+            [
+              "dan_ym_oldtessaku01_6m.polymsh1",
+              0,
+              0.9989313581543056,
+              4.000755018631931
+            ],
+            [
+              "dan_ym_oldtessaku01_6m.polymsh2",
+              0,
+              1.0070737755785986,
+              4.003096761676199
+            ],
+            [
+              "dan_ym_oldtessaku01_6m.polymsh3",
+              0,
+              1.0030025075050546,
+              2.0030966424669088
+            ]
+          ]
+        ],
+        "dan_ym_oldtessaku01_20m.mdx": [
+          10517,
+          0.9877357482910156,
+          [
+            [
+              "dan_ym_oldtessaku01_20m.polymsh12",
+              0,
+              1.004138332366965,
+              12.001340238543287
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh13",
+              0,
+              1.006872123481204,
+              14.001340000124708
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh14",
+              0,
+              0.998670750790274,
+              12.000772326175747
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh15",
+              0,
+              1.0123397057096817,
+              18.001339523287548
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh16",
+              0,
+              1.0150734964980275,
+              20.001339523287548
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh17",
+              0,
+              1.0096059142695497,
+              16.001340000124706
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh18",
+              0,
+              1.0014044821369779,
+              10.001340119333998
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh19",
+              0,
+              0.9904693794029168,
+              18.00077161092001
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh20",
+              0,
+              0.993203169539476,
+              16.00077208775717
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh21",
+              0,
+              0.9959369603278216,
+              14.000772087757168
+            ],
+            [
+              "dan_ym_oldtessaku01_20m.polymsh22",
+              0,
+              0.9877355886145712,
+              20.00077161092001
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/NW_DANTI601.NAVMESH": {
+      "stats": {
+        "single_ok_unique": 9,
+        "single_ok_absent": 1
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_DLCMAP601.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 1171,
+        "single_ok_unique": 494
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_DLCMAP601.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_DLCMAP602.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 1171,
+        "single_ok_unique": 494
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_DLCMAP602.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_EUROPE01.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 39,
+        "single_ok_absent": 1079
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_EUROPE01.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_HAIKYO601.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 1577,
+        "single_ok_unique": 715,
+        "multi_off_unique": 2
+      },
+      "off_examples": {
+        "com_sk_woodenbox_m1.mdx": [
+          7332,
+          0.2719993591308594,
+          [
+            [
+              "com_sk_woodenbox_m1.polymsh_detached",
+              0,
+              0.816038064324884,
+              0.07652117365011585
+            ],
+            [
+              "com_sk_woodenbox_m1.polymsh_detached1",
+              0,
+              0.5440373300199586,
+              0.015655933381625797
+            ],
+            [
+              "com_sk_woodenbox_m1.sk_WoodenBox_M1",
+              0,
+              0.2720000296831131,
+              0.13423807530080334
+            ]
+          ]
+        ],
+        "ya_bs6_p_metal_rackd1.mdx": [
+          7437,
+          2.7808990478515625,
+          [
+            [
+              "ya_bs6_p_metal_rackd1.|ya_bs6_p_metal_rack_D1_COL|ya_bs6_p_metal_rack_D1_COL",
+              0,
+              2.780900700832676,
+              0.00814691241681786
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/NW_HAIKYO601.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_HAIKYO602.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 1482,
+        "single_ok_unique": 543
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_HAIKYO602.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_HENDEN.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 483,
+        "single_ok_absent": 876
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_HENDEN.NAVMESH": {
+      "stats": {
+        "single_ok_unique": 15,
+        "single_ok_absent": 6,
+        "multi_ok_unique": 15
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 476,
+        "single_ok_absent": 882
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH": {
+      "stats": {
+        "single_ok_unique": 14,
+        "single_ok_absent": 7,
+        "multi_ok_unique": 15
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 2465,
+        "single_ok_unique": 1391
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 497,
+        "single_ok_absent": 1221,
+        "multi_off_absent": 4
+      },
+      "off_examples": {
+        "ktg_ym_ktsareaobj_frontgate01l.mdx": [
+          1215,
+          2.9000000953674316,
+          [
+            [
+              "ktg_ym_ktsareaobj_frontgate01l.polymsh",
+              0,
+              4.091073055984452,
+              2.448970675468445
+            ],
+            [
+              "ktg_ym_ktsareaobj_frontgate01l.polymsh4",
+              0,
+              2.877075302414596,
+              5.029927730560303
+            ],
+            [
+              "ktg_ym_ktsareaobj_frontgate01l.polymsh_detached",
+              0,
+              2.507006173284026,
+              4.021193879190832
+            ],
+            [
+              "ktg_ym_ktsareaobj_frontgate01l.polymsh_detached1",
+              0,
+              2.8999999937368557,
+              7.957255125045776
+            ]
+          ]
+        ],
+        "ktg_ym_ktsareaobj_frontgate01r.mdx": [
+          1216,
+          2.5070061683654785,
+          [
+            [
+              "ktg_ym_ktsareaobj_frontgate01r.polymsh_extracted",
+              0,
+              2.877075302414596,
+              5.029947757720947
+            ],
+            [
+              "ktg_ym_ktsareaobj_frontgate01r.polymsh_extracted1",
+              0,
+              2.8999999937368557,
+              7.957275155298703
+            ],
+            [
+              "ktg_ym_ktsareaobj_frontgate01r.polymsh_extracted2",
+              0,
+              4.091073055984452,
+              2.448970675468445
+            ],
+            [
+              "ktg_ym_ktsareaobj_frontgate01r.polymsh_extracted3",
+              0,
+              2.507006173284026,
+              4.005366712808609
+            ]
+          ]
+        ],
+        "ktg_ym_ktsareaobj_gatehodo01r.mdx": [
+          1225,
+          0.6214286088943481,
+          [
+            [
+              "ktg_ym_ktsareaobj_gatehodo01r.polymsh16",
+              0,
+              0.6214285409078002,
+              0.4747223574668169
+            ],
+            [
+              "ktg_ym_ktsareaobj_gatehodo01r.polymsh_detached25",
+              0,
+              1.1499999295920134,
+              0.3962921295315027
+            ],
+            [
+              "ktg_ym_ktsareaobj_gatehodo01r.polymsh_detached26",
+              0,
+              0.6000001356005669,
+              0.2894706518137074
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH": {
+      "stats": {
+        "single_ok_unique": 5,
+        "single_ok_absent": 2
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 1957,
+        "single_ok_unique": 1789
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH": {
+      "stats": {
+        "single_ok_absent": 1,
+        "single_ok_unique": 1,
+        "multi_ok_unique": 1
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 1356,
+        "single_ok_unique": 952,
+        "multi_off_absent": 1,
+        "multi_off_unique": 1,
+        "recovered": 1
+      },
+      "off_examples": {
+        "ya_bs6_p_metal_rackd1.mdx": [
+          5932,
+          2.7808990478515625,
+          [
+            [
+              "ya_bs6_p_metal_rackd1.|ya_bs6_p_metal_rack_D1_COL|ya_bs6_p_metal_rack_D1_COL",
+              0,
+              2.780900700832676,
+              0.01763772229659258
+            ]
+          ]
+        ],
+        "com_sk_woodenbox_m1.mdx": [
+          5946,
+          0.544036865234375,
+          [
+            [
+              "com_sk_woodenbox_m1.polymsh_detached",
+              0,
+              0.8160380643232548,
+              0.04143139967831283
+            ],
+            [
+              "com_sk_woodenbox_m1.polymsh_detached1",
+              0,
+              0.544037389624044,
+              0.06817046015271622
+            ],
+            [
+              "com_sk_woodenbox_m1.sk_WoodenBox_M1",
+              0,
+              0.2719999998807907,
+              0.0991482876881341
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH": {
+      "stats": {
+        "multi_off_unique": 2,
+        "single_ok_unique": 4,
+        "single_ok_absent": 1
+      },
+      "off_examples": {
+        "ksm_nw_monostation.mdx": [
+          733,
+          26.91212272644043,
+          [
+            [
+              "ksm_nw_monostation.polymsh3",
+              0,
+              21.999957819003612,
+              3.696928468599481e-05
+            ],
+            [
+              "ksm_nw_monostation.polymsh4",
+              0,
+              26.91212272644043,
+              45.04365921020508
+            ],
+            [
+              "ksm_nw_monostation.polymsh5",
+              0,
+              26.976920150485522,
+              76.00002797918054
+            ],
+            [
+              "ksm_nw_monostation.polymsh6",
+              0,
+              26.91212272644043,
+              76.07467819470912
+            ],
+            [
+              "ksm_nw_monostation.polymshx3",
+              0,
+              26.976920150485522,
+              45.00002226030286
+            ]
+          ]
+        ],
+        "com_ym_gasstation01.mdx": [
+          3329,
+          2.240112543106079,
+          [
+            [
+              "com_ym_gasstation01.GS_Kinshi01",
+              0,
+              3.499999958090484,
+              28.60619287753014
+            ],
+            [
+              "com_ym_gasstation01.GS_Kinshi02",
+              0,
+              2.240112262777984,
+              29.181592276333852
+            ],
+            [
+              "com_ym_gasstation01.GS_Kinshi03",
+              0,
+              2.0140265999361873,
+              28.169516852139516
+            ],
+            [
+              "com_ym_gasstation01.GS_Kinshi04",
+              0,
+              2.999999958090484,
+              28.84792818065815
+            ],
+            [
+              "com_ym_gasstation01.ym_GasStation01_Colli",
+              0,
+              9.000002002576366,
+              0.0011923863348872743
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/NW_RINKAI01.NAVMESH_H": {
+      "stats": {
+        "single_ok_unique": 1310,
+        "single_ok_absent": 1806
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_RINKAI01.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_RINKAI02.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 1782,
+        "single_ok_unique": 1017
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_RINKAI02.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_SEIYU.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 2187,
+        "single_ok_unique": 1427
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_SEIYU.NAVMESH": {
+      "stats": {
+        "single_ok_absent": 119,
+        "multi_off_absent": 71,
+        "single_ok_unique": 165
+      },
+      "off_examples": {
+        "sei_yy_reikyakutou.mdx": [
+          5313,
+          28.950000762939453,
+          [
+            [
+              "sei_yy_reikyakutou.Concrete",
+              0,
+              21.29999928502366,
+              4.050034432886562
+            ],
+            [
+              "sei_yy_reikyakutou.Metal",
+              0,
+              29.299999323207885,
+              0.3060321807861328
+            ],
+            [
+              "sei_yy_reikyakutou.Tamanuke",
+              0,
+              28.950000767707937,
+              6.00777757667146
+            ]
+          ]
+        ],
+        "sei_ym_seiyutower01.mdx": [
+          5832,
+          53.13321304321289,
+          [
+            [
+              "sei_ym_seiyutower01.cube",
+              0,
+              54.15644321683794,
+              14.969590748038346
+            ],
+            [
+              "sei_ym_seiyutower01.cube1",
+              0,
+              42.495901765301824,
+              22.29530067588216
+            ],
+            [
+              "sei_ym_seiyutower01.cube2",
+              0,
+              40.36676795594394,
+              21.240045336369434
+            ],
+            [
+              "sei_ym_seiyutower01.cube3",
+              0,
+              42.06012626364827,
+              19.368225525215408
+            ],
+            [
+              "sei_ym_seiyutower01.cube4",
+              0,
+              55.835505697876215,
+              14.0397469634573
+            ],
+            [
+              "sei_ym_seiyutower01.cube5",
+              0,
+              42.49590632133186,
+              18.967132091522217
+            ],
+            [
+              "sei_ym_seiyutower01.cube6",
+              0,
+              45.849999744445086,
+              16.139322996139526
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder",
+              0,
+              29.400000154972076,
+              14.686155063211855
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder1",
+              0,
+              39.400002444162965,
+              12.991165090212062
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder10",
+              0,
+              8.399999618530273,
+              23.92951175028155
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder11",
+              0,
+              25.400000536814332,
+              20.94132812233803
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder12",
+              0,
+              42.40000244230032,
+              23.92616185409579
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder2",
+              0,
+              39.400002444162965,
+              12.991165090212062
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder3",
+              0,
+              49.40000091865659,
+              15.820994742801581
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder4",
+              0,
+              54.90000103786588,
+              16.586316053437958
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder5",
+              0,
+              19.400000536814332,
+              13.932493319380468
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder6",
+              0,
+              9.399999583140016,
+              14.532668436869056
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder7",
+              0,
+              25.400002444162965,
+              23.91480105512573
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder8",
+              0,
+              41.90000246837735,
+              21.307306195566817
+            ],
+            [
+              "sei_ym_seiyutower01.cylinder9",
+              0,
+              7.999999964609742,
+              21.125985601377987
+            ],
+            [
+              "sei_ym_seiyutower01.polymsh1",
+              0,
+              54.901599823264405,
+              2.0223920345306405
+            ],
+            [
+              "sei_ym_seiyutower01.polymsh529",
+              0,
+              57.29000112740323,
+              0.249713322147727
+            ],
+            [
+              "sei_ym_seiyutower01.polymsh530",
+              0,
+              54.900001666974276,
+              0.6689510345458993
+            ],
+            [
+              "sei_ym_seiyutower01.polymsh531",
+              0,
+              52.549998997244984,
+              7.808599022217095
+            ],
+            [
+              "sei_ym_seiyutower01.polymsh_detached1",
+              0,
+              53.13321304693818,
+              2.0991249084472656
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 2139,
+        "single_ok_unique": 1352
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH": {
+      "stats": {
+        "single_ok_absent": 119,
+        "multi_ok_absent": 54,
+        "single_ok_unique": 165,
+        "multi_off_absent": 16
+      },
+      "off_examples": {
+        "sei_ym_seiyutower01_bright.mdx": [
+          5673,
+          53.13321304321289,
+          [
+            [
+              "sei_ym_seiyutower01_bright.cube",
+              0,
+              54.15644321683794,
+              15.035771930899674
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cube1",
+              0,
+              42.495901765301824,
+              22.36148185874349
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cube2",
+              0,
+              40.36676795594394,
+              21.2400434290208
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cube3",
+              0,
+              42.06012626364827,
+              19.368223617866775
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cube4",
+              0,
+              55.835505697876215,
+              14.105928146318629
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cube7",
+              0,
+              45.849999744445086,
+              16.205504179000854
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cube8",
+              0,
+              42.49590632133186,
+              19.033313274383545
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder",
+              0,
+              29.400000154972076,
+              14.686153155863222
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder1",
+              0,
+              39.400002444162965,
+              13.05734627307339
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder10",
+              0,
+              8.399999618530273,
+              23.995692933142877
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder11",
+              0,
+              25.400000536814332,
+              21.00750930519936
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder12",
+              0,
+              42.40000244230032,
+              23.992343036957116
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder2",
+              0,
+              39.400002444162965,
+              13.05734627307339
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder3",
+              0,
+              49.40000091865659,
+              15.887175925662909
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder4",
+              0,
+              54.90000103786588,
+              16.652497236299286
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder5",
+              0,
+              19.400000536814332,
+              13.932491412031835
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder6",
+              0,
+              9.399999583140016,
+              14.598849619730384
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder7",
+              0,
+              25.400002444162965,
+              23.914799147777096
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder8",
+              0,
+              41.90000246837735,
+              21.307304288218184
+            ],
+            [
+              "sei_ym_seiyutower01_bright.cylinder9",
+              0,
+              7.999999964609742,
+              21.125983694029355
+            ],
+            [
+              "sei_ym_seiyutower01_bright.polymsh1",
+              0,
+              54.901599823264405,
+              2.0223920345306405
+            ],
+            [
+              "sei_ym_seiyutower01_bright.polymsh529",
+              0,
+              57.29000112740323,
+              0.249713322147727
+            ],
+            [
+              "sei_ym_seiyutower01_bright.polymsh530",
+              0,
+              54.900001666974276,
+              0.6689510345458993
+            ],
+            [
+              "sei_ym_seiyutower01_bright.polymsh533",
+              0,
+              52.549998997244984,
+              7.808597114868462
+            ],
+            [
+              "sei_ym_seiyutower01_bright.polymsh_detached1",
+              0,
+              53.13321304693818,
+              2.1653060913085938
+            ]
+          ]
+        ]
+      }
+    },
+    "MAP/NW_SUIDEN.NAVMESH_H": {
+      "stats": {
+        "single_ok_absent": 342,
+        "single_ok_unique": 29
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_SUIDEN.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH_H": {
+      "stats": {},
+      "off_examples": {}
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH": {
+      "stats": {
+        "single_ok_absent": 1,
+        "single_ok_unique": 19
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_TRAINCITY.NAVMESH_H": {
+      "stats": {
+        "multi_ok_absent": 68,
+        "single_ok_absent": 1395,
+        "single_ok_unique": 831
+      },
+      "off_examples": {}
+    },
+    "MAP/NW_TRAINCITY.NAVMESH": {
+      "stats": {},
+      "off_examples": {}
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pylib_python_files": [
+    "awe.py",
+    "cpk.py",
+    "crilayla.py",
+    "dsgo.py",
+    "edf41src.py",
+    "gamedir.py",
+    "ledger.py",
+    "modfiles.py",
+    "rootcpk.py",
+    "xm_units.py"
+  ],
+  "count": 10
+}

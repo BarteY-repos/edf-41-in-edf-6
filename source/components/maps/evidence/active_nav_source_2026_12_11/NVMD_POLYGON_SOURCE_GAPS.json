@@ -1,0 +1,676 @@
+{
+  "IG_KAIGAN502": {
+    "mac_sha256": "a01822f0898d12e3cbf8d731c469d4216087b6210ace4f21ae14b030a93018cb",
+    "mad_sha256": "5f0ef6f83b969fef25d0546bea174ca4de8e64acf6f8e00b7c2a4268ca327d2e",
+    "placements_selected": 548,
+    "collision_statistics": {
+      "rows that are not triangles": 0,
+      "compressed mesh children not read": 0,
+      "placements without collision": {
+        ".mdx": 6
+      },
+      "terrain turned face up": 0
+    },
+    "variants": {
+      "NAVMESH_H": {
+        "hkt_sha256": "b88e99ff15f48ec603c7c3f8182d9c830400d1f7d1affe75bc37778b943b7538",
+        "nvmd_sha256": "cf89b6279e6e622489d6a2020184ef4ce47571197cc7fc348319306755ef7e57",
+        "roles": {
+          "neutral": {
+            "full_census": 45823,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 600,
+              "field0_neutral_has_collision_above": 38,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 600,
+              "field1_neutral_has_collision_above": 38
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          },
+          "obstruction": {
+            "full_census": 338,
+            "metrics": {
+              "field1_samples": 338,
+              "field1_owner_intersects_centroid": 305,
+              "field1_owner_intersects_any_sample": 319,
+              "field1_owner_intersects_exact_polygon": 335,
+              "field1_only_exact_polygon_owner": 0,
+              "field1_nearest_actual_contact_above": 301,
+              "field1_nearest_upward_surface": 299,
+              "field1_nearest_top": 297,
+              "field1_nearest_top_above": 301,
+              "field1_nearest_top_below": 1
+            },
+            "missing_by_model": {
+              "com_sk_koya501.mdx (selected for collision)": 2,
+              "sk_toboku1.mdx (selected for collision)": 1
+            },
+            "missing_owner_ids": {
+              "com_sk_koya501.mdx (selected for collision)": [
+                496,
+                499
+              ],
+              "sk_toboku1.mdx (selected for collision)": [
+                410
+              ]
+            },
+            "outline_gaps_m": {
+              "com_sk_koya501.mdx (selected for collision)": [
+                1.5422898088310926,
+                0.35454431085664584
+              ],
+              "sk_toboku1.mdx (selected for collision)": [
+                0.23635213388378562
+              ]
+            }
+          },
+          "support": {
+            "full_census": 7248,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_owner_intersects_centroid": 600,
+              "field0_owner_intersects_any_sample": 600,
+              "field0_owner_intersects_exact_polygon": 600,
+              "field0_only_exact_polygon_owner": 0,
+              "field0_nearest_actual_contact_above": 546,
+              "field0_nearest_upward_surface": 588,
+              "field0_nearest_top": 568,
+              "field0_nearest_top_above": 546,
+              "field0_nearest_top_below": 53
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          }
+        }
+      },
+      "NAVMESH": {
+        "hkt_sha256": "5ae351b93e499f88b0488460c106047e4bb9933aadabf098ddafa491ac1a4728",
+        "nvmd_sha256": "ced4c5d4846fe6a3245097f06fc195530717a5efa56a82f4c9e84698cc6e392b",
+        "roles": {
+          "neutral": {
+            "full_census": 28923,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 600,
+              "field0_neutral_has_collision_above": 9,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 600,
+              "field1_neutral_has_collision_above": 9
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          },
+          "obstruction": {
+            "full_census": 33,
+            "metrics": {
+              "field1_samples": 33,
+              "field1_owner_intersects_centroid": 33,
+              "field1_owner_intersects_any_sample": 33,
+              "field1_owner_intersects_exact_polygon": 33,
+              "field1_only_exact_polygon_owner": 0,
+              "field1_nearest_actual_contact_above": 33,
+              "field1_nearest_upward_surface": 19,
+              "field1_nearest_top": 19,
+              "field1_nearest_top_above": 33
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          }
+        }
+      }
+    }
+  },
+  "IG_EDFROOM02": {
+    "mac_sha256": "ddf952286050aeaf4d6532d49c985bee56dd9a8b1578a4b84c309a0e98094c42",
+    "mad_sha256": "c7cd113eed39b52af25fa6505aa9f3a4a238dcd436312b5069bd83930bac6a36",
+    "placements_selected": 672,
+    "collision_statistics": {
+      "body not at the origin": 1,
+      "rows that are not triangles": 4,
+      "compressed mesh children not read": 0,
+      "placements without collision": {},
+      "terrain turned face up": 0
+    },
+    "variants": {
+      "NAVMESH_H": {
+        "hkt_sha256": "d57b46d6842aaa5fbb8158f66ff8d262b4627d1307a8dbe2c0e2427541543f26",
+        "nvmd_sha256": "7431d009c6a627cfd7841aa242d76b59076fb96f825ee80ae9d46d22be98be90",
+        "roles": {
+          "neutral": {
+            "full_census": 4184,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 86,
+              "field0_neutral_has_collision_above": 64,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 86,
+              "field1_neutral_has_collision_above": 64
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          },
+          "obstruction": {
+            "full_census": 2998,
+            "metrics": {
+              "field1_samples": 600,
+              "field1_owner_intersects_centroid": 579,
+              "field1_owner_intersects_any_sample": 580,
+              "field1_owner_intersects_exact_polygon": 590,
+              "field1_only_exact_polygon_owner": 573,
+              "field1_nearest_actual_contact_above": 566,
+              "field1_nearest_upward_surface": 578,
+              "field1_nearest_top": 579,
+              "field1_nearest_top_above": 566,
+              "field1_nearest_top_below": 13
+            },
+            "missing_by_model": {
+              "ym_edfroomso_pole01.mdx (selected for collision)": 10
+            },
+            "missing_owner_ids": {
+              "ym_edfroomso_pole01.mdx (selected for collision)": [
+                615,
+                616,
+                617,
+                618,
+                620,
+                621,
+                626,
+                628,
+                629,
+                729
+              ]
+            },
+            "outline_gaps_m": {
+              "ym_edfroomso_pole01.mdx (selected for collision)": [
+                0.0030445464602255924,
+                0.016034102492363155,
+                0.014148491018817716,
+                0.011926729228432555,
+                0.022999258855643672,
+                0.0030338730347986586,
+                0.001956147202356609,
+                0.00992431239163211,
+                0.015967561843593055,
+                0.0017968691488204087
+              ]
+            }
+          }
+        }
+      },
+      "NAVMESH": {
+        "hkt_sha256": "bde7d83499fcd2720857881da1b43052be180627729d71fab658a8061a2b6474",
+        "nvmd_sha256": "4a53b12edaba4d8328a6718346d07d97f606df8d2574bfddb4d09c39b90dc37c",
+        "roles": {
+          "neutral": {
+            "full_census": 1456,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 9,
+              "field0_neutral_has_collision_above": 5,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 9,
+              "field1_neutral_has_collision_above": 5
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          }
+        }
+      }
+    }
+  },
+  "IG_SANGAKU506": {
+    "mac_sha256": "ac51dfce05870894ea6e134549b7ef668444ea9cb41a40580e11b24869df2b33",
+    "mad_sha256": "c7d21c176ec3d350086099abe674390666939ff354b7888638bc482b5886806b",
+    "placements_selected": 420,
+    "collision_statistics": {
+      "rows that are not triangles": 0,
+      "compressed mesh children not read": 0,
+      "placements without collision": {},
+      "terrain turned face up": 0
+    },
+    "variants": {
+      "NAVMESH_H": {
+        "hkt_sha256": "ae75ab3fc1f40fbc37ac96682f92995e8bd39fe5faf7ca5fc0362235ce8fd0ac",
+        "nvmd_sha256": "d099f55cf091f0e5319e4aab8159193947a096c95a72de544c25ef647b4160d6",
+        "roles": {
+          "neutral": {
+            "full_census": 77002,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 17,
+              "field0_neutral_has_collision_above": 14,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 17,
+              "field1_neutral_has_collision_above": 14
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          },
+          "obstruction": {
+            "full_census": 495,
+            "metrics": {
+              "field1_samples": 495,
+              "field1_owner_intersects_centroid": 437,
+              "field1_owner_intersects_any_sample": 462,
+              "field1_owner_intersects_exact_polygon": 490,
+              "field1_only_exact_polygon_owner": 340,
+              "field1_nearest_actual_contact_above": 383,
+              "field1_nearest_upward_surface": 392,
+              "field1_nearest_top": 370,
+              "field1_nearest_top_above": 369,
+              "field1_nearest_top_below": 6
+            },
+            "missing_by_model": {
+              "com_sk_koya501.mdx (selected for collision)": 4,
+              "sk_toboku1.mdx (selected for collision)": 1
+            },
+            "missing_owner_ids": {
+              "com_sk_koya501.mdx (selected for collision)": [
+                322,
+                324,
+                326
+              ],
+              "sk_toboku1.mdx (selected for collision)": [
+                239
+              ]
+            },
+            "outline_gaps_m": {
+              "com_sk_koya501.mdx (selected for collision)": [
+                1.1684520236014853,
+                1.1623259934217303,
+                1.3145797773305914,
+                0.5880085022681101
+              ],
+              "sk_toboku1.mdx (selected for collision)": [
+                0.0006135463685756803
+              ]
+            }
+          },
+          "support": {
+            "full_census": 4810,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_owner_intersects_centroid": 599,
+              "field0_owner_intersects_any_sample": 600,
+              "field0_owner_intersects_exact_polygon": 600,
+              "field0_only_exact_polygon_owner": 600,
+              "field0_nearest_actual_contact_above": 544,
+              "field0_nearest_upward_surface": 599,
+              "field0_nearest_top": 599,
+              "field0_nearest_top_above": 544,
+              "field0_nearest_top_below": 55
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          }
+        }
+      },
+      "NAVMESH": {
+        "hkt_sha256": "188914df4e7092fdde04e000467657b3030d32d1e95941622298b6b795828e1a",
+        "nvmd_sha256": "50d239eaa10d42634fae039b14c37ae6ba5c4c0ca7e373c7d4a7e87c2e3e62ab",
+        "roles": {
+          "neutral": {
+            "full_census": 55095,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 1,
+              "field0_neutral_has_collision_above": 1,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 1,
+              "field1_neutral_has_collision_above": 1
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          }
+        }
+      }
+    }
+  },
+  "NW_DANTI01": {
+    "mac_sha256": "5bdaa08834d5c35db5e3a919c43fb3ec06611488f7a9d3f0687083ca6d83d33f",
+    "mad_sha256": "c848f6cf296a7175bd3d9bb8e726148d3f8195c847edcf726cf05806b3fd6b20",
+    "placements_selected": 10122,
+    "collision_statistics": {
+      "body not at the origin": 6,
+      "rows that are not triangles": 0,
+      "compressed mesh children not read": 0,
+      "sphere approximated": 9,
+      "placements without collision": {
+        ".mosb": 28,
+        ".mdx": 786
+      },
+      "terrain turned face up": 0
+    },
+    "variants": {
+      "NAVMESH_H": {
+        "hkt_sha256": "020ccf7a6f76fcc214f38c351c1a693fad2770f9fd19f1ce55d9a098b0d51213",
+        "nvmd_sha256": "95dfececf6065fef69d91428e25c7a208184881c5bad6e3b6db140f2bd920a90",
+        "roles": {
+          "neutral": {
+            "full_census": 71406,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 184,
+              "field0_neutral_has_collision_above": 167,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 184,
+              "field1_neutral_has_collision_above": 167
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          },
+          "obstruction": {
+            "full_census": 23083,
+            "metrics": {
+              "field1_samples": 600,
+              "field1_owner_intersects_centroid": 513,
+              "field1_owner_intersects_any_sample": 533,
+              "field1_owner_intersects_exact_polygon": 566,
+              "field1_only_exact_polygon_owner": 520,
+              "field1_nearest_actual_contact_above": 506,
+              "field1_nearest_upward_surface": 505,
+              "field1_nearest_top": 505,
+              "field1_nearest_top_above": 506,
+              "field1_nearest_top_below": 1
+            },
+            "missing_by_model": {
+              "nw_hct_koujikabe02.mosb (selected for collision)": 12,
+              "nw_hct_sizaitumi.mosb (selected for collision)": 6,
+              "dan_nw_jitensyaokiba_01.mosb (selected for collision)": 10,
+              "dan_ym_oldtessaku01_6m.mdx (selected for collision)": 1,
+              "nw_hct_koujikabe02e.mosb (selected for collision)": 1,
+              "so_nw_lampbenchset.mosb (selected for collision)": 2,
+              "ig_so_parksaku03_30m.mosb (selected for collision)": 1,
+              "dan_ym_oldtessaku01_20m.mdx (selected for collision)": 1
+            },
+            "missing_owner_ids": {
+              "nw_hct_koujikabe02.mosb (selected for collision)": [
+                1242,
+                1294,
+                1299,
+                1351,
+                1381,
+                1425,
+                1466,
+                1633,
+                1705,
+                1782,
+                1791,
+                1835
+              ],
+              "nw_hct_sizaitumi.mosb (selected for collision)": [
+                1164,
+                1167,
+                1197,
+                1229
+              ],
+              "dan_nw_jitensyaokiba_01.mosb (selected for collision)": [
+                3754,
+                3772,
+                3807,
+                3809,
+                3824,
+                3835,
+                3847,
+                3848,
+                3857,
+                3860
+              ],
+              "dan_ym_oldtessaku01_6m.mdx (selected for collision)": [
+                9914
+              ],
+              "nw_hct_koujikabe02e.mosb (selected for collision)": [
+                1874
+              ],
+              "so_nw_lampbenchset.mosb (selected for collision)": [
+                2199,
+                2225
+              ],
+              "ig_so_parksaku03_30m.mosb (selected for collision)": [
+                13076
+              ],
+              "dan_ym_oldtessaku01_20m.mdx (selected for collision)": [
+                10641
+              ]
+            },
+            "outline_gaps_m": {
+              "nw_hct_koujikabe02.mosb (selected for collision)": [
+                0.011036942126488059,
+                0.0006434991030626585,
+                0.4971691289564066,
+                0.010377575348056856,
+                0.007507231629582007,
+                0.2555014832915541,
+                0.010156892401885161,
+                0.011144409179678405,
+                0.010087970837267745,
+                0.007224353617009294,
+                0.12078975738137684,
+                0.017150008943619836
+              ],
+              "nw_hct_sizaitumi.mosb (selected for collision)": [
+                0.06825166610875827,
+                0.9112574558229909,
+                0.017951117568628938,
+                0.2414508773031219,
+                0.02730329208166596,
+                0.01816894828590092
+              ],
+              "dan_nw_jitensyaokiba_01.mosb (selected for collision)": [
+                0.01967302123313428,
+                0.0019147265624894771,
+                0.015074854447812333,
+                0.017811403117172424,
+                0.03884869052419801,
+                0.0055999423802945815,
+                0.013780373892786836,
+                0.0006577428421093753,
+                0.011619316406267899,
+                0.001697646097691083
+              ],
+              "dan_ym_oldtessaku01_6m.mdx (selected for collision)": [
+                0.024518087193682564
+              ],
+              "nw_hct_koujikabe02e.mosb (selected for collision)": [
+                0.009974723966370166
+              ],
+              "so_nw_lampbenchset.mosb (selected for collision)": [
+                0.0580389899850315,
+                0.07808257402257976
+              ],
+              "ig_so_parksaku03_30m.mosb (selected for collision)": [
+                0.0041567150508067365
+              ],
+              "dan_ym_oldtessaku01_20m.mdx (selected for collision)": [
+                0.0159506731490706
+              ]
+            }
+          },
+          "support": {
+            "full_census": 24954,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_owner_intersects_centroid": 599,
+              "field0_owner_intersects_any_sample": 599,
+              "field0_owner_intersects_exact_polygon": 600,
+              "field0_only_exact_polygon_owner": 600,
+              "field0_nearest_actual_contact_above": 586,
+              "field0_nearest_upward_surface": 599,
+              "field0_nearest_top": 599,
+              "field0_nearest_top_above": 586,
+              "field0_nearest_top_below": 13
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          }
+        }
+      },
+      "NAVMESH": {
+        "hkt_sha256": "bca1ddc3bdbafc70ce22c0ea478b366517f2d227efbcb79ead6acb76832f9eec",
+        "nvmd_sha256": "918509d75d79a2bcccc27ff0c402b0fde64bf61024c54f228f35bfaa19323d1c",
+        "roles": {
+          "neutral": {
+            "full_census": 20206,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 100,
+              "field0_neutral_has_collision_above": 56,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 100,
+              "field1_neutral_has_collision_above": 56
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          },
+          "obstruction": {
+            "full_census": 7930,
+            "metrics": {
+              "field1_samples": 600,
+              "field1_owner_intersects_centroid": 520,
+              "field1_owner_intersects_any_sample": 538,
+              "field1_owner_intersects_exact_polygon": 590,
+              "field1_only_exact_polygon_owner": 566,
+              "field1_nearest_actual_contact_above": 496,
+              "field1_nearest_upward_surface": 520,
+              "field1_nearest_top": 519,
+              "field1_nearest_top_above": 496,
+              "field1_nearest_top_below": 24
+            },
+            "missing_by_model": {
+              "dan_nw_olddantish6017.mosb (selected for collision)": 2,
+              "dan_nw_newdanti10018_2.mosb (selected for collision)": 3,
+              "dan_nw_newdanti10018.mosb (selected for collision)": 4,
+              "nw_hct_towercrane_01.mosb (selected for collision)": 1
+            },
+            "missing_owner_ids": {
+              "dan_nw_olddantish6017.mosb (selected for collision)": [
+                2973,
+                2978
+              ],
+              "dan_nw_newdanti10018_2.mosb (selected for collision)": [
+                2371,
+                2373,
+                2375
+              ],
+              "dan_nw_newdanti10018.mosb (selected for collision)": [
+                2366,
+                2367,
+                2368,
+                2370
+              ],
+              "nw_hct_towercrane_01.mosb (selected for collision)": [
+                1157
+              ]
+            },
+            "outline_gaps_m": {
+              "dan_nw_olddantish6017.mosb (selected for collision)": [
+                0.0009573772549629211,
+                0.00019171003427728445
+              ],
+              "dan_nw_newdanti10018_2.mosb (selected for collision)": [
+                0.12843264782267738,
+                0.0015645009583522551,
+                0.14933061423960226
+              ],
+              "dan_nw_newdanti10018.mosb (selected for collision)": [
+                0.14933061423960226,
+                0.5015645009583523,
+                0.0022775192922281917,
+                0.10156523986506727
+              ],
+              "nw_hct_towercrane_01.mosb (selected for collision)": [
+                2.3162024282910836
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "EDFROOM601": {
+    "mac_sha256": "469841fac7e050a8cfc0ea819342edd8ad71f78ba86338eaf18fc304e427ce42",
+    "mad_sha256": "3dd5e75a6e9172e23582fda048795758bd8faa82c44771f54152206d02c01ad9",
+    "placements_selected": 1615,
+    "collision_statistics": {
+      "rows that are not triangles": 0,
+      "compressed mesh children not read": 0,
+      "placements without collision": {
+        ".efs": 5
+      },
+      "terrain turned face up": 0
+    },
+    "variants": {
+      "NAVMESH_H": {
+        "hkt_sha256": "05508b03f5b18f394297b903887721332c3e7a9fbdfde7bf924035fff9c1632f",
+        "nvmd_sha256": "ffd964a376258e916f1533d6f8822995504675952e53260343268ca36b6eb463",
+        "roles": {
+          "neutral": {
+            "full_census": 8251,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 76,
+              "field0_neutral_has_collision_above": 73,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 76,
+              "field1_neutral_has_collision_above": 73
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          },
+          "obstruction": {
+            "full_census": 5235,
+            "metrics": {
+              "field1_samples": 600,
+              "field1_owner_intersects_centroid": 600,
+              "field1_owner_intersects_any_sample": 600,
+              "field1_owner_intersects_exact_polygon": 600,
+              "field1_only_exact_polygon_owner": 598,
+              "field1_nearest_actual_contact_above": 600,
+              "field1_nearest_upward_surface": 600,
+              "field1_nearest_top": 600,
+              "field1_nearest_top_above": 600
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          }
+        }
+      },
+      "NAVMESH": {
+        "hkt_sha256": "ab6dcedf21a0b175a8fd825a9cfa7c163b736fc86e463d64c5c4842960a12f2e",
+        "nvmd_sha256": "71473cdc8435af7e4291dafd911e87f68f8a1b21f14ec89e41f04c3b7b519c7c",
+        "roles": {
+          "neutral": {
+            "full_census": 3042,
+            "metrics": {
+              "field0_samples": 600,
+              "field0_neutral_has_candidate_projection": 10,
+              "field0_neutral_has_collision_above": 8,
+              "field1_samples": 600,
+              "field1_neutral_has_candidate_projection": 10,
+              "field1_neutral_has_collision_above": 8
+            },
+            "missing_by_model": {},
+            "missing_owner_ids": {},
+            "outline_gaps_m": {}
+          }
+        }
+      }
+    }
+  }
+}

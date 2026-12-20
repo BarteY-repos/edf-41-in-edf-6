@@ -1,0 +1,61 @@
+{
+  "edf41_sha256": "39b4abf7fe722175741a5e0a154063b27ef8c589a1aa5f86c84853571ac7bda8",
+  "source_mac_sha256": "8518655e398725969c2f85c004a34563c9ec3cc28d819102b500eae04c010f35",
+  "source_mad_sha256": "34fbdaa2b8f02e2f3f2edef7a914233163242439985154fbdc59870b22b1aceb",
+  "placement": 311,
+  "original_body": "sk_valleybridge1.sk_valleybridge1_col",
+  "stored_havok_translation": [
+    0.0,
+    0.0,
+    0.301568865776062
+  ],
+  "world_insertion": {
+    "placement_translation": [
+      139.25,
+      118.44999694824219,
+      71.5,
+      1.0
+    ],
+    "placement_quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "filter_layer": 13
+  },
+  "fixed_wreck_body": "sk_valleybridge1_gr.sk_valleybridge1_gr",
+  "fixed_wreck_insertion": {
+    "placement_translation": [
+      139.25,
+      118.44999694824219,
+      71.5,
+      1.0
+    ],
+    "placement_quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "filter_layer": 16,
+    "mapo_resource_requested": "sk_valleybridge1_gr.hkt"
+  },
+  "source_crash_holder_type": 0,
+  "control_world_insertion": {
+    "placement_translation": [
+      139.25,
+      118.44999694824219,
+      88.5,
+      1.0
+    ],
+    "placement_quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "filter_layer": 13
+  },
+  "compiled_or_exported_any_asset": false
+}

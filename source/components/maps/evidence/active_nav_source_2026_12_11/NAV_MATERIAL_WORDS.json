@@ -1,0 +1,301 @@
+{
+  "scope": "STORAGE_POOL_COUNTS_NOT_PLACED_TRIANGLES",
+  "maps": {
+    "IG_CAVE01": {
+      "mad_sha256": "968e3507c6442bc4dbc5be6c87a3734fe8afae000f5b8bffc3bf0dd4813bcec3",
+      "counts": {
+        "pools": 4,
+        "triangles": 78864,
+        "word_hi_0": 78864
+      },
+      "materials": {
+        "0": 4
+      },
+      "nonzero_high": {}
+    },
+    "IG_HORNETCAVE01": {
+      "mad_sha256": "a05c51792a7185abf90bd7dbf3ef0fa8d09d86d6114b579bef9188ad32414c25",
+      "counts": {
+        "pools": 1,
+        "triangles": 27440,
+        "word_hi_0": 27440
+      },
+      "materials": {
+        "0": 1
+      },
+      "nonzero_high": {}
+    },
+    "IG_WRECKTOWN01": {
+      "mad_sha256": "605f42aec84c851e4558b8ca19201c3644c7233e472f900cfac9b5dc408d7ae5",
+      "counts": {
+        "pools": 188,
+        "triangles": 117952,
+        "word_hi_0": 117216,
+        "unknown_index": 736
+      },
+      "materials": {
+        "0": 103,
+        "2": 172,
+        "3": 1,
+        "1": 67,
+        "4": 5
+      },
+      "nonzero_high": {}
+    },
+    "NW_HILLYCITY_LIGHT": {
+      "mad_sha256": "be7e575f6e672d9b7745d61e0f9d8072ef9b4ecb57e15ae74c3d8d0e5648f3a5",
+      "counts": {
+        "pools": 253,
+        "triangles": 153587,
+        "word_hi_0": 153537,
+        "unknown_index": 50
+      },
+      "materials": {
+        "2": 207,
+        "0": 252,
+        "3": 5,
+        "4": 11,
+        "1": 88
+      },
+      "nonzero_high": {}
+    },
+    "NW_KASENJIKI01": {
+      "mad_sha256": "53f76e0fea08cc63fb87a5f98a4f88e2cf67454c43f8a123cd329278b55d67a6",
+      "counts": {
+        "pools": 296,
+        "triangles": 163436,
+        "word_hi_0": 160300,
+        "unindexed": 1172,
+        "unknown_index": 1964
+      },
+      "materials": {
+        "0": 284,
+        "1": 65,
+        "2": 230,
+        "4": 18,
+        "3": 16,
+        "256": 1
+      },
+      "nonzero_high": {}
+    },
+    "NW_KOUSOUBLD01": {
+      "mad_sha256": "249a518483ac7db99ba634b482dbd84026218578896c2554de711929349f74c3",
+      "counts": {
+        "pools": 248,
+        "triangles": 240664,
+        "word_hi_0": 240614,
+        "unknown_index": 50
+      },
+      "materials": {
+        "0": 283,
+        "4": 27,
+        "2": 196,
+        "3": 1,
+        "1": 78
+      },
+      "nonzero_high": {}
+    },
+    "NW_SINSUIKOUEN": {
+      "mad_sha256": "9a0f55c2484a52409e406ec450afa8452efb7a5119811b6ddc7b259e9b1de0ba",
+      "counts": {
+        "pools": 229,
+        "triangles": 159368,
+        "word_hi_0": 157246,
+        "unindexed": 874,
+        "unknown_index": 1248
+      },
+      "materials": {
+        "0": 212,
+        "256": 4,
+        "4": 6,
+        "3": 7,
+        "2": 185,
+        "1": 64
+      },
+      "nonzero_high": {}
+    },
+    "NW_SOUKOGAI01": {
+      "mad_sha256": "d25d273c0f62dd1293e1eb8a4f77ec1a3a8e9b9e9ad9ca1712eb7283345ee83b",
+      "counts": {
+        "pools": 154,
+        "triangles": 80231,
+        "word_hi_0": 79918,
+        "unindexed": 313
+      },
+      "materials": {
+        "0": 83,
+        "4": 3,
+        "2": 153,
+        "3": 1,
+        "1": 35
+      },
+      "nonzero_high": {}
+    },
+    "NW_UNDERGROUND01": {
+      "mad_sha256": "25f9630d07ba717880c5513d35ae7d469901e0f515853a17898a8cf0ef8689f4",
+      "counts": {
+        "pools": 45,
+        "triangles": 89981,
+        "word_hi_0": 89391,
+        "unindexed": 34,
+        "word_hi_1": 36,
+        "unknown_index": 520
+      },
+      "materials": {
+        "2": 31,
+        "0": 83,
+        "4": 2,
+        "65793": 3,
+        "1": 17
+      },
+      "nonzero_high": {
+        "130": [
+          65793,
+          0,
+          0,
+          2,
+          0
+        ],
+        "321": [
+          0,
+          0,
+          2,
+          1,
+          0,
+          65793,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "365": [
+          0,
+          0,
+          2,
+          1,
+          0,
+          65793,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "SK_CRATER01": {
+      "mad_sha256": "b8175a05843038b18a2e915810c5aed3a71f6d29a9a61d39737540e199704fa8",
+      "counts": {
+        "pools": 12,
+        "triangles": 7614,
+        "word_hi_0": 7614
+      },
+      "materials": {
+        "3": 8,
+        "256": 2,
+        "2": 2,
+        "0": 4
+      },
+      "nonzero_high": {}
+    },
+    "SK_HEIGEN02": {
+      "mad_sha256": "ec82ff872ceb2d10cdb80032a5f16fa621871a67723b7296206050a0bfcc28e2",
+      "counts": {
+        "pools": 4,
+        "triangles": 886,
+        "word_hi_0": 886
+      },
+      "materials": {
+        "0": 5,
+        "4": 1
+      },
+      "nonzero_high": {}
+    },
+    "SK_KAIGAN01": {
+      "mad_sha256": "0236f16b711a065bcd980edc120684b6f4f47253a95a85e0fe35130663262655",
+      "counts": {
+        "pools": 18,
+        "triangles": 11993,
+        "word_hi_0": 10650,
+        "unknown_index": 1343
+      },
+      "materials": {
+        "0": 27,
+        "4": 1,
+        "1": 3
+      },
+      "nonzero_high": {}
+    },
+    "SK_SANGAKU01": {
+      "mad_sha256": "38ac22ef2fcae6492893f054b88e3b9d0a381cb67c2505d8970d2cb434070a29",
+      "counts": {
+        "pools": 9,
+        "triangles": 5245,
+        "word_hi_0": 4338,
+        "unknown_index": 907
+      },
+      "materials": {
+        "0": 14,
+        "4": 1,
+        "1": 1
+      },
+      "nonzero_high": {}
+    },
+    "SK_SANGAKU02": {
+      "mad_sha256": "0f618dc1ea653516a6d1c87f9f141b1d6bf20f0c13cfbbb12397d28be71b5eb2",
+      "counts": {
+        "pools": 14,
+        "triangles": 10834,
+        "word_hi_0": 9927,
+        "unknown_index": 907
+      },
+      "materials": {
+        "0": 28,
+        "3": 1,
+        "4": 1,
+        "1": 3
+      },
+      "nonzero_high": {}
+    },
+    "SK_STEPMOUNTAIN01": {
+      "mad_sha256": "3c2a2cfa0c40aa66ef2c90499663d9e077f99bb5aa7417a0700eecaee53db1d9",
+      "counts": {
+        "pools": 13,
+        "triangles": 10361,
+        "word_hi_0": 9454,
+        "unknown_index": 907
+      },
+      "materials": {
+        "0": 26,
+        "4": 1,
+        "1": 3
+      },
+      "nonzero_high": {}
+    },
+    "SK_VALLEY01": {
+      "mad_sha256": "34fbdaa2b8f02e2f3f2edef7a914233163242439985154fbdc59870b22b1aceb",
+      "counts": {
+        "pools": 16,
+        "triangles": 8991,
+        "word_hi_0": 8991
+      },
+      "materials": {
+        "0": 25,
+        "256": 2,
+        "2": 4,
+        "4": 2,
+        "3": 1
+      },
+      "nonzero_high": {}
+    }
+  },
+  "totals": {
+    "pools": 1504,
+    "triangles": 1167447,
+    "word_hi_0": 1156386,
+    "unknown_index": 8632,
+    "unindexed": 2393,
+    "word_hi_1": 36
+  }
+}

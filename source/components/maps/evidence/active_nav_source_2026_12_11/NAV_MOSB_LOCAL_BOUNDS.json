@@ -1,0 +1,1665 @@
+{
+  "scope": "MOSB_LOCAL_BOUNDS_1MM",
+  "totals": {
+    "NAVMESH_H_leaf_kept": 48744,
+    "NAVMESH_H_body_kept": 48599,
+    "NAVMESH_H_leaf_regressed": 2336,
+    "NAVMESH_H_body_regressed": 2481,
+    "NAVMESH_leaf_kept": 21751,
+    "NAVMESH_body_kept": 21751,
+    "NAVMESH_H_leaf_missed": 647,
+    "NAVMESH_H_body_missed": 647,
+    "NAVMESH_leaf_missed": 555,
+    "NAVMESH_body_missed": 555,
+    "NAVMESH_leaf_regressed": 175,
+    "NAVMESH_body_regressed": 175
+  },
+  "profiles": {
+    "MAP/EDFROOM601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 63,
+        "NAVMESH_H_body_kept": 63
+      },
+      "examples": {}
+    },
+    "MAP/EDFROOM601.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_2000MCITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 2227,
+        "NAVMESH_H_body_kept": 2227,
+        "NAVMESH_H_leaf_regressed": 192,
+        "NAVMESH_H_body_regressed": 192
+      },
+      "examples": {}
+    },
+    "MAP/IG_2000MCITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 2226,
+        "NAVMESH_body_kept": 2226
+      },
+      "examples": {}
+    },
+    "MAP/IG_2000MCITY601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 5473,
+        "NAVMESH_H_body_kept": 5473,
+        "NAVMESH_H_leaf_regressed": 191,
+        "NAVMESH_H_body_regressed": 191
+      },
+      "examples": {}
+    },
+    "MAP/IG_2000MCITY601.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 2988,
+        "NAVMESH_body_kept": 2988
+      },
+      "examples": {}
+    },
+    "MAP/IG_BASE502.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 38,
+        "NAVMESH_H_body_kept": 38,
+        "NAVMESH_H_leaf_regressed": 45,
+        "NAVMESH_H_body_regressed": 45
+      },
+      "examples": {}
+    },
+    "MAP/IG_BASE502.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE501.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE501.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE503.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE503.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE504.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE504.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE601_2.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE601_2.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE602_2.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE602_2.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE603.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE603.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE604_2.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 16,
+        "NAVMESH_H_body_kept": 16
+      },
+      "examples": {}
+    },
+    "MAP/IG_CAVE604_2.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE605.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CAVE605.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_CRATER601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 554,
+        "NAVMESH_H_body_kept": 554,
+        "NAVMESH_H_leaf_missed": 314,
+        "NAVMESH_H_body_missed": 314,
+        "NAVMESH_H_leaf_regressed": 161,
+        "NAVMESH_H_body_regressed": 161
+      },
+      "examples": {
+        "nw_map_bd1010_01.mosb": [
+          25.109899520874023,
+          [
+            25.028167199285235,
+            25.028167199285235,
+            25.028167199285235,
+            25.028167199285235
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1010_02.mosb": [
+          14.513853073120117,
+          [
+            14.432167481572833,
+            14.432167481572833,
+            14.432167481572833,
+            14.432167481572833
+          ],
+          [
+            0.0,
+            90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1010_03.mosb": [
+          16.013853073120117,
+          [
+            15.932167481572833,
+            15.932167481572833,
+            15.932167481572833,
+            15.932167481572833
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1020_01.mosb": [
+          33.80584716796875,
+          [
+            33.724164437444415,
+            33.724164437444415,
+            33.724164437444415,
+            33.724164437444415
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1020_02.mosb": [
+          19.22815704345703,
+          [
+            18.60995384119451,
+            18.610103565408416,
+            18.610103565408416,
+            18.610103565408416
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1020_03.mosb": [
+          19.712783813476562,
+          [
+            19.53092129342258,
+            19.530932906901718,
+            19.530932906901718,
+            19.530932906901718
+          ],
+          [
+            0.0,
+            -180.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1515kado_01.mosb": [
+          33.00827407836914,
+          [
+            32.92216629901668,
+            32.92216629901668,
+            32.92216629901668,
+            32.92216629901668
+          ],
+          [
+            0.0,
+            -180.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1515kado_02.mosb": [
+          19.01627540588379,
+          [
+            18.93016762653133,
+            18.93016762653133,
+            18.93016762653133,
+            18.93016762653133
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1515kado_03.mosb": [
+          19.01627540588379,
+          [
+            18.93016762653133,
+            18.93016762653133,
+            18.93016762653133,
+            18.93016762653133
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020_01.mosb": [
+          46.91740036010742,
+          [
+            46.59595294855535,
+            46.596102672769256,
+            46.596102672769256,
+            46.596102672769256
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020_02.mosb": [
+          18.217283248901367,
+          [
+            18.030923200771213,
+            18.03093481425035,
+            18.03093481425035,
+            18.03093481425035
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020_03.mosb": [
+          33.003849029541016,
+          [
+            32.92216629901668,
+            32.92216629901668,
+            32.92216629901668,
+            32.92216629901668
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020l_a-z.mosb": [
+          32.20439910888672,
+          [
+            31.949009318603203,
+            31.949009318603203,
+            31.949009318603203,
+            31.949009318603203
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd4030_01.mosb": [
+          116.93040466308594,
+          [
+            116.55583608150482,
+            116.55583608150482,
+            116.55583608150482,
+            116.55583608150482
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "sk_map_bd3020_01.mosb": [
+          37.3767204284668,
+          [
+            37.103952368721366,
+            37.10410209293527,
+            37.10410209293527,
+            37.10410209293527
+          ],
+          [
+            0.0,
+            90.0,
+            0.0
+          ]
+        ],
+        "sk_map_bd3020_2020.mosb": [
+          29.502784729003906,
+          [
+            29.38685348443687,
+            29.38685336522758,
+            29.38685336522758,
+            29.38685336522758
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "hai_ym_bd3020za.mosb": [
+          55.660335540771484,
+          [
+            55.482864324818365,
+            55.482864324818365,
+            55.482864324818365,
+            55.482864324818365
+          ],
+          [
+            0.0,
+            90.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "MAP/IG_CRATER601.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 554,
+        "NAVMESH_body_kept": 554,
+        "NAVMESH_leaf_missed": 314,
+        "NAVMESH_body_missed": 314
+      },
+      "examples": {
+        "nw_map_bd1010_01.mosb": [
+          25.109899520874023,
+          [
+            25.028167199285235,
+            25.028167199285235,
+            25.028167199285235,
+            25.028167199285235
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1010_02.mosb": [
+          14.513853073120117,
+          [
+            14.432167481572833,
+            14.432167481572833,
+            14.432167481572833,
+            14.432167481572833
+          ],
+          [
+            0.0,
+            90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1010_03.mosb": [
+          16.013853073120117,
+          [
+            15.932167481572833,
+            15.932167481572833,
+            15.932167481572833,
+            15.932167481572833
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1020_01.mosb": [
+          33.80584716796875,
+          [
+            33.724164437444415,
+            33.724164437444415,
+            33.724164437444415,
+            33.724164437444415
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1020_02.mosb": [
+          19.22815704345703,
+          [
+            18.60995384119451,
+            18.610103565408416,
+            18.610103565408416,
+            18.610103565408416
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1020_03.mosb": [
+          19.712783813476562,
+          [
+            19.53092129342258,
+            19.530932906901718,
+            19.530932906901718,
+            19.530932906901718
+          ],
+          [
+            0.0,
+            -180.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1515kado_01.mosb": [
+          33.00827407836914,
+          [
+            32.92216629901668,
+            32.92216629901668,
+            32.92216629901668,
+            32.92216629901668
+          ],
+          [
+            0.0,
+            -180.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1515kado_02.mosb": [
+          19.01627540588379,
+          [
+            18.93016762653133,
+            18.93016762653133,
+            18.93016762653133,
+            18.93016762653133
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd1515kado_03.mosb": [
+          19.01627540588379,
+          [
+            18.93016762653133,
+            18.93016762653133,
+            18.93016762653133,
+            18.93016762653133
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020_01.mosb": [
+          46.91740036010742,
+          [
+            46.59595294855535,
+            46.596102672769256,
+            46.596102672769256,
+            46.596102672769256
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020_02.mosb": [
+          18.217283248901367,
+          [
+            18.030923200771213,
+            18.03093481425035,
+            18.03093481425035,
+            18.03093481425035
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020_03.mosb": [
+          33.003849029541016,
+          [
+            32.92216629901668,
+            32.92216629901668,
+            32.92216629901668,
+            32.92216629901668
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020l_a-z.mosb": [
+          32.20439910888672,
+          [
+            31.949009318603203,
+            31.949009318603203,
+            31.949009318603203,
+            31.949009318603203
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd4030_01.mosb": [
+          116.93040466308594,
+          [
+            116.55583608150482,
+            116.55583608150482,
+            116.55583608150482,
+            116.55583608150482
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "sk_map_bd3020_01.mosb": [
+          37.3767204284668,
+          [
+            37.103952368721366,
+            37.10410209293527,
+            37.10410209293527,
+            37.10410209293527
+          ],
+          [
+            0.0,
+            90.0,
+            0.0
+          ]
+        ],
+        "sk_map_bd3020_2020.mosb": [
+          29.502784729003906,
+          [
+            29.38685348443687,
+            29.38685336522758,
+            29.38685336522758,
+            29.38685336522758
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "hai_ym_bd3020za.mosb": [
+          55.660335540771484,
+          [
+            55.482864324818365,
+            55.482864324818365,
+            55.482864324818365,
+            55.482864324818365
+          ],
+          [
+            0.0,
+            90.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 71,
+        "NAVMESH_H_body_kept": 71
+      },
+      "examples": {}
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 69,
+        "NAVMESH_body_kept": 69
+      },
+      "examples": {}
+    },
+    "MAP/IG_EDFROOM01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 31,
+        "NAVMESH_H_body_kept": 31
+      },
+      "examples": {}
+    },
+    "MAP/IG_EDFROOM01.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_EDFROOM02.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 24,
+        "NAVMESH_H_body_kept": 24
+      },
+      "examples": {}
+    },
+    "MAP/IG_EDFROOM02.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_HAIKYO603.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 1576,
+        "NAVMESH_H_body_kept": 1576,
+        "NAVMESH_H_leaf_regressed": 44,
+        "NAVMESH_H_body_regressed": 44
+      },
+      "examples": {}
+    },
+    "MAP/IG_HAIKYO603.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 939,
+        "NAVMESH_body_kept": 939,
+        "NAVMESH_leaf_regressed": 4,
+        "NAVMESH_body_regressed": 4
+      },
+      "examples": {}
+    },
+    "MAP/IG_HEIGEN507.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_HEIGEN507.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_HEIGEN601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 100,
+        "NAVMESH_H_body_kept": 100
+      },
+      "examples": {}
+    },
+    "MAP/IG_HEIGEN601.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_KAIGAN502.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_KAIGAN502.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 261,
+        "NAVMESH_H_body_kept": 261,
+        "NAVMESH_H_leaf_regressed": 53,
+        "NAVMESH_H_body_regressed": 53
+      },
+      "examples": {}
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 175,
+        "NAVMESH_body_kept": 175
+      },
+      "examples": {}
+    },
+    "MAP/IG_PLATEAU.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_missed": 7,
+        "NAVMESH_H_body_missed": 7,
+        "NAVMESH_H_leaf_regressed": 48,
+        "NAVMESH_H_body_regressed": 48
+      },
+      "examples": {
+        "com_ym_windturbine01.mosb": [
+          104.51632690429688,
+          [
+            104.40905674661352,
+            104.40905674661352,
+            110.25897354203931,
+            110.25897354203931
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "MAP/IG_PLATEAU.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_missed": 7,
+        "NAVMESH_body_missed": 7
+      },
+      "examples": {
+        "com_ym_windturbine01.mosb": [
+          104.51632690429688,
+          [
+            104.40905674661352,
+            104.40905674661352,
+            110.25897354203931,
+            110.25897354203931
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_regressed": 101,
+        "NAVMESH_H_body_regressed": 101
+      },
+      "examples": {}
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_SANGAKU506.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_SANGAKU506.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_regressed": 36,
+        "NAVMESH_H_body_regressed": 36
+      },
+      "examples": {}
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_regressed": 20,
+        "NAVMESH_H_body_regressed": 20
+      },
+      "examples": {}
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 640,
+        "NAVMESH_H_body_kept": 640,
+        "NAVMESH_H_leaf_regressed": 14,
+        "NAVMESH_H_body_regressed": 14
+      },
+      "examples": {}
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 639,
+        "NAVMESH_body_kept": 639
+      },
+      "examples": {}
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH_H": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH": {
+      "counts": {},
+      "examples": {}
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 640,
+        "NAVMESH_H_body_kept": 640,
+        "NAVMESH_H_leaf_regressed": 14,
+        "NAVMESH_H_body_regressed": 14
+      },
+      "examples": {}
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 639,
+        "NAVMESH_body_kept": 639
+      },
+      "examples": {}
+    },
+    "MAP/NW_DANTI01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 3424,
+        "NAVMESH_H_body_kept": 3421,
+        "NAVMESH_H_leaf_regressed": 73,
+        "NAVMESH_H_body_regressed": 76
+      },
+      "examples": {}
+    },
+    "MAP/NW_DANTI01.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 1341,
+        "NAVMESH_body_kept": 1341,
+        "NAVMESH_leaf_regressed": 57,
+        "NAVMESH_body_regressed": 57
+      },
+      "examples": {}
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 3424,
+        "NAVMESH_H_body_kept": 3421,
+        "NAVMESH_H_leaf_regressed": 73,
+        "NAVMESH_H_body_regressed": 76
+      },
+      "examples": {}
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 1341,
+        "NAVMESH_body_kept": 1341,
+        "NAVMESH_leaf_regressed": 57,
+        "NAVMESH_body_regressed": 57
+      },
+      "examples": {}
+    },
+    "MAP/NW_DANTI601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 3586,
+        "NAVMESH_H_body_kept": 3527,
+        "NAVMESH_H_leaf_regressed": 81,
+        "NAVMESH_H_body_regressed": 140
+      },
+      "examples": {}
+    },
+    "MAP/NW_DANTI601.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 1246,
+        "NAVMESH_body_kept": 1246,
+        "NAVMESH_leaf_regressed": 56,
+        "NAVMESH_body_regressed": 56
+      },
+      "examples": {}
+    },
+    "MAP/NW_DLCMAP601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 4132,
+        "NAVMESH_H_body_kept": 4129,
+        "NAVMESH_H_leaf_regressed": 45,
+        "NAVMESH_H_body_regressed": 48
+      },
+      "examples": {}
+    },
+    "MAP/NW_DLCMAP601.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 545,
+        "NAVMESH_body_kept": 545
+      },
+      "examples": {}
+    },
+    "MAP/NW_DLCMAP602.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 4110,
+        "NAVMESH_H_body_kept": 4107,
+        "NAVMESH_H_leaf_regressed": 45,
+        "NAVMESH_H_body_regressed": 48
+      },
+      "examples": {}
+    },
+    "MAP/NW_DLCMAP602.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 526,
+        "NAVMESH_body_kept": 526
+      },
+      "examples": {}
+    },
+    "MAP/NW_EUROPE01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 1366,
+        "NAVMESH_H_body_kept": 1366
+      },
+      "examples": {}
+    },
+    "MAP/NW_EUROPE01.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 751,
+        "NAVMESH_body_kept": 751
+      },
+      "examples": {}
+    },
+    "MAP/NW_HAIKYO601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_missed": 229,
+        "NAVMESH_H_body_missed": 229,
+        "NAVMESH_H_leaf_kept": 536,
+        "NAVMESH_H_body_kept": 534,
+        "NAVMESH_H_leaf_regressed": 184,
+        "NAVMESH_H_body_regressed": 186
+      },
+      "examples": {
+        "hai_nw_bd1515kado_01.mosb": [
+          32.996368408203125,
+          [
+            32.92216634686338,
+            32.92216634686338,
+            32.92216634686338,
+            32.92216634686338
+          ],
+          [
+            0.0,
+            -8.0,
+            0.0
+          ]
+        ],
+        "hai_ym_bd3020za.mosb": [
+          38.19647216796875,
+          [
+            38.16785147092853,
+            38.16785147092853,
+            42.265221589710315,
+            42.265221589710315
+          ],
+          [
+            -10.0,
+            88.5,
+            10.0
+          ]
+        ],
+        "hai_sk_bd3020za.mosb": [
+          69.35934448242188,
+          [
+            69.19258295068033,
+            69.19258295068033,
+            71.6668428441096,
+            71.6668428441096
+          ],
+          [
+            -9.0,
+            38.0,
+            0.0
+          ]
+        ],
+        "hai_ym_bd3020za_down.mosb": [
+          12.110664367675781,
+          [
+            11.841488229758104,
+            11.841488229758104,
+            12.286438787121785,
+            12.286438787121785
+          ],
+          [
+            -70.0,
+            140.0,
+            -180.0
+          ]
+        ],
+        "hai_nw_bd1010_01.mosb": [
+          28.018287658691406,
+          [
+            27.92616796429502,
+            27.92616796429502,
+            27.92616796429502,
+            27.92616796429502
+          ],
+          [
+            0.0,
+            -134.0,
+            0.0
+          ]
+        ],
+        "hai_nw_bd1020_01.mosb": [
+          38.312278747558594,
+          [
+            38.220164775208104,
+            38.220164775208104,
+            38.220164775208104,
+            38.220164775208104
+          ],
+          [
+            0.0,
+            -21.0,
+            0.0
+          ]
+        ],
+        "hai_nw_bd1020_02.mosb": [
+          17.822284698486328,
+          [
+            17.73016786511289,
+            17.73016786511289,
+            17.73016786511289,
+            17.73016786511289
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020_02.mosb": [
+          27.427385330200195,
+          [
+            27.105953177437186,
+            27.10610290165109,
+            27.10610290165109,
+            27.10610290165109
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "sk_map_bd3020_01.mosb": [
+          37.3767204284668,
+          [
+            37.103952368721366,
+            37.10410209293527,
+            37.10410209293527,
+            37.10410209293527
+          ],
+          [
+            0.0,
+            -180.0,
+            0.0
+          ]
+        ],
+        "sk_map_bd3020_02.mosb": [
+          66.39722442626953,
+          [
+            66.1257609728491,
+            66.1257609728491,
+            66.1257609728491,
+            66.1257609728491
+          ],
+          [
+            0.0,
+            -180.0,
+            0.0
+          ]
+        ],
+        "hai_nw_dmtank_01.mosb": [
+          0.0,
+          [
+            -0.009770572185516186,
+            -0.009770572185516186,
+            -0.009770572185516158,
+            -0.009770572185516158
+          ],
+          [
+            0.0,
+            0.0,
+            -180.0
+          ]
+        ],
+        "nw_map_bd4030_01.mosb": [
+          27.181713104248047,
+          [
+            26.813955267891288,
+            26.814104992105193,
+            26.814104992105193,
+            26.814104992105193
+          ],
+          [
+            0.0,
+            100.0,
+            0.0
+          ]
+        ],
+        "hai_nw_dmkeitra_01.mosb": [
+          0.0,
+          [
+            -0.006092637777328187,
+            -0.006092637777328187,
+            -0.00609263777732811,
+            -0.00609263777732811
+          ],
+          [
+            0.0,
+            37.0,
+            -180.0
+          ]
+        ]
+      }
+    },
+    "MAP/NW_HAIKYO601.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_missed": 216,
+        "NAVMESH_body_missed": 216,
+        "NAVMESH_leaf_kept": 191,
+        "NAVMESH_body_kept": 191,
+        "NAVMESH_leaf_regressed": 1,
+        "NAVMESH_body_regressed": 1
+      },
+      "examples": {
+        "hai_nw_bd1515kado_01.mosb": [
+          32.996368408203125,
+          [
+            32.92216634686338,
+            32.92216634686338,
+            32.92216634686338,
+            32.92216634686338
+          ],
+          [
+            0.0,
+            -8.0,
+            0.0
+          ]
+        ],
+        "hai_ym_bd3020za.mosb": [
+          38.19647216796875,
+          [
+            38.16785147092853,
+            38.16785147092853,
+            42.265221589710315,
+            42.265221589710315
+          ],
+          [
+            -10.0,
+            88.5,
+            10.0
+          ]
+        ],
+        "hai_sk_bd3020za.mosb": [
+          69.35934448242188,
+          [
+            69.19258295068033,
+            69.19258295068033,
+            71.6668428441096,
+            71.6668428441096
+          ],
+          [
+            -9.0,
+            38.0,
+            0.0
+          ]
+        ],
+        "hai_ym_bd3020za_down.mosb": [
+          12.110664367675781,
+          [
+            11.841488229758104,
+            11.841488229758104,
+            12.286438787121785,
+            12.286438787121785
+          ],
+          [
+            -70.0,
+            140.0,
+            -180.0
+          ]
+        ],
+        "hai_nw_bd1010_01.mosb": [
+          28.018287658691406,
+          [
+            27.92616796429502,
+            27.92616796429502,
+            27.92616796429502,
+            27.92616796429502
+          ],
+          [
+            0.0,
+            -134.0,
+            0.0
+          ]
+        ],
+        "hai_nw_bd1020_01.mosb": [
+          38.312278747558594,
+          [
+            38.220164775208104,
+            38.220164775208104,
+            38.220164775208104,
+            38.220164775208104
+          ],
+          [
+            0.0,
+            -21.0,
+            0.0
+          ]
+        ],
+        "hai_nw_bd1020_02.mosb": [
+          17.822284698486328,
+          [
+            17.73016786511289,
+            17.73016786511289,
+            17.73016786511289,
+            17.73016786511289
+          ],
+          [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd2020_02.mosb": [
+          27.427385330200195,
+          [
+            27.105953177437186,
+            27.10610290165109,
+            27.10610290165109,
+            27.10610290165109
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "sk_map_bd3020_01.mosb": [
+          37.3767204284668,
+          [
+            37.103952368721366,
+            37.10410209293527,
+            37.10410209293527,
+            37.10410209293527
+          ],
+          [
+            0.0,
+            -180.0,
+            0.0
+          ]
+        ],
+        "sk_map_bd3020_02.mosb": [
+          66.39722442626953,
+          [
+            66.1257609728491,
+            66.1257609728491,
+            66.1257609728491,
+            66.1257609728491
+          ],
+          [
+            0.0,
+            -180.0,
+            0.0
+          ]
+        ],
+        "nw_map_bd4030_01.mosb": [
+          27.181713104248047,
+          [
+            26.813955267891288,
+            26.814104992105193,
+            26.814104992105193,
+            26.814104992105193
+          ],
+          [
+            0.0,
+            100.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "MAP/NW_HAIKYO602.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 367,
+        "NAVMESH_H_body_kept": 365,
+        "NAVMESH_H_leaf_missed": 31,
+        "NAVMESH_H_body_missed": 31,
+        "NAVMESH_H_leaf_regressed": 183,
+        "NAVMESH_H_body_regressed": 185
+      },
+      "examples": {
+        "hai_ym_bd3020za.mosb": [
+          48.66233825683594,
+          [
+            48.48486322618555,
+            48.48486322618555,
+            48.48486322618555,
+            48.48486322618555
+          ],
+          [
+            0.0,
+            -173.0,
+            0.0
+          ]
+        ],
+        "hai_ym_bd3020za_down.mosb": [
+          9.870342254638672,
+          [
+            9.863238308695147,
+            9.863238308695147,
+            9.863238308695147,
+            9.863238308695147
+          ],
+          [
+            -90.0,
+            -65.0,
+            0.0
+          ]
+        ],
+        "hai_nw_dmtank_01.mosb": [
+          0.0,
+          [
+            -0.009770572185516186,
+            -0.009770572185516186,
+            -0.009770572185516158,
+            -0.009770572185516158
+          ],
+          [
+            0.0,
+            0.0,
+            -180.0
+          ]
+        ],
+        "hai_nw_dmkeitra_01.mosb": [
+          0.0,
+          [
+            -0.006092637777328187,
+            -0.006092637777328187,
+            -0.00609263777732811,
+            -0.00609263777732811
+          ],
+          [
+            0.0,
+            37.0,
+            -180.0
+          ]
+        ]
+      }
+    },
+    "MAP/NW_HAIKYO602.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 18,
+        "NAVMESH_body_kept": 18,
+        "NAVMESH_leaf_missed": 18,
+        "NAVMESH_body_missed": 18
+      },
+      "examples": {
+        "hai_ym_bd3020za.mosb": [
+          48.66233825683594,
+          [
+            48.48486322618555,
+            48.48486322618555,
+            48.48486322618555,
+            48.48486322618555
+          ],
+          [
+            0.0,
+            -173.0,
+            0.0
+          ]
+        ],
+        "hai_ym_bd3020za_down.mosb": [
+          9.870342254638672,
+          [
+            9.863238308695147,
+            9.863238308695147,
+            9.863238308695147,
+            9.863238308695147
+          ],
+          [
+            -90.0,
+            -65.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "MAP/NW_HENDEN.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 871,
+        "NAVMESH_H_body_kept": 869,
+        "NAVMESH_H_leaf_regressed": 37,
+        "NAVMESH_H_body_regressed": 39
+      },
+      "examples": {}
+    },
+    "MAP/NW_HENDEN.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 594,
+        "NAVMESH_body_kept": 594
+      },
+      "examples": {}
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 871,
+        "NAVMESH_H_body_kept": 869,
+        "NAVMESH_H_leaf_regressed": 37,
+        "NAVMESH_H_body_regressed": 39
+      },
+      "examples": {}
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 594,
+        "NAVMESH_body_kept": 594
+      },
+      "examples": {}
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 1802,
+        "NAVMESH_H_body_kept": 1800,
+        "NAVMESH_H_leaf_regressed": 35,
+        "NAVMESH_H_body_regressed": 37
+      },
+      "examples": {}
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 1265,
+        "NAVMESH_body_kept": 1265
+      },
+      "examples": {}
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 1418,
+        "NAVMESH_H_body_kept": 1415,
+        "NAVMESH_H_leaf_regressed": 55,
+        "NAVMESH_H_body_regressed": 58
+      },
+      "examples": {}
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 952,
+        "NAVMESH_body_kept": 952
+      },
+      "examples": {}
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 2905,
+        "NAVMESH_H_body_kept": 2874,
+        "NAVMESH_H_body_regressed": 157,
+        "NAVMESH_H_leaf_regressed": 126
+      },
+      "examples": {}
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 1548,
+        "NAVMESH_body_kept": 1548
+      },
+      "examples": {}
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 1909,
+        "NAVMESH_H_body_kept": 1909,
+        "NAVMESH_H_leaf_regressed": 142,
+        "NAVMESH_H_body_regressed": 142
+      },
+      "examples": {}
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 592,
+        "NAVMESH_body_kept": 592
+      },
+      "examples": {}
+    },
+    "MAP/NW_RINKAI01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 1649,
+        "NAVMESH_H_body_kept": 1635,
+        "NAVMESH_H_leaf_regressed": 116,
+        "NAVMESH_H_body_regressed": 130
+      },
+      "examples": {}
+    },
+    "MAP/NW_RINKAI01.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 458,
+        "NAVMESH_body_kept": 458
+      },
+      "examples": {}
+    },
+    "MAP/NW_RINKAI02.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 1818,
+        "NAVMESH_H_body_kept": 1804,
+        "NAVMESH_H_leaf_regressed": 119,
+        "NAVMESH_H_body_regressed": 133
+      },
+      "examples": {}
+    },
+    "MAP/NW_RINKAI02.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 462,
+        "NAVMESH_body_kept": 462
+      },
+      "examples": {}
+    },
+    "MAP/NW_SEIYU.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 450,
+        "NAVMESH_H_body_kept": 448,
+        "NAVMESH_H_leaf_regressed": 15,
+        "NAVMESH_H_body_regressed": 17
+      },
+      "examples": {}
+    },
+    "MAP/NW_SEIYU.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 130,
+        "NAVMESH_body_kept": 130
+      },
+      "examples": {}
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 424,
+        "NAVMESH_H_body_kept": 424,
+        "NAVMESH_H_leaf_regressed": 15,
+        "NAVMESH_H_body_regressed": 15
+      },
+      "examples": {}
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 124,
+        "NAVMESH_body_kept": 124
+      },
+      "examples": {}
+    },
+    "MAP/NW_SUIDEN.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 22,
+        "NAVMESH_H_body_kept": 22
+      },
+      "examples": {}
+    },
+    "MAP/NW_SUIDEN.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 22,
+        "NAVMESH_body_kept": 22
+      },
+      "examples": {}
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_missed": 66,
+        "NAVMESH_H_body_missed": 66,
+        "NAVMESH_H_leaf_kept": 102,
+        "NAVMESH_H_body_kept": 102
+      },
+      "examples": {
+        "ug6_nw_tkg18seed1.mosb": [
+          17.51934242248535,
+          [
+            17.497213219753302,
+            17.497213219753302,
+            17.497213219753302,
+            17.497213219753302
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "ug6_nw_hottate1.mosb": [
+          2.041727066040039,
+          [
+            1.8742842125939205,
+            1.8742842125939205,
+            1.8742842125939205,
+            1.8742842125939205
+          ],
+          [
+            0.0,
+            -85.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 63,
+        "NAVMESH_body_kept": 63
+      },
+      "examples": {}
+    },
+    "MAP/NW_TRAINCITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_leaf_kept": 1844,
+        "NAVMESH_H_body_kept": 1844,
+        "NAVMESH_H_leaf_regressed": 36,
+        "NAVMESH_H_body_regressed": 36
+      },
+      "examples": {}
+    },
+    "MAP/NW_TRAINCITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_leaf_kept": 759,
+        "NAVMESH_body_kept": 759
+      },
+      "examples": {}
+    }
+  }
+}

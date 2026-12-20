@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(EDF6Cmpl LANGUAGES CXX)
+add_library(edf6cmpl SHARED cmpl.cpp crilayla.cpp lzss_greedy.cpp aabb_tree.cpp)
+target_compile_features(edf6cmpl PRIVATE cxx_std_17)
+set_target_properties(edf6cmpl PROPERTIES RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}/pylib")

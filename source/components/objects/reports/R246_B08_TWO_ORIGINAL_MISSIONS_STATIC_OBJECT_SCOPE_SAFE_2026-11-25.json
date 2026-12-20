@@ -1,0 +1,33 @@
+{
+  "actual_generated_object_files_or_EDF6_stock_present": false,
+  "dynamic_object_dependencies_and_audio_qualified": false,
+  "gameplay_runtime_qualified": false,
+  "installable_MissionBundle": false,
+  "mission_count": 2,
+  "original_SGO_names_paths_XYZ_exported": false,
+  "schema": "EDF41_R246_STATIC_SOURCE_AC_OBJECT_CLOSURE_AUDIT_V1",
+  "source_missions": [
+    {
+      "actual_source_AC_sha256": "30fbcaa8a2b87f9adbf4a14c3672321ac5102b8e0a30c9ad70275d5723f8b425",
+      "frozen_logical_generated_files_required": 17,
+      "frozen_source_object_roots_referenced": 4,
+      "mission": "M146",
+      "static_direct_object_SGO_references": 7,
+      "stock_or_other_unresolved_direct_SGO_references": 3
+    },
+    {
+      "actual_source_AC_sha256": "3861d7bb4746047156cc99b13e204ab46cd90fa73ea7a0ab7752ec91b199f928",
+      "frozen_logical_generated_files_required": 67,
+      "frozen_source_object_roots_referenced": 17,
+      "mission": "M304",
+      "static_direct_object_SGO_references": 19,
+      "stock_or_other_unresolved_direct_SGO_references": 2
+    }
+  ],
+  "status": "PARTIAL_STATIC_CLOSURE__UNRESOLVED_STOCK_OR_OTHER_REFERENCES",
+  "unique_direct_references": 25,
+  "unique_frozen_logical_generated_files": 75,
+  "unique_frozen_source_roots": 20,
+  "unresolved_refs_assumed_to_be_EDF6_stock": false,
+  "unresolved_unique_direct_SGO_references": 5
+}

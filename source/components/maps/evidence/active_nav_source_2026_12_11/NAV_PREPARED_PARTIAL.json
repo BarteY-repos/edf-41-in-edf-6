@@ -1,0 +1,333 @@
+{
+  "totals": {
+    "tiles": 3869,
+    "faces": 925066,
+    "clusters": 54786,
+    "seams": 7138,
+    "links": 13559,
+    "profiles": 20
+  },
+  "profiles": {
+    "IG_CAVE01_BIG": {
+      "profile": "IG_CAVE01_BIG",
+      "counts": {
+        "tiles": 36,
+        "faces": 1599,
+        "clusters": 126,
+        "seams": 43,
+        "links": 64
+      },
+      "ordered_sha256": "7cea682a45a2a8647c399b1a79708b9b394a84771a270a31908fd69b7dd44b11",
+      "ordered_rows_sha256": "ed28bf16627fd25e12f362c5cc84d759c55e3a1ffc8cfb647e0fdbd82429c0bd",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "files_generated": false
+    },
+    "IG_CAVE01_HUMAN": {
+      "profile": "IG_CAVE01_HUMAN",
+      "counts": {
+        "tiles": 36,
+        "faces": 3203,
+        "clusters": 190,
+        "seams": 50,
+        "links": 78
+      },
+      "ordered_sha256": "accda1a8293bc82da06f4a59aed4bf366b44dc1fcf0462a72c8ef42f94e1e6a3",
+      "ordered_rows_sha256": "89ca138a29c6b7dec02f3e179911e9861fa06cdef15dd66f33a4ff3bb5300bad",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "files_generated": false
+    },
+    "IG_HORNETCAVE01_BIG": {
+      "profile": "IG_HORNETCAVE01_BIG",
+      "counts": {
+        "tiles": 33,
+        "faces": 1369,
+        "clusters": 102,
+        "seams": 48,
+        "links": 68
+      },
+      "ordered_sha256": "24397994fe965c3ae774024d0eed5b4f15baf61b92e0e0a93e25d5a467b427e5",
+      "ordered_rows_sha256": "7f9915b47deeb49dc4b501380240ed7c06d39ad8749722cac727c914c214bb0c",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "files_generated": false
+    },
+    "IG_HORNETCAVE01_HUMAN": {
+      "profile": "IG_HORNETCAVE01_HUMAN",
+      "counts": {
+        "tiles": 33,
+        "faces": 2666,
+        "clusters": 167,
+        "seams": 48,
+        "links": 76
+      },
+      "ordered_sha256": "a3898b340d87ae2c2a44362d41e19e2d9bf4adf9704dccad72479f822ddab33a",
+      "ordered_rows_sha256": "b84a6df662039e1429eec9ea2b25cf3b458b45e396e8cbe26f0bf03bdf3c7054",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "files_generated": false
+    },
+    "IG_WRECKTOWN01_BIG": {
+      "profile": "IG_WRECKTOWN01_BIG",
+      "counts": {
+        "tiles": 289,
+        "faces": 103460,
+        "clusters": 6022,
+        "seams": 544,
+        "links": 1581
+      },
+      "ordered_sha256": "c4f4d72d1f0d38ee8b7b90f43c8e40a63440f9bedb4e5a88044d6191a1fd9504",
+      "ordered_rows_sha256": "3b4123e733dd014636e022e2752805c83b3240ae02dcae40856e7bf77aa3a8a7",
+      "a": 3810,
+      "b": 1393,
+      "c": 168,
+      "files_generated": false
+    },
+    "NW_UNDERGROUND01_BIG": {
+      "profile": "NW_UNDERGROUND01_BIG",
+      "counts": {
+        "tiles": 38,
+        "faces": 2705,
+        "clusters": 204,
+        "seams": 55,
+        "links": 116
+      },
+      "ordered_sha256": "8ea58970482cdafbd2a0236a53c54af07ca080eb3c532a19ded783e6795c8856",
+      "ordered_rows_sha256": "bc5ab3661e6c36c50ac7e4044c35366f83243ee2746bb36cf74192cd532f0e8c",
+      "a": 304,
+      "b": 126,
+      "c": 9,
+      "files_generated": false
+    },
+    "NW_UNDERGROUND01_HUMAN": {
+      "profile": "NW_UNDERGROUND01_HUMAN",
+      "counts": {
+        "tiles": 38,
+        "faces": 23979,
+        "clusters": 1384,
+        "seams": 55,
+        "links": 128
+      },
+      "ordered_sha256": "cf8c0160c2ffed10edb321cba989016d2dc1a263e2946cac8e85a3602e7f526e",
+      "ordered_rows_sha256": "455609b8895a897ed9d3260a7977721c78174459156064baa732c27abd0975f3",
+      "a": 394,
+      "b": 393,
+      "c": 657,
+      "files_generated": false
+    },
+    "SK_CRATER01_BIG": {
+      "profile": "SK_CRATER01_BIG",
+      "counts": {
+        "tiles": 258,
+        "faces": 22026,
+        "clusters": 1327,
+        "seams": 482,
+        "links": 628
+      },
+      "ordered_sha256": "bc5928db2cb9f6fbae881347bf3dfa9375b78e76a94a5724d96d577f89e8a5e9",
+      "ordered_rows_sha256": "af5bfbcbf780c9e3b45aa50bec509f073a629436bd2522464316348d207014de",
+      "a": 146,
+      "b": 115,
+      "c": 301,
+      "files_generated": false
+    },
+    "SK_CRATER01_HUMAN": {
+      "profile": "SK_CRATER01_HUMAN",
+      "counts": {
+        "tiles": 258,
+        "faces": 27068,
+        "clusters": 1659,
+        "seams": 482,
+        "links": 662
+      },
+      "ordered_sha256": "c47092c3fc7748f2b0c4845bbbfe672c0005148f7fa38d70be9748cce474a645",
+      "ordered_rows_sha256": "5a0aaa352303dc977d8ff3ca272094e118b2a508785085b596ebc9cd985f4a85",
+      "a": 277,
+      "b": 276,
+      "c": 559,
+      "files_generated": false
+    },
+    "SK_HEIGEN02_BIG": {
+      "profile": "SK_HEIGEN02_BIG",
+      "counts": {
+        "tiles": 256,
+        "faces": 27373,
+        "clusters": 1524,
+        "seams": 480,
+        "links": 511
+      },
+      "ordered_sha256": "233d714b0370336f413529a3c03516e4b01ceb0ad99eabdcf6850980548a7b5e",
+      "ordered_rows_sha256": "1265be6ad0f0ffac55868f39e64059f21c2cccf092236f14c1cff46ee8490928",
+      "a": 266,
+      "b": 267,
+      "c": 729,
+      "files_generated": false
+    },
+    "SK_HEIGEN02_HUMAN": {
+      "profile": "SK_HEIGEN02_HUMAN",
+      "counts": {
+        "tiles": 256,
+        "faces": 7494,
+        "clusters": 588,
+        "seams": 480,
+        "links": 511
+      },
+      "ordered_sha256": "0b004e7087e2844534d86e7a23e7bc0e699c55d4764d6d1bb358d7353204210c",
+      "ordered_rows_sha256": "07ad3515a018f45b0d9cc8cccb051459bb9c66deebae6647761557a2488b39f8",
+      "a": 266,
+      "b": 267,
+      "c": 489,
+      "files_generated": false
+    },
+    "SK_KAIGAN01_BIG": {
+      "profile": "SK_KAIGAN01_BIG",
+      "counts": {
+        "tiles": 256,
+        "faces": 81456,
+        "clusters": 4346,
+        "seams": 478,
+        "links": 753
+      },
+      "ordered_sha256": "691d9fd23a60277c3c8d49197a832c653e5bc9fa7a1919c289079641e2f345b2",
+      "ordered_rows_sha256": "8e79b559d2e1bd2282dac6d8bdbc6f61c860e0fa867ea957e91886d7e28ed16d",
+      "a": 190,
+      "b": 190,
+      "c": 500,
+      "files_generated": false
+    },
+    "SK_KAIGAN01_HUMAN": {
+      "profile": "SK_KAIGAN01_HUMAN",
+      "counts": {
+        "tiles": 256,
+        "faces": 80306,
+        "clusters": 4693,
+        "seams": 480,
+        "links": 857
+      },
+      "ordered_sha256": "195aba49b1db7c2f2a96802cc8273a76c20d6214532113ec5b9d5544770d5a47",
+      "ordered_rows_sha256": "fd085837a137a968e592488919e3a27a28c4d8b543f391ff2488c9afcee114b0",
+      "a": 276,
+      "b": 276,
+      "c": 579,
+      "files_generated": false
+    },
+    "SK_SANGAKU01_BIG": {
+      "profile": "SK_SANGAKU01_BIG",
+      "counts": {
+        "tiles": 256,
+        "faces": 69865,
+        "clusters": 4196,
+        "seams": 480,
+        "links": 1302
+      },
+      "ordered_sha256": "c558be56077255ee342b51b022633237bb2b6a254b7dc2bb0e24ecc36266ac7e",
+      "ordered_rows_sha256": "4addd1decec42f257fad2355278926601ee7ced8909208014e54a2f3d3fc3381",
+      "a": 210,
+      "b": 211,
+      "c": 487,
+      "files_generated": false
+    },
+    "SK_SANGAKU02_BIG": {
+      "profile": "SK_SANGAKU02_BIG",
+      "counts": {
+        "tiles": 256,
+        "faces": 76381,
+        "clusters": 4210,
+        "seams": 480,
+        "links": 978
+      },
+      "ordered_sha256": "b7b8cb0fe1b685251cbd0723434d3158473fefb2f2adad133891b8cde5ca77a5",
+      "ordered_rows_sha256": "d184f9e15d0e5b79c4ef8d5e6a065a7a285c5cfec21a1c3bb87d084277a3f249",
+      "a": 331,
+      "b": 323,
+      "c": 752,
+      "files_generated": false
+    },
+    "SK_SANGAKU02_HUMAN": {
+      "profile": "SK_SANGAKU02_HUMAN",
+      "counts": {
+        "tiles": 256,
+        "faces": 91174,
+        "clusters": 5368,
+        "seams": 480,
+        "links": 1100
+      },
+      "ordered_sha256": "9c6fc5d03fb0cc9b40242e3c3aca2641f9559bc81cf084fc99a3046795e747b2",
+      "ordered_rows_sha256": "be0ad7e491077dc689b7d8284f1a747415c7db1197dd0b07ee5dbce07af77132",
+      "a": 331,
+      "b": 323,
+      "c": 555,
+      "files_generated": false
+    },
+    "SK_STEPMOUNTAIN01_BIG": {
+      "profile": "SK_STEPMOUNTAIN01_BIG",
+      "counts": {
+        "tiles": 256,
+        "faces": 41700,
+        "clusters": 2433,
+        "seams": 475,
+        "links": 722
+      },
+      "ordered_sha256": "bcdfaaf07445687f6c59b245667eb3c4f562816f3b4bac352001ee426f02dca0",
+      "ordered_rows_sha256": "fb545bd32021d5b639277789dcd18f33e02db74cf548a1e79049f3a0108ea784",
+      "a": 212,
+      "b": 213,
+      "c": 518,
+      "files_generated": false
+    },
+    "SK_STEPMOUNTAIN01_HUMAN": {
+      "profile": "SK_STEPMOUNTAIN01_HUMAN",
+      "counts": {
+        "tiles": 256,
+        "faces": 51803,
+        "clusters": 3620,
+        "seams": 480,
+        "links": 846
+      },
+      "ordered_sha256": "07f019b007d1ec3a647426dd8947a2b7bf551c4f28096fc6768373c7272077de",
+      "ordered_rows_sha256": "3da5a976d94f36ec8bf717c0b691e5b34105e4c60d7d1ebab6d9787426661ff6",
+      "a": 212,
+      "b": 213,
+      "c": 377,
+      "files_generated": false
+    },
+    "SK_VALLEY01_BIG": {
+      "profile": "SK_VALLEY01_BIG",
+      "counts": {
+        "tiles": 273,
+        "faces": 70689,
+        "clusters": 4248,
+        "seams": 507,
+        "links": 1134
+      },
+      "ordered_sha256": "d83c0e756ae6e60fe691867b9b09f972840ac5992fe8debd7651fb8fa4b0885b",
+      "ordered_rows_sha256": "845f4680690dea810e409290ab521723d6c952f6a42bc3b140f7a9e5173a130c",
+      "a": 312,
+      "b": 313,
+      "c": 675,
+      "files_generated": false
+    },
+    "SK_VALLEY01_HUMAN": {
+      "profile": "SK_VALLEY01_HUMAN",
+      "counts": {
+        "tiles": 273,
+        "faces": 138750,
+        "clusters": 8379,
+        "seams": 511,
+        "links": 1444
+      },
+      "ordered_sha256": "70a623eaed9da1b9cb871f6a59778e746b31b6f53b704616eee2310ba172d113",
+      "ordered_rows_sha256": "4d8c9c59a05de5010e61ac910faf618e510a36bde6cbcab4700eb794f1e27829",
+      "a": 636,
+      "b": 637,
+      "c": 1369,
+      "files_generated": false
+    }
+  },
+  "production_ready": false
+}

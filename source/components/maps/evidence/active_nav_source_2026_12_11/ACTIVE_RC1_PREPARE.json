@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "generation": "cdff751c3e74c8211f50732df82f522c",
+  "prepared_mission_packs": 3,
+  "compatibility_modules": 1,
+  "generated_resources": 6,
+  "verified_overrides_per_slot": 1469,
+  "unchanged_repeat": "cache-hit",
+  "log_sha256": "55e25d5fcaa8ca89323da876e14490c5cfa27bee5c5de5bdbee5b6d935e0f013",
+  "counts": {
+    "campaign": {
+      "missions": 98,
+      "before": 4
+    },
+    "dlc1": {
+      "missions": 26,
+      "before": 0
+    },
+    "dlc2": {
+      "missions": 23,
+      "before": 0
+    }
+  },
+  "inventory_sha256": "4df55adf103e9236efc5bd31159fdb22fd3d71607e08ec5b1d3b2b2e833e40ca",
+  "runtime_tested": false,
+  "candidate": "EDF41_Standalone_MissionBundle_2026-12-13_Active_RC1",
+  "fixture": "active_rc1_r4_qualification",
+  "version": "0.5.0-active-rc1",
+  "routes_sha256": "b2418491c0f6cd92f7bd5a9ddf73cc109f30edf8924d69650b9545740bcce2c7",
+  "files": 1968
+}

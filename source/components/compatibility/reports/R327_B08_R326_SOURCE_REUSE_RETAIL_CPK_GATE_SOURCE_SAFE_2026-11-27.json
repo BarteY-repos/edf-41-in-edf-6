@@ -1,0 +1,33 @@
+{
+  "schema": "EDF41_R327_B08_R326_SOURCE_REUSE_RETAIL_CPK_GATE_SOURCE_SAFE_V1",
+  "date": "2026-11-27",
+  "status": "SOURCE_IMPLEMENTED__REAL_49_INPUTS_SHA_VERIFIED__RETAIL_CPK_NOT_AVAILABLE",
+  "source_stage": {
+    "origin": "R248_USER_UPLOADED_15_BYTE_EXACT_RETAIL_EDF6_TEMPLATES",
+    "pilot_report_sha256": "87d955914119a701b5bcedd4671e557985a8cd81cc2f8a4d93a562c35506160e",
+    "physical_files_verified_against_independent_producer_reports": 49,
+    "map_producer_report_sha256": "6bd6958e07c99c0d4bf437da50dcfccbed8709255dbb0faf6a1f43cd7abb76fc",
+    "mission_producer_report_sha256": "ac945b1688669a11ef6c66496c617be9d8bb9b89066f5332ca96e3b56379cd55",
+    "metadata_producer_report_sha256": "2a1c7e4b1038391d8d1e3e0b1b0297a4601960a99932afe6e939cf64dc004471",
+    "actual_preflight_without_EDF6_Root_cpk": "EXPECTED_FAIL_CLOSED_AFTER_49_FILE_VERIFICATION",
+    "actual_preflight_failure": "R248 uploaded stage requires re-reading 15 exact bytes from original EDF6 Root.cpk",
+    "reconverted_maps_or_missions": false
+  },
+  "implemented": [
+    "Original R242 ArchiveSet reads all 15 stock templates from user-owned EDF6 Root.cpk after canonical EDF.dll check",
+    "Original R248 uploaded source marker remains unchanged in staged evidence; mismatched CPK bytes block before output",
+    "Read-only full 49-file preflight runs before Windows MSVC and EDF4.1 resource conversion",
+    "Windows R326 preserved-stage wrapper checks four exact original reports and reuses original R318 resource/build flow"
+  ],
+  "python_fixture_tests_pass": 20,
+  "python_fixture_tests_total": 20,
+  "real_windows_powershell_tests_executed": false,
+  "actual_retail_CPK_15_byte_attestation_performed": false,
+  "real_x64_MSVC_DLL_built": false,
+  "real_source_resources_R256_R5_built": false,
+  "physical_menu_smoke_MissionBundle_created": false,
+  "windows_menu_load_pass": 0,
+  "gameplay_pass": 0,
+  "installation_allowed": false,
+  "frozen_B00_to_B16_status_changed": false
+}

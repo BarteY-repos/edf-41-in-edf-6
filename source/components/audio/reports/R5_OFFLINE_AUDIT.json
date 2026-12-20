@@ -1,0 +1,26 @@
+{
+  "schema": "EDF41_AUDIO_R5_OFFLINE_AUDIT_V1",
+  "date": "2026-11-01",
+  "status": "PASS_SOURCE_CLOSURE__GAME_INPUT_BUILD_PENDING",
+  "groups": 4,
+  "output_count": 10,
+  "group_names": ["weapon", "voice.JA", "voice.EN", "table"],
+  "contracts": {
+    "python_compileall": "PASS",
+    "import_and_static_contract": "PASS",
+    "runner_help": "PASS",
+    "terminal_E_cut": "PASS",
+    "terminal_S_cut": "PASS",
+    "embedded_suffix_preserved": "PASS",
+    "silent_radio_keys": ["MusenBegin", "MusenEnd"],
+    "voice_table_languages": ["CN", "EN", "JA", "KR", "SC"],
+    "game_payloads_in_package": 0
+  },
+  "runtime_status": "NOT_TESTED",
+  "actual_audio_build_status": "PENDING_USER_OWNED_EDF41_AND_EDF6_INPUTS",
+  "notes": [
+    "EDF41_WEAPON_SE.ACB is a shared EDF4.1 SE bank retained for mission/object sound fidelity; this does not add player-weapon models/data to scope.",
+    "Native EDF6 voice-table rows are preserved and only missing EDF4.1 cue keys are appended.",
+    "Source package was reduced to the transitive Python modules required by edf41_sounds.py."
+  ]
+}

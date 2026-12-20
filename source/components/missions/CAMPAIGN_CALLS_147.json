@@ -1,0 +1,749 @@
+{
+  "scope": "Static call names, arities and literal event bindings only. No compiler or gameplay.",
+  "counts": {
+    "dll": 60483,
+    "local": 2428,
+    "header": 1677,
+    "compat": 1,
+    "cast": 2
+  },
+  "missions": {
+    "campaign/missions/M007/MISSION.AC": {
+      "calls": 464,
+      "created": 20,
+      "initialized": 20
+    },
+    "campaign/missions/M008/MISSION.AC": {
+      "calls": 328,
+      "created": 13,
+      "initialized": 13
+    },
+    "campaign/missions/M009/MISSION.AC": {
+      "calls": 394,
+      "created": 16,
+      "initialized": 16
+    },
+    "campaign/missions/M012/MISSION.AC": {
+      "calls": 475,
+      "created": 18,
+      "initialized": 18
+    },
+    "campaign/missions/M015/MISSION.AC": {
+      "calls": 994,
+      "created": 40,
+      "initialized": 40
+    },
+    "campaign/missions/M016/MISSION.AC": {
+      "calls": 646,
+      "created": 25,
+      "initialized": 25
+    },
+    "campaign/missions/M017/MISSION.AC": {
+      "calls": 380,
+      "created": 16,
+      "initialized": 16
+    },
+    "campaign/missions/M018/MISSION.AC": {
+      "calls": 1554,
+      "created": 63,
+      "initialized": 63
+    },
+    "campaign/missions/M019/MISSION.AC": {
+      "calls": 413,
+      "created": 17,
+      "initialized": 17
+    },
+    "campaign/missions/M104/MISSION.AC": {
+      "calls": 375,
+      "created": 14,
+      "initialized": 14
+    },
+    "campaign/missions/M105/MISSION.AC": {
+      "calls": 688,
+      "created": 28,
+      "initialized": 28
+    },
+    "campaign/missions/M106/MISSION.AC": {
+      "calls": 480,
+      "created": 19,
+      "initialized": 19
+    },
+    "campaign/missions/M107/MISSION.AC": {
+      "calls": 403,
+      "created": 16,
+      "initialized": 16
+    },
+    "campaign/missions/M108/MISSION.AC": {
+      "calls": 622,
+      "created": 24,
+      "initialized": 24
+    },
+    "campaign/missions/M110/MISSION.AC": {
+      "calls": 464,
+      "created": 19,
+      "initialized": 19
+    },
+    "campaign/missions/M111_2/MISSION.AC": {
+      "calls": 1028,
+      "created": 44,
+      "initialized": 44
+    },
+    "campaign/missions/M112/MISSION.AC": {
+      "calls": 316,
+      "created": 12,
+      "initialized": 12
+    },
+    "campaign/missions/M113/MISSION.AC": {
+      "calls": 581,
+      "created": 22,
+      "initialized": 22
+    },
+    "campaign/missions/M115/MISSION.AC": {
+      "calls": 317,
+      "created": 12,
+      "initialized": 12
+    },
+    "campaign/missions/M116/MISSION.AC": {
+      "calls": 411,
+      "created": 16,
+      "initialized": 16
+    },
+    "campaign/missions/M117/MISSION.AC": {
+      "calls": 801,
+      "created": 32,
+      "initialized": 32
+    },
+    "campaign/missions/M118/MISSION.AC": {
+      "calls": 348,
+      "created": 14,
+      "initialized": 14
+    },
+    "campaign/missions/M119/MISSION.AC": {
+      "calls": 1394,
+      "created": 49,
+      "initialized": 49
+    },
+    "campaign/missions/M120/MISSION.AC": {
+      "calls": 331,
+      "created": 12,
+      "initialized": 12
+    },
+    "campaign/missions/M121/MISSION.AC": {
+      "calls": 144,
+      "created": 5,
+      "initialized": 5
+    },
+    "campaign/missions/M122/MISSION.AC": {
+      "calls": 157,
+      "created": 5,
+      "initialized": 5
+    },
+    "campaign/missions/M123/MISSION.AC": {
+      "calls": 643,
+      "created": 23,
+      "initialized": 23
+    },
+    "campaign/missions/M124/MISSION.AC": {
+      "calls": 700,
+      "created": 26,
+      "initialized": 26
+    },
+    "campaign/missions/M126/MISSION.AC": {
+      "calls": 303,
+      "created": 11,
+      "initialized": 11
+    },
+    "campaign/missions/M127/MISSION.AC": {
+      "calls": 689,
+      "created": 27,
+      "initialized": 27
+    },
+    "campaign/missions/M128/MISSION.AC": {
+      "calls": 459,
+      "created": 18,
+      "initialized": 18
+    },
+    "campaign/missions/M129/MISSION.AC": {
+      "calls": 373,
+      "created": 16,
+      "initialized": 16
+    },
+    "campaign/missions/M130/MISSION.AC": {
+      "calls": 366,
+      "created": 15,
+      "initialized": 15
+    },
+    "campaign/missions/M131/MISSION.AC": {
+      "calls": 411,
+      "created": 13,
+      "initialized": 13
+    },
+    "campaign/missions/M132/MISSION.AC": {
+      "calls": 303,
+      "created": 12,
+      "initialized": 12
+    },
+    "campaign/missions/M133/MISSION.AC": {
+      "calls": 597,
+      "created": 25,
+      "initialized": 25
+    },
+    "campaign/missions/M134/MISSION.AC": {
+      "calls": 433,
+      "created": 17,
+      "initialized": 17
+    },
+    "campaign/missions/M135/MISSION.AC": {
+      "calls": 358,
+      "created": 14,
+      "initialized": 14
+    },
+    "campaign/missions/M137/MISSION.AC": {
+      "calls": 422,
+      "created": 15,
+      "initialized": 15
+    },
+    "campaign/missions/M138/MISSION.AC": {
+      "calls": 292,
+      "created": 8,
+      "initialized": 8
+    },
+    "campaign/missions/M140/MISSION.AC": {
+      "calls": 363,
+      "created": 14,
+      "initialized": 14
+    },
+    "campaign/missions/M141/MISSION.AC": {
+      "calls": 471,
+      "created": 19,
+      "initialized": 19
+    },
+    "campaign/missions/M142/MISSION.AC": {
+      "calls": 263,
+      "created": 8,
+      "initialized": 8
+    },
+    "campaign/missions/M143/MISSION.AC": {
+      "calls": 653,
+      "created": 27,
+      "initialized": 27
+    },
+    "campaign/missions/M144/MISSION.AC": {
+      "calls": 220,
+      "created": 8,
+      "initialized": 8
+    },
+    "campaign/missions/M145/MISSION.AC": {
+      "calls": 404,
+      "created": 15,
+      "initialized": 15
+    },
+    "campaign/missions/M146/MISSION.AC": {
+      "calls": 345,
+      "created": 14,
+      "initialized": 14
+    },
+    "campaign/missions/M147/MISSION.AC": {
+      "calls": 185,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M149/MISSION.AC": {
+      "calls": 523,
+      "created": 19,
+      "initialized": 19
+    },
+    "campaign/missions/M150/MISSION.AC": {
+      "calls": 157,
+      "created": 6,
+      "initialized": 6
+    },
+    "campaign/missions/M152/MISSION.AC": {
+      "calls": 383,
+      "created": 13,
+      "initialized": 13
+    },
+    "campaign/missions/M153/MISSION.AC": {
+      "calls": 359,
+      "created": 11,
+      "initialized": 11
+    },
+    "campaign/missions/M158/MISSION.AC": {
+      "calls": 381,
+      "created": 15,
+      "initialized": 15
+    },
+    "campaign/missions/M162/MISSION.AC": {
+      "calls": 368,
+      "created": 13,
+      "initialized": 13
+    },
+    "campaign/missions/M164/MISSION.AC": {
+      "calls": 636,
+      "created": 27,
+      "initialized": 27
+    },
+    "campaign/missions/M165/MISSION.AC": {
+      "calls": 355,
+      "created": 14,
+      "initialized": 14
+    },
+    "campaign/missions/M166/MISSION.AC": {
+      "calls": 358,
+      "created": 15,
+      "initialized": 15
+    },
+    "campaign/missions/M190/MISSION.AC": {
+      "calls": 723,
+      "created": 28,
+      "initialized": 28
+    },
+    "campaign/missions/M191/MISSION.AC": {
+      "calls": 543,
+      "created": 22,
+      "initialized": 22
+    },
+    "campaign/missions/M192/MISSION.AC": {
+      "calls": 416,
+      "created": 15,
+      "initialized": 15
+    },
+    "campaign/missions/M201/MISSION.AC": {
+      "calls": 580,
+      "created": 22,
+      "initialized": 22
+    },
+    "campaign/missions/M204/MISSION.AC": {
+      "calls": 142,
+      "created": 5,
+      "initialized": 5
+    },
+    "campaign/missions/M205/MISSION.AC": {
+      "calls": 622,
+      "created": 25,
+      "initialized": 25
+    },
+    "campaign/missions/M206/MISSION.AC": {
+      "calls": 240,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M207/MISSION.AC": {
+      "calls": 373,
+      "created": 11,
+      "initialized": 11
+    },
+    "campaign/missions/M208/MISSION.AC": {
+      "calls": 337,
+      "created": 10,
+      "initialized": 10
+    },
+    "campaign/missions/M209/MISSION.AC": {
+      "calls": 285,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M210/MISSION.AC": {
+      "calls": 1039,
+      "created": 42,
+      "initialized": 42
+    },
+    "campaign/missions/M302/MISSION.AC": {
+      "calls": 201,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M304/MISSION.AC": {
+      "calls": 284,
+      "created": 10,
+      "initialized": 10
+    },
+    "campaign/missions/M305/MISSION.AC": {
+      "calls": 378,
+      "created": 15,
+      "initialized": 15
+    },
+    "campaign/missions/M306/MISSION.AC": {
+      "calls": 485,
+      "created": 19,
+      "initialized": 19
+    },
+    "campaign/missions/M307/MISSION.AC": {
+      "calls": 277,
+      "created": 8,
+      "initialized": 8
+    },
+    "campaign/missions/M308/MISSION.AC": {
+      "calls": 482,
+      "created": 16,
+      "initialized": 16
+    },
+    "campaign/missions/M309/MISSION.AC": {
+      "calls": 218,
+      "created": 5,
+      "initialized": 5
+    },
+    "campaign/missions/M310/MISSION.AC": {
+      "calls": 352,
+      "created": 12,
+      "initialized": 12
+    },
+    "campaign/missions/M312/MISSION.AC": {
+      "calls": 194,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M405/MISSION.AC": {
+      "calls": 141,
+      "created": 5,
+      "initialized": 5
+    },
+    "campaign/missions/M407/MISSION.AC": {
+      "calls": 269,
+      "created": 12,
+      "initialized": 12
+    },
+    "campaign/missions/M410/MISSION.AC": {
+      "calls": 679,
+      "created": 32,
+      "initialized": 32
+    },
+    "campaign/missions/M411/MISSION.AC": {
+      "calls": 412,
+      "created": 12,
+      "initialized": 12
+    },
+    "campaign/missions/M412/MISSION.AC": {
+      "calls": 368,
+      "created": 13,
+      "initialized": 13
+    },
+    "campaign/missions/M414/MISSION.AC": {
+      "calls": 212,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M417/MISSION.AC": {
+      "calls": 411,
+      "created": 17,
+      "initialized": 17
+    },
+    "campaign/missions/M501/MISSION.AC": {
+      "calls": 204,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M504/MISSION.AC": {
+      "calls": 202,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M512/MISSION.AC": {
+      "calls": 72,
+      "created": 2,
+      "initialized": 2
+    },
+    "campaign/missions/M515/MISSION.AC": {
+      "calls": 419,
+      "created": 16,
+      "initialized": 16
+    },
+    "campaign/missions/M516/MISSION.AC": {
+      "calls": 303,
+      "created": 9,
+      "initialized": 9
+    },
+    "campaign/missions/M517/MISSION.AC": {
+      "calls": 187,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M518/MISSION.AC": {
+      "calls": 229,
+      "created": 7,
+      "initialized": 7
+    },
+    "campaign/missions/M601/MISSION.AC": {
+      "calls": 444,
+      "created": 14,
+      "initialized": 14
+    },
+    "campaign/missions/M602/MISSION.AC": {
+      "calls": 667,
+      "created": 26,
+      "initialized": 26
+    },
+    "campaign/missions/M603/MISSION.AC": {
+      "calls": 543,
+      "created": 20,
+      "initialized": 20
+    },
+    "campaign/missions/MP001/MISSION.AC": {
+      "calls": 896,
+      "created": 34,
+      "initialized": 34
+    },
+    "campaign/missions/MP002/MISSION.AC": {
+      "calls": 447,
+      "created": 15,
+      "initialized": 15
+    },
+    "campaign/missions/MP003/MISSION.AC": {
+      "calls": 473,
+      "created": 19,
+      "initialized": 19
+    },
+    "campaign/missions/MP004/MISSION.AC": {
+      "calls": 1855,
+      "created": 75,
+      "initialized": 75
+    },
+    "dlc1/missions/DM101/MISSION.AC": {
+      "calls": 299,
+      "created": 10,
+      "initialized": 10
+    },
+    "dlc1/missions/M203/MISSION.AC": {
+      "calls": 915,
+      "created": 30,
+      "initialized": 30
+    },
+    "dlc1/missions/M401/MISSION.AC": {
+      "calls": 258,
+      "created": 10,
+      "initialized": 10
+    },
+    "dlc1/missions/M402/MISSION.AC": {
+      "calls": 345,
+      "created": 15,
+      "initialized": 15
+    },
+    "dlc1/missions/M403/MISSION.AC": {
+      "calls": 183,
+      "created": 7,
+      "initialized": 7
+    },
+    "dlc1/missions/M404/MISSION.AC": {
+      "calls": 643,
+      "created": 28,
+      "initialized": 28
+    },
+    "dlc1/missions/M408/MISSION.AC": {
+      "calls": 315,
+      "created": 13,
+      "initialized": 13
+    },
+    "dlc1/missions/M415/MISSION.AC": {
+      "calls": 378,
+      "created": 15,
+      "initialized": 15
+    },
+    "dlc1/missions/M416/MISSION.AC": {
+      "calls": 517,
+      "created": 18,
+      "initialized": 18
+    },
+    "dlc1/missions/M418/MISSION.AC": {
+      "calls": 468,
+      "created": 19,
+      "initialized": 19
+    },
+    "dlc1/missions/M502/MISSION.AC": {
+      "calls": 463,
+      "created": 15,
+      "initialized": 15
+    },
+    "dlc1/missions/M509/MISSION.AC": {
+      "calls": 461,
+      "created": 11,
+      "initialized": 11
+    },
+    "dlc1/missions/M511/MISSION.AC": {
+      "calls": 176,
+      "created": 6,
+      "initialized": 6
+    },
+    "dlc1/missions/M707/MISSION.AC": {
+      "calls": 202,
+      "created": 7,
+      "initialized": 7
+    },
+    "dlc1/missions/M710/MISSION.AC": {
+      "calls": 780,
+      "created": 30,
+      "initialized": 30
+    },
+    "dlc1/missions/M800/MISSION.AC": {
+      "calls": 148,
+      "created": 4,
+      "initialized": 4
+    },
+    "dlc1/missions/M801/MISSION.AC": {
+      "calls": 311,
+      "created": 11,
+      "initialized": 11
+    },
+    "dlc1/missions/M802/MISSION.AC": {
+      "calls": 394,
+      "created": 13,
+      "initialized": 13
+    },
+    "dlc1/missions/M803/MISSION.AC": {
+      "calls": 142,
+      "created": 4,
+      "initialized": 4
+    },
+    "dlc1/missions/M805/MISSION.AC": {
+      "calls": 236,
+      "created": 9,
+      "initialized": 9
+    },
+    "dlc1/missions/M807/MISSION.AC": {
+      "calls": 145,
+      "created": 5,
+      "initialized": 5
+    },
+    "dlc1/missions/M992/MISSION.AC": {
+      "calls": 233,
+      "created": 9,
+      "initialized": 9
+    },
+    "dlc1/missions/M993/MISSION.AC": {
+      "calls": 824,
+      "created": 32,
+      "initialized": 32
+    },
+    "dlc1/missions/M994/MISSION.AC": {
+      "calls": 388,
+      "created": 15,
+      "initialized": 15
+    },
+    "dlc1/missions/M995/MISSION.AC": {
+      "calls": 277,
+      "created": 10,
+      "initialized": 10
+    },
+    "dlc1/missions/M996/MISSION.AC": {
+      "calls": 540,
+      "created": 22,
+      "initialized": 22
+    },
+    "dlc2/missions/DM202/MISSION.AC": {
+      "calls": 586,
+      "created": 21,
+      "initialized": 21
+    },
+    "dlc2/missions/M010/MISSION.AC": {
+      "calls": 266,
+      "created": 10,
+      "initialized": 10
+    },
+    "dlc2/missions/M301/MISSION.AC": {
+      "calls": 233,
+      "created": 8,
+      "initialized": 8
+    },
+    "dlc2/missions/M303/MISSION.AC": {
+      "calls": 226,
+      "created": 8,
+      "initialized": 8
+    },
+    "dlc2/missions/M311/MISSION.AC": {
+      "calls": 212,
+      "created": 7,
+      "initialized": 7
+    },
+    "dlc2/missions/M506/MISSION.AC": {
+      "calls": 664,
+      "created": 20,
+      "initialized": 20
+    },
+    "dlc2/missions/M507/MISSION.AC": {
+      "calls": 178,
+      "created": 5,
+      "initialized": 5
+    },
+    "dlc2/missions/M508/MISSION.AC": {
+      "calls": 670,
+      "created": 24,
+      "initialized": 24
+    },
+    "dlc2/missions/M510/MISSION.AC": {
+      "calls": 585,
+      "created": 23,
+      "initialized": 23
+    },
+    "dlc2/missions/M513/MISSION.AC": {
+      "calls": 454,
+      "created": 19,
+      "initialized": 19
+    },
+    "dlc2/missions/M706/MISSION.AC": {
+      "calls": 130,
+      "created": 3,
+      "initialized": 3
+    },
+    "dlc2/missions/M708/MISSION.AC": {
+      "calls": 463,
+      "created": 18,
+      "initialized": 18
+    },
+    "dlc2/missions/M709/MISSION.AC": {
+      "calls": 278,
+      "created": 11,
+      "initialized": 11
+    },
+    "dlc2/missions/M806/MISSION.AC": {
+      "calls": 408,
+      "created": 17,
+      "initialized": 17
+    },
+    "dlc2/missions/M808/MISSION.AC": {
+      "calls": 346,
+      "created": 12,
+      "initialized": 12
+    },
+    "dlc2/missions/M809/MISSION.AC": {
+      "calls": 882,
+      "created": 38,
+      "initialized": 38
+    },
+    "dlc2/missions/M990/MISSION.AC": {
+      "calls": 874,
+      "created": 26,
+      "initialized": 26
+    },
+    "dlc2/missions/M991/MISSION.AC": {
+      "calls": 222,
+      "created": 8,
+      "initialized": 8
+    },
+    "dlc2/missions/M997/MISSION.AC": {
+      "calls": 328,
+      "created": 12,
+      "initialized": 12
+    },
+    "dlc2/missions/M998/MISSION.AC": {
+      "calls": 350,
+      "created": 13,
+      "initialized": 13
+    },
+    "dlc2/missions/M999/MISSION.AC": {
+      "calls": 309,
+      "created": 12,
+      "initialized": 12
+    },
+    "dlc2/missions/MP501/MISSION.AC": {
+      "calls": 796,
+      "created": 32,
+      "initialized": 32
+    },
+    "dlc2/missions/MP503/MISSION.AC": {
+      "calls": 205,
+      "created": 8,
+      "initialized": 8
+    }
+  },
+  "created": 2428,
+  "initialized": 2428
+}

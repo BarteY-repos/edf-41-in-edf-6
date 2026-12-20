@@ -1,0 +1,74 @@
+{
+  "core": "53e578d104501b8acfcd6f8228664abb0b81a8322aea95a47a767a7b6f7b8e85",
+  "generation": "e907dd3d3b461f2b8cd4bb2c6a3254de",
+  "slots": {
+    "campaign": "49",
+    "dlc1": "48",
+    "dlc2": "51"
+  },
+  "packs": {
+    "campaign": {
+      "slot": "49",
+      "save": "E41M.MST",
+      "missions": 98,
+      "modes": 2,
+      "locales": [
+        "CN",
+        "EN",
+        "JA",
+        "KR",
+        "SC"
+      ],
+      "config": "a85894928793f394b5ac17effc1f087068b65be12cfa51367da71048008b700a",
+      "policy": "LEGACY_PARITY"
+    },
+    "dlc1": {
+      "slot": "48",
+      "save": "E4P1.MST",
+      "missions": 26,
+      "modes": 2,
+      "locales": [
+        "CN",
+        "EN",
+        "JA",
+        "KR",
+        "SC"
+      ],
+      "config": "8eeb7a6077cbacec3dbdfc69071a6da784b627b629b1e41b8defddb0ae0314fb",
+      "policy": "LEGACY_PARITY"
+    },
+    "dlc2": {
+      "slot": "51",
+      "save": "E4P2.MST",
+      "missions": 23,
+      "modes": 2,
+      "locales": [
+        "CN",
+        "EN",
+        "JA",
+        "KR",
+        "SC"
+      ],
+      "config": "ce7007659a345e95773f09808d82d973c2a8515d06f2c5b329b2390644a77eaa",
+      "policy": "LEGACY_PARITY"
+    }
+  },
+  "assets_per_pack": 1469,
+  "module": "7f273a5f4f94f1869d76dcab32d279d83bef09ee6ac90e6671f9c36352d1c626",
+  "runtime_tested": false,
+  "candidate": "EDF41_Standalone_MissionBundle_2026-12-13_Active_RC1",
+  "inventory": "4df55adf103e9236efc5bd31159fdb22fd3d71607e08ec5b1d3b2b2e833e40ca",
+  "fixture": "active_rc1_local_mix_qualification",
+  "inputs": {
+    "CONFLICT_RESOLUTIONS.json": "554cdd2e9ca7e37d599154d4fce7a3a4988b4ae0accbb244328d95365bb51c13",
+    "MISSION_SLOT_REGISTRY.backup.json": "4f5f99283f1e654e1cfb0d92021b57bfac2d598ed300eca220fee2e0f06b9f96",
+    "MISSION_SLOT_REGISTRY.json": "4f5f99283f1e654e1cfb0d92021b57bfac2d598ed300eca220fee2e0f06b9f96",
+    "MOD_SET.json": "10f80a145cb4515f651517a1659bad90cce8fc9fe42d0b8a663589785890fd87",
+    "PACKAGE_SET.json": "1c8572ad8605fe5c35fccb67a9ed25fef714d7c8507d79568322d69973143af0",
+    "SLOT_HISTORY.backup.json": "05c5c055ecd5599b503567a5d30c2c9b980b8391899560f1b867ffd9d29fed4f",
+    "SLOT_HISTORY.json": "05c5c055ecd5599b503567a5d30c2c9b980b8391899560f1b867ffd9d29fed4f",
+    "WEAPON_INDEX_REGISTRY.backup.json": "7e5f6679656cd8e4377dfda567f005ce1201e7a599870952e1027cac5282cd2c",
+    "WEAPON_INDEX_REGISTRY.json": "7e5f6679656cd8e4377dfda567f005ce1201e7a599870952e1027cac5282cd2c"
+  },
+  "repeat_same_generation": true
+}

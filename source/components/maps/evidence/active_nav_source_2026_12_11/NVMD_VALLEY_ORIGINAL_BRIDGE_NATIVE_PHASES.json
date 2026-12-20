@@ -1,0 +1,1055 @@
+{
+  "level": "SK_VALLEY01",
+  "source_mac_sha256": "8518655e398725969c2f85c004a34563c9ec3cc28d819102b500eae04c010f35",
+  "source_mad_sha256": "34fbdaa2b8f02e2f3f2edef7a914233163242439985154fbdc59870b22b1aceb",
+  "converted_mad_sha256": "cd9b8c3a69064e30f7c39551972eadbdd3be174b45a7cc517575822723662399",
+  "placement": 311,
+  "collision_triangles_ordinary_model": 2738,
+  "collision_triangles_by_resource": {
+    "sk_valleybridge1": 2738,
+    "sk_valleybridge1_gr": 980,
+    "sk_valleybridge1_hk": 578
+  },
+  "prior_authoring_world_triangles": 3316,
+  "prior_authoring_data_includes_explicit_mapo": false,
+  "prior_authoring_data_includes_break_pieces": true,
+  "mapb_destroyed_model": "sk_valleybridge1_gr.mdx",
+  "ordinary_world_insertion": {
+    "placement_translation": [
+      139.25,
+      118.44999694824219,
+      71.5,
+      1.0
+    ],
+    "placement_quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "filter_layer": 13
+  },
+  "fixed_wreck_insertion": {
+    "placement_translation": [
+      139.25,
+      118.44999694824219,
+      71.5,
+      1.0
+    ],
+    "placement_quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "filter_layer": 16,
+    "mapo_resource_requested": "sk_valleybridge1_gr.hkt"
+  },
+  "phase_pose_replay_sha256": "009011613eed4b3931e3720aec860e6a8522d65c70da6b54df0b656af5314dba",
+  "source_shapes": {
+    "ordinary": {
+      "body": "sk_valleybridge1.sk_valleybridge1_col",
+      "body_id": 266,
+      "shape_id": 267,
+      "body_translation_m": [
+        0.0,
+        0.0,
+        0.301568865776062
+      ]
+    },
+    "damaged": {
+      "body": "sk_valleybridge1_gr.sk_valleybridge1_gr",
+      "body_id": 386,
+      "shape_id": 387,
+      "body_translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "sources": [
+    "sk_valleybridge1.hkt",
+    "sk_valleybridge1_gr.hkt"
+  ],
+  "worlds": {
+    "HUMAN": {
+      "hkt_sha256": "8241ad69388d19884c96bf7bc6d54c2b6cf0e65bfb006ba3ab8ce5fd0d340b72",
+      "draft_bridge_support_faces": [
+        {
+          "section": 153,
+          "face": 174,
+          "max_sample_bridge_height_delta_m": 0.17072365906761888,
+          "min_terrain_below_m": 15.039932101965064,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 159,
+          "max_sample_bridge_height_delta_m": 0.16660171320300776,
+          "min_terrain_below_m": 42.220656633377075,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 143,
+          "max_sample_bridge_height_delta_m": 0.18873722585655628,
+          "min_terrain_below_m": 0.5126634044572143,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 135,
+          "max_sample_bridge_height_delta_m": 0.1770860942920791,
+          "min_terrain_below_m": 0.8780893357470632,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 128,
+          "max_sample_bridge_height_delta_m": 0.17164841879197468,
+          "min_terrain_below_m": 47.61238384246805,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 119,
+          "max_sample_bridge_height_delta_m": 0.18008556933358477,
+          "min_terrain_below_m": 24.971537768840875,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 118,
+          "max_sample_bridge_height_delta_m": 0.18008556933358477,
+          "min_terrain_below_m": 6.8383541256189915,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 117,
+          "max_sample_bridge_height_delta_m": 0.18008556933358477,
+          "min_terrain_below_m": 13.995599865913334,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 116,
+          "max_sample_bridge_height_delta_m": 0.15205969755218973,
+          "min_terrain_below_m": 13.99559986591359,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 110,
+          "max_sample_bridge_height_delta_m": 0.16447587715155976,
+          "min_terrain_below_m": 1.529086306691184,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 109,
+          "max_sample_bridge_height_delta_m": 0.1875830556947875,
+          "min_terrain_below_m": 17.325750708580046,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 108,
+          "max_sample_bridge_height_delta_m": 0.17008496863225275,
+          "min_terrain_below_m": 30.895489465328637,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 107,
+          "max_sample_bridge_height_delta_m": 0.17822503034176407,
+          "min_terrain_below_m": 32.03881406784025,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 106,
+          "max_sample_bridge_height_delta_m": 0.18563116646055278,
+          "min_terrain_below_m": 30.960527300834556,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 105,
+          "max_sample_bridge_height_delta_m": 0.18563116646055278,
+          "min_terrain_below_m": 36.34520196914674,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 104,
+          "max_sample_bridge_height_delta_m": 0.17627865922321462,
+          "min_terrain_below_m": 23.76600027084349,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 103,
+          "max_sample_bridge_height_delta_m": 0.1809297224592541,
+          "min_terrain_below_m": 44.39264492165334,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 102,
+          "max_sample_bridge_height_delta_m": 0.1809297224592541,
+          "min_terrain_below_m": 40.06127142906344,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 101,
+          "max_sample_bridge_height_delta_m": 0.1812716355034354,
+          "min_terrain_below_m": 45.32282519340512,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 100,
+          "max_sample_bridge_height_delta_m": 0.17922043704558632,
+          "min_terrain_below_m": 2.149858679621886,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 99,
+          "max_sample_bridge_height_delta_m": 0.18128574661623986,
+          "min_terrain_below_m": 2.1498586796216443,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 98,
+          "max_sample_bridge_height_delta_m": 0.18208400112857248,
+          "min_terrain_below_m": 12.41661146283181,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 97,
+          "max_sample_bridge_height_delta_m": 0.17922043704558632,
+          "min_terrain_below_m": 12.416611462831852,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 96,
+          "max_sample_bridge_height_delta_m": 0.17922043704558632,
+          "min_terrain_below_m": 12.416611462830573,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 95,
+          "max_sample_bridge_height_delta_m": 0.1880437831606514,
+          "min_terrain_below_m": 12.416611462831696,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 94,
+          "max_sample_bridge_height_delta_m": 0.1868896177390127,
+          "min_terrain_below_m": 40.06127142906182,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 93,
+          "max_sample_bridge_height_delta_m": 0.19083291395121194,
+          "min_terrain_below_m": 45.664655089378385,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 92,
+          "max_sample_bridge_height_delta_m": 0.17922043704558632,
+          "min_terrain_below_m": 12.20975875903919,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 91,
+          "max_sample_bridge_height_delta_m": 0.17922043704558632,
+          "min_terrain_below_m": 3.371528603136696,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 90,
+          "max_sample_bridge_height_delta_m": 0.18705509769490902,
+          "min_terrain_below_m": 16.10513305664078,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 153,
+          "face": 37,
+          "max_sample_bridge_height_delta_m": 0.15422134457415382,
+          "min_terrain_below_m": 44.047411680221586,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 36,
+          "max_sample_bridge_height_delta_m": 0.1663549556115953,
+          "min_terrain_below_m": 37.23465168476115,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 35,
+          "max_sample_bridge_height_delta_m": 0.16328996021204034,
+          "min_terrain_below_m": 44.047411680221444,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 25,
+          "max_sample_bridge_height_delta_m": 0.18366452216606888,
+          "min_terrain_below_m": 48.02233743667604,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 24,
+          "max_sample_bridge_height_delta_m": 0.17008496863225275,
+          "min_terrain_below_m": 45.628918624414695,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 23,
+          "max_sample_bridge_height_delta_m": 0.17008496863225275,
+          "min_terrain_below_m": 45.6646550893784,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 22,
+          "max_sample_bridge_height_delta_m": 0.17691193467479138,
+          "min_terrain_below_m": 47.66217503144824,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 21,
+          "max_sample_bridge_height_delta_m": 0.166758131452454,
+          "min_terrain_below_m": 46.93275570869447,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 20,
+          "max_sample_bridge_height_delta_m": 0.17691193467479138,
+          "min_terrain_below_m": 47.036453008651165,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 19,
+          "max_sample_bridge_height_delta_m": 0.17691193467479138,
+          "min_terrain_below_m": 47.03645300865249,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 18,
+          "max_sample_bridge_height_delta_m": 0.17713995330669263,
+          "min_terrain_below_m": 47.76764535903919,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 17,
+          "max_sample_bridge_height_delta_m": 0.18366452216606888,
+          "min_terrain_below_m": 48.02233743667637,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 16,
+          "max_sample_bridge_height_delta_m": 0.17713995330669263,
+          "min_terrain_below_m": 48.02233743667598,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 15,
+          "max_sample_bridge_height_delta_m": 0.18023136615005342,
+          "min_terrain_below_m": 48.237130880355764,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 153,
+          "face": 14,
+          "max_sample_bridge_height_delta_m": 0.1839782504891332,
+          "min_terrain_below_m": 47.76764535903932,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 152,
+          "face": 128,
+          "max_sample_bridge_height_delta_m": 0.19101872157305877,
+          "min_terrain_below_m": 49.67980170249935,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 152,
+          "face": 127,
+          "max_sample_bridge_height_delta_m": 0.18637605384920164,
+          "min_terrain_below_m": 49.618743896484375,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 152,
+          "face": 126,
+          "max_sample_bridge_height_delta_m": 0.1665156959279841,
+          "min_terrain_below_m": 49.6563606262216,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 152,
+          "face": 125,
+          "max_sample_bridge_height_delta_m": 0.19153338356539962,
+          "min_terrain_below_m": 49.64073273105217,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 152,
+          "face": 124,
+          "max_sample_bridge_height_delta_m": 0.18366452216606888,
+          "min_terrain_below_m": 49.668854755390925,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 413,
+          "max_sample_bridge_height_delta_m": 0.18050902734745478,
+          "min_terrain_below_m": 49.660988324290514,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 412,
+          "max_sample_bridge_height_delta_m": 0.17099630159918888,
+          "min_terrain_below_m": 49.2562527656557,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 411,
+          "max_sample_bridge_height_delta_m": 0.17592443395874113,
+          "min_terrain_below_m": 49.2562527656555,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 403,
+          "max_sample_bridge_height_delta_m": 0.18050902734745478,
+          "min_terrain_below_m": 49.587493896484716,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 402,
+          "max_sample_bridge_height_delta_m": 0.17237297898628867,
+          "min_terrain_below_m": 49.64428388488568,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 401,
+          "max_sample_bridge_height_delta_m": 0.1799038646262261,
+          "min_terrain_below_m": 49.663814425468445,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 400,
+          "max_sample_bridge_height_delta_m": 0.17237297898628867,
+          "min_terrain_below_m": 49.70350441282312,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 399,
+          "max_sample_bridge_height_delta_m": 0.17237297898628867,
+          "min_terrain_below_m": 49.67810916900635,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 398,
+          "max_sample_bridge_height_delta_m": 0.1977808183819434,
+          "min_terrain_below_m": 49.7225503744982,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 397,
+          "max_sample_bridge_height_delta_m": 0.1977808183819434,
+          "min_terrain_below_m": 49.72174431025783,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 318,
+          "max_sample_bridge_height_delta_m": 0.15817979586279307,
+          "min_terrain_below_m": 48.92887890338899,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 317,
+          "max_sample_bridge_height_delta_m": 0.1673135478642962,
+          "min_terrain_below_m": 48.92887890338898,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 316,
+          "max_sample_bridge_height_delta_m": 0.1673135478642962,
+          "min_terrain_below_m": 48.34023940563196,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 144,
+          "max_sample_bridge_height_delta_m": 0.17122561352572063,
+          "min_terrain_below_m": 48.02233743667534,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 143,
+          "max_sample_bridge_height_delta_m": 0.17122561352572063,
+          "min_terrain_below_m": 48.81764626502992,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 142,
+          "max_sample_bridge_height_delta_m": 0.19197338893134486,
+          "min_terrain_below_m": 48.81764626502992,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 137,
+          "face": 37,
+          "max_sample_bridge_height_delta_m": 0.16328996021204034,
+          "min_terrain_below_m": 47.96143019199192,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 641,
+          "max_sample_bridge_height_delta_m": 0.1799038646262261,
+          "min_terrain_below_m": 49.67116384579846,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 640,
+          "max_sample_bridge_height_delta_m": 0.18127559112676295,
+          "min_terrain_below_m": 49.65299987792969,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 639,
+          "max_sample_bridge_height_delta_m": 0.18405950134382465,
+          "min_terrain_below_m": 49.73446154594434,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 638,
+          "max_sample_bridge_height_delta_m": 0.18405950134382465,
+          "min_terrain_below_m": 49.73446154594423,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 637,
+          "max_sample_bridge_height_delta_m": 0.160880887017953,
+          "min_terrain_below_m": 49.73355400562238,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 622,
+          "max_sample_bridge_height_delta_m": 0.1572241650490156,
+          "min_terrain_below_m": 49.63595783710457,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 569,
+          "max_sample_bridge_height_delta_m": 0.18595839733475827,
+          "min_terrain_below_m": 49.80392789840636,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 568,
+          "max_sample_bridge_height_delta_m": 0.1843361455544681,
+          "min_terrain_below_m": 49.70612597465485,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 567,
+          "max_sample_bridge_height_delta_m": 0.1843361455544681,
+          "min_terrain_below_m": 49.78045420885746,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 566,
+          "max_sample_bridge_height_delta_m": 0.17946922040417235,
+          "min_terrain_below_m": 49.92643213272096,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 565,
+          "max_sample_bridge_height_delta_m": 0.1843361455544681,
+          "min_terrain_below_m": 49.684308767318655,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 564,
+          "max_sample_bridge_height_delta_m": 0.1800469924634598,
+          "min_terrain_below_m": 49.6588177024999,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 563,
+          "max_sample_bridge_height_delta_m": 0.17183710956949483,
+          "min_terrain_below_m": 49.67652553792824,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 562,
+          "max_sample_bridge_height_delta_m": 0.15333347948167386,
+          "min_terrain_below_m": 49.67926025762999,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 561,
+          "max_sample_bridge_height_delta_m": 0.17670403446986427,
+          "min_terrain_below_m": 49.68133437633513,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 560,
+          "max_sample_bridge_height_delta_m": 0.1950677470680091,
+          "min_terrain_below_m": 49.70169884295693,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 559,
+          "max_sample_bridge_height_delta_m": 0.17839205364948896,
+          "min_terrain_below_m": 32.41500914096835,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 558,
+          "max_sample_bridge_height_delta_m": 0.17839205364948896,
+          "min_terrain_below_m": 32.41500914096832,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 557,
+          "max_sample_bridge_height_delta_m": 0.14884008539661409,
+          "min_terrain_below_m": 33.60869491100314,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 540,
+          "max_sample_bridge_height_delta_m": 0.1706919974431429,
+          "min_terrain_below_m": 49.794555306435186,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 536,
+          "max_sample_bridge_height_delta_m": 0.16416480191801952,
+          "min_terrain_below_m": 2.4613580743316845,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 535,
+          "max_sample_bridge_height_delta_m": 0.16416480191801952,
+          "min_terrain_below_m": 2.4613580743316703,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 534,
+          "max_sample_bridge_height_delta_m": 0.15305285701460036,
+          "min_terrain_below_m": 16.30314013361928,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 533,
+          "max_sample_bridge_height_delta_m": 0.17248610625443916,
+          "min_terrain_below_m": 49.696020565396594,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 526,
+          "max_sample_bridge_height_delta_m": 0.1736228900709449,
+          "min_terrain_below_m": 49.706125974656516,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 525,
+          "max_sample_bridge_height_delta_m": 0.1736228900709449,
+          "min_terrain_below_m": 49.749875783919435,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 524,
+          "max_sample_bridge_height_delta_m": 0.17486704894616878,
+          "min_terrain_below_m": 49.68441107447332,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 523,
+          "max_sample_bridge_height_delta_m": 0.17531987286054118,
+          "min_terrain_below_m": 49.68124389648419,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 522,
+          "max_sample_bridge_height_delta_m": 0.17531987286054118,
+          "min_terrain_below_m": 49.64998805522849,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 521,
+          "max_sample_bridge_height_delta_m": 0.1710126209688383,
+          "min_terrain_below_m": 49.52574014663635,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 520,
+          "max_sample_bridge_height_delta_m": 0.1792226736760938,
+          "min_terrain_below_m": 49.52574014663699,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 519,
+          "max_sample_bridge_height_delta_m": 0.17842614621216057,
+          "min_terrain_below_m": 33.8189564347272,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 518,
+          "max_sample_bridge_height_delta_m": 0.17486704894616878,
+          "min_terrain_below_m": 49.62909180443155,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 517,
+          "max_sample_bridge_height_delta_m": 0.18335169832585052,
+          "min_terrain_below_m": 49.660276866463846,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 516,
+          "max_sample_bridge_height_delta_m": 0.1794974273981893,
+          "min_terrain_below_m": 49.61874389648433,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 515,
+          "max_sample_bridge_height_delta_m": 0.17444741867159053,
+          "min_terrain_below_m": 49.61874389648392,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 514,
+          "max_sample_bridge_height_delta_m": 0.17059292307092733,
+          "min_terrain_below_m": 49.52574014663716,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 513,
+          "max_sample_bridge_height_delta_m": 0.169768434470285,
+          "min_terrain_below_m": 48.488508462906,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 512,
+          "max_sample_bridge_height_delta_m": 0.1756915747443344,
+          "min_terrain_below_m": 33.81895643472639,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 511,
+          "max_sample_bridge_height_delta_m": 0.1756915747443344,
+          "min_terrain_below_m": 44.409404397011,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 510,
+          "max_sample_bridge_height_delta_m": 0.1756915747443344,
+          "min_terrain_below_m": 48.2300059038954,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 509,
+          "max_sample_bridge_height_delta_m": 0.18390127026377456,
+          "min_terrain_below_m": 48.273532629012436,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 508,
+          "max_sample_bridge_height_delta_m": 0.18209745230932128,
+          "min_terrain_below_m": 49.657833099365774,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 507,
+          "max_sample_bridge_height_delta_m": 0.19606224955414575,
+          "min_terrain_below_m": 45.61362612247545,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 506,
+          "max_sample_bridge_height_delta_m": 0.19091543205331618,
+          "min_terrain_below_m": 45.54756546020508,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 505,
+          "max_sample_bridge_height_delta_m": 0.19091543205331618,
+          "min_terrain_below_m": 44.409404397011656,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 504,
+          "max_sample_bridge_height_delta_m": 0.19606224955414575,
+          "min_terrain_below_m": 45.61362612247483,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 503,
+          "max_sample_bridge_height_delta_m": 0.1884880081923228,
+          "min_terrain_below_m": 44.657351016998334,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 502,
+          "max_sample_bridge_height_delta_m": 0.19117832986090377,
+          "min_terrain_below_m": 47.082357645034776,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 501,
+          "max_sample_bridge_height_delta_m": 0.1884880081923228,
+          "min_terrain_below_m": 46.84208142757468,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 468,
+          "max_sample_bridge_height_delta_m": 0.1756915747443344,
+          "min_terrain_below_m": 31.939084768297846,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 467,
+          "max_sample_bridge_height_delta_m": 0.17790399367498821,
+          "min_terrain_below_m": 31.939084768295174,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 466,
+          "max_sample_bridge_height_delta_m": 0.17466261611224354,
+          "min_terrain_below_m": 31.93908476829526,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 459,
+          "max_sample_bridge_height_delta_m": 0.17466261611224354,
+          "min_terrain_below_m": 23.02956330776216,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 458,
+          "max_sample_bridge_height_delta_m": 0.1710834949503237,
+          "min_terrain_below_m": 23.029563307762146,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 457,
+          "max_sample_bridge_height_delta_m": 0.19020096513703777,
+          "min_terrain_below_m": 13.752139806746797,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 456,
+          "max_sample_bridge_height_delta_m": 0.1878591612093885,
+          "min_terrain_below_m": 0.39999389648401973,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 455,
+          "max_sample_bridge_height_delta_m": 0.17962325844840166,
+          "min_terrain_below_m": 0.3999938964843608,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 454,
+          "max_sample_bridge_height_delta_m": 0.1878591612093885,
+          "min_terrain_below_m": 0.3999938964844034,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 453,
+          "max_sample_bridge_height_delta_m": 0.16947943355802408,
+          "min_terrain_below_m": 0.409420319755597,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 452,
+          "max_sample_bridge_height_delta_m": 0.18610639710219345,
+          "min_terrain_below_m": 0.4094203197555686,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 451,
+          "max_sample_bridge_height_delta_m": 0.17861484177279863,
+          "min_terrain_below_m": 0.4094203197555686,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 450,
+          "max_sample_bridge_height_delta_m": 0.1857204909093042,
+          "min_terrain_below_m": 2.722396872937651,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 449,
+          "max_sample_bridge_height_delta_m": 0.17891267852242265,
+          "min_terrain_below_m": 4.398297101258379,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 448,
+          "max_sample_bridge_height_delta_m": 0.17891267852242265,
+          "min_terrain_below_m": 2.722396872937793,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 370,
+          "max_sample_bridge_height_delta_m": 0.1577121100698804,
+          "min_terrain_below_m": 0.39991977639164134,
+          "damaged_mesh_support_at_same_height": true
+        },
+        {
+          "section": 136,
+          "face": 369,
+          "max_sample_bridge_height_delta_m": 0.16614596274685312,
+          "min_terrain_below_m": 0.3999197763914708,
+          "damaged_mesh_support_at_same_height": true
+        }
+      ],
+      "faces_touching_bridge_projection": 360,
+      "not_unambiguously_bridged_at_samples": 226,
+      "faces_rejected_in_complete_polygon_check": 0,
+      "bake_cell_height_m": 0.2
+    },
+    "BIG": {
+      "hkt_sha256": "8b7a421239b4c5fef85bcdd9c82d205d304800575debe74caf7eff510d9c1a57",
+      "draft_bridge_support_faces": [
+        {
+          "section": 153,
+          "face": 26,
+          "max_sample_bridge_height_delta_m": 0.13163905151930066,
+          "min_terrain_below_m": 49.63484597205996,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 242,
+          "max_sample_bridge_height_delta_m": 0.17177860255833366,
+          "min_terrain_below_m": 49.72669419205998,
+          "damaged_mesh_support_at_same_height": false
+        },
+        {
+          "section": 136,
+          "face": 237,
+          "max_sample_bridge_height_delta_m": 0.15128907738727548,
+          "min_terrain_below_m": 45.36654806137079,
+          "damaged_mesh_support_at_same_height": false
+        }
+      ],
+      "faces_touching_bridge_projection": 127,
+      "not_unambiguously_bridged_at_samples": 124,
+      "faces_rejected_in_complete_polygon_check": 0,
+      "bake_cell_height_m": 0.2
+    }
+  },
+  "scope": "COMPLETE_SOURCE_SUPPORT_FOOTPRINT_AND_TERRAIN_SEPARATION__NO_ROLE_WRITTEN"
+}

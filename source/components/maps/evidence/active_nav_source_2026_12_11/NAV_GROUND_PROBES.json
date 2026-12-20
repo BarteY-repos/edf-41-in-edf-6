@@ -1,0 +1,60 @@
+{
+  "NW_KOUSOUBLD01": {
+    "HUMAN": {
+      "plain_surface": 85303,
+      "plain_wall": 77957,
+      "conditional_support": 67366,
+      "standing_wall": 3815367,
+      "conditional_obstruction": 484446,
+      "degenerate": 9,
+      "bake_input": 4045993,
+      "active_owners": 5677,
+      "obstacle_centres": 4781,
+      "ground_under_pivot": 4703,
+      "obstacle_hit_over_ground": 3309
+    },
+    "BIG": {
+      "plain_surface": 172827,
+      "plain_wall": 474879,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 3882733,
+      "degenerate": 9,
+      "bake_input": 647706,
+      "active_owners": 896,
+      "obstacle_centres": 896,
+      "ground_under_pivot": 871,
+      "obstacle_hit_over_ground": 543
+    }
+  },
+  "SK_VALLEY01": {
+    "HUMAN": {
+      "plain_surface": 1858588,
+      "plain_wall": 171079,
+      "conditional_support": 8260,
+      "standing_wall": 60807,
+      "conditional_obstruction": 39960,
+      "degenerate": 0,
+      "bake_input": 2098734,
+      "field": 2000000,
+      "active_owners": 558,
+      "obstacle_centres": 324,
+      "ground_under_pivot": 297,
+      "obstacle_hit_over_ground": 247
+    },
+    "BIG": {
+      "plain_surface": 1866040,
+      "plain_wall": 203587,
+      "conditional_support": 454,
+      "standing_wall": 2284,
+      "conditional_obstruction": 66329,
+      "degenerate": 0,
+      "bake_input": 2072365,
+      "field": 2000000,
+      "active_owners": 234,
+      "obstacle_centres": 233,
+      "ground_under_pivot": 195,
+      "obstacle_hit_over_ground": 192
+    }
+  }
+}

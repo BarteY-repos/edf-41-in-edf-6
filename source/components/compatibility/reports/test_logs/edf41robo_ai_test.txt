@@ -1,0 +1,5 @@
+edf41robo_ai: normal s 2.35: 23 steps, 0 turns, 14 attacks, 560 m from the start, 891 m from the target
+edf41robo_ai: normal s 2.73: 18 steps, 0 turns, 16 attacks, 150 m from the start, 950 m from the target
+edf41robo_ai: approaching s 2.35: 22 steps, 1 turns, 15 attacks, 847 m from the start, 490 m from the target
+edf41robo_ai: approaching s 2.73: 23 steps, 1 turns, 15 attacks, 738 m from the start, 260 m from the target
+edf41robo_ai: 99 checks OK

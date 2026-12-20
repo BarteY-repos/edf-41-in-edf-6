@@ -1,0 +1,308 @@
+{
+  "scope": "RETAINED_BIG_ROWS_WITH_SYNTHETIC_ADJACENCY_COMMON_NATIVE_FILTER_ONLY",
+  "dll_sha256": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+  "maps_with_cases": 31,
+  "total_cases": 1104,
+  "profiles": {
+    "MAP/EDFROOM601.NAVMESH.NVMD": {
+      "sha256": "71473cdc8435af7e4291dafd911e87f68f8a1b21f14ec89e41f04c3b7b519c7c",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_2000MCITY.NAVMESH.NVMD": {
+      "sha256": "144fc979acaef3b1650e583b62121a1f1c1cd33aa48eccb0a644bec951a33f3e",
+      "active": 2226,
+      "retained_support_neutral_pairs": 4452,
+      "cases": 36
+    },
+    "MAP/IG_2000MCITY601.NAVMESH.NVMD": {
+      "sha256": "d2037b36cf78819ab1a86fe4336f12676462f4251261d76bcf360ecb2d4bf31c",
+      "active": 2992,
+      "retained_support_neutral_pairs": 5984,
+      "cases": 36
+    },
+    "MAP/IG_BASE502.NAVMESH.NVMD": {
+      "sha256": "36bceb223a0c838e1c513255517f564cdeaba556d25abd470aacbb160d0f0093",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_CAVE501.NAVMESH.NVMD": {
+      "sha256": "7f59af0512dff4e8c628ea3caf9896d5505c8cba545c27a3b3590326763fc1bb",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_CAVE503.NAVMESH.NVMD": {
+      "sha256": "9c99e441ad3eeaa16472c63d25fc2e7a5a08c610c4d026e5741ad3fc4374d5a9",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_CAVE504.NAVMESH.NVMD": {
+      "sha256": "c4d101ed2b5e6aea952ef2b2ca741fab54e43cf552ba0873e09b96a8f90ac95c",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_CAVE601_2.NAVMESH.NVMD": {
+      "sha256": "ed4f2d1b4830e5e6920feb46d7e450dd737db56f527acfbdbe450995d2fb95f6",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_CAVE602_2.NAVMESH.NVMD": {
+      "sha256": "32e0dafe91571fee7d4514543eef223672c10c7dc1b6fabda092a922f24a929d",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_CAVE603.NAVMESH.NVMD": {
+      "sha256": "15d738fef0552ac81ecb26a439f16b13c3ed282e1ab408eba1d50ca060b8cc37",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_CAVE604_2.NAVMESH.NVMD": {
+      "sha256": "a0a04dedc97c02953f53e151794c1d51adb68ed1ed70a2149014a8da41e21284",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_CAVE605.NAVMESH.NVMD": {
+      "sha256": "9c99e441ad3eeaa16472c63d25fc2e7a5a08c610c4d026e5741ad3fc4374d5a9",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_CRATER601.NAVMESH.NVMD": {
+      "sha256": "aecf58b2011d2862724e7a1b08458c73e12c3529f44705646c16603c66c635ea",
+      "active": 868,
+      "retained_support_neutral_pairs": 1736,
+      "cases": 36
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH.NVMD": {
+      "sha256": "776463b0c8812e9d9597f9a462807baff3a4f67eea5ad197ba66681b287aa9c1",
+      "active": 115,
+      "retained_support_neutral_pairs": 230,
+      "cases": 36
+    },
+    "MAP/IG_EDFROOM01.NAVMESH.NVMD": {
+      "sha256": "55cd4359cf4726792fc5c8ee85906024f84f629b4db1e8c18ee79849379745a7",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_EDFROOM02.NAVMESH.NVMD": {
+      "sha256": "4a53b12edaba4d8328a6718346d07d97f606df8d2574bfddb4d09c39b90dc37c",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_HAIKYO603.NAVMESH.NVMD": {
+      "sha256": "28406792a332e97dfbf48fde7df99436f0c0a7a0822c77a784040fbe5aecec8f",
+      "active": 945,
+      "retained_support_neutral_pairs": 945,
+      "cases": 36
+    },
+    "MAP/IG_HEIGEN507.NAVMESH.NVMD": {
+      "sha256": "0bb388b46a9bf9ab0c76e6ff4b4901f0223c5b0617c1c576e6d416da06e84bee",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_HEIGEN601.NAVMESH.NVMD": {
+      "sha256": "06ae4e628cb029776796bd42c88f25eb424e5e305cbb0bdb80d694e3b951afea",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_KAIGAN502.NAVMESH.NVMD": {
+      "sha256": "ced4c5d4846fe6a3245097f06fc195530717a5efa56a82f4c9e84698cc6e392b",
+      "active": 1,
+      "retained_support_neutral_pairs": 2,
+      "cases": 24
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH.NVMD": {
+      "sha256": "ea02ed4cd4024258984179022f143d296f16b691c6bb34a82a81733a8461af78",
+      "active": 205,
+      "retained_support_neutral_pairs": 410,
+      "cases": 36
+    },
+    "MAP/IG_PLATEAU.NAVMESH.NVMD": {
+      "sha256": "3bb2ff0a8069e14bba106ce5f9929fa4a7711847b733d0ef214449197c14091c",
+      "active": 7,
+      "retained_support_neutral_pairs": 14,
+      "cases": 36
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH.NVMD": {
+      "sha256": "a2a046abacf054998b742d5f16efb34f7fd3b0400f3edb18c75690896331bcaf",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_SANGAKU506.NAVMESH.NVMD": {
+      "sha256": "50d239eaa10d42634fae039b14c37ae6ba5c4c0ca7e373c7d4a7e87c2e3e62ab",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH.NVMD": {
+      "sha256": "ad00d74bb0b8324384dc09bed0206c701b8583e8dea523f9822a33627168e616",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH.NVMD": {
+      "sha256": "63e4b7616f17850bdb967be7cffd0ab92b1a5466b713e394d947dd0d2bd37874",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH.NVMD": {
+      "sha256": "b1dbbeb8313e646e2c96549e2bc59e5c0aab40bcd407e938f8b01cedcba91133",
+      "active": 639,
+      "retained_support_neutral_pairs": 639,
+      "cases": 36
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH.NVMD": {
+      "sha256": "9c99e441ad3eeaa16472c63d25fc2e7a5a08c610c4d026e5741ad3fc4374d5a9",
+      "active": 0,
+      "retained_support_neutral_pairs": 0,
+      "cases": 0
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH.NVMD": {
+      "sha256": "000b9b89d369070d2a4d6d6052fc061c2d05498bc1845163130b3fc4e12f34bc",
+      "active": 639,
+      "retained_support_neutral_pairs": 639,
+      "cases": 36
+    },
+    "MAP/NW_DANTI01.NAVMESH.NVMD": {
+      "sha256": "918509d75d79a2bcccc27ff0c402b0fde64bf61024c54f228f35bfaa19323d1c",
+      "active": 1399,
+      "retained_support_neutral_pairs": 1399,
+      "cases": 36
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH.NVMD": {
+      "sha256": "e393e0ef37394b9982ad88f24d3f0879c5b2c6fdbc3ceb60a7891d7050b5e9bc",
+      "active": 1399,
+      "retained_support_neutral_pairs": 1399,
+      "cases": 36
+    },
+    "MAP/NW_DANTI601.NAVMESH.NVMD": {
+      "sha256": "fb2ef201d3da309ba6d9bfce81825805be91c5b073f0affd59de733b0734acdb",
+      "active": 1312,
+      "retained_support_neutral_pairs": 1312,
+      "cases": 36
+    },
+    "MAP/NW_DLCMAP601.NAVMESH.NVMD": {
+      "sha256": "db8a767fb82f177d4b44883ee805760d61987b773075f486192f57a033830839",
+      "active": 545,
+      "retained_support_neutral_pairs": 545,
+      "cases": 36
+    },
+    "MAP/NW_DLCMAP602.NAVMESH.NVMD": {
+      "sha256": "5109ea8d88b6ae41fe48f8a3ec629ed3a24f36a1ffcff21792dfd7fb4aea403f",
+      "active": 526,
+      "retained_support_neutral_pairs": 526,
+      "cases": 36
+    },
+    "MAP/NW_EUROPE01.NAVMESH.NVMD": {
+      "sha256": "21d1d2a8a3adb3ee6ea03baa1db0402d9460a385e20e83fd5702fa9ab06f1a16",
+      "active": 751,
+      "retained_support_neutral_pairs": 751,
+      "cases": 36
+    },
+    "MAP/NW_HAIKYO601.NAVMESH.NVMD": {
+      "sha256": "d14d74205d1c5ed043598a35e258be1aaf680634350abead64ab5f57d67c0dcd",
+      "active": 408,
+      "retained_support_neutral_pairs": 816,
+      "cases": 36
+    },
+    "MAP/NW_HAIKYO602.NAVMESH.NVMD": {
+      "sha256": "90cfe4bb92e38055f2601188f9aa49282eb095786a51427a6772da37d00ba1e2",
+      "active": 36,
+      "retained_support_neutral_pairs": 72,
+      "cases": 36
+    },
+    "MAP/NW_HENDEN.NAVMESH.NVMD": {
+      "sha256": "400b7fbd2d87e98d322e2bca4c3907ef59aace274cb1348ce0cdf7cfa1733ffa",
+      "active": 630,
+      "retained_support_neutral_pairs": 630,
+      "cases": 36
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH.NVMD": {
+      "sha256": "c26c84f84dd011e226b83b02a1f6897264772da918a7854638cabefda5ff51b8",
+      "active": 630,
+      "retained_support_neutral_pairs": 630,
+      "cases": 36
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH.NVMD": {
+      "sha256": "2239cbe446a9fc82b313b69c12eecaa674b58d1654cf8533c926395f318fc0f4",
+      "active": 1265,
+      "retained_support_neutral_pairs": 1265,
+      "cases": 36
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH.NVMD": {
+      "sha256": "80a390e80988ca6f80c933353397c32d06d591cb4dd5da3d1b2f95ee84d2d318",
+      "active": 959,
+      "retained_support_neutral_pairs": 959,
+      "cases": 36
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH.NVMD": {
+      "sha256": "4156523ea7125d85f585dd5cf8e60b339b48839effdb06976bd42f14375f834a",
+      "active": 1552,
+      "retained_support_neutral_pairs": 1552,
+      "cases": 36
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH.NVMD": {
+      "sha256": "4dd06f46b38f61d9fc4ffdaf6a716fbd673c5b78276e0912be63b80865ada903",
+      "active": 600,
+      "retained_support_neutral_pairs": 600,
+      "cases": 36
+    },
+    "MAP/NW_RINKAI01.NAVMESH.NVMD": {
+      "sha256": "350418b754f06685b16b9e00eec008ac4747d15cec5e3c487008d2c1867c6160",
+      "active": 480,
+      "retained_support_neutral_pairs": 480,
+      "cases": 36
+    },
+    "MAP/NW_RINKAI02.NAVMESH.NVMD": {
+      "sha256": "54a8f2a3707731189270dd3efa06bbff929908928a14d39b3cabc9336cb1644f",
+      "active": 484,
+      "retained_support_neutral_pairs": 484,
+      "cases": 36
+    },
+    "MAP/NW_SEIYU.NAVMESH.NVMD": {
+      "sha256": "9ef103361870e66aaa8cbbae1d6c7c9d9d6a50e6dbec91bc79d2cf7f4d678f07",
+      "active": 634,
+      "retained_support_neutral_pairs": 634,
+      "cases": 36
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH.NVMD": {
+      "sha256": "55db496e6a7a3e9b52dc414dbe97987ce6b1e366f9a67694916b3012075ea84d",
+      "active": 624,
+      "retained_support_neutral_pairs": 624,
+      "cases": 36
+    },
+    "MAP/NW_SUIDEN.NAVMESH.NVMD": {
+      "sha256": "35eb75f3d18d67af04c6eceb65b66242c800075b814e2150c5fb14ffa30d2d42",
+      "active": 22,
+      "retained_support_neutral_pairs": 44,
+      "cases": 36
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH.NVMD": {
+      "sha256": "66172eca0cd665a78bc8fda70dd8dd2ad4d55e8fce778d7d1c6a6826fb27201f",
+      "active": 83,
+      "retained_support_neutral_pairs": 166,
+      "cases": 36
+    },
+    "MAP/NW_TRAINCITY.NAVMESH.NVMD": {
+      "sha256": "effb4dde828ca42f15cddec74bdd65a5ecc3f5fb6d97e30de5569fe8f7425421",
+      "active": 759,
+      "retained_support_neutral_pairs": 759,
+      "cases": 36
+    }
+  }
+}

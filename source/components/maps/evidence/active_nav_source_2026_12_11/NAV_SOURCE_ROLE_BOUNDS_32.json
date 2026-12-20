@@ -1,0 +1,646 @@
+{
+  "scope": "OLD_NEUTRAL_FACE_TRIANGLES_VS_NEAR_SOURCE_GROUPS_ONLY_NOT_ASSIGNMENTS",
+  "padding": "max supported cell size plus agent radius. No claim of native dilation.",
+  "profiles": {
+    "IG_CAVE01.NAVMESH_H.HKT": {
+      "reference_hkt": "d0415319ff27b1446cc808427adea07ba48e21cc509847f78d5d571c70639043",
+      "faces": 3117,
+      "tiles": 36,
+      "candidate_active_B": 0,
+      "placement_count": 1,
+      "support": {
+        "outside": 3117,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "obstruction": {
+        "outside": 3117,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "outside_both": 3117
+    },
+    "IG_CAVE01.NAVMESH.HKT": {
+      "reference_hkt": "b41064332a74b2cf05da2f00526892370fdc2b8372b191a7ba11ed99f8c6ff78",
+      "faces": 1566,
+      "tiles": 36,
+      "candidate_active_B": 0,
+      "placement_count": 1,
+      "support": {
+        "outside": 1566,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "obstruction": {
+        "outside": 1566,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "outside_both": 1566
+    },
+    "IG_HORNETCAVE01.NAVMESH_H.HKT": {
+      "reference_hkt": "80248c312ad3b27e114102e082c1c28020d70d51d781ac5a0762aff00bea2fc6",
+      "faces": 2413,
+      "tiles": 33,
+      "candidate_active_B": 0,
+      "placement_count": 1,
+      "support": {
+        "outside": 2413,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "obstruction": {
+        "outside": 2413,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "outside_both": 2413
+    },
+    "IG_HORNETCAVE01.NAVMESH.HKT": {
+      "reference_hkt": "2e97469f69e1f7a7b551f44392a33e7e73470753aac42d323890bc557b1887be",
+      "faces": 1352,
+      "tiles": 33,
+      "candidate_active_B": 0,
+      "placement_count": 1,
+      "support": {
+        "outside": 1352,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "obstruction": {
+        "outside": 1352,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "outside_both": 1352
+    },
+    "IG_WRECKTOWN01.NAVMESH_H.HKT": {
+      "reference_hkt": "c09cfcb98f39c1b261edd944748df243e43ca4c307b4c8429e54359f266a6889",
+      "faces": 214647,
+      "tiles": 289,
+      "candidate_active_B": 1751,
+      "placement_count": 3810,
+      "support": {
+        "outside": 205076,
+        "one_candidate": 9304,
+        "overlapping_candidates": 267,
+        "owners_in_reach": 77
+      },
+      "obstruction": {
+        "outside": 198191,
+        "one_candidate": 6159,
+        "overlapping_candidates": 10297,
+        "owners_in_reach": 1674
+      },
+      "outside_both": 189758
+    },
+    "IG_WRECKTOWN01.NAVMESH.HKT": {
+      "reference_hkt": "26d68daf74d0cb21df66beba203f63baf09b68a588d4286daec9df85e66ff535",
+      "faces": 69372,
+      "tiles": 289,
+      "candidate_active_B": 77,
+      "placement_count": 3810,
+      "support": {
+        "outside": 65602,
+        "one_candidate": 3547,
+        "overlapping_candidates": 223,
+        "owners_in_reach": 77
+      },
+      "obstruction": {
+        "outside": 65602,
+        "one_candidate": 3547,
+        "overlapping_candidates": 223,
+        "owners_in_reach": 77
+      },
+      "outside_both": 65602
+    },
+    "NW_HILLYCITY_LIGHT.NAVMESH_H.HKT": {
+      "reference_hkt": "23cd159c101f7f404910d85f70c8aa86443fbdf5f450342d0e2fb6a19c055d21",
+      "faces": 262761,
+      "tiles": 131,
+      "candidate_active_B": 7351,
+      "placement_count": 8980,
+      "support": {
+        "outside": 153148,
+        "one_candidate": 88459,
+        "overlapping_candidates": 21154,
+        "owners_in_reach": 1532
+      },
+      "obstruction": {
+        "outside": 226122,
+        "one_candidate": 10930,
+        "overlapping_candidates": 25709,
+        "owners_in_reach": 5817
+      },
+      "outside_both": 136306
+    },
+    "NW_HILLYCITY_LIGHT.NAVMESH.HKT": {
+      "reference_hkt": "362497fbeefbd41f23ea88ef23a813b7dc6730d8f69902a4dd952124ced058d3",
+      "faces": 99121,
+      "tiles": 131,
+      "candidate_active_B": 1532,
+      "placement_count": 8980,
+      "support": {
+        "outside": 79891,
+        "one_candidate": 9511,
+        "overlapping_candidates": 9719,
+        "owners_in_reach": 1528
+      },
+      "obstruction": {
+        "outside": 79795,
+        "one_candidate": 9480,
+        "overlapping_candidates": 9846,
+        "owners_in_reach": 1528
+      },
+      "outside_both": 79795
+    },
+    "NW_KASENJIKI01.NAVMESH_H.HKT": {
+      "reference_hkt": "2191788c2cbee31a8ef57242d9fc3516f14e1d86c6a987bb1be49c767df754de",
+      "faces": 86265,
+      "tiles": 375,
+      "candidate_active_B": 3265,
+      "placement_count": 7206,
+      "support": {
+        "outside": 18089,
+        "one_candidate": 51464,
+        "overlapping_candidates": 16712,
+        "owners_in_reach": 1220
+      },
+      "obstruction": {
+        "outside": 67035,
+        "one_candidate": 7691,
+        "overlapping_candidates": 11539,
+        "owners_in_reach": 2044
+      },
+      "outside_both": 8202
+    },
+    "NW_KASENJIKI01.NAVMESH.HKT": {
+      "reference_hkt": "d85bab2a54c04129537131a5373b4c00cbb855ea1bdcf573283830d149e43060",
+      "faces": 27214,
+      "tiles": 376,
+      "candidate_active_B": 1220,
+      "placement_count": 7206,
+      "support": {
+        "outside": 8149,
+        "one_candidate": 11128,
+        "overlapping_candidates": 7937,
+        "owners_in_reach": 1191
+      },
+      "obstruction": {
+        "outside": 8030,
+        "one_candidate": 11195,
+        "overlapping_candidates": 7989,
+        "owners_in_reach": 1191
+      },
+      "outside_both": 8030
+    },
+    "NW_KOUSOUBLD01.NAVMESH_H.HKT": {
+      "reference_hkt": "ee7e5d26d1046a97c16b1a7f41526257960ec73f3f826031162eb0fced741eeb",
+      "faces": 223545,
+      "tiles": 445,
+      "candidate_active_B": 5677,
+      "placement_count": 7066,
+      "support": {
+        "outside": 24097,
+        "one_candidate": 177182,
+        "overlapping_candidates": 22266,
+        "owners_in_reach": 896
+      },
+      "obstruction": {
+        "outside": 192984,
+        "one_candidate": 8298,
+        "overlapping_candidates": 22263,
+        "owners_in_reach": 4727
+      },
+      "outside_both": 2986
+    },
+    "NW_KOUSOUBLD01.NAVMESH.HKT": {
+      "reference_hkt": "e4922f1b2232dd98a1db52da3f6340dce7c35c833f00a3999333fd936f508f33",
+      "faces": 110699,
+      "tiles": 445,
+      "candidate_active_B": 896,
+      "placement_count": 7066,
+      "support": {
+        "outside": 11183,
+        "one_candidate": 80593,
+        "overlapping_candidates": 18923,
+        "owners_in_reach": 893
+      },
+      "obstruction": {
+        "outside": 11040,
+        "one_candidate": 80685,
+        "overlapping_candidates": 18974,
+        "owners_in_reach": 893
+      },
+      "outside_both": 11040
+    },
+    "NW_SINSUIKOUEN.NAVMESH_H.HKT": {
+      "reference_hkt": "18d31f99fc3722ebca5d07ef0adaecf49a8b25c4fc391d0d42b3e5dc33e5835b",
+      "faces": 191129,
+      "tiles": 281,
+      "candidate_active_B": 6335,
+      "placement_count": 8557,
+      "support": {
+        "outside": 75408,
+        "one_candidate": 82899,
+        "overlapping_candidates": 32822,
+        "owners_in_reach": 1612
+      },
+      "obstruction": {
+        "outside": 161080,
+        "one_candidate": 11429,
+        "overlapping_candidates": 18620,
+        "owners_in_reach": 4706
+      },
+      "outside_both": 61220
+    },
+    "NW_SINSUIKOUEN.NAVMESH.HKT": {
+      "reference_hkt": "598d0be8103478eefcb0583643a2febd6beb7547378815ec9dbbfefff34653c5",
+      "faces": 68253,
+      "tiles": 281,
+      "candidate_active_B": 1612,
+      "placement_count": 8557,
+      "support": {
+        "outside": 43939,
+        "one_candidate": 12495,
+        "overlapping_candidates": 11819,
+        "owners_in_reach": 1604
+      },
+      "obstruction": {
+        "outside": 43930,
+        "one_candidate": 12487,
+        "overlapping_candidates": 11836,
+        "owners_in_reach": 1604
+      },
+      "outside_both": 43930
+    },
+    "NW_SOUKOGAI01.NAVMESH_H.HKT": {
+      "reference_hkt": "876af453bc887949111654664c27e853c3698005332e7d41275dfddc9e9d92cc",
+      "faces": 92036,
+      "tiles": 380,
+      "candidate_active_B": 2540,
+      "placement_count": 3237,
+      "support": {
+        "outside": 39120,
+        "one_candidate": 44984,
+        "overlapping_candidates": 7932,
+        "owners_in_reach": 926
+      },
+      "obstruction": {
+        "outside": 78531,
+        "one_candidate": 6097,
+        "overlapping_candidates": 7408,
+        "owners_in_reach": 1614
+      },
+      "outside_both": 28230
+    },
+    "NW_SOUKOGAI01.NAVMESH.HKT": {
+      "reference_hkt": "f415f4be3587441abbcd788b0b97f9c4a673b175d3124b6751ec1546329669d1",
+      "faces": 44097,
+      "tiles": 380,
+      "candidate_active_B": 926,
+      "placement_count": 3237,
+      "support": {
+        "outside": 21211,
+        "one_candidate": 16435,
+        "overlapping_candidates": 6451,
+        "owners_in_reach": 893
+      },
+      "obstruction": {
+        "outside": 21058,
+        "one_candidate": 16575,
+        "overlapping_candidates": 6464,
+        "owners_in_reach": 893
+      },
+      "outside_both": 21058
+    },
+    "NW_UNDERGROUND01.NAVMESH_H.HKT": {
+      "reference_hkt": "4a0d375e39538901c104bbe1789611f80721bd9e0054ba8091d3b80d905a1762",
+      "faces": 7526,
+      "tiles": 38,
+      "candidate_active_B": 263,
+      "placement_count": 394,
+      "support": {
+        "outside": 7482,
+        "one_candidate": 44,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 2
+      },
+      "obstruction": {
+        "outside": 6208,
+        "one_candidate": 354,
+        "overlapping_candidates": 964,
+        "owners_in_reach": 192
+      },
+      "outside_both": 6164
+    },
+    "NW_UNDERGROUND01.NAVMESH.HKT": {
+      "reference_hkt": "525118de4e5216d21c89642a21788c7de84c303d06e4eb473b58b3f43566b1b0",
+      "faces": 2679,
+      "tiles": 38,
+      "candidate_active_B": 2,
+      "placement_count": 394,
+      "support": {
+        "outside": 2672,
+        "one_candidate": 7,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 2
+      },
+      "obstruction": {
+        "outside": 2672,
+        "one_candidate": 7,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 2
+      },
+      "outside_both": 2672
+    },
+    "SK_CRATER01.NAVMESH_H.HKT": {
+      "reference_hkt": "4cfe3696108c485a7af95b0257b2599c4121e475dbdd5a8d7eb675e316504052",
+      "faces": 23567,
+      "tiles": 258,
+      "candidate_active_B": 242,
+      "placement_count": 277,
+      "support": {
+        "outside": 20690,
+        "one_candidate": 2488,
+        "overlapping_candidates": 389,
+        "owners_in_reach": 111
+      },
+      "obstruction": {
+        "outside": 22523,
+        "one_candidate": 132,
+        "overlapping_candidates": 912,
+        "owners_in_reach": 131
+      },
+      "outside_both": 19646
+    },
+    "SK_CRATER01.NAVMESH.HKT": {
+      "reference_hkt": "55851d438d43379d25e2d491a5df8c5cfbd693c8ffcbfc10a9fba945d4776582",
+      "faces": 11268,
+      "tiles": 258,
+      "candidate_active_B": 111,
+      "placement_count": 277,
+      "support": {
+        "outside": 9484,
+        "one_candidate": 1431,
+        "overlapping_candidates": 353,
+        "owners_in_reach": 111
+      },
+      "obstruction": {
+        "outside": 9474,
+        "one_candidate": 1426,
+        "overlapping_candidates": 368,
+        "owners_in_reach": 111
+      },
+      "outside_both": 9474
+    },
+    "SK_HEIGEN02.NAVMESH_H.HKT": {
+      "reference_hkt": "00972cf095d946925b5fb7de93b6c634d10adaf838836e2e1166cacc4f58706b",
+      "faces": 5411,
+      "tiles": 256,
+      "candidate_active_B": 243,
+      "placement_count": 266,
+      "support": {
+        "outside": 2394,
+        "one_candidate": 1867,
+        "overlapping_candidates": 1150,
+        "owners_in_reach": 243
+      },
+      "obstruction": {
+        "outside": 5411,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "outside_both": 2394
+    },
+    "SK_HEIGEN02.NAVMESH.HKT": {
+      "reference_hkt": "6de062f52ea2aa2ec6805b89b77e7907376bac479c6c74744d007b35bbd99df7",
+      "faces": 4499,
+      "tiles": 256,
+      "candidate_active_B": 243,
+      "placement_count": 266,
+      "support": {
+        "outside": 1660,
+        "one_candidate": 1542,
+        "overlapping_candidates": 1297,
+        "owners_in_reach": 243
+      },
+      "obstruction": {
+        "outside": 1660,
+        "one_candidate": 1542,
+        "overlapping_candidates": 1297,
+        "owners_in_reach": 243
+      },
+      "outside_both": 1660
+    },
+    "SK_KAIGAN01.NAVMESH_H.HKT": {
+      "reference_hkt": "80eb0912076204c964b09645ba6562cf540d15201d1eee52fcfbd081bf1db04a",
+      "faces": 54571,
+      "tiles": 256,
+      "candidate_active_B": 259,
+      "placement_count": 276,
+      "support": {
+        "outside": 49766,
+        "one_candidate": 3747,
+        "overlapping_candidates": 1058,
+        "owners_in_reach": 172
+      },
+      "obstruction": {
+        "outside": 53889,
+        "one_candidate": 551,
+        "overlapping_candidates": 131,
+        "owners_in_reach": 86
+      },
+      "outside_both": 49486
+    },
+    "SK_KAIGAN01.NAVMESH.HKT": {
+      "reference_hkt": "e0db8e35d4b6feba393d902c67217dec1872e1e9512229ef88fd0175de0950ef",
+      "faces": 22000,
+      "tiles": 256,
+      "candidate_active_B": 173,
+      "placement_count": 276,
+      "support": {
+        "outside": 19610,
+        "one_candidate": 1546,
+        "overlapping_candidates": 844,
+        "owners_in_reach": 172
+      },
+      "obstruction": {
+        "outside": 19598,
+        "one_candidate": 1558,
+        "overlapping_candidates": 844,
+        "owners_in_reach": 172
+      },
+      "outside_both": 19598
+    },
+    "SK_SANGAKU01.NAVMESH_H.HKT": {
+      "reference_hkt": "724a506d2ff1d3fe1248b50272493a74cfe86262950a7de8da7852c118835b54",
+      "faces": 144061,
+      "tiles": 256,
+      "candidate_active_B": 168,
+      "placement_count": 210,
+      "support": {
+        "outside": 140675,
+        "one_candidate": 3008,
+        "overlapping_candidates": 378,
+        "owners_in_reach": 168
+      },
+      "obstruction": {
+        "outside": 144061,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "outside_both": 140675
+    },
+    "SK_SANGAKU01.NAVMESH.HKT": {
+      "reference_hkt": "1458884eb44370b89105ff870fd196b8c655cdefd077bcb0a6577814475d2525",
+      "faces": 56224,
+      "tiles": 256,
+      "candidate_active_B": 168,
+      "placement_count": 210,
+      "support": {
+        "outside": 53454,
+        "one_candidate": 2351,
+        "overlapping_candidates": 419,
+        "owners_in_reach": 168
+      },
+      "obstruction": {
+        "outside": 53454,
+        "one_candidate": 2350,
+        "overlapping_candidates": 420,
+        "owners_in_reach": 168
+      },
+      "outside_both": 53454
+    },
+    "SK_SANGAKU02.NAVMESH_H.HKT": {
+      "reference_hkt": "234b1d13afbcd55c3557e0a2d43f9fb354a59132e90896033c6b479d0b153f9f",
+      "faces": 88728,
+      "tiles": 256,
+      "candidate_active_B": 276,
+      "placement_count": 331,
+      "support": {
+        "outside": 81938,
+        "one_candidate": 5325,
+        "overlapping_candidates": 1465,
+        "owners_in_reach": 276
+      },
+      "obstruction": {
+        "outside": 88728,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "outside_both": 81938
+    },
+    "SK_SANGAKU02.NAVMESH.HKT": {
+      "reference_hkt": "b6736604daa65bc50d28a5970a9a18e4463715e2259dd5caa095ae9631ffc5ca",
+      "faces": 35388,
+      "tiles": 256,
+      "candidate_active_B": 276,
+      "placement_count": 331,
+      "support": {
+        "outside": 31097,
+        "one_candidate": 2781,
+        "overlapping_candidates": 1510,
+        "owners_in_reach": 275
+      },
+      "obstruction": {
+        "outside": 31089,
+        "one_candidate": 2788,
+        "overlapping_candidates": 1511,
+        "owners_in_reach": 275
+      },
+      "outside_both": 31089
+    },
+    "SK_STEPMOUNTAIN01.NAVMESH_H.HKT": {
+      "reference_hkt": "a8b3dce121fd202ecce6e79be0de96216447c01edd02b0ba403458c80cc4a852",
+      "faces": 49116,
+      "tiles": 256,
+      "candidate_active_B": 187,
+      "placement_count": 212,
+      "support": {
+        "outside": 45562,
+        "one_candidate": 2560,
+        "overlapping_candidates": 994,
+        "owners_in_reach": 187
+      },
+      "obstruction": {
+        "outside": 49116,
+        "one_candidate": 0,
+        "overlapping_candidates": 0,
+        "owners_in_reach": 0
+      },
+      "outside_both": 45562
+    },
+    "SK_STEPMOUNTAIN01.NAVMESH.HKT": {
+      "reference_hkt": "8f76fa2105ce37fed0763e50d07f3f22f8043b1ee646359ead6e2517cb3366bb",
+      "faces": 18233,
+      "tiles": 256,
+      "candidate_active_B": 187,
+      "placement_count": 212,
+      "support": {
+        "outside": 15606,
+        "one_candidate": 1574,
+        "overlapping_candidates": 1053,
+        "owners_in_reach": 187
+      },
+      "obstruction": {
+        "outside": 15605,
+        "one_candidate": 1573,
+        "overlapping_candidates": 1055,
+        "owners_in_reach": 187
+      },
+      "outside_both": 15605
+    },
+    "SK_VALLEY01.NAVMESH_H.HKT": {
+      "reference_hkt": "8241ad69388d19884c96bf7bc6d54c2b6cf0e65bfb006ba3ab8ce5fd0d340b72",
+      "faces": 121368,
+      "tiles": 273,
+      "candidate_active_B": 558,
+      "placement_count": 636,
+      "support": {
+        "outside": 115568,
+        "one_candidate": 4642,
+        "overlapping_candidates": 1158,
+        "owners_in_reach": 234
+      },
+      "obstruction": {
+        "outside": 118454,
+        "one_candidate": 737,
+        "overlapping_candidates": 2177,
+        "owners_in_reach": 324
+      },
+      "outside_both": 113073
+    },
+    "SK_VALLEY01.NAVMESH.HKT": {
+      "reference_hkt": "8b7a421239b4c5fef85bcdd9c82d205d304800575debe74caf7eff510d9c1a57",
+      "faces": 43345,
+      "tiles": 273,
+      "candidate_active_B": 234,
+      "placement_count": 636,
+      "support": {
+        "outside": 39927,
+        "one_candidate": 2442,
+        "overlapping_candidates": 976,
+        "owners_in_reach": 234
+      },
+      "obstruction": {
+        "outside": 39923,
+        "one_candidate": 2445,
+        "overlapping_candidates": 977,
+        "owners_in_reach": 234
+      },
+      "outside_both": 39923
+    }
+  }
+}

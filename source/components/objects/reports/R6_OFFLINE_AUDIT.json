@@ -1,0 +1,21 @@
+{
+  "schema": "EDF41_OBJECTS_R6_OFFLINE_AUDIT_V1",
+  "date": "2026-11-01",
+  "status": "PASS_SOURCE_AND_SCOPE_CLOSURE__GAME_INPUT_BUILD_PENDING",
+  "mission_objects": 111,
+  "logical_files": 325,
+  "object_files": 277,
+  "npc_weapon_files": 48,
+  "player_weapon_files": 0,
+  "source_module_count_including_generator": 39,
+  "contracts": {
+    "python_compileall": "PASS",
+    "runner_import_help": "PASS",
+    "source_roots_unique": "111/111",
+    "weapon_scope_static": "PASS_WEAPON_EDF41_NPC_ONLY",
+    "preconverted_game_payloads_in_package": 0,
+    "build_validation": "FAIL_CLOSED_EXACT_REFERENCE_HASH_AND_PATH_SET"
+  },
+  "runtime_status": "NOT_TESTED",
+  "actual_game_asset_build_status": "PENDING_USER_OWNED_EDF41_AND_EDF6_INPUTS"
+}

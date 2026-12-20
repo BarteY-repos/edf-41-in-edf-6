@@ -1,0 +1,570 @@
+[0.006s][warning][cds] Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "ghidra.GhidraClassLoader"). To use archived non-system classes, this property must not be set
+INFO  Using log config file: jar:file:/D:/EDF/EDF41_TO_EDF6_STANDALONE/ghidra_b01/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: work\edf41_rubble_queue.log (LoggingInitialization)  
+INFO  Loading user preferences: D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\settings\Bartek-ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (532 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1582 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 59 extension points (20 false positives) (ClassSearcher)  
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldOffset has been called by org.apache.felix.framework.util.SecureAction (file:/D:/EDF/EDF41_TO_EDF6_STANDALONE/ghidra_b01/ghidra_12.1.2_PUBLIC/Ghidra/Features/Base/lib/org.apache.felix.framework-7.0.5.jar)
+WARNING: Please consider reporting this to the maintainers of class org.apache.felix.framework.util.SecureAction
+WARNING: sun.misc.Unsafe::staticFieldOffset will be removed in a future release
+INFO  HEADLESS Script Paths:
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\project\EDF41_SK (HeadlessAnalyzer)  
+INFO  Opening project: D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\project\EDF41_SK (HeadlessProject)  
+INFO  REPORT: Processing read-only project file: /EDF41.exe (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: AuditShfbRuntime.java '0x102FD0' '0x1029F0' '0x109240'  (HeadlessAnalyzer)  
+INFO  SCRIPT: D:\EDF\EDF41_TO_EDF6_STANDALONE\ghidra_b01\scripts\AuditShfbRuntime.java (HeadlessAnalyzer)  
+INFO  AuditShfbRuntime.java> DIRECT 1060816 (GhidraScript)  
+INFO  AuditShfbRuntime.java> DIRECT 1059312 (GhidraScript)  
+INFO  AuditShfbRuntime.java> DIRECT 1086016 (GhidraScript)  
+INFO  AuditShfbRuntime.java> ENTRY 102fd0 (GhidraScript)  
+INFO  AuditShfbRuntime.java> 
+/* WARNING: Removing unreachable block (ram,0x00014010309f) */
+/* WARNING: Removing unreachable block (ram,0x0001401030ed) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_140102fd0(longlong param_1)
+
+{
+  int *piVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  int iVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+  longlong lVar7;
+  longlong *plVar8;
+  longlong lVar9;
+  longlong *plVar10;
+  longlong lVar11;
+  bool bVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  longlong lStackX_10;
+  undefined8 *puVar18;
+  undefined8 uStack_98;
+  undefined8 uStack_90;
+  undefined4 uStack_88;
+  undefined4 uStack_84;
+  undefined4 uStack_80;
+  undefined4 uStack_7c;
+  undefined8 uStack_78;
+  undefined8 uStack_70;
+  
+  fVar17 = _DAT_140ab6644;
+  lVar5 = *(longlong *)(param_1 + 0x228);
+  lVar9 = 0;
+  lVar11 = lRam0000000140cc8528;
+  if (lVar5 != 0) {
+    uVar3 = *(undefined4 *)(lVar5 + 0x100);
+    do {
+      lVar7 = lRam0000000140cc8528;
+      lStackX_10 = 0;
+      lVar11 = *(longlong *)(lVar9 + 0x1d8 + lRam0000000140cc8528);
+      if (lVar11 != 0) {
+        do {
+          iVar4 = *(int *)(lVar11 + 4);
+          if (iVar4 == 0) goto code_r0x00014010306d;
+          LOCK();
+          bVar12 = iVar4 == *(int *)(lVar11 + 4);
+          if (bVar12) {
+            *(int *)(lVar11 + 4) = iVar4 + 1;
+          }
+          UNLOCK();
+        } while (!bVar12);
+        lStackX_10 = *(longlong *)(lVar9 + 0x1d8 + lVar7);
+      }
+code_r0x00014010306d:
+      FUN_1400b29d0(&lStackX_10,&uStack_98);
+      piVar2 = uStack_98;
+      if (uStack_90 != 0) {
+        *(undefined4 *)(uStack_90 + 0x1c) = uVar3;
+      }
+      if ((uStack_98 != (int *)0x0) && (uStack_90 = 0, uStack_98 != (int *)0x0)) {
+        LOCK();
+        uStack_98 = (int *)0x0;
+        UNLOCK();
+        LOCK();
+        *piVar2 = *piVar2 + -1;
+        UNLOCK();
+        if (*piVar2 == 0) {
+          puVar18 = *(undefined8 **)(piVar2 + 2);
+          if (puVar18 != (undefined8 *)0x0) {
+            (**(code **)*puVar18)(puVar18,1);
+          }
+          piVar2[2] = 0;
+          piVar2[3] = 0;
+        }
+        LOCK();
+        piVar1 = piVar2 + 1;
+        iVar4 = *piVar1;
+        *piVar1 = *piVar1 + -1;
+        UNLOCK();
+        if (iVar4 == 1) {
+          _aligned_free(piVar2);
+        }
+      }
+      lVar11 = lStackX_10;
+      if ((lStackX_10 != 0) && (lStackX_10 != 0)) {
+        LOCK();
+        lStackX_10 = 0;
+        UNLOCK();
+        LOCK();
+        piVar2 = (int *)(lVar11 + 4);
+        iVar4 = *piVar2;
+        *piVar2 = *piVar2 + -1;
+        UNLOCK();
+        if (iVar4 == 1) {
+          _aligned_free();
+        }
+      }
+      lVar9 = lVar9 + 600;
+    } while (lVar9 < 0x960);
+    *(undefined4 *)(lRam0000000140cc8528 + 0xb30) = *(undefined4 *)(lVar5 + 0x10);
+    FUN_140542bc0();
+    uStack_78 = 0;
+    uStack_70 = 0;
+    puVar18 = &uStack_78;
+    FUN_140542bc0();
+    FUN_140542e60();
+    fVar14 = (*(float *)(lVar5 + 0x30) + *(float *)(lVar5 + 0xf0)) * _UNK_140ab6b58;
+    fVar15 = (*(float *)(lVar5 + 0x34) + *(float *)(lVar5 + 0xf4)) * _UNK_140ab6b58;
+    uStack_98 = (int *)CONCAT44(fVar15,fVar14);
+    fVar16 = (*(float *)(lVar5 + 0x38) + *(float *)(lVar5 + 0xf8)) * _UNK_140ab6b58;
+    uStack_90 = CONCAT44(*(undefined4 *)(lVar5 + 0x3c),fVar16);
+    if (fVar14 * fVar14 + fVar15 * fVar15 + fVar16 * fVar16 < _UNK_140ab63c0) {
+      uStack_98 = _UNK_140ab7e90;
+      piVar2 = uStack_98;
+      uStack_90 = _UNK_140ab7e98;
+      lVar11 = uStack_90;
+      uStack_90._0_4_ = (float)_UNK_140ab7e98;
+      uStack_98._4_4_ = (float)((ulonglong)_UNK_140ab7e90 >> 0x20);
+      uStack_98._0_4_ = SUB84(_UNK_140ab7e90,0);
+      fVar14 = (float)uStack_98;
+      fVar15 = uStack_98._4_4_;
+      fVar16 = (float)uStack_90;
+      uStack_98 = piVar2;
+      uStack_90 = lVar11;
+    }
+    if (fVar14 * fVar14 + fVar15 * fVar15 + fVar16 * fVar16 != 0.0) {
+      fVar13 = (float)func_0x000140666712();
+      fVar17 = fVar17 / fVar13;
+      uStack_98 = (int *)CONCAT44(fVar15 * fVar17,fVar14 * fVar17);
+      uStack_90 = CONCAT44(uStack_90._4_4_,fVar16 * fVar17);
+    }
+    lVar11 = lRam0000000140cc8528;
+    *(float *)(lRam0000000140cc8528 + 0xb70) = (float)uStack_98;
+    *(float *)(lVar11 + 0xb74) = uStack_98._4_4_;
+    *(float *)(lVar11 + 0xb78) = (float)uStack_90;
+    *(undefined4 *)(lVar11 + 0xb7c) = uStack_90._4_4_;
+    uStack_88 = *(undefined4 *)(lVar5 + 0xe0);
+    uStack_84 = *(undefined4 *)(lVar5 + 0xe4);
+    uStack_80 = *(undefined4 *)(lVar5 + 0xe8);
+    uStack_7c = *(undefined4 *)(lVar5 + 0xec);
+    FUN_140543060((float)uStack_98,uStack_88,*(float *)(lVar5 + 0xd4),
+                  *(float *)(lVar5 + 0xd4) + *(float *)(lVar5 + 0xd8),&uStack_88,puVar18);
+    lVar11 = lRam0000000140cc8528;
+    fVar17 = *(float *)(lVar5 + 0x104);
+    if (*(char *)(lVar5 + 0x1d8) != '\0') {
+      if (*(longlong *)(lRam0000000140cc8528 + 0x18) != 0) {
+        uVar6 = *(undefined8 *)(lVar5 + 0x1e8);
+        *(undefined8 *)(lRam0000000140cc8528 + 0x40) = *(undefined8 *)(lVar5 + 0x1e0);
+        *(undefined8 *)(lVar11 + 0x48) = uVar6;
+        uVar6 = *(undefined8 *)(lVar5 + 0x1f8);
+        *(undefined8 *)(lVar11 + 0x50) = *(undefined8 *)(lVar5 + 0x1f0);
+        *(undefined8 *)(lVar11 + 0x58) = uVar6;
+        uVar6 = *(undefined8 *)(lVar5 + 0x208);
+        *(undefined8 *)(lVar11 + 0x60) = *(undefined8 *)(lVar5 + 0x200);
+        *(undefined8 *)(lVar11 + 0x68) = uVar6;
+        uVar6 = *(undefined8 *)(lVar5 + 0x218);
+        *(undefined8 *)(lVar11 + 0x70) = *(undefined8 *)(lVar5 + 0x210);
+        *(undefined8 *)(lVar11 + 0x78) = uVar6;
+        lVar11 = lVar11 + 0x2e0;
+        lVar9 = 4;
+        do {
+          FUN_140533980(lVar11);
+          lVar11 = lVar11 + 600;
+          lVar9 = lVar9 + -1;
+        } while (lVar9 != 0);
+      }
+      lVar11 = lRam0000000140cc8528;
+      *(undefined1 *)(lVar5 + 0x1d8) = 0;
+    }
+  }
+  if ((*(uint *)(lVar11 + 0xba0) & *(uint *)(lVar11 + 0xba4)) == 0) {
+    if (_UNK_140ab6ac4 < *(float *)(param_1 + 0x84)) {
+      *(undefined4 *)(param_1 + 0x84) = 0xfeffffff;
+    }
+    *(float *)(param_1 + 0x84) = *(float *)(param_1 + 0x80) + *(float *)(param_1 + 0x84);
+    fVar14 = (float)sinf();
+    *(float *)(param_1 + 0x88) = fVar14 * fVar17;
+  }
+  if (*(longlong *)(param_1 + 0x108) != 0) {
+    plVar8 = (longlong *)**(longlong **)(param_1 + 0x100);
+    if (plVar8 != *(longlong **)(param_1 + 0x100)) {
+      do {
+        if ((*(char *)(*(longlong *)(plVar8[3] + 0x58) + 0x150) != '\0') &&
+           (*(longlong *)(param_1 + 8) != 0)) {
+          FUN_140108350(lVar11,plVar8[3] + 0x10);
+          lVar11 = lRam0000000140cc8528;
+        }
+        plVar8 = (longlong *)*plVar8;
+      } while (plVar8 != (longlong *)*(longlong *)(param_1 + 0x100));
+    }
+    plVar8 = *(longlong **)(param_1 + 0x100);
+    plVar10 = (longlong *)*plVar8;
+    *plVar8 = (longlong)plVar8;
+    *(longlong *)(*(longlong *)(param_1 + 0x100) + 8) = *(longlong *)(param_1 + 0x100);
+    *(undefined8 *)(param_1 + 0x108) = 0;
+    lVar11 = lRam0000000140cc8528;
+    if (plVar10 != *(longlong **)(param_1 + 0x100)) {
+      do {
+        plVar8 = (longlong *)*plVar10;
+        FUN_140106610(plVar10 + 2);
+        _aligned_free(plVar10);
+        plVar10 = plVar8;
+        lVar11 = lRam0000000140cc8528;
+      } while (plVar8 != (longlong *)*(longlong *)(param_1 + 0x100));
+    }
+  }
+  if ((*(longlong *)(param_1 + 0x118) != 0) &&
+     (plVar8 = (longlong *)**(longlong **)(param_1 + 0x110),
+     plVar8 != *(longlong **)(param_1 + 0x110))) {
+    do {
+      if (*(longlong *)(param_1 + 8) != 0) {
+        FUN_1401081b0(lVar11,plVar8[3] + 0x10,*(undefined8 *)(plVar8[3] + 0x58));
+      }
+      plVar10 = (longlong *)*plVar8;
+      *(longlong **)plVar8[1] = plVar10;
+      *(longlong *)(*plVar8 + 8) = plVar8[1];
+      *(longlong *)(param_1 + 0x118) = *(longlong *)(param_1 + 0x118) + -1;
+      FUN_140106610(plVar8 + 2);
+      _aligned_free(plVar8);
+      plVar8 = plVar10;
+      lVar11 = lRam0000000140cc8528;
+    } while (plVar10 != (longlong *)*(longlong *)(param_1 + 0x110));
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  AuditShfbRuntime.java> ENTRY 1029f0 (GhidraScript)  
+INFO  AuditShfbRuntime.java> 
+/* WARNING: Removing unreachable block (ram,0x000140102c8c) */
+/* WARNING: Removing unreachable block (ram,0x000140102cec) */
+
+void FUN_1401029f0(longlong param_1,longlong *param_2,undefined8 *param_3,undefined8 param_4,
+                  undefined1 param_5)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined8 *puVar3;
+  code *pcVar4;
+  int iVar5;
+  undefined8 uVar6;
+  longlong lVar7;
+  int *piVar8;
+  int *piVar9;
+  longlong lVar10;
+  longlong lVar11;
+  int *piVar12;
+  bool bVar13;
+  undefined4 uVar14;
+  int *piStack_50;
+  int *piStack_48;
+  int *piStack_40;
+  int *piStack_38;
+  
+  if (*(longlong *)(param_1 + 8) == 0) {
+    if (*param_2 == 0) {
+      return;
+    }
+    do {
+      lVar7 = *param_2;
+      if (lVar7 == 0) {
+        return;
+      }
+      LOCK();
+      lVar10 = *param_2;
+      if (lVar7 == lVar10) {
+        *param_2 = 0;
+      }
+      UNLOCK();
+    } while (lVar7 != lVar10);
+  }
+  else {
+    lVar7 = _aligned_malloc(0x180,0x10,param_3,param_4,0xfffffffffffffffe);
+    piVar12 = (int *)0x0;
+    piVar8 = piVar12;
+    if (lVar7 != 0) {
+      piVar8 = (int *)FUN_14010ae80(lVar7,param_4);
+    }
+    piStack_40 = (int *)0x0;
+    piStack_38 = piVar8;
+    if ((piVar8 != (int *)0x0) &&
+       (piVar9 = (int *)_aligned_malloc(0x10), piStack_40 = piVar12, piVar9 != (int *)0x0)) {
+      *piVar9 = 1;
+      piVar9[1] = 1;
+      *(int **)(piVar9 + 2) = piVar8;
+      piStack_40 = piVar9;
+    }
+    piVar9 = (int *)_aligned_malloc(0x70);
+    piVar8 = piVar12;
+    if (piVar9 != (int *)0x0) {
+      piVar9[0] = 0;
+      piVar9[1] = 0;
+      piVar9[0x14] = 0;
+      piVar9[0x15] = 0;
+      piVar9[0x16] = 0;
+      piVar9[0x17] = 0;
+      *(undefined1 *)(piVar9 + 0x18) = param_5;
+      piVar8 = piVar9;
+    }
+    piStack_50 = (int *)0x0;
+    piStack_48 = piVar8;
+    if ((piVar8 != (int *)0x0) &&
+       (piVar9 = (int *)_aligned_malloc(0x10), piStack_50 = piVar12, piVar9 != (int *)0x0)) {
+      *piVar9 = 1;
+      piVar9[1] = 1;
+      *(int **)(piVar9 + 2) = piVar8;
+      piVar8 = piStack_48;
+      piStack_50 = piVar9;
+    }
+    piVar12 = piStack_48;
+    uVar6 = param_3[1];
+    *(undefined8 *)(piVar8 + 4) = *param_3;
+    *(undefined8 *)(piVar8 + 6) = uVar6;
+    uVar6 = param_3[3];
+    *(undefined8 *)(piVar8 + 8) = param_3[2];
+    *(undefined8 *)(piVar8 + 10) = uVar6;
+    iVar2 = *(int *)((longlong)param_3 + 0x24);
+    iVar1 = *(int *)(param_3 + 5);
+    iVar5 = *(int *)((longlong)param_3 + 0x2c);
+    piVar8[0xc] = *(int *)(param_3 + 4);
+    piVar8[0xd] = iVar2;
+    piVar8[0xe] = iVar1;
+    piVar8[0xf] = iVar5;
+    iVar2 = *(int *)((longlong)param_3 + 0x34);
+    iVar1 = *(int *)(param_3 + 7);
+    iVar5 = *(int *)((longlong)param_3 + 0x3c);
+    piVar8[0x10] = *(int *)(param_3 + 6);
+    piVar8[0x11] = iVar2;
+    piVar8[0x12] = iVar1;
+    piVar8[0x13] = iVar5;
+    FUN_14008fb10(piStack_48 + 0x14);
+    if (piStack_40 != (int *)0x0) {
+      do {
+        iVar2 = piStack_40[1];
+        if (iVar2 == 0) goto code_r0x000140102bbc;
+        LOCK();
+        bVar13 = iVar2 == piStack_40[1];
+        if (bVar13) {
+          piStack_40[1] = iVar2 + 1;
+        }
+        UNLOCK();
+      } while (!bVar13);
+      do {
+        iVar2 = *piStack_40;
+        if (iVar2 == 0) {
+          LOCK();
+          piVar8 = piStack_40 + 1;
+          iVar2 = *piVar8;
+          *piVar8 = *piVar8 + -1;
+          UNLOCK();
+          if (iVar2 == 1) {
+            _aligned_free(piStack_40);
+          }
+          goto code_r0x000140102bbc;
+        }
+        LOCK();
+        iVar1 = *piStack_40;
+        if (iVar2 == iVar1) {
+          *piStack_40 = iVar2 + 1;
+        }
+        UNLOCK();
+      } while (iVar2 != iVar1);
+      *(int **)(piVar12 + 0x14) = piStack_40;
+      *(undefined8 *)(piVar12 + 0x16) = *(undefined8 *)(piStack_40 + 2);
+    }
+code_r0x000140102bbc:
+    uVar14 = FUN_1400c3b20(piStack_48,param_2);
+    lVar7 = *(longlong *)(param_1 + 0x110);
+    lVar10 = FUN_1400db870(uVar14,lVar7,*(undefined8 *)(lVar7 + 8),&piStack_50);
+    lVar11 = 0x7fffffffffffffe - *(longlong *)(param_1 + 0x118);
+    if (lVar11 == 0) {
+      __Xlength_error_std__YAXPEBD_Z(&UNK_140a8fe18);
+      pcVar4 = (code *)swi(3);
+      (*pcVar4)();
+      return;
+    }
+    *(longlong *)(param_1 + 0x118) = *(longlong *)(param_1 + 0x118) + 1;
+    *(longlong *)(lVar7 + 8) = lVar10;
+    **(longlong **)(lVar10 + 8) = lVar10;
+    lVar7 = *(longlong *)(param_1 + 0x100);
+    lVar10 = FUN_1400db870(lVar11,lVar7,*(undefined8 *)(lVar7 + 8),&piStack_50);
+    piVar8 = piStack_50;
+    if (*(longlong *)(param_1 + 0x108) == 0x7fffffffffffffe) {
+      __Xlength_error_std__YAXPEBD_Z(&UNK_140a8fe18);
+      pcVar4 = (code *)swi(3);
+      (*pcVar4)();
+      return;
+    }
+    *(longlong *)(param_1 + 0x108) = *(longlong *)(param_1 + 0x108) + 1;
+    *(longlong *)(lVar7 + 8) = lVar10;
+    **(longlong **)(lVar10 + 8) = lVar10;
+    if ((piStack_50 != (int *)0x0) && (piStack_48 = (int *)0x0, piStack_50 != (int *)0x0)) {
+      LOCK();
+      piStack_50 = (int *)0x0;
+      UNLOCK();
+      LOCK();
+      *piVar8 = *piVar8 + -1;
+      UNLOCK();
+      if (*piVar8 == 0) {
+        lVar7 = *(longlong *)(piVar8 + 2);
+        if (lVar7 != 0) {
+          FUN_1400fb120(lVar7);
+          _aligned_free(lVar7);
+        }
+        piVar8[2] = 0;
+        piVar8[3] = 0;
+      }
+      LOCK();
+      piVar12 = piVar8 + 1;
+      iVar2 = *piVar12;
+      *piVar12 = *piVar12 + -1;
+      UNLOCK();
+      if (iVar2 == 1) {
+        _aligned_free(piVar8);
+      }
+    }
+    piVar8 = piStack_40;
+    if ((piStack_40 != (int *)0x0) && (piStack_38 = (int *)0x0, piStack_40 != (int *)0x0)) {
+      LOCK();
+      piStack_40 = (int *)0x0;
+      UNLOCK();
+      LOCK();
+      *piVar8 = *piVar8 + -1;
+      UNLOCK();
+      if (*piVar8 == 0) {
+        puVar3 = *(undefined8 **)(piVar8 + 2);
+        if (puVar3 != (undefined8 *)0x0) {
+          (**(code **)*puVar3)(puVar3,1);
+        }
+        piVar8[2] = 0;
+        piVar8[3] = 0;
+      }
+      LOCK();
+      piVar12 = piVar8 + 1;
+      iVar2 = *piVar12;
+      *piVar12 = *piVar12 + -1;
+      UNLOCK();
+      if (iVar2 == 1) {
+        _aligned_free(piVar8);
+      }
+    }
+    if (*param_2 == 0) {
+      return;
+    }
+    do {
+      lVar7 = *param_2;
+      if (lVar7 == 0) {
+        return;
+      }
+      LOCK();
+      lVar10 = *param_2;
+      if (lVar7 == lVar10) {
+        *param_2 = 0;
+      }
+      UNLOCK();
+    } while (lVar7 != lVar10);
+  }
+  LOCK();
+  piVar8 = (int *)(lVar7 + 4);
+  iVar2 = *piVar8;
+  *piVar8 = *piVar8 + -1;
+  UNLOCK();
+  if (iVar2 == 1) {
+    _aligned_free();
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  AuditShfbRuntime.java> ENTRY 109240 (GhidraScript)  
+INFO  AuditShfbRuntime.java> 
+void FUN_140109240(byte param_1,undefined8 param_2)
+
+{
+  byte *pbVar1;
+  longlong *plVar2;
+  char cVar3;
+  char *in_RAX;
+  char *pcVar4;
+  longlong *plVar5;
+  char *unaff_RBX;
+  undefined8 *puVar6;
+  char *unaff_RDI;
+  
+  cVar3 = (char)in_RAX;
+  *in_RAX = *in_RAX + cVar3;
+  *unaff_RDI = *unaff_RDI + cVar3;
+  *in_RAX = *in_RAX + cVar3;
+  *unaff_RBX = *unaff_RBX + (char)((ulonglong)param_2 >> 8);
+  pbVar1 = (byte *)(in_RAX + -0x77);
+  *pbVar1 = *pbVar1 >> (param_1 & 7) | *pbVar1 << 8 - (param_1 & 7);
+  pcVar4 = (char *)((ulonglong)unaff_RBX & 0xffffffff);
+  puVar6 = (undefined8 *)((ulonglong)in_RAX & 0xffffffff);
+  *pcVar4 = *pcVar4 + (char)pcVar4;
+  *(short *)(puVar6 + 0x1a) = (short)param_2;
+  plVar2 = (longlong *)puVar6[0x17];
+  plVar5 = (longlong *)*plVar2;
+  *plVar2 = (longlong)plVar2;
+  *(undefined8 *)(puVar6[0x17] + 8) = puVar6[0x17];
+  puVar6[0x18] = param_2;
+  if (plVar5 != (longlong *)puVar6[0x17]) {
+    do {
+      plVar5 = (longlong *)*plVar5;
+      _aligned_free();
+    } while (plVar5 != (longlong *)puVar6[0x17]);
+  }
+  _aligned_free(puVar6[0x17]);
+  *puVar6 = &UNK_140a904c8;
+  return;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Discarding changes to the following read-only file: /EDF41.exe (HeadlessAnalyzer)  

@@ -1,0 +1,354 @@
+{
+  "scope": "Offline native filter only, thresholds below and above all B values. No runtime.",
+  "totals": {
+    "rows": 35630,
+    "faces": 5268952,
+    "transitions": 35643
+  },
+  "profiles": {
+    "IG_CAVE01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "b55225e8b7ab5c8e630afe8201ff6d0ef83ce2eef70d88226b8c694afc65e038",
+      "result": {
+        "rows": 1,
+        "faces": 1599,
+        "transitions": 0
+      }
+    },
+    "IG_CAVE01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "0eea553bdf83d19974eea70a03a043d04a244a73898a761b372e2fb2a41c18d7",
+      "result": {
+        "rows": 1,
+        "faces": 3203,
+        "transitions": 0
+      }
+    },
+    "IG_HORNETCAVE01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "2f3f6f82c8f57477232540037cd6e91b084ac71338e430437310c83efa5f98a3",
+      "result": {
+        "rows": 1,
+        "faces": 1369,
+        "transitions": 0
+      }
+    },
+    "IG_HORNETCAVE01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "c051cc3575a9d2e218652b6b5259aa8e693a59ffee43611be300bc4a540b954f",
+      "result": {
+        "rows": 1,
+        "faces": 2666,
+        "transitions": 0
+      }
+    },
+    "IG_WRECKTOWN01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "24896c067d7fa0ed1cad4624bb5bdaa3be079645ae9a92a1322baeb387268159",
+      "result": {
+        "rows": 90,
+        "faces": 103460,
+        "transitions": 88
+      }
+    },
+    "IG_WRECKTOWN01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "4b0f48f149345673ce0e5398ea7f78012b6a345c8af82f3170a760c7d2f68fd9",
+      "result": {
+        "rows": 1790,
+        "faces": 277940,
+        "transitions": 1787
+      }
+    },
+    "NW_HILLYCITY_LIGHT_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "db48a7a45fedbd3d150886c27582b4a6e73308ba8f8f3c6ef7e1befd966edf47",
+      "result": {
+        "rows": 1558,
+        "faces": 535040,
+        "transitions": 1556
+      }
+    },
+    "NW_HILLYCITY_LIGHT_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "166cdc9ff305f677ba4237de7a143a1ff834aab5fbf32c5dd984dd1fbabf71c6",
+      "result": {
+        "rows": 7960,
+        "faces": 667194,
+        "transitions": 7959
+      }
+    },
+    "NW_KASENJIKI01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "caac803baa7d65d327efa41ad8f831773532eea0d28317125ee6193ba5bc3862",
+      "result": {
+        "rows": 1267,
+        "faces": 408217,
+        "transitions": 1265
+      }
+    },
+    "NW_KASENJIKI01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "4e0a7dea0add49cf6a15230d440208de96cbb7379876c1bd1c528e6a351ea66f",
+      "result": {
+        "rows": 2894,
+        "faces": 209798,
+        "transitions": 2908
+      }
+    },
+    "NW_KOUSOUBLD01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "a3ddceb125fa2996611f9984f366558a4d930108705b39ec7fe32423eecab1dd",
+      "result": {
+        "rows": 863,
+        "faces": 230347,
+        "transitions": 861,
+        "building_masks": 32,
+        "building_rows": 5,
+        "building_slots": [
+          274,
+          19,
+          74,
+          337,
+          421
+        ]
+      }
+    },
+    "NW_KOUSOUBLD01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "6ff0e17e92c75173020affaaefb2a10ad26b200f118f8a666100d0e5eeb34952",
+      "result": {
+        "rows": 5299,
+        "faces": 421142,
+        "transitions": 5296,
+        "building_masks": 32,
+        "building_rows": 5,
+        "building_slots": [
+          274,
+          19,
+          74,
+          337,
+          421
+        ]
+      }
+    },
+    "NW_SINSUIKOUEN_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "24b4d46d42e378f1d7473ec30ff653809d071d95f0397d5f21370d9a4608486f",
+      "result": {
+        "rows": 1764,
+        "faces": 498411,
+        "transitions": 1762
+      }
+    },
+    "NW_SINSUIKOUEN_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "be0719c9c19e5c563aaf9bf564a46fecff041296b9e46f757162fcb136ea95f9",
+      "result": {
+        "rows": 6552,
+        "faces": 494891,
+        "transitions": 6558
+      }
+    },
+    "NW_SOUKOGAI01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "bdf5e9ba54dafbded7848581f8af9d616725fdf1929b4fe9e5f07d60e918d892",
+      "result": {
+        "rows": 884,
+        "faces": 326820,
+        "transitions": 882
+      }
+    },
+    "NW_SOUKOGAI01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "2f630680337c1458b516290aaca6ce92752ea7eccc08773cdaa27da4d474c967",
+      "result": {
+        "rows": 2520,
+        "faces": 126593,
+        "transitions": 2528
+      }
+    },
+    "NW_UNDERGROUND01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "deb2d3858d24992485c3c8f85b8912ff0a9d381d2a78ade3314ce81dbce3aa4a",
+      "result": {
+        "rows": 3,
+        "faces": 2705,
+        "transitions": 2
+      }
+    },
+    "NW_UNDERGROUND01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "13f457f137f70b7e78c5a79f3aa8f7439c8138284eabe02fb121cb61fe6adb46",
+      "result": {
+        "rows": 129,
+        "faces": 23979,
+        "transitions": 128
+      }
+    },
+    "SK_CRATER01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "343110c0d7d5d199ee1bcb003a61f4c9e47dd7c5f5d8f7ee14f69cb5a4baf29a",
+      "result": {
+        "rows": 77,
+        "faces": 22026,
+        "transitions": 76
+      }
+    },
+    "SK_CRATER01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "30f0ff32fb2b85482cb21d1de5eeee5353dd163c094b9279afc89d1d1cb9a84f",
+      "result": {
+        "rows": 106,
+        "faces": 27068,
+        "transitions": 105
+      }
+    },
+    "SK_HEIGEN02_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "d34a18a0f3688faa01ca0b451a7ed1a83d490e906c1dc12227e1930dd14b0e92",
+      "result": {
+        "rows": 241,
+        "faces": 27373,
+        "transitions": 240
+      }
+    },
+    "SK_HEIGEN02_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "0fffa4847ef2903d20dce7c107c71df994929588f00a0899f5075f1ed3c727a2",
+      "result": {
+        "rows": 78,
+        "faces": 7494,
+        "transitions": 77
+      }
+    },
+    "SK_KAIGAN01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "e1036cd2e04e537dbc56e367889dc13a4f115b296d44337ef688558e43bb0616",
+      "result": {
+        "rows": 152,
+        "faces": 81456,
+        "transitions": 151
+      }
+    },
+    "SK_KAIGAN01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "94b5fa1ccdea7ee7d8ed67fd607402c3aaaaca68ac9495e7cf0aa0c481b8d1a3",
+      "result": {
+        "rows": 163,
+        "faces": 80306,
+        "transitions": 162
+      }
+    },
+    "SK_SANGAKU01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "f6043adf89fbedda819d742b8cc78db6b704e3f79fc9b9e2c5b41fa1f1c9228e",
+      "result": {
+        "rows": 149,
+        "faces": 69865,
+        "transitions": 148
+      }
+    },
+    "SK_SANGAKU01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "d22f7b66c2d526a64b1f2625589b525ab9e1bd718a2e92632487a4c91abd8639",
+      "result": {
+        "rows": 48,
+        "faces": 147493,
+        "transitions": 47
+      }
+    },
+    "SK_SANGAKU02_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "3e92df5e70f2d1a2eaaf8e9c0432389267704ba46090d475e1f26a1b08dc9c34",
+      "result": {
+        "rows": 198,
+        "faces": 76381,
+        "transitions": 197
+      }
+    },
+    "SK_SANGAKU02_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "8b806762f3461554ec78ae1c338311a20c9329399d47384115d21205ce343899",
+      "result": {
+        "rows": 96,
+        "faces": 91174,
+        "transitions": 95
+      }
+    },
+    "SK_STEPMOUNTAIN01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "1842a1db41bd0af1af10fe74c5fcf9aa980eccb032395830fb1a80ebca68b6de",
+      "result": {
+        "rows": 142,
+        "faces": 41700,
+        "transitions": 141
+      }
+    },
+    "SK_STEPMOUNTAIN01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "b0fccf5215c3daa273e084292564a50f98241d02f32aa79014e8e18153a3e0b2",
+      "result": {
+        "rows": 50,
+        "faces": 51803,
+        "transitions": 49
+      }
+    },
+    "SK_VALLEY01_BIG": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "7dda3cac57972c5f63c3dd6d3d37cdd5ca277ab39cdc06737a3424e6dc43c135",
+      "result": {
+        "rows": 206,
+        "faces": 70689,
+        "transitions": 205,
+        "mixed_deck": 0,
+        "high_deck": [
+          54,
+          0
+        ],
+        "upper_path": [
+          119,
+          119,
+          110
+        ],
+        "bridge_slot": 312,
+        "deck_and_lower_before": [
+          54,
+          1
+        ],
+        "deck_and_lower_after": [
+          0,
+          1
+        ]
+      }
+    },
+    "SK_VALLEY01_HUMAN": {
+      "dll": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+      "input_sha256": "5245edcc037e1497f8dda511b4f4e70d2a794d9339aa38d78358abf736819f38",
+      "result": {
+        "rows": 347,
+        "faces": 138750,
+        "transitions": 370,
+        "mixed_deck": 483,
+        "high_deck": [
+          1289,
+          0
+        ],
+        "upper_path": [
+          87,
+          87,
+          81
+        ],
+        "bridge_slot": 312,
+        "deck_and_lower_before": [
+          806,
+          8
+        ],
+        "deck_and_lower_after": [
+          0,
+          8
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "dll_sha256": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+  "scope": "NATIVE_FACE_AND_EDGE_ACCESS_AND_MAPB_MASK",
+  "compiled_or_exported_any_asset": false,
+  "maps": {
+    "IG_KAIGAN502": {
+      "NAVMESH_H": {
+        "native_nvmd_sha256": "cf89b6279e6e622489d6a2020184ef4ce47571197cc7fc348319306755ef7e57",
+        "roles": {
+          "field0": {
+            "observed_stock_owners": 362,
+            "tested": 61,
+            "tested_real_neutral_neighbours": 33,
+            "label_and_c_position_invariant": 61
+          },
+          "field1": {
+            "observed_stock_owners": 116,
+            "tested": 58,
+            "tested_real_neutral_neighbours": 58,
+            "label_and_c_position_invariant": 58
+          }
+        }
+      },
+      "NAVMESH": {
+        "native_nvmd_sha256": "ced4c5d4846fe6a3245097f06fc195530717a5efa56a82f4c9e84698cc6e392b",
+        "roles": {
+          "field0": {
+            "observed_stock_owners": 0,
+            "tested": 0,
+            "tested_real_neutral_neighbours": 0,
+            "label_and_c_position_invariant": 0
+          },
+          "field1": {
+            "observed_stock_owners": 1,
+            "tested": 1,
+            "tested_real_neutral_neighbours": 1,
+            "label_and_c_position_invariant": 1
+          }
+        }
+      }
+    },
+    "IG_SANGAKU506": {
+      "NAVMESH_H": {
+        "native_nvmd_sha256": "d099f55cf091f0e5319e4aab8159193947a096c95a72de544c25ef647b4160d6",
+        "roles": {
+          "field0": {
+            "observed_stock_owners": 188,
+            "tested": 63,
+            "tested_real_neutral_neighbours": 27,
+            "label_and_c_position_invariant": 63
+          },
+          "field1": {
+            "observed_stock_owners": 188,
+            "tested": 63,
+            "tested_real_neutral_neighbours": 62,
+            "label_and_c_position_invariant": 63
+          }
+        }
+      },
+      "NAVMESH": {
+        "native_nvmd_sha256": "50d239eaa10d42634fae039b14c37ae6ba5c4c0ca7e373c7d4a7e87c2e3e62ab",
+        "roles": {
+          "field0": {
+            "observed_stock_owners": 0,
+            "tested": 0,
+            "tested_real_neutral_neighbours": 0,
+            "label_and_c_position_invariant": 0
+          },
+          "field1": {
+            "observed_stock_owners": 0,
+            "tested": 0,
+            "tested_real_neutral_neighbours": 0,
+            "label_and_c_position_invariant": 0
+          }
+        }
+      }
+    },
+    "NW_DANTI01": {
+      "NAVMESH_H": {
+        "native_nvmd_sha256": "95dfececf6065fef69d91428e25c7a208184881c5bad6e3b6db140f2bd920a90",
+        "roles": {
+          "field0": {
+            "observed_stock_owners": 746,
+            "tested": 63,
+            "tested_real_neutral_neighbours": 31,
+            "label_and_c_position_invariant": 63
+          },
+          "field1": {
+            "observed_stock_owners": 7477,
+            "tested": 64,
+            "tested_real_neutral_neighbours": 64,
+            "label_and_c_position_invariant": 64
+          }
+        }
+      },
+      "NAVMESH": {
+        "native_nvmd_sha256": "918509d75d79a2bcccc27ff0c402b0fde64bf61024c54f228f35bfaa19323d1c",
+        "roles": {
+          "field0": {
+            "observed_stock_owners": 0,
+            "tested": 0,
+            "tested_real_neutral_neighbours": 0,
+            "label_and_c_position_invariant": 0
+          },
+          "field1": {
+            "observed_stock_owners": 874,
+            "tested": 63,
+            "tested_real_neutral_neighbours": 56,
+            "label_and_c_position_invariant": 63
+          }
+        }
+      }
+    },
+    "EDFROOM601": {
+      "NAVMESH_H": {
+        "native_nvmd_sha256": "ffd964a376258e916f1533d6f8822995504675952e53260343268ca36b6eb463",
+        "roles": {
+          "field0": {
+            "observed_stock_owners": 0,
+            "tested": 0,
+            "tested_real_neutral_neighbours": 0,
+            "label_and_c_position_invariant": 0
+          },
+          "field1": {
+            "observed_stock_owners": 1288,
+            "tested": 62,
+            "tested_real_neutral_neighbours": 55,
+            "label_and_c_position_invariant": 62
+          }
+        }
+      },
+      "NAVMESH": {
+        "native_nvmd_sha256": "71473cdc8435af7e4291dafd911e87f68f8a1b21f14ec89e41f04c3b7b519c7c",
+        "roles": {
+          "field0": {
+            "observed_stock_owners": 0,
+            "tested": 0,
+            "tested_real_neutral_neighbours": 0,
+            "label_and_c_position_invariant": 0
+          },
+          "field1": {
+            "observed_stock_owners": 0,
+            "tested": 0,
+            "tested_real_neutral_neighbours": 0,
+            "label_and_c_position_invariant": 0
+          }
+        }
+      }
+    }
+  }
+}

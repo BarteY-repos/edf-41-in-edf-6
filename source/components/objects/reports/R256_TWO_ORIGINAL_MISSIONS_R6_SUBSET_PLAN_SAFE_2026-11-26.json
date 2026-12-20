@@ -1,0 +1,24 @@
+{
+  "frozen_R6_total_logical_files": 333,
+  "frozen_R6_total_source_roots": 114,
+  "game_resources_released": false,
+  "installable_MissionBundle": false,
+  "native_EDF6_stock_bytes_audio_active_NAV_runtime_qualified": false,
+  "original_R246_census_replayed_exactly": true,
+  "original_SGO_model_and_file_names_exported": false,
+  "original_source_AC_sha256": {
+    "M146": "30fbcaa8a2b87f9adbf4a14c3672321ac5102b8e0a30c9ad70275d5723f8b425",
+    "M304": "3861d7bb4746047156cc99b13e204ab46cd90fa73ea7a0ab7752ec91b199f928"
+  },
+  "original_source_mission_count": 2,
+  "pilot_NPC_WEAPON_logical_files": 32,
+  "pilot_OBJECT_logical_files": 40,
+  "pilot_fidelity_vehicle_WEAPON_logical_files": 3,
+  "pilot_vehicle_fidelity_roots_needing_shared_R6_semantic_gate": 2,
+  "real_R6_source_object_build_completed": false,
+  "remaining_native_EDF6_direct_stock_SGO_names_without_byte_proof": 5,
+  "required_pilot_logical_files": 75,
+  "required_pilot_source_roots": 20,
+  "schema": "EDF41_R256_TWO_ORIGINAL_PILOT_R6_20_ROOT_75_FILE_BUILD_PLAN_V1",
+  "status": "EXACT_20_ROOT_75_LOGICAL_FILE_SOURCE_BUILD_PLAN__NO_GAME_BYTES_BUILT"
+}

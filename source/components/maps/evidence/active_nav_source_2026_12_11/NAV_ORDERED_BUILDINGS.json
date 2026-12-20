@@ -1,0 +1,235 @@
+{
+  "map": "NW_KOUSOUBLD01",
+  "buildings": [
+    {
+      "id": 274,
+      "position": [
+        -512.4299926757812,
+        0.0,
+        -78.06000518798828
+      ],
+      "asset": "nw_map_bd2020_02blue.mosb"
+    },
+    {
+      "id": 19,
+      "position": [
+        -511.2200012207031,
+        0.0,
+        -55.13999938964844
+      ],
+      "asset": "nw_map_bd1515kado_01.mosb"
+    },
+    {
+      "id": 74,
+      "position": [
+        -512.56103515625,
+        0.0,
+        -103.40258026123047
+      ],
+      "asset": "nw_map_bd2020_01blue.mosb"
+    },
+    {
+      "id": 337,
+      "position": [
+        -538.6917114257812,
+        0.0,
+        -69.22211456298828
+      ],
+      "asset": "nw_map_bd2020_02blue.mosb"
+    },
+    {
+      "id": 421,
+      "position": [
+        -538.7484130859375,
+        0.0,
+        -92.9578857421875
+      ],
+      "asset": "nw_map_bd2020_02blue.mosb"
+    }
+  ],
+  "profiles": {
+    "HUMAN": {
+      "sha256": "67079a285d7cfd911fee4e4c69d586e8de7aab048bce6027b23d33add51e0f55",
+      "steps": [
+        {
+          "mapb": null,
+          "slot": null,
+          "gone": [],
+          "opened": 0,
+          "lost": 0,
+          "opened_m2": 0.0,
+          "lost_m2": 0.0,
+          "opened_main_m2": 0.0,
+          "main_m2": 4208400.29888381
+        },
+        {
+          "mapb": 274,
+          "slot": 274,
+          "gone": [
+            274
+          ],
+          "opened": 0,
+          "lost": 79,
+          "opened_m2": 0.0,
+          "lost_m2": 148.14417133375537,
+          "opened_main_m2": 0.0,
+          "main_m2": 4208399.8872560635
+        },
+        {
+          "mapb": 19,
+          "slot": 19,
+          "gone": [
+            19,
+            274
+          ],
+          "opened": 0,
+          "lost": 167,
+          "opened_m2": 0.0,
+          "lost_m2": 296.1365217449493,
+          "opened_main_m2": 0.0,
+          "main_m2": 4208390.539435178
+        },
+        {
+          "mapb": 74,
+          "slot": 74,
+          "gone": [
+            19,
+            74,
+            274
+          ],
+          "opened": 0,
+          "lost": 228,
+          "opened_m2": 0.0,
+          "lost_m2": 592.406943833048,
+          "opened_main_m2": 0.0,
+          "main_m2": 4208388.4020308815
+        },
+        {
+          "mapb": 337,
+          "slot": 337,
+          "gone": [
+            19,
+            74,
+            274,
+            337
+          ],
+          "opened": 0,
+          "lost": 302,
+          "opened_m2": 0.0,
+          "lost_m2": 845.4925549938926,
+          "opened_main_m2": 0.0,
+          "main_m2": 4208385.770934111
+        },
+        {
+          "mapb": 421,
+          "slot": 421,
+          "gone": [
+            19,
+            74,
+            274,
+            337,
+            421
+          ],
+          "opened": 0,
+          "lost": 470,
+          "opened_m2": 0.0,
+          "lost_m2": 1129.3977997135953,
+          "opened_main_m2": 0.0,
+          "main_m2": 4208346.574866047
+        }
+      ]
+    },
+    "BIG": {
+      "sha256": "ca2b8ab7fbbdf1903a05ee95083b72b3fd426e57fed494a3a2e10b44405419aa",
+      "steps": [
+        {
+          "mapb": null,
+          "slot": null,
+          "gone": [],
+          "opened": 0,
+          "lost": 0,
+          "opened_m2": 0.0,
+          "lost_m2": 0.0,
+          "opened_main_m2": 0.0,
+          "main_m2": 4353697.105519798
+        },
+        {
+          "mapb": 274,
+          "slot": 274,
+          "gone": [
+            274
+          ],
+          "opened": 98,
+          "lost": 0,
+          "opened_m2": 438.2955109485192,
+          "lost_m2": 0.0,
+          "opened_main_m2": 438.2955109485192,
+          "main_m2": 4354135.401048642
+        },
+        {
+          "mapb": 19,
+          "slot": 19,
+          "gone": [
+            19,
+            274
+          ],
+          "opened": 188,
+          "lost": 0,
+          "opened_m2": 672.1718787348946,
+          "lost_m2": 0.0,
+          "opened_main_m2": 672.1718787348946,
+          "main_m2": 4354382.3913131375
+        },
+        {
+          "mapb": 74,
+          "slot": 74,
+          "gone": [
+            19,
+            74,
+            274
+          ],
+          "opened": 225,
+          "lost": 0,
+          "opened_m2": 1109.2707961585256,
+          "lost_m2": 0.0,
+          "opened_main_m2": 1109.2707961585256,
+          "main_m2": 4354819.49023056
+        },
+        {
+          "mapb": 337,
+          "slot": 337,
+          "gone": [
+            19,
+            74,
+            274,
+            337
+          ],
+          "opened": 288,
+          "lost": 0,
+          "opened_m2": 1549.1349720063736,
+          "lost_m2": 0.0,
+          "opened_main_m2": 1549.1349720063736,
+          "main_m2": 4355259.354406409
+        },
+        {
+          "mapb": 421,
+          "slot": 421,
+          "gone": [
+            19,
+            74,
+            274,
+            337,
+            421
+          ],
+          "opened": 306,
+          "lost": 0,
+          "opened_m2": 1991.0888187878882,
+          "lost_m2": 0.0,
+          "opened_main_m2": 1991.0888187878882,
+          "main_m2": 4355701.30825319
+        }
+      ]
+    }
+  },
+  "scope": "Source adjacency and projected areas. Assume intact support required, intact obstruction blocks, recursive MAPB child collapse. No NPC or runtime result."
+}

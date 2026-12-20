@@ -1,0 +1,435 @@
+{
+  "totals": {
+    "tiles": 7493,
+    "faces": 5268952,
+    "active": 36772,
+    "mixed": 1053
+  },
+  "profiles": {
+    "IG_CAVE01_BIG": {
+      "counts": {
+        "tiles": 36,
+        "faces": 1599,
+        "active": 0,
+        "mixed": 0
+      },
+      "hashes": {
+        "IG_CAVE01.NAVMESH.HKT": "a1b9d30f3f8cf4075fa9507a079016572abcf71ee413e6f34c92387a564431c1",
+        "IG_CAVE01.NAVMESH.NVMD": "cfad162a412b01e9c8dc1ab995cbbb07359ef7b06038b581ba1f93a9ef8b823a"
+      },
+      "ordered_rows_sha256": "ed28bf16627fd25e12f362c5cc84d759c55e3a1ffc8cfb647e0fdbd82429c0bd"
+    },
+    "IG_CAVE01_HUMAN": {
+      "counts": {
+        "tiles": 36,
+        "faces": 3203,
+        "active": 0,
+        "mixed": 0
+      },
+      "hashes": {
+        "IG_CAVE01.NAVMESH_H.HKT": "8dab00790821561f4d2449fe30bad0b077f2e0a59944b6ad536171113005b10e",
+        "IG_CAVE01.NAVMESH_H.NVMD": "cfad162a412b01e9c8dc1ab995cbbb07359ef7b06038b581ba1f93a9ef8b823a"
+      },
+      "ordered_rows_sha256": "89ca138a29c6b7dec02f3e179911e9861fa06cdef15dd66f33a4ff3bb5300bad"
+    },
+    "IG_HORNETCAVE01_BIG": {
+      "counts": {
+        "tiles": 33,
+        "faces": 1369,
+        "active": 0,
+        "mixed": 0
+      },
+      "hashes": {
+        "IG_HORNETCAVE01.NAVMESH.HKT": "9824f09e0f7d98460591fc9604bb85620fe795a9d218a49ae9f22bf9e5af7c44",
+        "IG_HORNETCAVE01.NAVMESH.NVMD": "25fbc37bfa6283528df58e467a8c039e3e8bfb627a2b04cd2803c292d63627b6"
+      },
+      "ordered_rows_sha256": "7f9915b47deeb49dc4b501380240ed7c06d39ad8749722cac727c914c214bb0c"
+    },
+    "IG_HORNETCAVE01_HUMAN": {
+      "counts": {
+        "tiles": 33,
+        "faces": 2666,
+        "active": 0,
+        "mixed": 0
+      },
+      "hashes": {
+        "IG_HORNETCAVE01.NAVMESH_H.HKT": "48e9853208732db3fa79181813b946fa3299b2ed7107bf8a752d9e72c11a63e7",
+        "IG_HORNETCAVE01.NAVMESH_H.NVMD": "25fbc37bfa6283528df58e467a8c039e3e8bfb627a2b04cd2803c292d63627b6"
+      },
+      "ordered_rows_sha256": "b84a6df662039e1429eec9ea2b25cf3b458b45e396e8cbe26f0bf03bdf3c7054"
+    },
+    "IG_WRECKTOWN01_BIG": {
+      "counts": {
+        "tiles": 289,
+        "faces": 103460,
+        "active": 77,
+        "mixed": 0
+      },
+      "hashes": {
+        "IG_WRECKTOWN01.NAVMESH.HKT": "af283fc1f284781ff7b23f8c0ea98ee0fbedff86d49b7a5ac59db3b48729852c",
+        "IG_WRECKTOWN01.NAVMESH.NVMD": "9f1cde20133b1fb98b42e226a3403f0258aa63a17839a1bd5bde0bbf0b4e50ec"
+      },
+      "ordered_rows_sha256": "3b4123e733dd014636e022e2752805c83b3240ae02dcae40856e7bf77aa3a8a7"
+    },
+    "IG_WRECKTOWN01_HUMAN": {
+      "counts": {
+        "tiles": 289,
+        "faces": 277940,
+        "active": 1751,
+        "mixed": 0
+      },
+      "hashes": {
+        "IG_WRECKTOWN01.NAVMESH_H.HKT": "372af7a85c1829a506dea76a5aed47bf6f21061ac4f0a279f4265c6da7daa3e8",
+        "IG_WRECKTOWN01.NAVMESH_H.NVMD": "09ecffcd6d65832f7e2b1c98cf8bb0bd45871b1226149eab7059882f76d7c6d6"
+      },
+      "ordered_rows_sha256": "97bdd292ce95639fc9740273c46e1933f1eeb527d0d51ed6901b9c88ecae69f0"
+    },
+    "NW_HILLYCITY_LIGHT_BIG": {
+      "counts": {
+        "tiles": 131,
+        "faces": 535040,
+        "active": 1532,
+        "mixed": 0
+      },
+      "hashes": {
+        "NW_HILLYCITY_LIGHT.NAVMESH.HKT": "b81e5c519b5381f58b79fb80a2f6795b388a562e04700d01c6850af7cba15ad7",
+        "NW_HILLYCITY_LIGHT.NAVMESH.NVMD": "a163c6581f03db0565f0e9a0e721f4b63353e57b1b55a84e251e25b64eeb28ab"
+      },
+      "ordered_rows_sha256": "4e21b4af12604a162401ec0df47a1fc4f378732d9b2cf61d30d95f80fae6ba92"
+    },
+    "NW_HILLYCITY_LIGHT_HUMAN": {
+      "counts": {
+        "tiles": 131,
+        "faces": 667194,
+        "active": 7351,
+        "mixed": 31
+      },
+      "hashes": {
+        "NW_HILLYCITY_LIGHT.NAVMESH_H.HKT": "1299b614154e7823cfdc2e240582cb55be4cddcf4357406e2fb41a188501ef46",
+        "NW_HILLYCITY_LIGHT.NAVMESH_H.NVMD": "525fe81d0da96a939c5d704557295b5d472006df02268083ec60a95ca1c09ec9"
+      },
+      "ordered_rows_sha256": "96911a86788df1359289ea53ad4e38dab4a252ab56aac87ee1995fa8d51e454e"
+    },
+    "NW_KASENJIKI01_BIG": {
+      "counts": {
+        "tiles": 372,
+        "faces": 408217,
+        "active": 1220,
+        "mixed": 0
+      },
+      "hashes": {
+        "NW_KASENJIKI01.NAVMESH.HKT": "af171cae1e455864cb2d88cd8c3c53f9a4fe460539f968a8310102c3a593007d",
+        "NW_KASENJIKI01.NAVMESH.NVMD": "3d6d91e8de1b7ea0a8cd7f3d047b4cd4eda867f0e9b80c167bdeae63f2ed74be"
+      },
+      "ordered_rows_sha256": "dc723d588db64b535133ff9be7993a6c27aae5918a44a0cb7f49e4a084b0bab5"
+    },
+    "NW_KASENJIKI01_HUMAN": {
+      "counts": {
+        "tiles": 372,
+        "faces": 209798,
+        "active": 3265,
+        "mixed": 407
+      },
+      "hashes": {
+        "NW_KASENJIKI01.NAVMESH_H.HKT": "74fb12b327166600158eb0c48b25203d2294fd20e89a7b723dc9fe47262a2857",
+        "NW_KASENJIKI01.NAVMESH_H.NVMD": "c26e1d314ff3cd368c3da8e124cbb71d311cb783370b2f88552da9fce1daa8af"
+      },
+      "ordered_rows_sha256": "5810e537cce716a24bc4368b2d100a5de5aaffce49761d2accc9e0afc489d8c9"
+    },
+    "NW_KOUSOUBLD01_BIG": {
+      "counts": {
+        "tiles": 361,
+        "faces": 230347,
+        "active": 896,
+        "mixed": 0
+      },
+      "hashes": {
+        "NW_KOUSOUBLD01.NAVMESH.HKT": "ef001e7484824dc00d33515c79b91c5b137e86d72e670c83c086863a629f4c3e",
+        "NW_KOUSOUBLD01.NAVMESH.NVMD": "44f2e66a472837dccb1b913bcc91d1b68060c97692440c57e8766a54bd2e6f52"
+      },
+      "ordered_rows_sha256": "292a07db6affbd0f7d785147cd4fa627e096c58943e362f7b0b71240b49315ab"
+    },
+    "NW_KOUSOUBLD01_HUMAN": {
+      "counts": {
+        "tiles": 400,
+        "faces": 421142,
+        "active": 5677,
+        "mixed": 0
+      },
+      "hashes": {
+        "NW_KOUSOUBLD01.NAVMESH_H.HKT": "68b4835f55dc54a02bb4fcaf642f06d6bd515b8b292ec8aaed9df8481b620b27",
+        "NW_KOUSOUBLD01.NAVMESH_H.NVMD": "5678772e37dd114a76641a4c846e4efc7adecfc91d5aa52e7bb82dab45074284"
+      },
+      "ordered_rows_sha256": "18564e561c1c953f21856056afcc0cf92442fa1a572534c442b3e0000b528134"
+    },
+    "NW_SINSUIKOUEN_BIG": {
+      "counts": {
+        "tiles": 276,
+        "faces": 498411,
+        "active": 1612,
+        "mixed": 0
+      },
+      "hashes": {
+        "NW_SINSUIKOUEN.NAVMESH.HKT": "41e84a5fe048702f360aee615835dcfc672c198257458a2b414f07a7b80193f8",
+        "NW_SINSUIKOUEN.NAVMESH.NVMD": "13a0eed131002986dda7f4c4ef9eb337a0759482f6e3cce149505a22afbf1832"
+      },
+      "ordered_rows_sha256": "01cbf9c4f2e4f23b065b7d918cc67d52152980ed6f5cb01a8c08a636ba48e96c"
+    },
+    "NW_SINSUIKOUEN_HUMAN": {
+      "counts": {
+        "tiles": 276,
+        "faces": 494891,
+        "active": 6335,
+        "mixed": 76
+      },
+      "hashes": {
+        "NW_SINSUIKOUEN.NAVMESH_H.HKT": "a5c8ad1f52fcd7316f018ecbd93aa0a0a1f758fb230458c90ecba4c2a15e7250",
+        "NW_SINSUIKOUEN.NAVMESH_H.NVMD": "8393455bf2e5bdca67b077251a528bf4519eedb1fe87ce6158e0c8342862c7d7"
+      },
+      "ordered_rows_sha256": "2e0d23167cb7e60be521f78aab66ff67dc5320d0b7597d97040cfef81722071b"
+    },
+    "NW_SOUKOGAI01_BIG": {
+      "counts": {
+        "tiles": 380,
+        "faces": 326820,
+        "active": 926,
+        "mixed": 0
+      },
+      "hashes": {
+        "NW_SOUKOGAI01.NAVMESH.HKT": "63807c15eaef8de2aab7ee5d262217405408f6a943bbc916e836e024a8f426fd",
+        "NW_SOUKOGAI01.NAVMESH.NVMD": "2c17f86f59b2efbac15ddf12e85691ab0f4ed6ecf29d4b3b653a087e33b49fea"
+      },
+      "ordered_rows_sha256": "84ac0b924624efa4c64ee2ff8722911f7dae5613c71b4c441522fbf4dfb917c5"
+    },
+    "NW_SOUKOGAI01_HUMAN": {
+      "counts": {
+        "tiles": 380,
+        "faces": 126593,
+        "active": 2540,
+        "mixed": 56
+      },
+      "hashes": {
+        "NW_SOUKOGAI01.NAVMESH_H.HKT": "6524f29634c614a74856102bc0fc0f014b7c319f694a863604cd7bf322e16fd2",
+        "NW_SOUKOGAI01.NAVMESH_H.NVMD": "07fa98f6d085bb2551b0d043eef932bb6446e8ceff643e916736734a7e222826"
+      },
+      "ordered_rows_sha256": "aed818ac66ef6715b543e93ed32635902ef41843bcc23e323f7ac9d66fd8c2bc"
+    },
+    "NW_UNDERGROUND01_BIG": {
+      "counts": {
+        "tiles": 38,
+        "faces": 2705,
+        "active": 2,
+        "mixed": 0
+      },
+      "hashes": {
+        "NW_UNDERGROUND01.NAVMESH.HKT": "be8416a33de753135fe021895f90fd72892e77b663a1ed524f4f5b065a655cc4",
+        "NW_UNDERGROUND01.NAVMESH.NVMD": "d3b7ed85a419bcd6b2ac0f26427ed49dee31b8b84a7b3e9e9b58420031a27235"
+      },
+      "ordered_rows_sha256": "bc5ab3661e6c36c50ac7e4044c35366f83243ee2746bb36cf74192cd532f0e8c"
+    },
+    "NW_UNDERGROUND01_HUMAN": {
+      "counts": {
+        "tiles": 38,
+        "faces": 23979,
+        "active": 263,
+        "mixed": 0
+      },
+      "hashes": {
+        "NW_UNDERGROUND01.NAVMESH_H.HKT": "272f35c62857b8a5f9840673f49d3ffe610269d430852436380d84404cb90aa2",
+        "NW_UNDERGROUND01.NAVMESH_H.NVMD": "cdcf6e97b9666ad7beeb0bc1c94cc902e8a77c62cbeb7d397beb0cdd78a87b15"
+      },
+      "ordered_rows_sha256": "455609b8895a897ed9d3260a7977721c78174459156064baa732c27abd0975f3"
+    },
+    "SK_CRATER01_BIG": {
+      "counts": {
+        "tiles": 258,
+        "faces": 22026,
+        "active": 111,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_CRATER01.NAVMESH.HKT": "4857bd0d67da52599d093fdad821b45c8fd42ae96c35ca5a8a5b79f3ff63c9fc",
+        "SK_CRATER01.NAVMESH.NVMD": "a0bbad8a53c9734e1023752b66ea7e2b366b31cd3cc330b95cebc8dd8561ff9b"
+      },
+      "ordered_rows_sha256": "af5bfbcbf780c9e3b45aa50bec509f073a629436bd2522464316348d207014de"
+    },
+    "SK_CRATER01_HUMAN": {
+      "counts": {
+        "tiles": 258,
+        "faces": 27068,
+        "active": 242,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_CRATER01.NAVMESH_H.HKT": "e17ef52394f064a54259f71f139ca53085b76488a7513e96e2e45b5302a1b20d",
+        "SK_CRATER01.NAVMESH_H.NVMD": "8b0d1e0b46a8eebcba7266a319205b183f980c57a6a3a53140ad00af6c5c26aa"
+      },
+      "ordered_rows_sha256": "5a0aaa352303dc977d8ff3ca272094e118b2a508785085b596ebc9cd985f4a85"
+    },
+    "SK_HEIGEN02_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 27373,
+        "active": 243,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_HEIGEN02.NAVMESH.HKT": "6c71787d4769e396e813ae6abd01d04d0603160c1957c6358319f1a505a3aba8",
+        "SK_HEIGEN02.NAVMESH.NVMD": "4d1156b672ab15736354f88d6f2537d02b1a17663148ce6b8e8018db2ca64ae4"
+      },
+      "ordered_rows_sha256": "1265be6ad0f0ffac55868f39e64059f21c2cccf092236f14c1cff46ee8490928"
+    },
+    "SK_HEIGEN02_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 7494,
+        "active": 243,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_HEIGEN02.NAVMESH_H.HKT": "dee8b658f605bf5a147d4ff525d428f16c14ae2e8b75d0282f2798f773342bc2",
+        "SK_HEIGEN02.NAVMESH_H.NVMD": "547a7a5a928de960b25cf889d6ff2c1d3b4ed8cc218b6507c739f170774d296a"
+      },
+      "ordered_rows_sha256": "07ad3515a018f45b0d9cc8cccb051459bb9c66deebae6647761557a2488b39f8"
+    },
+    "SK_KAIGAN01_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 81456,
+        "active": 173,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_KAIGAN01.NAVMESH.HKT": "72f4a0dee771662abe6ec94b0158e58d4a4180a60afd1b88197ebd864f3a16b8",
+        "SK_KAIGAN01.NAVMESH.NVMD": "4000d9bd352507ba04eedd2f3387c54e9dcbcd5d9ff1c41c52820381c3e40fdb"
+      },
+      "ordered_rows_sha256": "8e79b559d2e1bd2282dac6d8bdbc6f61c860e0fa867ea957e91886d7e28ed16d"
+    },
+    "SK_KAIGAN01_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 80306,
+        "active": 259,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_KAIGAN01.NAVMESH_H.HKT": "627913cac76d64a1e63912966f03421cf4988be07fad8494e3cf5e6561b64fc1",
+        "SK_KAIGAN01.NAVMESH_H.NVMD": "15f2c863742db677bd31f300b012570f159b0625893ba3f909194f1eb5e19a0b"
+      },
+      "ordered_rows_sha256": "fd085837a137a968e592488919e3a27a28c4d8b543f391ff2488c9afcee114b0"
+    },
+    "SK_SANGAKU01_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 69865,
+        "active": 168,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_SANGAKU01.NAVMESH.HKT": "864b318a6916597c60c245543d2a42223bca8e4fd9eea28fa04bc63abbd5d34a",
+        "SK_SANGAKU01.NAVMESH.NVMD": "448bb59d712a012f2893c5903f5d70cc3a930bd32f8914d0b647291827d302d7"
+      },
+      "ordered_rows_sha256": "4addd1decec42f257fad2355278926601ee7ced8909208014e54a2f3d3fc3381"
+    },
+    "SK_SANGAKU01_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 147493,
+        "active": 168,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_SANGAKU01.NAVMESH_H.HKT": "c3b680b79d926943c3705e8d3a95754277135d1b94ea266e22b17a847b2b28d3",
+        "SK_SANGAKU01.NAVMESH_H.NVMD": "4af08c3a379a530329ac80573604268f51f1685d38b08872753f72621bac2fac"
+      },
+      "ordered_rows_sha256": "baa4572b2de873dbf6dc392d2730315805bbd279b785bd450b7957257111668d"
+    },
+    "SK_SANGAKU02_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 76381,
+        "active": 276,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_SANGAKU02.NAVMESH.HKT": "938b16166e8521cda22d286130ffcdc3ac47456b664f320f32f21b6cb693977a",
+        "SK_SANGAKU02.NAVMESH.NVMD": "8f07ff5fd6ca7771e7c0d8981f389c7d5d8bf1f66ecfb54a123878def83050dc"
+      },
+      "ordered_rows_sha256": "d184f9e15d0e5b79c4ef8d5e6a065a7a285c5cfec21a1c3bb87d084277a3f249"
+    },
+    "SK_SANGAKU02_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 91174,
+        "active": 276,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_SANGAKU02.NAVMESH_H.HKT": "c7806a55703ffd0d9198d0e8225badb1a348a8afbf4e5b5338e91420d1f5b60b",
+        "SK_SANGAKU02.NAVMESH_H.NVMD": "494be52e212259e64e076b7a8bec49264e4021c317ae24ebdb042b1951aba63c"
+      },
+      "ordered_rows_sha256": "be0ad7e491077dc689b7d8284f1a747415c7db1197dd0b07ee5dbce07af77132"
+    },
+    "SK_STEPMOUNTAIN01_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 41700,
+        "active": 187,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_STEPMOUNTAIN01.NAVMESH.HKT": "bca546b3da41ad4a23e51f82f90b0ce23ec81159473c30de58af589eb22da114",
+        "SK_STEPMOUNTAIN01.NAVMESH.NVMD": "c876b1c5ca8baa2cea3fe9e0da59b834f4a1e33379b79cb5cc0c76f503ba3a05"
+      },
+      "ordered_rows_sha256": "fb545bd32021d5b639277789dcd18f33e02db74cf548a1e79049f3a0108ea784"
+    },
+    "SK_STEPMOUNTAIN01_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 51803,
+        "active": 187,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_STEPMOUNTAIN01.NAVMESH_H.HKT": "b7aa9eedcac67cdd33f2b0ff2d6ab3ef2a03ec44a19f574a2c3256c9370e8662",
+        "SK_STEPMOUNTAIN01.NAVMESH_H.NVMD": "930dc1af4eb8727d1693212e759893f4addb441225e52eb03ff536a0384a6bae"
+      },
+      "ordered_rows_sha256": "3da5a976d94f36ec8bf717c0b691e5b34105e4c60d7d1ebab6d9787426661ff6"
+    },
+    "SK_VALLEY01_BIG": {
+      "counts": {
+        "tiles": 273,
+        "faces": 70689,
+        "active": 234,
+        "mixed": 0
+      },
+      "hashes": {
+        "SK_VALLEY01.NAVMESH.HKT": "274122c8f16df25aff9307856a8387a81ea9510c0c0bdf2e7be76472b7e89087",
+        "SK_VALLEY01.NAVMESH.NVMD": "1cf0ae13be1c00996a6913efa288ac31ceb89c0993f8662aac1cf25b23172e90"
+      },
+      "ordered_rows_sha256": "845f4680690dea810e409290ab521723d6c952f6a42bc3b140f7a9e5173a130c",
+      "bridge_slot": 312,
+      "mask": 1,
+      "deck": 54,
+      "dry_passage": 1
+    },
+    "SK_VALLEY01_HUMAN": {
+      "counts": {
+        "tiles": 273,
+        "faces": 138750,
+        "active": 558,
+        "mixed": 483
+      },
+      "hashes": {
+        "SK_VALLEY01.NAVMESH_H.HKT": "082781014b55008a509df8d64a8ea0605b09a7fd729bd687a83e18f8a18ca209",
+        "SK_VALLEY01.NAVMESH_H.NVMD": "518c49362d235be7aed80ee9f363e482f213383ed21ccab060e3220af5a39c09"
+      },
+      "ordered_rows_sha256": "4d8c9c59a05de5010e61ac910faf618e510a36bde6cbcab4700eb794f1e27829",
+      "bridge_slot": 312,
+      "mask": 1,
+      "deck": 1289,
+      "dry_passage": 8
+    }
+  },
+  "runtime_tested": false
+}

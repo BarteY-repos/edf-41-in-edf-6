@@ -1,0 +1,42 @@
+{
+  "R246_unresolved_unique_direct_SGO_count": 5,
+  "audio_event_dynamic_and_runtime_verified": false,
+  "current_real_EDF6_object_files_present": false,
+  "edf5_tree": {
+    "archive_sha256": "a286dc2039275612d53028502b59461c5541dced2705b964c5accc979eb8dbf9",
+    "install_root_modloader_indicator_present": false,
+    "object_SGO_filename_count": 344
+  },
+  "edf6_tree": {
+    "archive_sha256": "de101238d9b91916ea6c401c35f2e9f741d47137d66f72074d15b851d8dc9a2e",
+    "install_root_modloader_indicator_present": true,
+    "object_SGO_filename_count": 718
+  },
+  "historical_EDF5_ROOT_OBJECT_filenames_attested_unique": 5,
+  "historical_EDF6_ROOT_OBJECT_filenames_attested_unique": 5,
+  "historical_tree_proves_unmodified_clean_EDF6_install": false,
+  "individual_SGO_names_or_paths_exported": false,
+  "installable_MissionBundle": false,
+  "not_found_in_historical_EDF6_ROOT_OBJECT_tree_unique": 0,
+  "r246_schema": "EDF41_R246_STATIC_SOURCE_AC_OBJECT_CLOSURE_AUDIT_V1",
+  "schema": "EDF41_R251_HISTORICAL_ROOT_CPK_OBJECT_NAME_RECONCILIATION_V1",
+  "source_generated_75_logical_object_files_present": false,
+  "source_missions": [
+    {
+      "R246_unresolved_direct_SGO_count": 3,
+      "historical_EDF5_ROOT_OBJECT_filename_attested": 3,
+      "historical_EDF6_ROOT_OBJECT_filename_attested": 3,
+      "mission": "M146",
+      "not_found_in_historical_EDF6_ROOT_OBJECT_tree": 0
+    },
+    {
+      "R246_unresolved_direct_SGO_count": 2,
+      "historical_EDF5_ROOT_OBJECT_filename_attested": 2,
+      "historical_EDF6_ROOT_OBJECT_filename_attested": 2,
+      "mission": "M304",
+      "not_found_in_historical_EDF6_ROOT_OBJECT_tree": 0
+    }
+  ],
+  "status": "HISTORICAL_FILENAME_ONLY__NO_BINARY_OR_RUNTIME_ATTESTATION",
+  "stock_file_bytes_or_SGO_hashes_verified": false
+}

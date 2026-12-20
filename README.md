@@ -1,0 +1,70 @@
+# EDF 4.1 in EDF 6
+
+> **⚠️ Status: `v0.1.0-alpha` — Early Alpha (NOT Beta, NOT fully playable yet!)**
+>
+> This is an **alpha research/developer release** pushed early so people can inspect the progress, test the builder/runtime pipeline, and follow development. It still has known soft-locks, missing mission voice/subtitle lines, visual/audio rough edges, and many untested missions. **If you are looking for a polished playthrough, please wait for a later beta release.**
+
+**EDF 4.1 in EDF 6** ports the **Earth Defense Force 4.1** campaign (98 missions), **Mission Pack 1 / DLC1** (26 missions), and **Mission Pack 2 / DLC2** (23 missions) — **147 missions total** — into **Earth Defense Force 6** as a standalone `MissionBundle` (`EDF41_Standalone`) accompanied by a dedicated compatibility plugin (`EDF41Compatibility.dll`).
+
+> **No game assets are included in this repository or release.** You must own legitimate PC copies of **Earth Defense Force 4.1: The Shadow of New Despair** (including DLC1 & DLC2) and **Earth Defense Force 6**. All game assets are converted locally from your own installations.
+
+---
+
+## Quick Start (One-Click `.bat`)
+
+1. Download the `v0.1.0-alpha` installer archive from **Releases** (or clone this repo).
+2. Extract it anywhere **outside** your EDF 4.1 and EDF 6 game folders.
+3. Run **`INSTALL_EDF41_IN_EDF6.bat`**.
+4. Enter your **EDF 4.1** installation path when prompted (common Steam locations are auto-detected).
+5. Enter your **EDF 6** installation path (required for EDF 6 metadata templates and `EDF.dll` verification) and choose whether to **install the built MissionBundle directly** into `<EDF6>\Mods\MissionBundles\EDF41_Standalone\` or write it to `.\output\`.
+
+See [INSTALL.md](INSTALL.md) for prerequisites, `--preflight-only` checks, and manual build instructions.
+
+---
+
+## Current Alpha State (`0.1.0-alpha`)
+
+Active bundle reference build tested locally:
+- **Bundle version:** `0.5.0-active-rc1.7-hector.9-dragon.1-fort.1-flight.1-shield.1-light.6-filterdiag.1-hsdk.3-dev.41-s4.5` (101 chars — exact max for Mod Platform's 127-char `session_key` limit)
+- **Plugin:** `plugins/EDF41Compatibility.dll` (`820,224` bytes, SHA-256 `e5e2231f20a9a0e0e42495bcc9369fa3ecd20e9cbaa3d415450678950c069e6f`)
+- **Target `EDF.dll` SHA-256:** `0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916` (`TimeDateStamp 0x678CCB46`)
+- **Modular C++ unit tests:** `10/10 PASS` (`/std:c++17 /O2 /W4 /WX`)
+
+### Confirmed working in-game
+- **Campaign — Mission 19: *Breaking Through***: Native `EDF41_Hector` (recoil damping, ragdoll constraint split `6/31`, Gatling audio loop, HDR/bloom fixes).
+- **Campaign — Mission 40: *Starship***: Mothership phase progression (`hideWait = 9 s`), `BigCannon` FX aligned with `EDF41.exe`.
+- **Campaign — Mission 76: *Giant Ship***: Argo ship phase, robot phase, aiming, death/ragdoll.
+- **Campaign — Mission 86: *Fallen Flagship***: Brain / Core departure and hull destruction.
+- **Campaign — Mission 16: *Fortress Siege***: Playable through `CLEAR` (with minor visual bugs listed below).
+- **Core subsystems verified in earlier passes:**
+  - Native `EDF41_Hector` controller across all 21 variants (`301` and `401`) on solo path
+  - `Light6` exterior exposure tweak (`_tone[0] × 0.88` on 79 exterior `.MAE` files, 3 caves untouched) and `LEAF41` foliage shader
+  - NPC join/appeal animation fix (`CANM`/`MAB`/`*_talk.sgo`)
+  - Original `EDF41_EN_DRAGON.ACB` bank loading cleanly (`PASS`, `type=0x41`)
+  - Shield-bearer camera crash fix, dark cave lighting fix, tank clipping fix in `M515`, Air Raider radio, stability/long-exit fixes (`S2`)
+
+### Known Alpha Gaps & Blockers
+- **Automatic collision/NAV rebuild in the standalone `.bat`:** The source builder (`source/tools/build_original_147_from_install.py`) rebuilds missions, metadata, weather, map scenes, visuals, objects, audio, shaders, and `EDF41Compatibility.dll` directly from your installs. **Full 16-map `.MAD` collision and 32-pair active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD`) regeneration is not yet wired into a single zero-input script** for end users — the installer checks for these inputs and fails loudly instead of bundling copyrighted data or silently skipping them.
+- **Known bugs:** See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) (notably Mission 81 *Machine Squad* Deroy soft-lock + missing intro voice/subtitles, Mission 89 *Divine* `DragonBig401` clipping/audio/AI flame state discrepancy, `GroupFilter` not yet located, Mission 16 *Fortress Siege* 1-frame hatch close & Hector clipping).
+- **Untested items:** See [UNTESTED.md](UNTESTED.md) (most of the 147 missions, online/co-op 2-client testing, full DLC1/DLC2 playthroughs, active NAV across all 16 maps, full audio cue audit).
+
+---
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [INSTALL.md](INSTALL.md) | Requirements, one-click `.bat` installer usage, manual build instructions |
+| [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | Confirmed bugs and technical limitations in `v0.1.0-alpha` |
+| [UNTESTED.md](UNTESTED.md) | Missions, systems, and features not yet verified in-game |
+| [CREDITS.md](CREDITS.md) | Special thanks to **哈吉千歳 (`hajisensai`)** & additional contributors |
+| [NOTICE.md](NOTICE.md) | Upstream license status & no-game-assets redistribution policy |
+| [CHANGELOG.md](CHANGELOG.md) | Release notes for `v0.1.0-alpha` |
+
+---
+
+## Huge Thanks to 哈吉千歳 (`hajisensai`)
+
+This project exists first and foremost because of the extraordinary reverse-engineering work and code published by **哈吉千歳 (`hajisensai`)** in [`hajisensai/edf6-all-forces`](https://github.com/hajisensai/edf6-all-forces). Our compatibility runtime, EDF 4.1 format understanding, and porting approach are built heavily upon that foundation. Thank you for making so much of EDF 6's internals understandable to the community!
+
+For the full list of contributors and community projects whose research, tools, and documentation made this possible, see [CREDITS.md](CREDITS.md).

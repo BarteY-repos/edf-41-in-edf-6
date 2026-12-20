@@ -1,0 +1,461 @@
+{
+  "schema": "EDF41_COMPATIBILITY_R9_SOURCE_MANIFEST_V1",
+  "file_count": 91,
+  "files": [
+    {
+      "path": "BUILD_WINDOWS.cmd",
+      "bytes": 714,
+      "sha256": "dcdc70a264ea37ef9883d4b034026c857ff0e9d7a11b79084c6ec27499f350c7"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 1148,
+      "sha256": "4c0b1de5ea090763a3865488870d1dc68097ddc66b657ac84f200a09bd5ba332"
+    },
+    {
+      "path": "R7_TO_R9_CMAKE.patch",
+      "bytes": 591,
+      "sha256": "b1f6bd6ec23674ea1b18046000c0a92da041e1c740934cbb2e7c64f068b647cd"
+    },
+    {
+      "path": "R7_TO_R9_SOURCE.patch",
+      "bytes": 4151,
+      "sha256": "566af1fc6b21935cc075f752eea367af66e1290fe7905ba107a0b3e5b84de751"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2312,
+      "sha256": "5a058eaad50f0efcd5e5e9a0162fc96aa9d14957632c66d292de36760f38d94e"
+    },
+    {
+      "path": "UPSTREAM_ADAPTATIONS_BASE_R7.patch",
+      "bytes": 2350,
+      "sha256": "f866522a3c98fbcacec122b8bfa7861916889ad863ac1cc83805455540040b3e"
+    },
+    {
+      "path": "UPSTREAM_LICENSE_STATUS.md",
+      "bytes": 677,
+      "sha256": "333ec6ee6f2e62cd723c8831b48911d16c25f0249d5f97b17b6c828c003135b9"
+    },
+    {
+      "path": "VERIFY_TARGET.ps1",
+      "bytes": 467,
+      "sha256": "8efbe94501fd61b9a68f9c46018a9c48ada34cb813e2203d7028ee3ef8e4b1ac"
+    },
+    {
+      "path": "common/edf/input_source.h",
+      "bytes": 2092,
+      "sha256": "1131aa0515e2480d33206aaebcf364902d4ae209ad8f965072078ab17ae44575"
+    },
+    {
+      "path": "common/edf/layout.h",
+      "bytes": 2762,
+      "sha256": "eea84df4893973bde0b94ec9aba606bc7426f21777d2b3166aecfcccf76c8d93"
+    },
+    {
+      "path": "common/edf/memory.h",
+      "bytes": 1133,
+      "sha256": "14c19585019752eaa7df210cc88ae2a38622a3315736cfe8bf771a6a8a7ec9e9"
+    },
+    {
+      "path": "common/edf/patch.h",
+      "bytes": 1656,
+      "sha256": "91a9a105f09e129f42520e93f1cf52f7dbdfdad0f88c2e1f461118dec085afa0"
+    },
+    {
+      "path": "common/edf/seat.h",
+      "bytes": 2100,
+      "sha256": "d5973e2d12866bbcd684a466cf4fbc0cfbc2ba238d0cc3c952d6b10d00611a74"
+    },
+    {
+      "path": "common/memory.cpp",
+      "bytes": 5644,
+      "sha256": "134b44d691d32443105b75e8a61f7f9e83c710870406cb2a6973a76fdc039310"
+    },
+    {
+      "path": "common/patch.cpp",
+      "bytes": 1800,
+      "sha256": "3401ffe3b5fac7ddde397b5b53e7f77fb67ad0ff7cad4085c9934e1007dd3374"
+    },
+    {
+      "path": "include/PluginAPI_legacy.h",
+      "bytes": 409,
+      "sha256": "0baea1d0786032b6dee622cdcd77e265536e82a68fa890c6c41e9b4b7a3e43f8"
+    },
+    {
+      "path": "pylib/bvm41.py",
+      "bytes": 64252,
+      "sha256": "e7aa5994a10010dcfb83e9393486a35d5b6db3a36f216261893da83d1e3422fe"
+    },
+    {
+      "path": "reports/COMPILER_DEPENDENCY_CLOSURE_R9.txt",
+      "bytes": 1258,
+      "sha256": "9fc229222f11e1562bf9f2fddf206d9d24de0e11ae2ff2eee468411d7d64453f"
+    },
+    {
+      "path": "reports/R9_OFFLINE_AUDIT.json",
+      "bytes": 1643,
+      "sha256": "d371e6f8f3c05aedd2a28864172aca28562f4416d67834baa2fb9c6cd715c3a7"
+    },
+    {
+      "path": "reports/test_logs/before_native_lite.txt",
+      "bytes": 93,
+      "sha256": "76c7c24b071a3540fe4d4ee2f1db64a004aa560f02be55c7ea8fa0a8903d7c67"
+    },
+    {
+      "path": "reports/test_logs/caption_contract.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reports/test_logs/cmake_configure.txt",
+      "bytes": 386,
+      "sha256": "575a93a1f822dfa5045fb2e7eed42d58bbd66a9b916f979c393cab3531745820"
+    },
+    {
+      "path": "reports/test_logs/edf41_hitlayer_test.txt",
+      "bytes": 33,
+      "sha256": "38c66b8937a0234543b66ebf3d5c2823bbf07d1fded128920c21751434055fd6"
+    },
+    {
+      "path": "reports/test_logs/edf41_sound_channels_test.txt",
+      "bytes": 53,
+      "sha256": "82a7d0bb523cd08864e00ca51f6085cf630cc17e3b69aa1e76a81267196d38f6"
+    },
+    {
+      "path": "reports/test_logs/edf41dragon_wake_test.txt",
+      "bytes": 35,
+      "sha256": "a7025937eb0933b1213500a7c1d8641f054e87ea2f150cc7d5451a81be905c02"
+    },
+    {
+      "path": "reports/test_logs/edf41mother_pose_test.txt",
+      "bytes": 35,
+      "sha256": "4f56f36f743852a49473d5f0a85e5e3f4650d859763a1c92d8adf996f4b163a8"
+    },
+    {
+      "path": "reports/test_logs/edf41net_test.txt",
+      "bytes": 32,
+      "sha256": "9224a8ba652d6d4f908099ec0af30e3663f22531c5e64a7a393095bedb519854"
+    },
+    {
+      "path": "reports/test_logs/edf41robo_ai_test.txt",
+      "bytes": 453,
+      "sha256": "9597a71768481843212fff93be44bb9c1e12bbfa24cef3b59ee6af87894ae020"
+    },
+    {
+      "path": "reports/test_logs/edf41robo_body_test.txt",
+      "bytes": 30,
+      "sha256": "ea1e784149ab15a992b5e1691ad36d3d33db66872c984efd2420390d84311962"
+    },
+    {
+      "path": "reports/test_logs/missioncmd3025_lite.txt",
+      "bytes": 109,
+      "sha256": "966c5c4434e2165b6530c6fccd17c2639f30f9ea156b8f8a78e3c9a03c1f82f3"
+    },
+    {
+      "path": "reports/test_logs/sound_lifecycle.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/compat_entry.cpp",
+      "bytes": 8220,
+      "sha256": "6de86409ded04595ba73d50a7657555ff9a3b07f77812b90724b18661d3766fb"
+    },
+    {
+      "path": "src/compat_scope_stubs.cpp",
+      "bytes": 2832,
+      "sha256": "0dc8b9fce92f952c8bcf348af719ac7340dc25a1dc6982868688b9307b3ef679"
+    },
+    {
+      "path": "src/crew.h",
+      "bytes": 134054,
+      "sha256": "cf3eb1a8872739ec54e9f400ae720ab8fa6edb1b5ebd6c4a4bfbbf421733c5cc"
+    },
+    {
+      "path": "src/edf41_hitlayer.h",
+      "bytes": 2625,
+      "sha256": "d32a900651b9bab629bf660902507d7cef904a56ed64467152c4af3cdf291e39"
+    },
+    {
+      "path": "src/edf41_sound_channels.h",
+      "bytes": 4026,
+      "sha256": "3e4ccfb0234139b1ce1938088be18be9099a07eb32d45ebff50258e4206ae5f6"
+    },
+    {
+      "path": "src/edf41_sound_fallback.h",
+      "bytes": 1121,
+      "sha256": "9cbff77d70dbed494b87694b06a01d4018444a2452c653f7d2c72281bdd47fa7"
+    },
+    {
+      "path": "src/edf41_sound_fallbacks.inc",
+      "bytes": 14520,
+      "sha256": "94a19b65eba46219f036e10f0f9b1553ed38cc2b59267aacb58d409ad88a399f"
+    },
+    {
+      "path": "src/edf41ai.cpp",
+      "bytes": 44222,
+      "sha256": "fde76bc34a7af20bc948825e7fbdea4cd536ca3a3a535bac27b42e1290350e7b"
+    },
+    {
+      "path": "src/edf41before.cpp",
+      "bytes": 4899,
+      "sha256": "21ed855b15cf115c91a56b93be6a77f2b02f2d0427d722c6adb8ee3c068ae5ba"
+    },
+    {
+      "path": "src/edf41classes.cpp",
+      "bytes": 67783,
+      "sha256": "0547388a92b4740d562500a6aa40561c5ec8a10b96186151c13ed549712c87f2"
+    },
+    {
+      "path": "src/edf41classes.h",
+      "bytes": 24146,
+      "sha256": "b3c067e6df2f22e288477ca3048a7f705d1a7843780c34b13180e0d581a2f3e4"
+    },
+    {
+      "path": "src/edf41deiroi.cpp",
+      "bytes": 3247,
+      "sha256": "edf38a82753ca547128050a280aec7c223499a38a070e967db2e38ff0e3df0c6"
+    },
+    {
+      "path": "src/edf41dragon.cpp",
+      "bytes": 22883,
+      "sha256": "5ce878fa2b7a46ebe1140ee1c55fe28224e42d3761f60fc693240cd8abf51361"
+    },
+    {
+      "path": "src/edf41dragon_wake.h",
+      "bytes": 2645,
+      "sha256": "070c87d43734c917d6cb71641888e2f0e04baf381606f47d8834a77155e94585"
+    },
+    {
+      "path": "src/edf41fortress.cpp",
+      "bytes": 10691,
+      "sha256": "11fd0420752fa2ba89b14eb47d7506a0ccda263a33b33779756a640af29af502"
+    },
+    {
+      "path": "src/edf41fortress_action.h",
+      "bytes": 2027,
+      "sha256": "6eb8c96482a6851c4143ba065ca0943dad56fa5b7832db46c953ed6af0974f2d"
+    },
+    {
+      "path": "src/edf41insects.cpp",
+      "bytes": 10578,
+      "sha256": "1759d3537b610a0441ccee0aff5e798556b19819db3c6e6f0255ad4a8810690f"
+    },
+    {
+      "path": "src/edf41missioncmd.cpp",
+      "bytes": 5709,
+      "sha256": "f13b86f4c4a02143390c06de483a8bd7d203a59848e4787677d845efa15d2cd8"
+    },
+    {
+      "path": "src/edf41mother.cpp",
+      "bytes": 148871,
+      "sha256": "4fd07badce186dbe26b87059a0a7488bc31c47c13ea39ccc2e042d3eae044152"
+    },
+    {
+      "path": "src/edf41mother401.cpp",
+      "bytes": 124024,
+      "sha256": "40aedd8ae64be87dd1dc1ff41ca379179bfaa1228772672f28dda0caad4e10a4"
+    },
+    {
+      "path": "src/edf41mother_pose.h",
+      "bytes": 3510,
+      "sha256": "8dbd59547896e4282d4bc3296160ec4829617ecd7798540c4ba0c2e38734eb9c"
+    },
+    {
+      "path": "src/edf41net.cpp",
+      "bytes": 21021,
+      "sha256": "7a370b12b8c615116097b096fbd517002363d4f823436e6d48c8846cedfd6429"
+    },
+    {
+      "path": "src/edf41net.h",
+      "bytes": 9405,
+      "sha256": "1351b9c8cd78942f4af380e16dee9798d778c010cd5dab110e7c232424580423"
+    },
+    {
+      "path": "src/edf41robo.cpp",
+      "bytes": 141062,
+      "sha256": "44472607bae6631f9ebcf3a6b627d23e7adea6129168be0dce0ab049a9d877e8"
+    },
+    {
+      "path": "src/edf41robo_ai.h",
+      "bytes": 9126,
+      "sha256": "85c24f995e14ee68e68279b4e2a0075d38ac4e15874072e7da8cf363e8e2dcae"
+    },
+    {
+      "path": "src/edf41robo_body.h",
+      "bytes": 1284,
+      "sha256": "f49022b791cb6bd7af74a5f49a22013529687ca2f33fe2a34735dd13a08328c7"
+    },
+    {
+      "path": "src/edf41smalldragon.cpp",
+      "bytes": 6472,
+      "sha256": "b26fae0c6aa3193771f7f5b7c9e135c0af521203b466da39fb7027b120a06b9a"
+    },
+    {
+      "path": "src/edf41sound.cpp",
+      "bytes": 29172,
+      "sha256": "d7f9e26c437bdfdb37fafcf1337ae0d86a7c997f4ce3cdf28a43d7abc4ee7eea"
+    },
+    {
+      "path": "src/enemy_control.h",
+      "bytes": 5471,
+      "sha256": "5df9e797ff2e619700d41ba6fc35432b9a9ad78b895cf8008d28c01eeae001ae"
+    },
+    {
+      "path": "src/enemy_control_adapter.h",
+      "bytes": 1167,
+      "sha256": "5407edff574427cf9aa3698c4b12d7d57cf174a06ba88bd465d4e00a62d2e177"
+    },
+    {
+      "path": "src/enemy_control_legacy.h",
+      "bytes": 3108,
+      "sha256": "c8bbca9ab94433532e3e51f0d666b4d9736c923227f5963d0e7c9a56228c734c"
+    },
+    {
+      "path": "src/enemy_control_legacy_mother.h",
+      "bytes": 5202,
+      "sha256": "de8ffa96f7fbecfbd78eed97277776aed70eadd2b1abf7984ce5ebb920b3aa33"
+    },
+    {
+      "path": "src/enemy_control_native.h",
+      "bytes": 4609,
+      "sha256": "6ce4a6063cebed80fcbf55afabf9f12fb3f51203c49998cb1f312b7374889f86"
+    },
+    {
+      "path": "src/enemy_control_pvp_tree.h",
+      "bytes": 3256,
+      "sha256": "487c11d79bc77bccfb80554fb4f38d093e8b7b6862a699f1e6cf9e3b734bf23f"
+    },
+    {
+      "path": "src/enemy_control_types.h",
+      "bytes": 2215,
+      "sha256": "2466e63a23680275deaffcedae3dde0298deebbe95a1b6d5f6591e2692e580f0"
+    },
+    {
+      "path": "src/enemy_control_weapon_aim.h",
+      "bytes": 587,
+      "sha256": "e0abc768c76aaae43014368769deb84e2c90ff23667bcd4ff2b98550f2decc87"
+    },
+    {
+      "path": "src/gunsight.h",
+      "bytes": 3654,
+      "sha256": "ba9278769165bba2de483a647a797f93e6223a14c2221241856c1e0f8ad56910"
+    },
+    {
+      "path": "src/hector_ai.h",
+      "bytes": 20187,
+      "sha256": "ab26c20bdcf20fb3baa5895e6236a6b9c849349fb77a113c15f0c83e448d58f3"
+    },
+    {
+      "path": "src/memory.h",
+      "bytes": 328,
+      "sha256": "f25b56a7c42519a95823652e5567b8a0df82ffba7c6739ba636d4d3d76b51c75"
+    },
+    {
+      "path": "src/mission_packs.h",
+      "bytes": 20060,
+      "sha256": "78835eefe80fc6b85a849697ee0234191292e48e6757a418633ccb7c52183137"
+    },
+    {
+      "path": "src/online_authority.h",
+      "bytes": 10663,
+      "sha256": "d06283a5f42c15a17aec5c2fd41c9e7d71ddd1408e83b0fb6e63d29fe5e58d77"
+    },
+    {
+      "path": "src/pvp_controlled.h",
+      "bytes": 8207,
+      "sha256": "b3c7b2264d223f471ee1973727b03d260144a268f8640ae7e8e24f4f21a2ba8c"
+    },
+    {
+      "path": "src/pvp_controlled_spawn.h",
+      "bytes": 415,
+      "sha256": "585ece1b820204a29674b59dfc6f4c24b383d6b28d01ecfa4b9179f501f43068"
+    },
+    {
+      "path": "src/roundaim.h",
+      "bytes": 8689,
+      "sha256": "7577529626701dde37fa9210ce580d4e3b223d0c91e2623d8131ecd603bd66f0"
+    },
+    {
+      "path": "src/scene_object.h",
+      "bytes": 2728,
+      "sha256": "c829da46d43c10a2e8e561809b1d74d2fb61028805b3ab30fa4497ffd63a87f8"
+    },
+    {
+      "path": "src/sightzoom.h",
+      "bytes": 13223,
+      "sha256": "7795b283950d25fa37be2795ec99aaeb1bba681ef1a55425e7a8e783a6982253"
+    },
+    {
+      "path": "src/sound_place.h",
+      "bytes": 2859,
+      "sha256": "9a97a5ed203ce097dfbb4037037810e8f6b3b968a84963960b15a8e5f0bfd770"
+    },
+    {
+      "path": "src/stores.h",
+      "bytes": 6814,
+      "sha256": "5a415c50c4bac6c3b909539bfb9054136d1d873d06decea2db8085eb5c3e4d38"
+    },
+    {
+      "path": "src/team_native_logic.h",
+      "bytes": 5438,
+      "sha256": "2e4cf90abbc942f5733f23ea9800be541862e72cee77309932c78dab85ac260f"
+    },
+    {
+      "path": "src/unlock_ported.h",
+      "bytes": 5944,
+      "sha256": "91238f7ddadf5d69c0f44e351702271208706bbd2243e78082c04c5d2fa49126"
+    },
+    {
+      "path": "src/vecmath.h",
+      "bytes": 1986,
+      "sha256": "86da01558bab25b470f74b560ca412d21b101a5b826ece8f5b04e60b6797ceed"
+    },
+    {
+      "path": "tests/edf41_hitlayer_test.cpp",
+      "bytes": 1731,
+      "sha256": "974f460469c25109d1f99703a1b9a1dcc1483997d015546e4a5f14acf28e2413"
+    },
+    {
+      "path": "tests/edf41_sound_channels_test.cpp",
+      "bytes": 8460,
+      "sha256": "1c6fd9bfad15b8eef274f7ec0e7a8af72e224837ec6dba942d8ae815b693a357"
+    },
+    {
+      "path": "tests/edf41dragon_wake_test.cpp",
+      "bytes": 2090,
+      "sha256": "79068eea67365bc4cc15f496921a0dd192e288e838495db9ee7ff59bc13bcf7a"
+    },
+    {
+      "path": "tests/edf41mother_pose_test.cpp",
+      "bytes": 2799,
+      "sha256": "fef436dcd9ecd4dffea1368a6555c1d7022a8fe9847a76b92d200b9c847ea28f"
+    },
+    {
+      "path": "tests/edf41net_test.cpp",
+      "bytes": 4570,
+      "sha256": "af89c21547583c24a972bbb3edfbeaf269825d7089d3b2d77aaec2af36eaa840"
+    },
+    {
+      "path": "tests/edf41robo_ai_test.cpp",
+      "bytes": 10987,
+      "sha256": "5c72019b4e09478b33a282a8c03c11770c200ed8ef2d7c5ee901c3fc0da1aaf3"
+    },
+    {
+      "path": "tests/edf41robo_body_test.cpp",
+      "bytes": 2131,
+      "sha256": "b4269a48c66cecdd65daf6bad70ecbdf6228b517ff395b1e1945720d274d616d"
+    },
+    {
+      "path": "tools/audit_before_native_lite.py",
+      "bytes": 3593,
+      "sha256": "96168f40efb9438bac220260c5bcf524a86974550f94f54da7beacda0b01f650"
+    },
+    {
+      "path": "tools/audit_missioncmd3025_lite.py",
+      "bytes": 2727,
+      "sha256": "265c68086f20af2bae3adecfebb0e70b23456e23d0130b6fd51d28f065583164"
+    }
+  ]
+}

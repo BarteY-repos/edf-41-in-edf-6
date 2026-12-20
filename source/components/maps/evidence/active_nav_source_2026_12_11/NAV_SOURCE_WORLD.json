@@ -1,0 +1,368 @@
+{
+  "IG_CAVE01": {
+    "HUMAN": {
+      "plain_surface": 20026,
+      "plain_wall": 58838,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 0,
+      "degenerate": 0,
+      "bake_input": 78864,
+      "active_owners": 0
+    },
+    "BIG": {
+      "plain_surface": 20026,
+      "plain_wall": 58838,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 0,
+      "degenerate": 0,
+      "bake_input": 78864,
+      "active_owners": 0
+    }
+  },
+  "IG_HORNETCAVE01": {
+    "HUMAN": {
+      "plain_surface": 6636,
+      "plain_wall": 20804,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 0,
+      "degenerate": 0,
+      "bake_input": 27440,
+      "active_owners": 0
+    },
+    "BIG": {
+      "plain_surface": 6636,
+      "plain_wall": 20804,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 0,
+      "degenerate": 0,
+      "bake_input": 27440,
+      "active_owners": 0
+    }
+  },
+  "IG_WRECKTOWN01": {
+    "HUMAN": {
+      "plain_surface": 621044,
+      "plain_wall": 1059918,
+      "conditional_support": 8152,
+      "standing_wall": 355741,
+      "conditional_obstruction": 77836,
+      "degenerate": 2,
+      "bake_input": 2044855,
+      "active_owners": 1751
+    },
+    "BIG": {
+      "plain_surface": 635890,
+      "plain_wall": 1122908,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 363893,
+      "degenerate": 2,
+      "bake_input": 1758798,
+      "active_owners": 77
+    }
+  },
+  "NW_HILLYCITY_LIGHT": {
+    "HUMAN": {
+      "plain_surface": 122538,
+      "plain_wall": 183990,
+      "conditional_support": 171277,
+      "standing_wall": 6590530,
+      "conditional_obstruction": 622380,
+      "degenerate": 585,
+      "bake_input": 7068335,
+      "active_owners": 7351
+    },
+    "BIG": {
+      "plain_surface": 243071,
+      "plain_wall": 685837,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 6761807,
+      "degenerate": 585,
+      "bake_input": 928908,
+      "active_owners": 1532
+    }
+  },
+  "NW_KASENJIKI01": {
+    "HUMAN": {
+      "plain_surface": 58280,
+      "plain_wall": 22098,
+      "conditional_support": 116585,
+      "standing_wall": 2849662,
+      "conditional_obstruction": 250746,
+      "degenerate": 15631,
+      "bake_input": 3046625,
+      "active_owners": 3265
+    },
+    "BIG": {
+      "plain_surface": 110315,
+      "plain_wall": 220809,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 2966247,
+      "degenerate": 15631,
+      "bake_input": 331124,
+      "active_owners": 1220
+    }
+  },
+  "NW_KOUSOUBLD01": {
+    "HUMAN": {
+      "plain_surface": 85303,
+      "plain_wall": 77957,
+      "conditional_support": 67366,
+      "standing_wall": 3815367,
+      "conditional_obstruction": 484446,
+      "degenerate": 9,
+      "bake_input": 4045993,
+      "active_owners": 5677
+    },
+    "BIG": {
+      "plain_surface": 172827,
+      "plain_wall": 474879,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 3882733,
+      "degenerate": 9,
+      "bake_input": 647706,
+      "active_owners": 896
+    }
+  },
+  "NW_SINSUIKOUEN": {
+    "HUMAN": {
+      "plain_surface": 146504,
+      "plain_wall": 191290,
+      "conditional_support": 179851,
+      "standing_wall": 4486178,
+      "conditional_obstruction": 1189773,
+      "degenerate": 11351,
+      "bake_input": 5003823,
+      "active_owners": 6335
+    },
+    "BIG": {
+      "plain_surface": 333331,
+      "plain_wall": 1194236,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 4666029,
+      "degenerate": 11351,
+      "bake_input": 1527567,
+      "active_owners": 1612
+    }
+  },
+  "NW_SOUKOGAI01": {
+    "HUMAN": {
+      "plain_surface": 20367,
+      "plain_wall": 28859,
+      "conditional_support": 56417,
+      "standing_wall": 1969637,
+      "conditional_obstruction": 230526,
+      "degenerate": 992,
+      "bake_input": 2075280,
+      "active_owners": 2540
+    },
+    "BIG": {
+      "plain_surface": 57224,
+      "plain_wall": 222528,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 2026054,
+      "degenerate": 992,
+      "bake_input": 279752,
+      "active_owners": 926
+    }
+  },
+  "NW_UNDERGROUND01": {
+    "HUMAN": {
+      "plain_surface": 43571,
+      "plain_wall": 189203,
+      "conditional_support": 272,
+      "standing_wall": 1710,
+      "conditional_obstruction": 77760,
+      "degenerate": 0,
+      "bake_input": 234756,
+      "active_owners": 263
+    },
+    "BIG": {
+      "plain_surface": 57509,
+      "plain_wall": 253025,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 1982,
+      "degenerate": 0,
+      "bake_input": 310534,
+      "active_owners": 2
+    }
+  },
+  "SK_CRATER01": {
+    "HUMAN": {
+      "plain_surface": 1943638,
+      "plain_wall": 66732,
+      "conditional_support": 3756,
+      "standing_wall": 30675,
+      "conditional_obstruction": 16268,
+      "degenerate": 4,
+      "bake_input": 2044801,
+      "field": 2000000,
+      "active_owners": 242
+    },
+    "BIG": {
+      "plain_surface": 1946714,
+      "plain_wall": 79924,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 34431,
+      "degenerate": 4,
+      "bake_input": 2026638,
+      "field": 2000000,
+      "active_owners": 111
+    }
+  },
+  "SK_HEIGEN02": {
+    "HUMAN": {
+      "plain_surface": 2005786,
+      "plain_wall": 6908,
+      "conditional_support": 6874,
+      "standing_wall": 22306,
+      "conditional_obstruction": 0,
+      "degenerate": 0,
+      "bake_input": 2041874,
+      "field": 2000000,
+      "active_owners": 243
+    },
+    "BIG": {
+      "plain_surface": 2005786,
+      "plain_wall": 6908,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 29180,
+      "degenerate": 0,
+      "bake_input": 2012694,
+      "field": 2000000,
+      "active_owners": 243
+    }
+  },
+  "SK_KAIGAN01": {
+    "HUMAN": {
+      "plain_surface": 1949972,
+      "plain_wall": 52618,
+      "conditional_support": 20707,
+      "standing_wall": 103280,
+      "conditional_obstruction": 12790,
+      "degenerate": 0,
+      "bake_input": 2126577,
+      "field": 2000000,
+      "active_owners": 259
+    },
+    "BIG": {
+      "plain_surface": 1952813,
+      "plain_wall": 62567,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 123987,
+      "degenerate": 0,
+      "bake_input": 2015380,
+      "field": 2000000,
+      "active_owners": 173
+    }
+  },
+  "SK_SANGAKU01": {
+    "HUMAN": {
+      "plain_surface": 1877586,
+      "plain_wall": 136663,
+      "conditional_support": 4960,
+      "standing_wall": 21118,
+      "conditional_obstruction": 0,
+      "degenerate": 0,
+      "bake_input": 2040327,
+      "field": 2000000,
+      "active_owners": 168
+    },
+    "BIG": {
+      "plain_surface": 1877586,
+      "plain_wall": 136663,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 26078,
+      "degenerate": 0,
+      "bake_input": 2014249,
+      "field": 2000000,
+      "active_owners": 168
+    }
+  },
+  "SK_SANGAKU02": {
+    "HUMAN": {
+      "plain_surface": 1937896,
+      "plain_wall": 75622,
+      "conditional_support": 12767,
+      "standing_wall": 126002,
+      "conditional_obstruction": 0,
+      "degenerate": 0,
+      "bake_input": 2152287,
+      "field": 2000000,
+      "active_owners": 276
+    },
+    "BIG": {
+      "plain_surface": 1937896,
+      "plain_wall": 75622,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 138769,
+      "degenerate": 0,
+      "bake_input": 2013518,
+      "field": 2000000,
+      "active_owners": 276
+    }
+  },
+  "SK_STEPMOUNTAIN01": {
+    "HUMAN": {
+      "plain_surface": 1926098,
+      "plain_wall": 80302,
+      "conditional_support": 7694,
+      "standing_wall": 64428,
+      "conditional_obstruction": 0,
+      "degenerate": 0,
+      "bake_input": 2078522,
+      "field": 2000000,
+      "active_owners": 187
+    },
+    "BIG": {
+      "plain_surface": 1926098,
+      "plain_wall": 80302,
+      "conditional_support": 0,
+      "standing_wall": 0,
+      "conditional_obstruction": 72122,
+      "degenerate": 0,
+      "bake_input": 2006400,
+      "field": 2000000,
+      "active_owners": 187
+    }
+  },
+  "SK_VALLEY01": {
+    "HUMAN": {
+      "plain_surface": 1858588,
+      "plain_wall": 171079,
+      "conditional_support": 8260,
+      "standing_wall": 60807,
+      "conditional_obstruction": 39960,
+      "degenerate": 0,
+      "bake_input": 2098734,
+      "field": 2000000,
+      "active_owners": 558
+    },
+    "BIG": {
+      "plain_surface": 1866040,
+      "plain_wall": 203587,
+      "conditional_support": 454,
+      "standing_wall": 2284,
+      "conditional_obstruction": 66329,
+      "degenerate": 0,
+      "bake_input": 2072365,
+      "field": 2000000,
+      "active_owners": 234
+    }
+  }
+}

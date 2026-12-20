@@ -1,0 +1,722 @@
+{
+  "scope": "VALIDATION_ONLY_NO_MAP_DATA_TRANSFERRED",
+  "totals": {
+    "NAVMESH_H_predicted_0_observed_0": 58480,
+    "NAVMESH_H_predicted_1_observed_1": 26843,
+    "NAVMESH_H_predicted_2_observed_2": 99549,
+    "NAVMESH_predicted_0_observed_0": 161137,
+    "NAVMESH_predicted_1_observed_1": 23735
+  },
+  "profiles": {
+    "MAP/EDFROOM601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 262,
+        "NAVMESH_H_predicted_1_observed_1": 63,
+        "NAVMESH_H_predicted_2_observed_2": 1547
+      },
+      "exceptions": {}
+    },
+    "MAP/EDFROOM601.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 1872
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_2000MCITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 3364,
+        "NAVMESH_H_predicted_1_observed_1": 2226,
+        "NAVMESH_H_predicted_2_observed_2": 1140
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_2000MCITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 4504,
+        "NAVMESH_predicted_1_observed_1": 2226
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_2000MCITY601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 3753,
+        "NAVMESH_H_predicted_1_observed_1": 2992,
+        "NAVMESH_H_predicted_2_observed_2": 4994
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_2000MCITY601.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 8747,
+        "NAVMESH_predicted_1_observed_1": 2992
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_BASE502.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 156,
+        "NAVMESH_H_predicted_1_observed_1": 42,
+        "NAVMESH_H_predicted_2_observed_2": 363
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_BASE502.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 561
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE501.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE501.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE503.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE503.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE504.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 2
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE504.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 2
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE601_2.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE601_2.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE602_2.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE602_2.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE603.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 31
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE603.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 31
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE604_2.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 67,
+        "NAVMESH_H_predicted_2_observed_2": 165
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE604_2.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 232
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE605.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CAVE605.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CRATER601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 2327,
+        "NAVMESH_H_predicted_1_observed_1": 868,
+        "NAVMESH_H_predicted_2_observed_2": 649
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_CRATER601.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 2976,
+        "NAVMESH_predicted_1_observed_1": 868
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 207,
+        "NAVMESH_H_predicted_1_observed_1": 115,
+        "NAVMESH_H_predicted_2_observed_2": 119
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 326,
+        "NAVMESH_predicted_1_observed_1": 115
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_EDFROOM01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 107,
+        "NAVMESH_H_predicted_2_observed_2": 873,
+        "NAVMESH_H_predicted_1_observed_1": 31
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_EDFROOM01.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 1011
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_EDFROOM02.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 109,
+        "NAVMESH_H_predicted_1_observed_1": 25,
+        "NAVMESH_H_predicted_2_observed_2": 647
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_EDFROOM02.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 781
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_HAIKYO603.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1720,
+        "NAVMESH_H_predicted_1_observed_1": 945,
+        "NAVMESH_H_predicted_2_observed_2": 1341
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_HAIKYO603.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 3061,
+        "NAVMESH_predicted_1_observed_1": 945
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_HEIGEN507.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 7,
+        "NAVMESH_H_predicted_1_observed_1": 193,
+        "NAVMESH_H_predicted_2_observed_2": 13
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_HEIGEN507.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 213
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_HEIGEN601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 96,
+        "NAVMESH_H_predicted_2_observed_2": 113
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_HEIGEN601.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 209
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_KAIGAN502.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 18,
+        "NAVMESH_H_predicted_1_observed_1": 400,
+        "NAVMESH_H_predicted_2_observed_2": 140
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_KAIGAN502.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 557,
+        "NAVMESH_predicted_1_observed_1": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 594,
+        "NAVMESH_H_predicted_1_observed_1": 224,
+        "NAVMESH_H_predicted_2_observed_2": 607
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 1220,
+        "NAVMESH_predicted_1_observed_1": 205
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_PLATEAU.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 167,
+        "NAVMESH_H_predicted_1_observed_1": 7,
+        "NAVMESH_H_predicted_2_observed_2": 48
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_PLATEAU.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 215,
+        "NAVMESH_predicted_1_observed_1": 7
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 250,
+        "NAVMESH_H_predicted_2_observed_2": 101
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 351
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_SANGAKU506.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 13,
+        "NAVMESH_H_predicted_1_observed_1": 225,
+        "NAVMESH_H_predicted_2_observed_2": 195
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_SANGAKU506.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 433
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 205,
+        "NAVMESH_H_predicted_2_observed_2": 66
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 271
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 173,
+        "NAVMESH_H_predicted_2_observed_2": 38
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 211
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 55,
+        "NAVMESH_H_predicted_1_observed_1": 639,
+        "NAVMESH_H_predicted_2_observed_2": 233
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 288,
+        "NAVMESH_predicted_1_observed_1": 639
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 1
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 56,
+        "NAVMESH_H_predicted_1_observed_1": 639,
+        "NAVMESH_H_predicted_2_observed_2": 233
+      },
+      "exceptions": {}
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 289,
+        "NAVMESH_predicted_1_observed_1": 639
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DANTI01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 3692,
+        "NAVMESH_H_predicted_1_observed_1": 1526,
+        "NAVMESH_H_predicted_2_observed_2": 8033
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DANTI01.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 11852,
+        "NAVMESH_predicted_1_observed_1": 1399
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 3692,
+        "NAVMESH_H_predicted_1_observed_1": 1526,
+        "NAVMESH_H_predicted_2_observed_2": 8033
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 11852,
+        "NAVMESH_predicted_1_observed_1": 1399
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DANTI601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 3422,
+        "NAVMESH_H_predicted_1_observed_1": 1437,
+        "NAVMESH_H_predicted_2_observed_2": 8012
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DANTI601.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 11559,
+        "NAVMESH_predicted_1_observed_1": 1312
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DLCMAP601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1844,
+        "NAVMESH_H_predicted_1_observed_1": 545,
+        "NAVMESH_H_predicted_2_observed_2": 5533
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DLCMAP601.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 7377,
+        "NAVMESH_predicted_1_observed_1": 545
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DLCMAP602.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1814,
+        "NAVMESH_H_predicted_1_observed_1": 526,
+        "NAVMESH_H_predicted_2_observed_2": 5527
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_DLCMAP602.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 7341,
+        "NAVMESH_predicted_1_observed_1": 526
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_EUROPE01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 723,
+        "NAVMESH_H_predicted_1_observed_1": 751,
+        "NAVMESH_H_predicted_2_observed_2": 1790
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_EUROPE01.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 2513,
+        "NAVMESH_predicted_1_observed_1": 751
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HAIKYO601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 3155,
+        "NAVMESH_H_predicted_2_observed_2": 3911,
+        "NAVMESH_H_predicted_1_observed_1": 425
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HAIKYO601.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 7083,
+        "NAVMESH_predicted_1_observed_1": 408
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HAIKYO602.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 3250,
+        "NAVMESH_H_predicted_2_observed_2": 3886,
+        "NAVMESH_H_predicted_1_observed_1": 53
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HAIKYO602.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 7153,
+        "NAVMESH_predicted_1_observed_1": 36
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HENDEN.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1761,
+        "NAVMESH_H_predicted_1_observed_1": 635,
+        "NAVMESH_H_predicted_2_observed_2": 1752
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HENDEN.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 3518,
+        "NAVMESH_predicted_1_observed_1": 630
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1760,
+        "NAVMESH_H_predicted_1_observed_1": 635,
+        "NAVMESH_H_predicted_2_observed_2": 1752
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 3517,
+        "NAVMESH_predicted_1_observed_1": 630
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1695,
+        "NAVMESH_H_predicted_1_observed_1": 1302,
+        "NAVMESH_H_predicted_2_observed_2": 4571
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 6303,
+        "NAVMESH_predicted_1_observed_1": 1265
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 2494,
+        "NAVMESH_H_predicted_1_observed_1": 1055,
+        "NAVMESH_H_predicted_2_observed_2": 2344
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 4934,
+        "NAVMESH_predicted_1_observed_1": 959
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1963,
+        "NAVMESH_H_predicted_1_observed_1": 1557,
+        "NAVMESH_H_predicted_2_observed_2": 5635
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 7603,
+        "NAVMESH_predicted_1_observed_1": 1552
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 1501,
+        "NAVMESH_H_predicted_1_observed_1": 604,
+        "NAVMESH_H_predicted_2_observed_2": 3951
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 5456,
+        "NAVMESH_predicted_1_observed_1": 600
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_RINKAI01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 2122,
+        "NAVMESH_H_predicted_2_observed_2": 4677,
+        "NAVMESH_H_predicted_1_observed_1": 497
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_RINKAI01.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 6816,
+        "NAVMESH_predicted_1_observed_1": 480
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_RINKAI02.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 2077,
+        "NAVMESH_H_predicted_2_observed_2": 4525,
+        "NAVMESH_H_predicted_1_observed_1": 484
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_RINKAI02.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 6602,
+        "NAVMESH_predicted_1_observed_1": 484
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_SEIYU.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 856,
+        "NAVMESH_H_predicted_2_observed_2": 4027,
+        "NAVMESH_H_predicted_1_observed_1": 1355
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_SEIYU.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 5604,
+        "NAVMESH_predicted_1_observed_1": 634
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 850,
+        "NAVMESH_H_predicted_2_observed_2": 3884,
+        "NAVMESH_H_predicted_1_observed_1": 1345
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 5455,
+        "NAVMESH_predicted_1_observed_1": 624
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_SUIDEN.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 4813,
+        "NAVMESH_H_predicted_2_observed_2": 418,
+        "NAVMESH_H_predicted_1_observed_1": 22
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_SUIDEN.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 5231,
+        "NAVMESH_predicted_1_observed_1": 22
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 345,
+        "NAVMESH_H_predicted_1_observed_1": 127,
+        "NAVMESH_H_predicted_2_observed_2": 61
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 450,
+        "NAVMESH_predicted_1_observed_1": 83
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_TRAINCITY.NAVMESH_H": {
+      "counts": {
+        "NAVMESH_H_predicted_0_observed_0": 906,
+        "NAVMESH_H_predicted_1_observed_1": 802,
+        "NAVMESH_H_predicted_2_observed_2": 3602
+      },
+      "exceptions": {}
+    },
+    "MAP/NW_TRAINCITY.NAVMESH": {
+      "counts": {
+        "NAVMESH_predicted_0_observed_0": 4551,
+        "NAVMESH_predicted_1_observed_1": 759
+      },
+      "exceptions": {}
+    }
+  }
+}

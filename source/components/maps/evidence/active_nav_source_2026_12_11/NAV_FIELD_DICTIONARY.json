@@ -1,0 +1,358 @@
+{
+  "base_edge": {
+    "absent": 4
+  },
+  "base_white": {
+    "absent": 1
+  },
+  "chuobunri_edge": {
+    "absent": 2
+  },
+  "d6_newtile_brown": {
+    "absent": 2
+  },
+  "d6_newtile_white": {
+    "absent": 1
+  },
+  "da_basedark": {
+    "absent": 4,
+    "0": 2
+  },
+  "dx_hodoularge": {
+    "2": 2
+  },
+  "dx_hodoumiddle": {
+    "2": 2
+  },
+  "dx_junctionbrank": {
+    "1": 2
+  },
+  "dx_roadlarge": {
+    "1": 2
+  },
+  "dx_roadmiddle": {
+    "1": 2
+  },
+  "dx_sokkouhaisuikou": {
+    "2": 2
+  },
+  "fl_congake": {
+    "absent": 4,
+    "0": 2
+  },
+  "fl_grassg": {
+    "0": 2
+  },
+  "fl_grassge": {
+    "0": 3
+  },
+  "fl_tutikouji": {
+    "0": 5
+  },
+  "fl_tutikusajari": {
+    "0": 6
+  },
+  "fld_asphalt": {
+    "1": 18
+  },
+  "fld_asphaltdanmen": {
+    "0": 2
+  },
+  "fld_base": {
+    "0": 18
+  },
+  "fld_centside": {
+    "2": 8,
+    "0": 4
+  },
+  "fld_centup": {
+    "2": 8,
+    "1": 4
+  },
+  "fld_con": {
+    "0": 2
+  },
+  "fld_con_syadou": {
+    "1": 2
+  },
+  "fld_crateredge": {
+    "0": 4
+  },
+  "fld_cratertuti": {
+    "0": 4
+  },
+  "fld_gake": {
+    "absent": 2
+  },
+  "fld_grsedge": {
+    "0": 1
+  },
+  "fld_haisuikou": {
+    "2": 18
+  },
+  "fld_hoasp": {
+    "2": 6
+  },
+  "fld_hodasp": {
+    "2": 2
+  },
+  "fld_hodo_asphalt": {
+    "2": 2
+  },
+  "fld_hodotile2": {
+    "2": 2
+  },
+  "fld_hodou": {
+    "2": 2
+  },
+  "fld_hodouas": {
+    "2": 2
+  },
+  "fld_hodtile1": {
+    "2": 14
+  },
+  "fld_hodtile10": {
+    "2": 2
+  },
+  "fld_jari": {
+    "0": 2
+  },
+  "fld_jarikusa": {
+    "0": 2
+  },
+  "fld_jyari": {
+    "0": 2
+  },
+  "fld_karekusa": {
+    "0": 9
+  },
+  "fld_kusa": {
+    "0": 2
+  },
+  "fld_kusaedg": {
+    "0": 2
+  },
+  "fld_kusaedge": {
+    "0": 2
+  },
+  "fld_mol": {
+    "0": 1
+  },
+  "fld_oudanhodou1": {
+    "1": 18
+  },
+  "fld_railsub": {
+    "0": 2
+  },
+  "fld_saka": {
+    "absent": 2
+  },
+  "fld_sibafu1": {
+    "0": 2
+  },
+  "fld_sya_haisui": {
+    "1": 2
+  },
+  "fld_syadou": {
+    "1": 16
+  },
+  "fld_syadou32": {
+    "1": 2
+  },
+  "fld_syadou_kigou": {
+    "1": 2
+  },
+  "fld_syaki2": {
+    "1": 2
+  },
+  "fld_syakigo1": {
+    "1": 16
+  },
+  "fld_syakigo10": {
+    "1": 12
+  },
+  "fld_syakigo11": {
+    "1": 2
+  },
+  "fld_syakigo2": {
+    "1": 2
+  },
+  "fld_tile": {
+    "2": 2
+  },
+  "fld_tile1": {
+    "0": 11
+  },
+  "fld_tuti": {
+    "0": 2
+  },
+  "fld_tutikouen": {
+    "0": 2
+  },
+  "fldp_asphalt": {
+    "1": 10
+  },
+  "fldp_asphalt1": {
+    "1": 8
+  },
+  "fldp_asphalthodo": {
+    "2": 2
+  },
+  "fldp_base": {
+    "0": 12
+  },
+  "fldp_base1": {
+    "0": 2
+  },
+  "fldp_base11": {
+    "absent": 4,
+    "0": 2
+  },
+  "fldp_bunki": {
+    "1": 8
+  },
+  "fldp_bunki1": {
+    "1": 8
+  },
+  "fldp_con": {
+    "absent": 4,
+    "0": 4
+  },
+  "fldp_confld": {
+    "absent": 2
+  },
+  "fldp_haisuikou": {
+    "2": 12
+  },
+  "fldp_haisuikou1": {
+    "2": 2
+  },
+  "fldp_haisuikou11": {
+    "2": 6
+  },
+  "fldp_hdasphalt": {
+    "2": 6
+  },
+  "fldp_hodasphalt": {
+    "2": 2
+  },
+  "fldp_hodoasp": {
+    "2": 6
+  },
+  "fldp_hodou_tile1": {
+    "2": 8
+  },
+  "fldp_hodou_tile13": {
+    "2": 6
+  },
+  "fldp_hodou_tile2": {
+    "2": 3
+  },
+  "fldp_isigaki1": {
+    "absent": 4,
+    "0": 2
+  },
+  "fldp_karekusa": {
+    "0": 6
+  },
+  "fldp_kigou1": {
+    "1": 12
+  },
+  "fldp_kigou10": {
+    "1": 6
+  },
+  "fldp_kigou11": {
+    "1": 6
+  },
+  "fldp_kigou2": {
+    "1": 10
+  },
+  "fldp_kigou3": {
+    "1": 2
+  },
+  "fldp_kigou4": {
+    "1": 2
+  },
+  "fldp_kigouo": {
+    "1": 16
+  },
+  "fldp_oudanhodou1": {
+    "1": 10
+  },
+  "fldp_oudanhodou12": {
+    "1": 6
+  },
+  "fldp_oudanhodou2": {
+    "1": 2
+  },
+  "fldp_rokata1": {
+    "absent": 4,
+    "0": 2
+  },
+  "fldp_sibafu": {
+    "0": 5
+  },
+  "fldp_syadou": {
+    "1": 10
+  },
+  "fldp_syadou1": {
+    "1": 2
+  },
+  "fldp_syadou16": {
+    "1": 6
+  },
+  "fldp_syasphalt": {
+    "1": 2
+  },
+  "fldp_syoutengai_tile1": {
+    "0": 2
+  },
+  "fldp_umiheri": {
+    "absent": 2
+  },
+  "fldp_umiheridw": {
+    "absent": 8
+  },
+  "gake01": {
+    "absent": 4
+  },
+  "gake_com1": {
+    "absent": 2
+  },
+  "gake_kawa": {
+    "absent": 2
+  },
+  "gake_railway": {
+    "absent": 2
+  },
+  "koujituti": {
+    "0": 2
+  },
+  "kusahara": {
+    "0": 1
+  },
+  "new_tile1": {
+    "absent": 2
+  },
+  "rin_kadan02": {
+    "absent": 2
+  },
+  "rin_parktile01": {
+    "absent": 6
+  },
+  "rin_parktile02": {
+    "absent": 8
+  },
+  "rin_parktile03": {
+    "absent": 2
+  },
+  "takadai_gake1": {
+    "absent": 1
+  },
+  "yuhodo1": {
+    "0": 2
+  },
+  "yuhodoedge": {
+    "absent": 4
+  }
+}

@@ -1,0 +1,744 @@
+{
+  "canonical_edf6_sha256": "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916",
+  "nvmd_tables": {
+    "MAP/EDFROOM601.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/EDFROOM601.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_2000MCITY.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_2000MCITY.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_2000MCITY601.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_2000MCITY601.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_BASE502.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_BASE502.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE501.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE501.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE503.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE503.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE504.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE504.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE601_2.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE601_2.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE602_2.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE602_2.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE603.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE603.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE604_2.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE604_2.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE605.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CAVE605.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CRATER601.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_CRATER601.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_EDFBASEMENT01.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_EDFROOM01.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_EDFROOM01.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_EDFROOM02.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_EDFROOM02.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_HAIKYO603.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_HAIKYO603.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_HEIGEN507.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_HEIGEN507.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_HEIGEN601.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_HEIGEN601.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_KAIGAN502.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_KAIGAN502.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_MOUNTAINVILLAGE.NAVMESH_H.NVMD": {
+      "mixed_rows": 1,
+      "same_owner": 0
+    },
+    "MAP/IG_PLATEAU.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_PLATEAU.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_ROCKMAZE01.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_SANGAKU506.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_SANGAKU506.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_STEEPCOAST.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_TERRACEMOUNTAIN.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_TESTLIGHTMAP.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_TEST_BLUEFLD.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/IG_WATERCOLLISIONTEST.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_DANTI01.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_DANTI01.NAVMESH_H.NVMD": {
+      "mixed_rows": 1,
+      "same_owner": 0
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_DANTI01_HAIKYO.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_DANTI601.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_DANTI601.NAVMESH_H.NVMD": {
+      "mixed_rows": 65,
+      "same_owner": 0
+    },
+    "MAP/NW_DLCMAP601.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_DLCMAP601.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_DLCMAP602.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_DLCMAP602.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_EUROPE01.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_EUROPE01.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_HAIKYO601.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_HAIKYO601.NAVMESH_H.NVMD": {
+      "mixed_rows": 24,
+      "same_owner": 0
+    },
+    "MAP/NW_HAIKYO602.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_HAIKYO602.NAVMESH_H.NVMD": {
+      "mixed_rows": 37,
+      "same_owner": 0
+    },
+    "MAP/NW_HENDEN.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_HENDEN.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_HENDEN_WINTER.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_JYOUSUICITY.NAVMESH_H.NVMD": {
+      "mixed_rows": 16,
+      "same_owner": 0
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_KITAGUNICITY.NAVMESH_H.NVMD": {
+      "mixed_rows": 11,
+      "same_owner": 0
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_KOKYUJYUTAKU01.NAVMESH_H.NVMD": {
+      "mixed_rows": 1,
+      "same_owner": 0
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_KOUSOUBLD601.NAVMESH_H.NVMD": {
+      "mixed_rows": 99,
+      "same_owner": 0
+    },
+    "MAP/NW_RINKAI01.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_RINKAI01.NAVMESH_H.NVMD": {
+      "mixed_rows": 212,
+      "same_owner": 0
+    },
+    "MAP/NW_RINKAI02.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_RINKAI02.NAVMESH_H.NVMD": {
+      "mixed_rows": 1,
+      "same_owner": 0
+    },
+    "MAP/NW_SEIYU.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_SEIYU.NAVMESH_H.NVMD": {
+      "mixed_rows": 532,
+      "same_owner": 0
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_SEIYU_NIGHT.NAVMESH_H.NVMD": {
+      "mixed_rows": 527,
+      "same_owner": 0
+    },
+    "MAP/NW_SUIDEN.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_SUIDEN.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_TIKAKYOJU01.NAVMESH_H.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_TRAINCITY.NAVMESH.NVMD": {
+      "mixed_rows": 0,
+      "same_owner": 0
+    },
+    "MAP/NW_TRAINCITY.NAVMESH_H.NVMD": {
+      "mixed_rows": 3,
+      "same_owner": 0
+    }
+  },
+  "native_replay": {
+    "IG_MOUNTAINVILLAGE": {
+      "stock_nvmd_sha256": "1b48679e9e217537e338de49735297a7e4421f1f754d3d1df40002f410bc1174",
+      "stock_hkt_sha256": "3d493e65cd636e9fd36d050e921cff43357fdd70bf7bf12968bfab32407d4332",
+      "mixed_rows_used_by_real_faces": 1,
+      "mixed_rows_tested": 1,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 1,
+      "planned_owner_pairs_and_cost_classes_verified": 1,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_DANTI01": {
+      "stock_nvmd_sha256": "95dfececf6065fef69d91428e25c7a208184881c5bad6e3b6db140f2bd920a90",
+      "stock_hkt_sha256": "020ccf7a6f76fcc214f38c351c1a693fad2770f9fd19f1ce55d9a098b0d51213",
+      "mixed_rows_used_by_real_faces": 0,
+      "mixed_rows_tested": 0,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 0,
+      "planned_owner_pairs_and_cost_classes_verified": 0,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_DANTI601": {
+      "stock_nvmd_sha256": "b9c7ca1ed617481c4b36b619f3964236c2feb752979885f25cff1d83ba068adb",
+      "stock_hkt_sha256": "da86f1a406b16dcc88e384173e3913fdb4df9480a011b721c533cd3ea01e1a65",
+      "mixed_rows_used_by_real_faces": 55,
+      "mixed_rows_tested": 55,
+      "neutral_adjacent_pairs_tested_both_directions": 3,
+      "same_obstruction_pairs_tested_both_directions": 28,
+      "planned_owner_pairs_and_cost_classes_verified": 55,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_HAIKYO601": {
+      "stock_nvmd_sha256": "d755b9d9a5547273bf874b6d5d874be6e333e1ab79ba2bfe289ae8d498964d52",
+      "stock_hkt_sha256": "bc8853dc504f15483431101a8f2b449eff6f7b08b2fc5b66fa142b3d06bff042",
+      "mixed_rows_used_by_real_faces": 20,
+      "mixed_rows_tested": 20,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 10,
+      "planned_owner_pairs_and_cost_classes_verified": 20,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_HAIKYO602": {
+      "stock_nvmd_sha256": "c755c5aa9960a2ae266fbcc6c2a05b75149db52539d3bae8a42a38ca9155d4bd",
+      "stock_hkt_sha256": "a33fb858f7caabe14822bb05ef9be0162175d36359d6c3c2e240d3636a2b0317",
+      "mixed_rows_used_by_real_faces": 25,
+      "mixed_rows_tested": 25,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 13,
+      "planned_owner_pairs_and_cost_classes_verified": 25,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_JYOUSUICITY": {
+      "stock_nvmd_sha256": "48e5de761eceaeb6211dd70ec2ae92673615b238f265e39b67d853a18893783c",
+      "stock_hkt_sha256": "48cfe87dde411dcbcc522192680e54f3c410c64bd6ed8445876a9d66931fb7e3",
+      "mixed_rows_used_by_real_faces": 16,
+      "mixed_rows_tested": 16,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 7,
+      "planned_owner_pairs_and_cost_classes_verified": 16,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_KITAGUNICITY": {
+      "stock_nvmd_sha256": "0864a7fcc9a62657847afcebd9bf06cc3324028ad0eb7a27f451d794c65d7369",
+      "stock_hkt_sha256": "753e8761cb32620cdd4fc1d89041a59a2e09dd14f89d3e042b72f14ad18d95ab",
+      "mixed_rows_used_by_real_faces": 0,
+      "mixed_rows_tested": 0,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 0,
+      "planned_owner_pairs_and_cost_classes_verified": 0,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_KOKYUJYUTAKU01": {
+      "stock_nvmd_sha256": "ab6db4fc179cb06c10966958faf2a1db7ac543b391e15484a76a558c4562bfcf",
+      "stock_hkt_sha256": "1eef41e88aa26c909522a5fb3a486e8dd545064f26d235dc95c6f1be80ad5ee6",
+      "mixed_rows_used_by_real_faces": 0,
+      "mixed_rows_tested": 0,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 0,
+      "planned_owner_pairs_and_cost_classes_verified": 0,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_KOUSOUBLD601": {
+      "stock_nvmd_sha256": "41b70aac177ab92c409916bcb1eba53112ca73d519850b1861ce11d86828d7a6",
+      "stock_hkt_sha256": "fbc2c66334e00db388c9531da9fd99875e4f48672385edf2c1c0524445f7c566",
+      "mixed_rows_used_by_real_faces": 52,
+      "mixed_rows_tested": 52,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 13,
+      "planned_owner_pairs_and_cost_classes_verified": 52,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_RINKAI01": {
+      "stock_nvmd_sha256": "5110cb1d7efecd47571b3744e13b5d51ab126b134ab5f96ac185df3cf4101e3a",
+      "stock_hkt_sha256": "fec132ef568ba3f4632c037f3ee8f9be0d2d57ee0a7f4dd0e110acf2391dfa24",
+      "mixed_rows_used_by_real_faces": 209,
+      "mixed_rows_tested": 209,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 3,
+      "planned_owner_pairs_and_cost_classes_verified": 209,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_RINKAI02": {
+      "stock_nvmd_sha256": "f04ac281f8fbbe88e166c69f712615335feaacdcd3f0218de22bd6a9591c70aa",
+      "stock_hkt_sha256": "1573afa71a795e4b12d6eff19fb39617677b07cd968b796bd17dc58875a7c1c0",
+      "mixed_rows_used_by_real_faces": 1,
+      "mixed_rows_tested": 1,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 1,
+      "planned_owner_pairs_and_cost_classes_verified": 1,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_SEIYU": {
+      "stock_nvmd_sha256": "c15cc75a2b62381d84500b77c0cb9c53440dcee6935d8115ee4fa5172f4a26c2",
+      "stock_hkt_sha256": "97a8b24949f9b3c2f1ed617e30cc613d385bb4c72537d97c38f96de4a4af16db",
+      "mixed_rows_used_by_real_faces": 487,
+      "mixed_rows_tested": 487,
+      "neutral_adjacent_pairs_tested_both_directions": 1,
+      "same_obstruction_pairs_tested_both_directions": 483,
+      "planned_owner_pairs_and_cost_classes_verified": 487,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_SEIYU_NIGHT": {
+      "stock_nvmd_sha256": "efd3fc9b016b7dbf7ccbb6037b613eea88d8fabdc457e2d30d1c5cf1732d63ab",
+      "stock_hkt_sha256": "3242026cff4de2a3e430e34e05759f31e22d6a1008a359f1678cfd8c8785b45d",
+      "mixed_rows_used_by_real_faces": 485,
+      "mixed_rows_tested": 485,
+      "neutral_adjacent_pairs_tested_both_directions": 1,
+      "same_obstruction_pairs_tested_both_directions": 478,
+      "planned_owner_pairs_and_cost_classes_verified": 485,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    },
+    "NW_TRAINCITY": {
+      "stock_nvmd_sha256": "9086c618a29a0252b5cb339f0c88cd68ac8eb375c0a5e999a50f0fae9efbf209",
+      "stock_hkt_sha256": "563e7ddd3c3ee82a6f42f9ef1f9bcf8119532e63f6c82591fc8090cb5b1ffde9",
+      "mixed_rows_used_by_real_faces": 3,
+      "mixed_rows_tested": 3,
+      "neutral_adjacent_pairs_tested_both_directions": 0,
+      "same_obstruction_pairs_tested_both_directions": 2,
+      "planned_owner_pairs_and_cost_classes_verified": 3,
+      "native_cost_class_multipliers": {
+        "0": [
+          4.0,
+          4.5
+        ],
+        "1": [
+          1.0,
+          1.25
+        ],
+        "2": [
+          2.0,
+          2.75
+        ]
+      },
+      "rows_excluded": {}
+    }
+  },
+  "compiled_or_exported_any_asset": false
+}

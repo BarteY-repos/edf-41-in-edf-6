@@ -1,0 +1,465 @@
+{
+  "scope": "Active source binding dry run, authored costs. No export or runtime.",
+  "production_ready": false,
+  "totals": {
+    "tiles": 7493,
+    "faces": 5268952,
+    "a": 79229,
+    "b": 42076,
+    "c": 69871,
+    "cost0": 3788585,
+    "active": 36772,
+    "cost1": 1199004,
+    "cost2": 281363
+  },
+  "profiles": {
+    "IG_CAVE01_BIG": {
+      "counts": {
+        "tiles": 36,
+        "faces": 1599,
+        "a": 1,
+        "b": 1,
+        "c": 2,
+        "active": 0,
+        "cost0": 1599,
+        "cost1": 0,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "ed28bf16627fd25e12f362c5cc84d759c55e3a1ffc8cfb647e0fdbd82429c0bd"
+    },
+    "IG_CAVE01_HUMAN": {
+      "counts": {
+        "tiles": 36,
+        "faces": 3203,
+        "a": 1,
+        "b": 1,
+        "c": 2,
+        "active": 0,
+        "cost0": 3203,
+        "cost1": 0,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "89ca138a29c6b7dec02f3e179911e9861fa06cdef15dd66f33a4ff3bb5300bad"
+    },
+    "IG_HORNETCAVE01_BIG": {
+      "counts": {
+        "tiles": 33,
+        "faces": 1369,
+        "a": 1,
+        "b": 1,
+        "c": 2,
+        "active": 0,
+        "cost0": 1369,
+        "cost1": 0,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "7f9915b47deeb49dc4b501380240ed7c06d39ad8749722cac727c914c214bb0c"
+    },
+    "IG_HORNETCAVE01_HUMAN": {
+      "counts": {
+        "tiles": 33,
+        "faces": 2666,
+        "a": 1,
+        "b": 1,
+        "c": 2,
+        "active": 0,
+        "cost0": 2666,
+        "cost1": 0,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "b84a6df662039e1429eec9ea2b25cf3b458b45e396e8cbe26f0bf03bdf3c7054"
+    },
+    "IG_WRECKTOWN01_BIG": {
+      "counts": {
+        "tiles": 289,
+        "faces": 103460,
+        "a": 3810,
+        "b": 1393,
+        "c": 168,
+        "active": 77,
+        "cost0": 97812,
+        "cost1": 5648,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "3b4123e733dd014636e022e2752805c83b3240ae02dcae40856e7bf77aa3a8a7"
+    },
+    "IG_WRECKTOWN01_HUMAN": {
+      "counts": {
+        "tiles": 289,
+        "faces": 277940,
+        "a": 3810,
+        "b": 3602,
+        "c": 3491,
+        "active": 1751,
+        "cost0": 273109,
+        "cost1": 1018,
+        "cost2": 3813
+      },
+      "ordered_rows_sha256": "97bdd292ce95639fc9740273c46e1933f1eeb527d0d51ed6901b9c88ecae69f0"
+    },
+    "NW_HILLYCITY_LIGHT_BIG": {
+      "counts": {
+        "tiles": 131,
+        "faces": 535040,
+        "a": 8943,
+        "b": 1776,
+        "c": 3091,
+        "active": 1532,
+        "cost0": 513752,
+        "cost1": 21288,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "4e21b4af12604a162401ec0df47a1fc4f378732d9b2cf61d30d95f80fae6ba92"
+    },
+    "NW_HILLYCITY_LIGHT_HUMAN": {
+      "counts": {
+        "tiles": 131,
+        "faces": 667194,
+        "a": 8980,
+        "b": 7649,
+        "c": 13838,
+        "active": 7351,
+        "cost0": 561441,
+        "cost1": 26795,
+        "cost2": 78958
+      },
+      "ordered_rows_sha256": "96911a86788df1359289ea53ad4e38dab4a252ab56aac87ee1995fa8d51e454e"
+    },
+    "NW_KASENJIKI01_BIG": {
+      "counts": {
+        "tiles": 372,
+        "faces": 408217,
+        "a": 6532,
+        "b": 1321,
+        "c": 2488,
+        "active": 1220,
+        "cost0": 390954,
+        "cost1": 17263,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "dc723d588db64b535133ff9be7993a6c27aae5918a44a0cb7f49e4a084b0bab5"
+    },
+    "NW_KASENJIKI01_HUMAN": {
+      "counts": {
+        "tiles": 372,
+        "faces": 209798,
+        "a": 6532,
+        "b": 3341,
+        "c": 5063,
+        "active": 3265,
+        "cost0": 169208,
+        "cost1": 21307,
+        "cost2": 19283
+      },
+      "ordered_rows_sha256": "5810e537cce716a24bc4368b2d100a5de5aaffce49761d2accc9e0afc489d8c9"
+    },
+    "NW_KOUSOUBLD01_BIG": {
+      "counts": {
+        "tiles": 361,
+        "faces": 230347,
+        "a": 7066,
+        "b": 1004,
+        "c": 1760,
+        "active": 896,
+        "cost0": 215799,
+        "cost1": 14548,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "292a07db6affbd0f7d785147cd4fa627e096c58943e362f7b0b71240b49315ab"
+    },
+    "NW_KOUSOUBLD01_HUMAN": {
+      "counts": {
+        "tiles": 400,
+        "faces": 421142,
+        "a": 7066,
+        "b": 5701,
+        "c": 10406,
+        "active": 5677,
+        "cost0": 285796,
+        "cost1": 36103,
+        "cost2": 99243
+      },
+      "ordered_rows_sha256": "18564e561c1c953f21856056afcc0cf92442fa1a572534c442b3e0000b528134"
+    },
+    "NW_SINSUIKOUEN_BIG": {
+      "counts": {
+        "tiles": 276,
+        "faces": 498411,
+        "a": 6960,
+        "b": 1861,
+        "c": 3377,
+        "active": 1612,
+        "cost0": 467244,
+        "cost1": 31167,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "01cbf9c4f2e4f23b065b7d918cc67d52152980ed6f5cb01a8c08a636ba48e96c"
+    },
+    "NW_SINSUIKOUEN_HUMAN": {
+      "counts": {
+        "tiles": 276,
+        "faces": 494891,
+        "a": 8557,
+        "b": 6526,
+        "c": 11276,
+        "active": 6335,
+        "cost0": 358565,
+        "cost1": 58982,
+        "cost2": 77344
+      },
+      "ordered_rows_sha256": "2e0d23167cb7e60be521f78aab66ff67dc5320d0b7597d97040cfef81722071b"
+    },
+    "NW_SOUKOGAI01_BIG": {
+      "counts": {
+        "tiles": 380,
+        "faces": 326820,
+        "a": 3198,
+        "b": 964,
+        "c": 1811,
+        "active": 926,
+        "cost0": 324431,
+        "cost1": 2389,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "84ac0b924624efa4c64ee2ff8722911f7dae5613c71b4c441522fbf4dfb917c5"
+    },
+    "NW_SOUKOGAI01_HUMAN": {
+      "counts": {
+        "tiles": 380,
+        "faces": 126593,
+        "a": 3198,
+        "b": 2580,
+        "c": 4199,
+        "active": 2540,
+        "cost0": 121637,
+        "cost1": 2234,
+        "cost2": 2722
+      },
+      "ordered_rows_sha256": "aed818ac66ef6715b543e93ed32635902ef41843bcc23e323f7ac9d66fd8c2bc"
+    },
+    "NW_UNDERGROUND01_BIG": {
+      "counts": {
+        "tiles": 38,
+        "faces": 2705,
+        "a": 304,
+        "b": 126,
+        "c": 9,
+        "active": 2,
+        "cost0": 0,
+        "cost1": 2705,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "bc5ab3661e6c36c50ac7e4044c35366f83243ee2746bb36cf74192cd532f0e8c"
+    },
+    "NW_UNDERGROUND01_HUMAN": {
+      "counts": {
+        "tiles": 38,
+        "faces": 23979,
+        "a": 394,
+        "b": 393,
+        "c": 657,
+        "active": 263,
+        "cost0": 0,
+        "cost1": 23979,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "455609b8895a897ed9d3260a7977721c78174459156064baa732c27abd0975f3"
+    },
+    "SK_CRATER01_BIG": {
+      "counts": {
+        "tiles": 258,
+        "faces": 22026,
+        "a": 146,
+        "b": 115,
+        "c": 301,
+        "active": 111,
+        "cost0": 0,
+        "cost1": 22026,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "af5bfbcbf780c9e3b45aa50bec509f073a629436bd2522464316348d207014de"
+    },
+    "SK_CRATER01_HUMAN": {
+      "counts": {
+        "tiles": 258,
+        "faces": 27068,
+        "a": 277,
+        "b": 276,
+        "c": 559,
+        "active": 242,
+        "cost0": 0,
+        "cost1": 27068,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "5a0aaa352303dc977d8ff3ca272094e118b2a508785085b596ebc9cd985f4a85"
+    },
+    "SK_HEIGEN02_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 27373,
+        "a": 266,
+        "b": 267,
+        "c": 729,
+        "active": 243,
+        "cost0": 0,
+        "cost1": 27373,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "1265be6ad0f0ffac55868f39e64059f21c2cccf092236f14c1cff46ee8490928"
+    },
+    "SK_HEIGEN02_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 7494,
+        "a": 266,
+        "b": 267,
+        "c": 489,
+        "active": 243,
+        "cost0": 0,
+        "cost1": 7494,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "07ad3515a018f45b0d9cc8cccb051459bb9c66deebae6647761557a2488b39f8"
+    },
+    "SK_KAIGAN01_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 81456,
+        "a": 190,
+        "b": 190,
+        "c": 500,
+        "active": 173,
+        "cost0": 0,
+        "cost1": 81456,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "8e79b559d2e1bd2282dac6d8bdbc6f61c860e0fa867ea957e91886d7e28ed16d"
+    },
+    "SK_KAIGAN01_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 80306,
+        "a": 276,
+        "b": 276,
+        "c": 579,
+        "active": 259,
+        "cost0": 0,
+        "cost1": 80306,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "fd085837a137a968e592488919e3a27a28c4d8b543f391ff2488c9afcee114b0"
+    },
+    "SK_SANGAKU01_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 69865,
+        "a": 210,
+        "b": 211,
+        "c": 487,
+        "active": 168,
+        "cost0": 0,
+        "cost1": 69865,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "4addd1decec42f257fad2355278926601ee7ced8909208014e54a2f3d3fc3381"
+    },
+    "SK_SANGAKU01_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 147493,
+        "a": 210,
+        "b": 211,
+        "c": 339,
+        "active": 168,
+        "cost0": 0,
+        "cost1": 147493,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "baa4572b2de873dbf6dc392d2730315805bbd279b785bd450b7957257111668d"
+    },
+    "SK_SANGAKU02_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 76381,
+        "a": 331,
+        "b": 323,
+        "c": 752,
+        "active": 276,
+        "cost0": 0,
+        "cost1": 76381,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "d184f9e15d0e5b79c4ef8d5e6a065a7a285c5cfec21a1c3bb87d084277a3f249"
+    },
+    "SK_SANGAKU02_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 91174,
+        "a": 331,
+        "b": 323,
+        "c": 555,
+        "active": 276,
+        "cost0": 0,
+        "cost1": 91174,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "be0ad7e491077dc689b7d8284f1a747415c7db1197dd0b07ee5dbce07af77132"
+    },
+    "SK_STEPMOUNTAIN01_BIG": {
+      "counts": {
+        "tiles": 256,
+        "faces": 41700,
+        "a": 212,
+        "b": 213,
+        "c": 518,
+        "active": 187,
+        "cost0": 0,
+        "cost1": 41700,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "fb545bd32021d5b639277789dcd18f33e02db74cf548a1e79049f3a0108ea784"
+    },
+    "SK_STEPMOUNTAIN01_HUMAN": {
+      "counts": {
+        "tiles": 256,
+        "faces": 51803,
+        "a": 212,
+        "b": 213,
+        "c": 377,
+        "active": 187,
+        "cost0": 0,
+        "cost1": 51803,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "3da5a976d94f36ec8bf717c0b691e5b34105e4c60d7d1ebab6d9787426661ff6"
+    },
+    "SK_VALLEY01_BIG": {
+      "counts": {
+        "tiles": 273,
+        "faces": 70689,
+        "a": 312,
+        "b": 313,
+        "c": 675,
+        "active": 234,
+        "cost0": 0,
+        "cost1": 70689,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "845f4680690dea810e409290ab521723d6c952f6a42bc3b140f7a9e5173a130c"
+    },
+    "SK_VALLEY01_HUMAN": {
+      "counts": {
+        "tiles": 273,
+        "faces": 138750,
+        "a": 636,
+        "b": 637,
+        "c": 1369,
+        "active": 558,
+        "cost0": 0,
+        "cost1": 138750,
+        "cost2": 0
+      },
+      "ordered_rows_sha256": "4d8c9c59a05de5010e61ac910faf618e510a36bde6cbcab4700eb794f1e27829"
+    }
+  }
+}

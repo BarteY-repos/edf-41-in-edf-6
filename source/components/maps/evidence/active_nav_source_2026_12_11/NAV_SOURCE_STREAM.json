@@ -1,0 +1,368 @@
+{
+  "IG_CAVE01": {
+    "stats": {
+      "HUMAN": {},
+      "BIG": {}
+    },
+    "errors": {}
+  },
+  "IG_HORNETCAVE01": {
+    "stats": {
+      "HUMAN": {},
+      "BIG": {}
+    },
+    "errors": {}
+  },
+  "IG_WRECKTOWN01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 8152,
+        "standing_wall": 355741,
+        "conditional_obstruction": 77836,
+        "degenerate": 2,
+        "owners": 1751,
+        "triangles": 441731
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 363893,
+        "degenerate": 2,
+        "owners": 77,
+        "triangles": 363895
+      }
+    },
+    "errors": {}
+  },
+  "NW_HILLYCITY_LIGHT": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 171277,
+        "standing_wall": 6590530,
+        "conditional_obstruction": 622380,
+        "degenerate": 584,
+        "owners": 7351,
+        "triangles": 7384771
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 6761807,
+        "degenerate": 584,
+        "owners": 1532,
+        "triangles": 6762391
+      }
+    },
+    "errors": {}
+  },
+  "NW_KASENJIKI01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 116585,
+        "standing_wall": 2849662,
+        "conditional_obstruction": 250746,
+        "degenerate": 15622,
+        "owners": 3265,
+        "triangles": 3232615
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 2966247,
+        "degenerate": 15552,
+        "owners": 1220,
+        "triangles": 2981799
+      }
+    },
+    "errors": {}
+  },
+  "NW_KOUSOUBLD01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 67366,
+        "standing_wall": 3815367,
+        "conditional_obstruction": 484446,
+        "degenerate": 0,
+        "owners": 5677,
+        "triangles": 4367179
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 3882733,
+        "degenerate": 0,
+        "owners": 896,
+        "triangles": 3882733
+      }
+    },
+    "errors": {}
+  },
+  "NW_SINSUIKOUEN": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 179851,
+        "standing_wall": 4486178,
+        "conditional_obstruction": 1189773,
+        "degenerate": 10742,
+        "owners": 6335,
+        "triangles": 5866544
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 4666029,
+        "degenerate": 10742,
+        "owners": 1612,
+        "triangles": 4676771
+      }
+    },
+    "errors": {}
+  },
+  "NW_SOUKOGAI01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 56417,
+        "standing_wall": 1969637,
+        "conditional_obstruction": 230526,
+        "degenerate": 992,
+        "owners": 2540,
+        "triangles": 2257572
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 2026054,
+        "degenerate": 992,
+        "owners": 926,
+        "triangles": 2027046
+      }
+    },
+    "errors": {}
+  },
+  "NW_UNDERGROUND01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 272,
+        "standing_wall": 1710,
+        "conditional_obstruction": 77760,
+        "degenerate": 0,
+        "owners": 263,
+        "triangles": 79742
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 1982,
+        "degenerate": 0,
+        "owners": 2,
+        "triangles": 1982
+      }
+    },
+    "errors": {}
+  },
+  "SK_CRATER01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 3756,
+        "standing_wall": 30675,
+        "conditional_obstruction": 16268,
+        "degenerate": 0,
+        "owners": 242,
+        "triangles": 50699
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 34431,
+        "degenerate": 0,
+        "owners": 111,
+        "triangles": 34431
+      }
+    },
+    "errors": {}
+  },
+  "SK_HEIGEN02": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 6874,
+        "standing_wall": 22306,
+        "conditional_obstruction": 0,
+        "degenerate": 0,
+        "owners": 243,
+        "triangles": 29180
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 29180,
+        "degenerate": 0,
+        "owners": 243,
+        "triangles": 29180
+      }
+    },
+    "errors": {}
+  },
+  "SK_KAIGAN01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 20707,
+        "standing_wall": 103280,
+        "conditional_obstruction": 12790,
+        "degenerate": 0,
+        "owners": 259,
+        "triangles": 136777
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 123987,
+        "degenerate": 0,
+        "owners": 173,
+        "triangles": 123987
+      }
+    },
+    "errors": {}
+  },
+  "SK_SANGAKU01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 4960,
+        "standing_wall": 21118,
+        "conditional_obstruction": 0,
+        "degenerate": 0,
+        "owners": 168,
+        "triangles": 26078
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 26078,
+        "degenerate": 0,
+        "owners": 168,
+        "triangles": 26078
+      }
+    },
+    "errors": {}
+  },
+  "SK_SANGAKU02": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 12767,
+        "standing_wall": 126002,
+        "conditional_obstruction": 0,
+        "degenerate": 0,
+        "owners": 276,
+        "triangles": 138769
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 138769,
+        "degenerate": 0,
+        "owners": 276,
+        "triangles": 138769
+      }
+    },
+    "errors": {}
+  },
+  "SK_STEPMOUNTAIN01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 7694,
+        "standing_wall": 64428,
+        "conditional_obstruction": 0,
+        "degenerate": 0,
+        "owners": 187,
+        "triangles": 72122
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 0,
+        "standing_wall": 0,
+        "conditional_obstruction": 72122,
+        "degenerate": 0,
+        "owners": 187,
+        "triangles": 72122
+      }
+    },
+    "errors": {}
+  },
+  "SK_VALLEY01": {
+    "stats": {
+      "HUMAN": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 8260,
+        "standing_wall": 60807,
+        "conditional_obstruction": 39960,
+        "degenerate": 0,
+        "owners": 558,
+        "triangles": 109027,
+        "deck_triangles": 2738
+      },
+      "BIG": {
+        "plain_surface": 0,
+        "plain_wall": 0,
+        "conditional_support": 454,
+        "standing_wall": 2284,
+        "conditional_obstruction": 66329,
+        "degenerate": 0,
+        "owners": 234,
+        "triangles": 69067,
+        "deck_triangles": 2738
+      }
+    },
+    "errors": {}
+  }
+}

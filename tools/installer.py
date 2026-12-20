@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.1.0-alpha)."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import shutil
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TARGET_EDF6_DLL_SHA256 = "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916"
+BUNDLE_FOLDER = "EDF41_Standalone"
+
+COMMON_EDF41_PATHS = [
+    r"C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1",
+    r"D:\SteamLibrary\steamapps\common\Earth Defense Force 4.1",
+    r"E:\SteamLibrary\steamapps\common\Earth Defense Force 4.1",
+    r"G:\SteamLibrary\steamapps\common\Earth Defense Force 4.1",
+    r"H:\SteamLibrary\steamapps\common\Earth Defense Force 4.1",
+    r"H:\Games\Earth Defense Force 4.1",
+]
+
+COMMON_EDF6_PATHS = [
+    r"C:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 6",
+    r"D:\SteamLibrary\steamapps\common\EARTH DEFENSE FORCE 6",
+    r"E:\SteamLibrary\steamapps\common\EARTH DEFENSE FORCE 6",
+    r"G:\SteamLibrary\steamapps\common\EARTH DEFENSE FORCE 6",
+    r"H:\SteamLibrary\steamapps\common\EARTH DEFENSE FORCE 6",
+    r"H:\Games\EARTH DEFENSE FORCE 6",
+]
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def detect_path(candidates: list[str], marker: str) -> Path | None:
+    for raw in candidates:
+        p = Path(raw)
+        if (p / marker).is_file():
+            return p
+    return None
+
+
+def strip_quotes(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+        return value[1:-1].strip()
+    return value
+
+
+def prompt_path(label: str, default: Path | None) -> Path:
+    suffix = f" [{default}]" if default else ""
+    while True:
+        raw = strip_quotes(input(f"{label}{suffix}: "))
+        if not raw and default:
+            return default
+        if raw:
+            p = Path(raw)
+            if p.is_dir():
+                return p
+            print(f"  [!] Directory not found: {p}")
+        else:
+            print("  [!] Please enter a valid directory path.")
+
+
+def prompt_yes_no(label: str, default: bool = True) -> bool:
+    hint = "[Y/n]" if default else "[y/N]"
+    while True:
+        raw = input(f"{label} {hint}: ").strip().lower()
+        if not raw:
+            return default
+        if raw in ("y", "yes", "t", "tak"):
+            return True
+        if raw in ("n", "no", "nie"):
+            return False
+        print("  [!] Enter Y or N.")
+
+
+def check_module(name: str) -> bool:
+    return importlib.util.find_spec(name) is not None
+
+
+def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    if not (edf41 / "EDF41.exe").is_file():
+        errors.append(f"EDF41.exe not found in: {edf41}")
+    dlc_found = []
+    for sub in ("DLC", "dlc", "."):
+        base = edf41 / sub
+        if base.is_dir():
+            for cp in base.rglob("*.cpk"):
+                name = cp.name.casefold()
+                if "mp01" in name or "mp02" in name:
+                    dlc_found.append(cp.name)
+    if not any("mp01" in n.casefold() for n in dlc_found):
+        warnings.append("DLC1 (mp01) CPK not detected via quick scan — build will fail if Mission Pack 1 is missing.")
+    if not any("mp02" in n.casefold() for n in dlc_found):
+        warnings.append("DLC2 (mp02) CPK not detected via quick scan — build will fail if Mission Pack 2 is missing.")
+
+    edf6_dll = edf6 / "EDF.dll"
+    if not edf6_dll.is_file():
+        errors.append(f"EDF.dll not found in: {edf6}")
+    else:
+        digest = sha256_file(edf6_dll)
+        if digest != TARGET_EDF6_DLL_SHA256:
+            errors.append(
+                f"EDF.dll SHA-256 mismatch!\n"
+                f"    Expected: {TARGET_EDF6_DLL_SHA256}\n"
+                f"    Found:    {digest}"
+            )
+        else:
+            print(f"  [OK] EDF.dll matches target Steam build (0x678CCB46).")
+
+    if not (edf6 / "Mods").is_dir():
+        warnings.append(f"Mods folder not found in {edf6} — make sure EDF 6 Mod Platform is installed.")
+
+    for pkg, pip_name in (("PIL", "Pillow"), ("numpy", "numpy")):
+        if not check_module(pkg):
+            errors.append(f"Missing Python package '{pip_name}'. Run: python -m pip install Pillow numpy")
+        else:
+            print(f"  [OK] Python package available: {pip_name}")
+
+    prebuilt_dll = ROOT / "plugins" / "EDF41Compatibility.dll"
+    has_cmake = shutil.which("cmake") is not None
+    if prebuilt_dll.is_file():
+        print(f"  [OK] Prebuilt EDF41Compatibility.dll found (SHA-256: {sha256_file(prebuilt_dll)[:16]}...).")
+    elif has_cmake:
+        print("  [OK] CMake found (EDF41Compatibility.dll will be compiled from source).")
+    else:
+        errors.append("Neither prebuilt plugins/EDF41Compatibility.dll nor 'cmake' was found.")
+
+    builder = ROOT / "source" / "tools" / "build_original_147_from_install.py"
+    if not builder.is_file():
+        errors.append(f"Missing builder script: {builder}")
+
+    warnings.append(
+        "ALPHA NOTE: build_original_147_from_install.py generates all 147 mission scripts, "
+        "metadata, weather, map scenes, visuals, objects, audio, shaders, and EDF41Compatibility.dll. "
+        "Automatic regeneration of the 16-map .MAD collision and 32-pair active HUMAN/BIG NAV "
+        "(.HKT/.NVMD) files is not yet wired into this v0.1.0-alpha launcher."
+    )
+
+    return len(errors) == 0, errors, warnings
+
+
+def install_prebuilt_dll_if_requested(edf6: Path) -> None:
+    prebuilt = ROOT / "plugins" / "EDF41Compatibility.dll"
+    if not prebuilt.is_file():
+        print("  [!] No prebuilt plugins/EDF41Compatibility.dll present in this checkout.")
+        return
+    bundle_dir = edf6 / "Mods" / "MissionBundles" / BUNDLE_FOLDER
+    if not bundle_dir.is_dir():
+        print(f"  [!] MissionBundle folder not found yet: {bundle_dir}")
+        print("      Place your EDF41_Standalone MissionBundle there first.")
+        return
+    target = bundle_dir / "plugins" / "EDF41Compatibility.dll"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.is_file():
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        backup = target.with_name(f"EDF41Compatibility.dll.bak-{stamp}")
+        shutil.copy2(target, backup)
+        print(f"  [OK] Backed up existing DLL to: {backup.name}")
+    shutil.copy2(prebuilt, target)
+    print(f"  [OK] Copied EDF41Compatibility.dll -> {target}")
+    print(f"       SHA-256: {sha256_file(target)}")
+    print("       Reminder: ensure bundle.json runtime_plugins[0].sha256 matches this hash!")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--edf41", type=Path, help="Path to EDF 4.1 installation folder")
+    parser.add_argument("--edf6", type=Path, help="Path to EDF 6 installation folder")
+    parser.add_argument("--output", type=Path, default=ROOT / "output", help="Output folder for local build stage")
+    parser.add_argument("--install-to-edf6", action="store_true", help="Target EDF 6 Mods\\MissionBundles\\EDF41_Standalone")
+    parser.add_argument("--preflight-only", action="store_true", help="Validate environment and paths without building")
+    parser.add_argument("--update-dll-only", action="store_true", help="Only copy prebuilt EDF41Compatibility.dll into existing EDF41_Standalone")
+    args = parser.parse_args()
+
+    interactive = args.edf41 is None and args.edf6 is None
+    edf41 = args.edf41
+    edf6 = args.edf6
+    install_direct = args.install_to_edf6
+    preflight_only = args.preflight_only
+
+    if interactive:
+        detected41 = detect_path(COMMON_EDF41_PATHS, "EDF41.exe")
+        detected6 = detect_path(COMMON_EDF6_PATHS, "EDF.dll")
+        edf41 = prompt_path("Enter EDF 4.1 installation directory", detected41)
+        install_direct = prompt_yes_no("Install directly into EDF 6 (Mods\\MissionBundles\\EDF41_Standalone)?", True)
+        edf6 = prompt_path("Enter EDF 6 installation directory", detected6)
+        preflight_only = prompt_yes_no("Run preflight check only first (recommended)?", True)
+    else:
+        if edf41 is None or edf6 is None:
+            parser.error("Provide both --edf41 and --edf6 when running non-interactively.")
+
+    edf41 = edf41.resolve()
+    edf6 = edf6.resolve()
+
+    print()
+    print("=== Preflight Verification ===")
+    print(f"  EDF 4.1: {edf41}")
+    print(f"  EDF 6:   {edf6}")
+    print(f"  Target:  {'<EDF6>\\Mods\\MissionBundles\\' + BUNDLE_FOLDER if install_direct else args.output.resolve()}")
+    print()
+
+    ok, errors, warnings = preflight(edf41, edf6)
+    for w in warnings:
+        print(f"  [WARN] {w}")
+    for e in errors:
+        print(f"  [FAIL] {e}")
+
+    if not ok:
+        print()
+        print("Preflight failed. Fix the items above and re-run INSTALL_EDF41_IN_EDF6.bat.")
+        return 1
+
+    if args.update_dll_only:
+        print()
+        print("=== Updating EDF41Compatibility.dll ===")
+        install_prebuilt_dll_if_requested(edf6)
+        return 0
+
+    if preflight_only:
+        print()
+        print("[OK] Preflight passed! Re-run without --preflight-only to execute the source-stage build.")
+        return 0
+
+    output_root = args.output.resolve()
+    if any(output_root.is_relative_to(p) for p in (edf41, edf6)):
+        print("[FAIL] Output folder must be outside EDF 4.1 and EDF 6 game directories.")
+        return 1
+
+    stage_out = output_root / f"source_stage_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    output_root.mkdir(parents=True, exist_ok=True)
+    builder = ROOT / "source" / "tools" / "build_original_147_from_install.py"
+    cmd = [
+        sys.executable, "-B", str(builder),
+        "--edf41", str(edf41),
+        "--edf6", str(edf6),
+        "--out", str(stage_out),
+    ]
+    print()
+    print("=== Running Source-Stage Build (147 missions) ===")
+    print("  " + " ".join(f'"{c}"' if " " in c else c for c in cmd))
+    print()
+    res = subprocess.run(cmd, check=False)
+    if res.returncode != 0:
+        print(f"[FAIL] Source-stage build exited with code {res.returncode}.")
+        return res.returncode
+
+    print()
+    print(f"[OK] Source-stage build completed: {stage_out}")
+    if install_direct:
+        print()
+        print("[NOTE] Direct MissionBundle installation requires the assembled 16-map .MAD collision")
+        print("       and 32-pair active HUMAN/BIG NAV (.HKT/.NVMD) files, which are not yet")
+        print("       auto-generated in v0.1.0-alpha. See INSTALL.md and bundle_tools/build_standalone_missionbundle.py.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

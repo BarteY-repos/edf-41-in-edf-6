@@ -1,0 +1,45 @@
+{
+  "actual_R5_audio_files_built_or_verified": false,
+  "actual_original_AWE_AWB_cue_membership_verified": false,
+  "existing_R5_audio_logical_output_file_count": 10,
+  "existing_R5_audio_output_group_count": 4,
+  "existing_R5_radio_silent_caption_keys_planned": 2,
+  "individual_voice_cue_identifiers_exported": false,
+  "installable_MissionBundle": false,
+  "schema": "EDF41_R252_TWO_ORIGINAL_MISSION_STATIC_VOICE_R5_SCOPE_V1",
+  "source_mission_count": 2,
+  "source_missions": [
+    {
+      "mission": "M146",
+      "source_AC_sha256": "30fbcaa8a2b87f9adbf4a14c3672321ac5102b8e0a30c9ad70275d5723f8b425",
+      "static_audio_function_calls": {
+        "RadioVoice": 9,
+        "Voice": 1
+      },
+      "static_literal_voice_calls": 10,
+      "unique_R5_caption_keys_after_native_suffix_rule": 10,
+      "unique_static_literal_voice_cues": 10,
+      "unqualified_dynamic_or_other_sound_calls": 0
+    },
+    {
+      "mission": "M304",
+      "source_AC_sha256": "3861d7bb4746047156cc99b13e204ab46cd90fa73ea7a0ab7752ec91b199f928",
+      "static_audio_function_calls": {
+        "RadioVoice": 5
+      },
+      "static_literal_voice_calls": 5,
+      "unique_R5_caption_keys_after_native_suffix_rule": 5,
+      "unique_static_literal_voice_cues": 5,
+      "unqualified_dynamic_or_other_sound_calls": 0
+    }
+  ],
+  "status": "STATIC_VOICE_CALLSITE_SCOPE_PASS__CUE_MEMBERSHIP_UNVERIFIED",
+  "unique_R5_caption_keys_after_native_suffix_rule": 15,
+  "unique_static_literal_voice_cues": 15,
+  "unqualified_dynamic_or_other_sound_calls": 0,
+  "voice_call_count_by_api": {
+    "RadioVoice": 14,
+    "Voice": 1
+  },
+  "voice_subtitle_playback_or_event_timing_runtime_verified": false
+}
