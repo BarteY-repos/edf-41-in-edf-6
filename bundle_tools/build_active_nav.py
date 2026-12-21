@@ -133,35 +133,40 @@ def run_from_scratch(edf41: Path, bundle_dir: Path, work_dir: Path, output: Path
 
     # Stage 1: Recast IR (16 maps x HUMAN/BIG)
     _run([sys.executable, "-B", str(TOOLS / "cache_nav_profile_ir.py"),
-          str(ROOT), str(edf41), str(bundle_dir), str(ir_dir), str(NAVBAKE)], env, "Stage 1/6: Recast IR")
+          str(ROOT), str(edf41), str(bundle_dir), str(ir_dir), str(NAVBAKE)], env, "Stage 1/8: Recast IR")
 
     # Stage 2: Volume & clearance clipping (source_nav_clip.dll)
     _run([sys.executable, "-B", str(TOOLS / "read_profile_volumes.py"),
           str(ROOT), str(edf41), str(ir_dir), str(NAVBAKE / "source_nav_clip.dll"), str(vol_dir)],
-         env, "Stage 2/6: Volume clipping")
+         env, "Stage 2/8: Volume clipping")
 
     # Stage 3: Grid-rounded polygon splitting (shapely)
     meta = json.loads((EVIDENCE / "NAV_PROFILE_VOLUMES.json").read_text(encoding="utf-8"))["profiles"]
     _run([sys.executable, "-B", str(TOOLS / "cache_grid.py"),
           str(ir_dir), str(vol_dir), str(EVIDENCE), str(split_dir), *sorted(meta)],
-         env, "Stage 3/7: Grid polygon splitting")
+         env, "Stage 3/8: Grid polygon splitting")
 
-    # Stage 3.5: Validate split tile graphs & seams
+    # Stage 4: Validate split tile graphs & seams
     _run([sys.executable, "-B", str(TOOLS / "validate_split_graphs.py"),
           str(ROOT), str(ir_dir), str(graph_dir), str(split_dir)],
-         env, "Stage 4/7: Split graph validation")
+         env, "Stage 4/8: Split graph validation")
 
-    # Stage 4: Role resolution (MAPB order + Valley 311 bridge losses)
+    # Stage 5: Role resolution (MAPB order + Valley 311 bridge losses)
     _run([sys.executable, "-B", str(TOOLS / "resolve_profile_roles.py"),
           str(edf41), str(EVIDENCE), str(graph_dir), str(roles_dir), str(split_dir)],
-         env, "Stage 5/7: MAPB role resolution")
+         env, "Stage 5/8: MAPB role resolution")
 
-    # Stage 5: Ordered source profiles
+    # Stage 6: Source terrain material cost surfaces (fields22 equivalent — required for mixed maps!)
+    _run([sys.executable, "-B", str(TOOLS / "read_source_cost_surfaces.py"),
+          str(edf41), str(EVIDENCE), str(EVIDENCE / "NAV_FIELD_DICTIONARY.json"), str(fields_dir)],
+         env, "Stage 6/8: Source material cost surfaces")
+
+    # Stage 7: Ordered source profiles
     _run([sys.executable, "-B", str(TOOLS / "order_nav_sources.py"),
           str(ROOT), str(ir_dir), str(graph_dir), str(roles_dir), str(fields_dir), str(ordered_dir), str(split_dir)],
-         env, "Stage 6/7: Ordering active source profiles")
+         env, "Stage 7/8: Ordering active source profiles")
 
-    # Stage 6: Serialize 32 active HKT/NVMD pairs
+    # Stage 8: Serialize 32 active HKT/NVMD pairs
     serialize_from_ordered(edf41, work_dir, output, workers=workers)
 
 
