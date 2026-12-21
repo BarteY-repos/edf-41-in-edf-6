@@ -50,13 +50,18 @@ def build_runtime_prerequisites(edf41: Path, edf6: Path, stage: Path, scratch: P
             raise ValueError(f'{kind} source stage did not pass its existing validator')
         reports[kind] = {'report': evidence.relative_to(stage).as_posix(), 'sha256': file_sha(evidence)}
 
-    build = scratch / 'compatibility-msvc'
-    subprocess.run(['cmake', '-S', str(compatibility), '-B', str(build),
-                    '-A', 'x64'], check=True)
-    subprocess.run(['cmake', '--build', str(build), '--config', 'Release'], check=True)
     target = prerequisite_root / 'compatibility' / 'EDF41Compatibility.dll'
     target.parent.mkdir()
-    shutil.copyfile(build / 'Release' / target.name, target)
+    prebuilt = ROOT.parent / 'plugins' / 'EDF41Compatibility.dll'
+    if prebuilt.is_file():
+        print('[runtime prerequisites] compatibility (using prebuilt plugins/EDF41Compatibility.dll)', flush=True)
+        shutil.copyfile(prebuilt, target)
+    else:
+        build = scratch / 'compatibility-msvc'
+        subprocess.run(['cmake', '-S', str(compatibility), '-B', str(build),
+                        '-A', 'x64'], check=True)
+        subprocess.run(['cmake', '--build', str(build), '--config', 'Release'], check=True)
+        shutil.copyfile(build / 'Release' / target.name, target)
     reports['compatibility'] = {'path': target.relative_to(stage).as_posix(),
                                 'sha256': file_sha(target), 'target_edf_dll_sha256': target_sha}
     sys.path.insert(0,str(COMPONENTS/'maps/tools'))

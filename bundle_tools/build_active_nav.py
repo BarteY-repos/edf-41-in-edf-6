@@ -26,6 +26,7 @@ def _env(extra_paths: list[Path]) -> dict[str, str]:
         str(ROOT / "source" / "components" / "maps" / "navbake" / "pylib"),
         str(ROOT / "source" / "components" / "missions" / "tools"),
         str(ROOT / "source" / "components" / "missions" / "pylib"),
+        str(ROOT / "bundle_tools"),
         str(ROOT / "bundle_tools" / "suite_tools"),
     ]
     if env.get("PYTHONPATH"):
@@ -143,17 +144,22 @@ def run_from_scratch(edf41: Path, bundle_dir: Path, work_dir: Path, output: Path
     meta = json.loads((EVIDENCE / "NAV_PROFILE_VOLUMES.json").read_text(encoding="utf-8"))["profiles"]
     _run([sys.executable, "-B", str(TOOLS / "cache_grid.py"),
           str(ir_dir), str(vol_dir), str(EVIDENCE), str(split_dir), *sorted(meta)],
-         env, "Stage 3/6: Grid polygon splitting")
+         env, "Stage 3/7: Grid polygon splitting")
+
+    # Stage 3.5: Validate split tile graphs & seams
+    _run([sys.executable, "-B", str(TOOLS / "validate_split_graphs.py"),
+          str(ROOT), str(ir_dir), str(graph_dir), str(split_dir)],
+         env, "Stage 4/7: Split graph validation")
 
     # Stage 4: Role resolution (MAPB order + Valley 311 bridge losses)
     _run([sys.executable, "-B", str(TOOLS / "resolve_profile_roles.py"),
           str(edf41), str(EVIDENCE), str(graph_dir), str(roles_dir), str(split_dir)],
-         env, "Stage 4/6: MAPB role resolution")
+         env, "Stage 5/7: MAPB role resolution")
 
     # Stage 5: Ordered source profiles
     _run([sys.executable, "-B", str(TOOLS / "order_nav_sources.py"),
           str(ROOT), str(ir_dir), str(graph_dir), str(roles_dir), str(fields_dir), str(ordered_dir), str(split_dir)],
-         env, "Stage 5/6: Ordering active source profiles")
+         env, "Stage 6/7: Ordering active source profiles")
 
     # Stage 6: Serialize 32 active HKT/NVMD pairs
     serialize_from_ordered(edf41, work_dir, output, workers=workers)

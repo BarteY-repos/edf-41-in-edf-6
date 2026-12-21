@@ -4,7 +4,7 @@ import sys,json,hashlib
 from collections import Counter
 import numpy as np
 p,cache,dest,*roots=map(Path,sys.argv[1:])
-nav=p/'collision_r195b_replay/private/R325_WIP80_ALT/components/maps/nav_backend'
+nav=p/'source/components/maps/nav_backend'
 sys.path[:0]=[str(nav),str(nav.parent/'backend')]
 from subdivision_graph import graph
 from active_nav_multitile import tile_key,validate_live_pair

@@ -18,7 +18,7 @@ where python >nul 2>nul
 if errorlevel 1 (
     echo [ERROR] Python 3 was not found in PATH.
     echo         Install Python 3.10+ ^(x64^) and check "Add Python to PATH".
-    echo         Then install dependencies: python -m pip install Pillow numpy
+    echo         Then install dependencies: python -m pip install Pillow numpy scipy shapely
     echo.
     pause
     exit /b 1

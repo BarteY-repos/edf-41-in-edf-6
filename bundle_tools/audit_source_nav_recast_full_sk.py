@@ -14,7 +14,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_MAPS = {
     "NW_HILLYCITY_LIGHT": (
-        "collision_r195b_replay/windows_r195_final/NW_HILLYCITY_LIGHT_RESEARCH_FINAL.MAD",
+        "override/MAP/NW_HILLYCITY_LIGHT.MAD",
         "be7e575f6e672d9b7745d61e0f9d8072ef9b4ecb57e15ae74c3d8d0e5648f3a5",
         "7cbeb94593149afcbb57fd90799bbafdada7cc83a84c6edf860cea9c66e061c2",
     ),
@@ -450,7 +450,7 @@ def audit(edf41, suite_tools, upstream, output, serialize_dir, workers, map_name
             })
             triangles = np.concatenate((triangles, ground))
     else:
-        maps = ROOT / "collision_r195b_replay/private/R325_WIP80_ALT/components/maps"
+        maps = ROOT / "source/components/maps"
         sys.path[:0] = [str(maps / component) for component in ("tools", "pylib")]
         from build_hornetcave_original_nav_candidate_r144 import MAC_SHA, source_facets
         import map_legacy

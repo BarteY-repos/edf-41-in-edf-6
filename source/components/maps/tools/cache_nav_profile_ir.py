@@ -3,7 +3,7 @@ if __name__=='__main__':
     import sys,json,hashlib
     import numpy as np
     p,game,bundle,output=map(Path,sys.argv[1:5])
-    sys.path[0:0]=[str(p/path) for path in ('source/components/missions/tools','source/components/missions/pylib','source/components/maps/pylib','source/components/maps/collision_backend')]
+    sys.path[0:0]=[str(p/path) for path in ('bundle_tools','source/components/missions/tools','source/components/missions/pylib','source/components/maps/pylib','source/components/maps/collision_backend')]
     sys.path.insert(1,str(p/'source/components/maps/navbake/pylib'))
     import edf6native,import_navmesh
     sys.path.pop(1)
@@ -15,12 +15,18 @@ if __name__=='__main__':
     base=p/'source/components/maps/evidence/active_nav_source_2026_12_11'
     ref=json.loads((base/'NAV_SOURCE_GROUPS_AB_CANDIDATES.json').read_bytes())['maps']
     from source_nav_world import world,field_mac_mad
-    verified=json.loads((bundle/'BUILD_REPORT.json').read_bytes())['files_sha256']
-    def asset(name):
-        rel='override/MAP/'+name
-        data=(bundle/'Mods/MissionBundles/EDF41_Standalone'/rel).read_bytes()
-        if hashlib.sha256(data).hexdigest()!=verified[rel]:raise ValueError(name)
-        return data
+    report_path=bundle/'BUILD_REPORT.json'
+    if report_path.is_file():
+        verified=json.loads(report_path.read_bytes())['files_sha256']
+        def asset(name):
+            rel='override/MAP/'+name
+            data=(bundle/'Mods/MissionBundles/EDF41_Standalone'/rel).read_bytes()
+            if hashlib.sha256(data).hexdigest()!=verified[rel]:raise ValueError(name)
+            return data
+    else:
+        map_dir=(bundle/'override/MAP') if (bundle/'override/MAP').is_dir() else (bundle/'Mods/MissionBundles/EDF41_Standalone/override/MAP')
+        def asset(name):
+            return (map_dir/name).read_bytes()
     import ctypes
     u=p/'source/components/maps/navbake'
     sys.path[:0]=list(map(str,[u,p/'source/components/maps/tools',p/'source/components/maps/nav_backend',Path(sys.argv[5])]))

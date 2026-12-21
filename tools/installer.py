@@ -145,15 +145,17 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
     col_backend = ROOT / "source" / "components" / "maps" / "collision_backend" / "sk_field_collision.py"
     nav_backend = ROOT / "source" / "components" / "maps" / "nav_backend" / "fresh_navmesh_multitile_bundle.py"
     suite_nav = ROOT / "bundle_tools" / "suite_tools" / "native_map_collision.py"
-    navbake_dll = ROOT / "source" / "components" / "maps" / "navbake" / "navbake_research.dll"
+    navbake_dir = ROOT / "source" / "components" / "maps" / "navbake"
+    nav_helpers = ("navbake_research.dll", "source_nav_clip.dll", "nav_boundary_walk.dll", "nav_mcp.pyd")
+    missing_helpers = [h for h in nav_helpers if not (navbake_dir / h).is_file()]
     if col_backend.is_file() and nav_backend.is_file() and suite_nav.is_file():
         print("  [OK] Collision backend, NAV backend, and bundled Authoring Suite tools present.")
     else:
         warnings.append("Missing collision_backend, nav_backend, or bundled suite_tools modules.")
-    if navbake_dll.is_file():
-        print("  [OK] Bundled Recast voxelizer present (navbake_research.dll).")
+    if not missing_helpers:
+        print("  [OK] All 4 native NAV helpers present (navbake_research.dll, source_nav_clip.dll, nav_boundary_walk.dll, nav_mcp.pyd).")
     else:
-        warnings.append("navbake_research.dll not found in source/components/maps/navbake/ (included in release ZIP).")
+        warnings.append(f"Missing native NAV helper(s) in source/components/maps/navbake/: {', '.join(missing_helpers)} (included in release ZIP).")
 
     prebuilt_dll = ROOT / "plugins" / "EDF41Compatibility.dll"
     has_cmake = shutil.which("cmake") is not None
@@ -231,7 +233,11 @@ def main() -> int:
         preflight_only = prompt_yes_no("Run preflight check only first (recommended)?", True)
         if not preflight_only:
             args.build_all_mad = prompt_yes_no("Rebuild all 16 *.MAD collision files (7 SK + 9 non-SK)?", True)
-            args.build_all_nav = prompt_yes_no("Bake HUMAN/BIG NAV (.HKT/.NVMD) with bundled Recast?", True)
+            if check_module("shapely"):
+                args.build_active_nav = prompt_yes_no("Bake active HUMAN/BIG NAV (.HKT/.NVMD with B/C modifiers)?", True)
+            else:
+                print("  [!] 'shapely' is not installed — active B/C NAV requires: python -m pip install shapely")
+                args.build_all_nav = prompt_yes_no("Fallback to neutral Recast HUMAN/BIG NAV instead?", True)
     else:
         if edf41 is None or edf6 is None:
             parser.error("Provide both --edf41 and --edf6 when running non-interactively.")
@@ -335,22 +341,19 @@ def main() -> int:
                 "--output", str(nav_out),
             ]
         else:
-            # First assemble MADs/MACs into a temp bundle root for Stage 1..6 active NAV
+            # Stage only override/MAP/*.{MAC,MAD} for Stage 1 of active NAV (avoids double 8 GB assembly)
             act_work = output_root / f"active_nav_work_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-            tmp_bundle = output_root / BUNDLE_FOLDER
-            asm_script = ROOT / "bundle_tools" / "assemble_edf41_bundle.py"
-            pre_asm = [
-                sys.executable, "-B", str(asm_script),
-                "--source-stage", str(stage_out),
-                "--edf41", str(edf41),
-                "--edf6", str(edf6),
-                "--output", str(tmp_bundle),
-            ]
-            if sk_out is not None:
-                pre_asm.extend(["--sk-mad", str(sk_out)])
-            if nonsk_out is not None:
-                pre_asm.extend(["--nonsk-mad", str(nonsk_out)])
-            subprocess.run(pre_asm, check=True)
+            tmp_bundle = output_root / f".nav_input_{BUNDLE_FOLDER}"
+            tmp_map = tmp_bundle / "override" / "MAP"
+            if tmp_bundle.exists():
+                shutil.rmtree(tmp_bundle)
+            tmp_map.mkdir(parents=True)
+            for mac_src in (stage_out / "MAP").glob("*.MAC"):
+                shutil.copy2(mac_src, tmp_map / mac_src.name)
+            for mad_dir in (sk_out, nonsk_out):
+                if mad_dir is not None and mad_dir.is_dir():
+                    for mad_src in mad_dir.glob("*.MAD"):
+                        shutil.copy2(mad_src, tmp_map / mad_src.name)
             act_cmd = [
                 sys.executable, "-B", str(act_script),
                 "--edf41", str(edf41),
@@ -362,6 +365,8 @@ def main() -> int:
         print()
         print("=== Building Active HUMAN/BIG NAV (B/C modifiers) ===")
         act_res = subprocess.run(act_cmd, check=False)
+        if args.active_nav_work is None and tmp_bundle.exists():
+            shutil.rmtree(tmp_bundle, ignore_errors=True)
         if act_res.returncode != 0:
             print(f"[FAIL] Active NAV build exited with code {act_res.returncode}.")
             return act_res.returncode

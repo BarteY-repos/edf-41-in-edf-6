@@ -89,9 +89,13 @@ def assemble_bundle(
         raise FileNotFoundError(f"Missing MISSION_SOURCE_REPORT.json in {source_stage}")
     source = json.loads(report_path.read_text(encoding="utf-8-sig"))
 
-    # Stage to a temporary sibling folder before swapping into destination
+    # Stage to a temporary folder OUTSIDE Mods\MissionBundles\ so Mod Platform never sees two bundles
     output = output.resolve()
-    staging = output.with_name(f".{output.name}.staging-{datetime.now().strftime('%Y%m%d_%H%M%S')}")
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    in_mission_bundles = output.parent.name.casefold() == "missionbundles"
+    work_parent = (output.parent.parent / "_EDF41_Backups") if in_mission_bundles else output.parent
+    work_parent.mkdir(parents=True, exist_ok=True)
+    staging = work_parent / f".{output.name}.staging-{stamp}"
     if staging.exists():
         shutil.rmtree(staging)
     staging.mkdir(parents=True)
@@ -205,12 +209,25 @@ def assemble_bundle(
                 nav_count += 1
     print(f"  [OK] Included {nav_count} built NAV file(s).")
 
-    # 7. map_render41 shaders if staged
-    render_info = prereq.get("map_render41") or {}
-    for rel in (render_info.get("files_sha256") or {}):
-        cand = source_stage / rel
-        if cand.is_file():
-            stage_copy(cand, f"override/{rel}")
+    # 7. Publish map_render41 shaders (override/SHADER/DX11/E41MAPS_*.SGO), material rules & weather_probe
+    render_info = prereq.get("map_render41")
+    if render_info:
+        sys.path.insert(0, str(ROOT / "source/components/maps/tools"))
+        from map_render41 import publish as publish_render41  # type: ignore
+        def _copy_bytes(payload: bytes, rel: str) -> str:
+            dst = staging / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(payload)
+            digest = file_sha(dst)
+            hashes[rel] = digest
+            return digest
+        rendering = publish_render41(
+            source_stage, render_info, staging, hashes,
+            source["map_scenes"]["maps"], source["weather"]["pairs"], _copy_bytes,
+        )
+        print(f"  [OK] Published map_render41 ({rendering['aliases']} E41MAPS_*.SGO shaders, {rendering['maps']} maps).")
+    else:
+        print("  [WARN] No map_render41 metadata in source stage — skipping E41MAPS shader publish.")
 
     # 8. Light6 exterior exposure tweak on override/MAP/*.MAE
     if apply_light6:
@@ -295,9 +312,9 @@ def assemble_bundle(
     }
     (staging / "bundle.json").write_text(json.dumps(bundle_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Backup existing output if present, then swap staging into output
+    # Backup existing output (outside Mods\MissionBundles\!), then swap staging into output
     if output.exists():
-        backup = output.with_name(f"{output.name}.bak-{datetime.now().strftime('%Y%m%d_%H%M%S')}")
+        backup = work_parent / f"{output.name}.bak-{stamp}"
         output.rename(backup)
         print(f"  [OK] Backed up previous bundle to: {backup}")
     output.parent.mkdir(parents=True, exist_ok=True)
