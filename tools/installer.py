@@ -228,8 +228,8 @@ def main() -> int:
         edf6 = prompt_path("Enter EDF 6 installation directory", detected6)
         preflight_only = prompt_yes_no("Run preflight check only first (recommended)?", True)
         if not preflight_only:
-            args.build_all_mad = prompt_yes_no("Also rebuild all 16 *.MAD collision files (7 SK + 9 non-SK)?", True)
-            args.build_all_nav = prompt_yes_no("Also bake HUMAN/BIG NAV (.HKT/.NVMD) with bundled Recast?", False)
+            args.build_all_mad = prompt_yes_no("Rebuild all 16 *.MAD collision files (7 SK + 9 non-SK)?", True)
+            args.build_all_nav = prompt_yes_no("Bake HUMAN/BIG NAV (.HKT/.NVMD) with bundled Recast?", True)
     else:
         if edf41 is None or edf6 is None:
             parser.error("Provide both --edf41 and --edf6 when running non-interactively.")
@@ -291,6 +291,9 @@ def main() -> int:
 
     print()
     print(f"[OK] Source-stage build completed: {stage_out}")
+    sk_out = None
+    nonsk_out = None
+    nav_out = None
     if args.build_sk_mad or args.build_all_mad:
         sk_levels = [
             "SK_CRATER01", "SK_HEIGEN02", "SK_KAIGAN01",
@@ -330,11 +333,29 @@ def main() -> int:
             print(f"[FAIL] NAV bake exited with code {nav_res.returncode}.")
             return nav_res.returncode
         print(f"[OK] NAV bake completed: {nav_out}")
-    if install_direct:
-        print()
-        print("[NOTE] Direct MissionBundle installation requires the assembled 16-map .MAD collision")
-        print("       and 32-pair active HUMAN/BIG NAV (.HKT/.NVMD) files, which are not yet")
-        print("       auto-generated in v0.1.0-alpha. See INSTALL.md and bundle_tools/build_standalone_missionbundle.py.")
+
+    bundle_dest = (edf6 / "Mods" / "MissionBundles" / BUNDLE_FOLDER) if install_direct else (output_root / BUNDLE_FOLDER)
+    assemble_script = ROOT / "bundle_tools" / "assemble_edf41_bundle.py"
+    assemble_cmd = [
+        sys.executable, "-B", str(assemble_script),
+        "--source-stage", str(stage_out),
+        "--edf41", str(edf41),
+        "--output", str(bundle_dest),
+    ]
+    if sk_out is not None:
+        assemble_cmd.extend(["--sk-mad", str(sk_out)])
+    if nonsk_out is not None:
+        assemble_cmd.extend(["--nonsk-mad", str(nonsk_out)])
+    if nav_out is not None:
+        assemble_cmd.extend(["--nav-dir", str(nav_out)])
+    print()
+    print("=== Assembling Playable EDF41_Standalone MissionBundle ===")
+    asm_res = subprocess.run(assemble_cmd, check=False)
+    if asm_res.returncode != 0:
+        print(f"[FAIL] Bundle assembly exited with code {asm_res.returncode}.")
+        return asm_res.returncode
+    print()
+    print(f"[DONE] Playable MissionBundle ready at: {bundle_dest}")
     return 0
 
 
