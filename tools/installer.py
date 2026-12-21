@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.1.0-alpha)."""
+"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.2.0-alpha)."""
 from __future__ import annotations
 
 import argparse
@@ -164,10 +164,10 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
 
     warnings.append(
         "ALPHA NOTE: build_original_147_from_install.py generates all 147 mission scripts, "
-        "metadata, weather, map scenes, visuals, objects, audio, shaders, and EDF41Compatibility.dll. "
-        "Collision & NAV backend source modules are now included in the repo, and --build-sk-mad "
-        "can build the 7 SK_*.MAD files directly; full zero-cache active HUMAN/BIG NAV regeneration "
-        "is still pending integration into this single .bat launcher."
+        "metadata, weather, map scenes, visuals, objects, audio, shaders, and EDF41Compatibility.dll, "
+        "and --build-all-mad rebuilds all 16 *.MAD collision files directly from EDF 4.1 CPKs. "
+        "Zero-cache active HUMAN/BIG NAV (.HKT/.NVMD) baking still requires an external Recast voxelizer "
+        "(suite-tools / upstream) not bundled in this release."
     )
 
     return len(errors) == 0, errors, warnings
@@ -204,6 +204,8 @@ def main() -> int:
     parser.add_argument("--install-to-edf6", action="store_true", help="Target EDF 6 Mods\\MissionBundles\\EDF41_Standalone")
     parser.add_argument("--preflight-only", action="store_true", help="Validate environment and paths without building")
     parser.add_argument("--build-sk-mad", action="store_true", help="Also build the 7 SK_*.MAD collision files from EDF 4.1 CPKs")
+    parser.add_argument("--build-nonsk-mad", action="store_true", help="Also build the 9 non-SK *.MAD collision files from EDF 4.1 CPKs")
+    parser.add_argument("--build-all-mad", action="store_true", help="Build all 16 *.MAD collision files (7 SK + 9 non-SK) from EDF 4.1 CPKs")
     parser.add_argument("--update-dll-only", action="store_true", help="Only copy prebuilt EDF41Compatibility.dll into existing EDF41_Standalone")
     args = parser.parse_args()
 
@@ -220,6 +222,8 @@ def main() -> int:
         install_direct = prompt_yes_no("Install directly into EDF 6 (Mods\\MissionBundles\\EDF41_Standalone)?", True)
         edf6 = prompt_path("Enter EDF 6 installation directory", detected6)
         preflight_only = prompt_yes_no("Run preflight check only first (recommended)?", True)
+        if not preflight_only:
+            args.build_all_mad = prompt_yes_no("Also rebuild all 16 *.MAD collision files (7 SK + 9 non-SK)?", True)
     else:
         if edf41 is None or edf6 is None:
             parser.error("Provide both --edf41 and --edf6 when running non-interactively.")
@@ -281,7 +285,7 @@ def main() -> int:
 
     print()
     print(f"[OK] Source-stage build completed: {stage_out}")
-    if args.build_sk_mad:
+    if args.build_sk_mad or args.build_all_mad:
         sk_levels = [
             "SK_CRATER01", "SK_HEIGEN02", "SK_KAIGAN01",
             "SK_SANGAKU01", "SK_SANGAKU02", "SK_STEPMOUNTAIN01", "SK_VALLEY01",
@@ -298,6 +302,17 @@ def main() -> int:
             print(f"[FAIL] SK MAD build exited with code {sk_res.returncode}.")
             return sk_res.returncode
         print(f"[OK] SK MAD build completed: {sk_out}")
+    if args.build_nonsk_mad or args.build_all_mad:
+        nonsk_out = output_root / f"nonsk_mad_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        nonsk_script = ROOT / "bundle_tools" / "build_nonsk_mad.py"
+        nonsk_cmd = [sys.executable, "-B", str(nonsk_script), "--edf41", str(edf41), "--output", str(nonsk_out)]
+        print()
+        print("=== Building 9 non-SK *.MAD Collision Files ===")
+        nonsk_res = subprocess.run(nonsk_cmd, check=False)
+        if nonsk_res.returncode != 0:
+            print(f"[FAIL] non-SK MAD build exited with code {nonsk_res.returncode}.")
+            return nonsk_res.returncode
+        print(f"[OK] non-SK MAD build completed: {nonsk_out}")
     if install_direct:
         print()
         print("[NOTE] Direct MissionBundle installation requires the assembled 16-map .MAD collision")

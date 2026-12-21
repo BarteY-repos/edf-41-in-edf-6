@@ -585,9 +585,14 @@ def build(source: Path, schema_path: Path, output: Path, report_path: Path, *,
           research_r216_wreck_field_five_oriented_faces: bool = False,
           research_r218_kousou_r142_path: Path | None = None,
           research_r218_kousou_r143_path: Path | None = None,
-          research_r218_kousou_extra_path: Path | None = None):
+          research_r218_kousou_extra_path: Path | None = None,
+          direct_oriented_faces: dict[str, tuple[int, ...]] | None = None,
+          direct_native_bvh: bool = False):
     research_faces=(load_r194_source_locked_faces(source,research_r194_r143_path)
                     if research_r194_r143_path is not None else {})
+    if direct_oriented_faces:
+        for _name, _ords in direct_oriented_faces.items():
+            research_faces[_name] = tuple(sorted(set((*research_faces.get(_name, ()), *_ords))))
     if research_r194_additional_hall_face is not None or research_r194_additional_field_faces:
         additional=(((research_r194_additional_hall_face,)
                      if research_r194_additional_hall_face is not None else ())+
@@ -742,8 +747,8 @@ def build(source: Path, schema_path: Path, output: Path, report_path: Path, *,
                 full_precision_shared_mesh_names=full_precision_shared_mesh_names,
                 island_shared_mesh_names=island_shared_mesh_names,
                 research_oriented_mopp_faces=research_faces.get(body.name),
-                research_r195_native_bvh_all_direct_mopp=(research_r195_native_bvh_all_direct_mopp or research_r216_sha_locked_nonsk_bvh or research_r218_kousou),
-                research_r218_kousou=research_r218_kousou,
+                research_r195_native_bvh_all_direct_mopp=(research_r195_native_bvh_all_direct_mopp or research_r216_sha_locked_nonsk_bvh or research_r218_kousou or direct_native_bvh),
+                research_r218_kousou=(research_r218_kousou or (direct_native_bvh and source.stem == 'NW_KOUSOUBLD01')),
             )
         except Exception as exc:
             raise ValueError(

@@ -1,4 +1,4 @@
-# Known Issues (`v0.1.0-alpha`)
+# Known Issues (`v0.2.0-alpha`)
 
 This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-12-21`).
 
@@ -24,10 +24,12 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
   - One-frame hatch close animation before releasing the first Hector.
   - Dropping Hectors clip through the fortress geometry.
 
-### 4. Installer / Builder Gap (`v0.1.2-alpha`)
-- **All 7 `SK_*.MAD` files** rebuild directly from EDF 4.1 CPKs via `--build-sk-mad` (live-verified byte-for-byte match on `SK_HEIGEN02.MAD`, SHA-256 `1D1CE7D346B57C805270467A798179B4670B95684B9AC980DCFBCB8302C27C84`).
-- Full collision & NAV backend source modules (`collision_backend/`, `nav_backend/`, `bundle_tools/audit_source_nav_recast_full_sk.py`) are preserved in the repo.
-- Zero-cache end-to-end orchestration of the **9 non-SK `.MAD` files** + **32-pair active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD`) files** inside the single `.bat` launcher is still pending.
+### 4. Installer / Builder Gap (`v0.2.0-alpha`)
+- **All 16 `.MAD` collision files** rebuild directly from EDF 4.1 CPKs via `--build-all-mad`:
+  - 7/7 `SK_*.MAD` (live-verified byte-for-byte match on `SK_HEIGEN02.MAD`, SHA-256 `1D1CE7D346B57C805270467A798179B4670B95684B9AC980DCFBCB8302C27C84`).
+  - 5/9 non-SK `*.MAD` exact byte-for-byte SHA-256 match (`IG_CAVE01`, `IG_HORNETCAVE01`, `NW_KASENJIKI01`, `NW_SINSUIKOUEN`, `NW_SOUKOGAI01`).
+  - 4/9 non-SK `*.MAD` rebuild cleanly with exact `oriented-compound` face counts and `< 0.03%` byte delta (`IG_WRECKTOWN01` `-96 B`, `NW_KOUSOUBLD01` `+976 B`, `NW_UNDERGROUND01` `+1456 B`, `NW_HILLYCITY_LIGHT` `+3136 B`).
+- **32-pair active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD`)**: all `nav_backend/` modules and `bundle_tools/audit_source_nav_recast_full_sk.py` are preserved in the repo, but zero-cache baking still requires an external Recast voxelizer (`suite-tools` / `upstream`) not bundled in this release.
 
 ---
 

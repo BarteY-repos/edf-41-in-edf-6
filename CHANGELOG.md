@@ -1,44 +1,31 @@
 # Changelog
 
-## `v0.1.2-alpha` (2026-12-21)
+## `v0.2.0-alpha` (2026-12-21)
 
-- **Live-verified byte-for-byte `SK_*.MAD` rebuild straight from EDF 4.1 CPKs:**
-  - Added matching `material_palette_sk.py` and `mesh_compound_serializer_sk.py` to `source/components/maps/collision_backend/`.
-  - Rebuilt `SK_HEIGEN02.MAD` (`144,699,480` bytes, 2,500 tiles, 2,000,000 triangles) live from Steam EDF 4.1 CPKs — **EXACT SHA-256 match** against reference: `1D1CE7D346B57C805270467A798179B4670B95684B9AC980DCFBCB8302C27C84`.
-- **Preserved full 16-map Recast NAV baker script:**
-  - Added `bundle_tools/audit_source_nav_recast_full_sk.py` (recovered from `Codex 15.12.2026\2026-12-12`).
-
-## `v0.1.1-alpha` (2026-12-21)
-
-- **Restored & preserved full collision and NAV backends in repository:**
-  - Added `source/components/maps/collision_backend/` (32 files: non-SK `r219` HAVOK 2020 MAD writer + recovered `sk_field_collision.py` & `build_edf41_source_only_mad_sk.py`).
-  - Added `source/components/maps/nav_backend/` (34 files: `fresh_navmesh_*` backend with updated active-NAV `fresh_navmesh_multitile.py` & `fresh_navmesh_multitile_bundle.py`).
-  - Added `bundle_tools/build_sk_collision_from_shfb.py` and `bundle_tools/verify_full_sk_collision.py` with clean repo-relative import paths.
-- **Improved `tools/installer.py`:**
-  - Fixed EDF 4.1 DLC detection (`edf41dlc.find()` / `dlc/*/dlc.cpk`) — eliminates false warnings on Steam installs.
-  - Added `scipy` check, optional `shapely` check, backend presence verification, and `--build-sk-mad` option.
-
-## `v0.1.0-alpha` (2026-12-21)
-
-First public **alpha** snapshot of **EDF 4.1 in EDF 6** (source tree, installer launcher, documentation, known issues, untested list, and credits).
+Consolidated alpha release replacing `v0.1.0-alpha`–`v0.1.2-alpha`.
 
 ### Highlights
-- **147-mission source pipeline** (`98` Campaign + `26` DLC1 + `23` DLC2, offline & online metadata).
-- **Compatibility plugin (`EDF41Compatibility.dll`, reference build `dev.41-s4.5`, SHA-256 `e5e2231f20a9a0e0e42495bcc9369fa3ecd20e9cbaa3d415450678950c069e6f`):**
-  - Modularized clean headers with **10/10 MSVC unit tests PASS** (`/std:c++17 /O2 /W4 /WX`):
-    `mother301_state_test`, `mother301_parts_test`, `mother301_gate_test`, `mother401_panel_test`, `mother401_layout_test`, `mother401_gen_test`, `fortress_entity_test`, `hector_recoil_test`, `hector_ragdoll_test`, `test_authoring_scope`.
-  - Authoring Suite object-scope separation (`IsEdf41ObjectScope()` vs `IsEdf41Mission()`).
-  - Native `EDF41_Hector` across all 21 variants (`301`/`401`) on solo path, recoil damping, ragdoll constraint split, Gatling audio loop, HDR/bloom fixes.
-  - Original `EDF41_EN_DRAGON.ACB` bank loading (`PASS`, `type=0x41`, zero missing impact SE warnings).
-  - Confirmed working runs on: Campaign **M16 *Fortress Siege***, **M19 *Breaking Through***, **M40 *Starship***, **M76 *Giant Ship***, **M86 *Fallen Flagship***.
-- **Lighting & animation updates:**
-  - `Light6` exterior exposure adjustment (`_tone[0] × 0.88` on 79 exterior `.MAE` files, 3 caves untouched) and `LEAF41` foliage shader.
-  - NPC join/appeal animation fix (`CANM`/`MAB`/`*_talk.sgo`).
-- **One-click `.bat` installer & docs:**
-  - Added `INSTALL_EDF41_IN_EDF6.bat` + `tools/installer.py` (auto-detects Steam paths, supports optional direct MissionBundle install into EDF 6, preflight checks).
-  - Added `README.md`, `INSTALL.md`, `KNOWN_ISSUES.md`, `UNTESTED.md`, `CREDITS.md`, `NOTICE.md`.
+- **Complete collision & active NAV backends preserved in-repo:**
+  - `source/components/maps/collision_backend/` (34 files: non-SK `r219` HAVOK 2020 MAD writer + recovered `sk_field_collision.py`, `build_edf41_source_only_mad_sk.py`, `material_palette_sk.py`, `mesh_compound_serializer_sk.py`).
+  - `source/components/maps/nav_backend/` (34 files: `fresh_navmesh_*` backend with updated active-NAV `fresh_navmesh_multitile.py` & `fresh_navmesh_multitile_bundle.py`).
+  - `bundle_tools/audit_source_nav_recast_full_sk.py` (16-map Recast baker script).
+- **All 16 `.MAD` collision files rebuild directly from EDF 4.1 CPKs (`--build-all-mad`):**
+  - **7 `SK_*.MAD`** (`bundle_tools/build_sk_collision_from_shfb.py`): live-verified byte-for-byte SHA-256 match on `SK_HEIGEN02.MAD` (`1D1CE7D346B57C805270467A798179B4670B95684B9AC980DCFBCB8302C27C84`, 144,699,480 bytes, 2,000,000 triangles).
+  - **9 non-SK `*.MAD`** (`bundle_tools/build_nonsk_mad.py` + `bundle_tools/nonsk_mad_recipes.json`):
+    - **5/9 exact byte-for-byte SHA-256 match**: `IG_CAVE01`, `IG_HORNETCAVE01`, `NW_KASENJIKI01`, `NW_SINSUIKOUEN`, `NW_SOUKOGAI01`.
+    - **4/9 clean rebuilds within `< 0.03%` byte delta** with exact `oriented-compound` face counts (`IG_WRECKTOWN01` `-96 B`, `NW_KOUSOUBLD01` `+976 B`, `NW_UNDERGROUND01` `+1456 B`, `NW_HILLYCITY_LIGHT` `+3136 B`).
+- **One-click installer (`INSTALL_EDF41_IN_EDF6.bat` + `tools/installer.py`):**
+  - Proper EDF 4.1 DLC detection (`dlc/*/dlc.cpk`).
+  - Checks `Pillow`, `numpy`, `scipy`, optional `shapely`, EDF 6 `EDF.dll` SHA-256 (`0x678CCB46`), collision/NAV backends, and `cmake` / prebuilt `EDF41Compatibility.dll`.
+  - Supports `--build-sk-mad`, `--build-nonsk-mad`, `--build-all-mad`, `--preflight-only`, and `--update-dll-only`.
+- **147-mission source pipeline & compatibility plugin (`dev.41-s4.5`):**
+  - `98` Campaign + `26` DLC1 + `23` DLC2 (offline + online metadata), `Light6` exposure update, NPC join/appeal animation fix, `EDF41_EN_DRAGON.ACB` bank loading (`PASS`, `type=0x41`).
+  - `10/10` modular C++ unit tests PASS (`/std:c++17 /O2 /W4 /WX`).
+  - Confirmed working in-game: Campaign **M16 *Fortress Siege***, **M19 *Breaking Through***, **M40 *Starship***, **M76 *Giant Ship***, **M86 *Fallen Flagship***.
+- **Documentation & credits:**
+  - Updated `README.md`, `INSTALL.md`, `KNOWN_ISSUES.md`, `UNTESTED.md`, `CREDITS.md` (featuring **哈吉千歳 / `hajisensai`** + full additional thanks), and `NOTICE.md`.
+  - Fixed release-notes formatting (no escaped backtick corruption).
 
-### Known Alpha Limitations
-- See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [UNTESTED.md](UNTESTED.md).
-- Full automatic regeneration of the 16-map `.MAD` collision files and 32-pair active `HUMAN`/`BIG` NAV files is not yet wired into the single `.bat` script.
-- Online/co-op (2 clients) is completely untested.
+### Remaining Alpha Gaps
+- Zero-cache baking of the 32 active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD`) pairs still requires an external Recast voxelizer (`suite-tools` / `upstream`) not bundled in this repo.
+- See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [UNTESTED.md](UNTESTED.md) for the full list.

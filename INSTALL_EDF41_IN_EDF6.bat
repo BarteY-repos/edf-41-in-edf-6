@@ -2,10 +2,10 @@
 setlocal enabledelayedexpansion
 chcp 65001 >nul
 
-title EDF 4.1 in EDF 6 - Alpha Installer (v0.1.0-alpha)
+title EDF 4.1 in EDF 6 - Alpha Installer (v0.2.0-alpha)
 
 echo ========================================================================
-echo   EDF 4.1 in EDF 6  ^|  v0.1.0-alpha Installer / Local Builder
+echo   EDF 4.1 in EDF 6  ^|  v0.2.0-alpha Installer / Local Builder
 echo ========================================================================
 echo.
 echo   WARNING: Early ALPHA release (NOT beta, NOT fully playable yet).
