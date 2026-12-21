@@ -24,12 +24,11 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
   - One-frame hatch close animation before releasing the first Hector.
   - Dropping Hectors clip through the fortress geometry.
 
-### 4. Installer / Builder Gap (`v0.2.0-alpha`)
-- **All 16 `.MAD` collision files** rebuild directly from EDF 4.1 CPKs via `--build-all-mad`:
-  - 7/7 `SK_*.MAD` (live-verified byte-for-byte match on `SK_HEIGEN02.MAD`, SHA-256 `1D1CE7D346B57C805270467A798179B4670B95684B9AC980DCFBCB8302C27C84`).
-  - 5/9 non-SK `*.MAD` exact byte-for-byte SHA-256 match (`IG_CAVE01`, `IG_HORNETCAVE01`, `NW_KASENJIKI01`, `NW_SINSUIKOUEN`, `NW_SOUKOGAI01`).
-  - 4/9 non-SK `*.MAD` rebuild cleanly with exact `oriented-compound` face counts and `< 0.03%` byte delta (`IG_WRECKTOWN01` `-96 B`, `NW_KOUSOUBLD01` `+976 B`, `NW_UNDERGROUND01` `+1456 B`, `NW_HILLYCITY_LIGHT` `+3136 B`).
-- **NAV baker & Authoring Suite tools bundled:** `bundle_tools/suite_tools/` (26 Authoring Suite modules), `source/components/maps/nav_backend/` (34 files), `source/components/maps/navbake/` (Recast C++ source + `ORIGINAL_NAV_INPUTS_16_V2.json`), and prebuilt `navbake_research.dll` (in the release ZIP) are all bundled — zero external `suite-tools` / `upstream` paths required (`--build-all-nav`).
+### 4. Build Pipeline Verification Status (`v0.2.0-alpha`)
+- **All 16 `.MAD` collision files** rebuild directly from EDF 4.1 CPKs with **exact byte-for-byte SHA-256 match** (`7/7 SK_*` verified on `SK_HEIGEN02.MAD` + `9/9 non-SK` verified across `IG_CAVE01`, `IG_HORNETCAVE01`, `IG_WRECKTOWN01`, `NW_UNDERGROUND01`, `NW_KASENJIKI01`, `NW_SINSUIKOUEN`, `NW_SOUKOGAI01`, `NW_HILLYCITY_LIGHT`, `NW_KOUSOUBLD01`).
+- **`Light6` exterior exposure tweak** (`_tone[0] × 0.88`, 3 caves untouched): **`79/79` exact byte-for-byte SHA-256 match**.
+- **Active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD` with `B`/`C` modifiers)**: `bundle_tools/build_active_nav.py`, all 6 pipeline stages (`cache_nav_profile_ir` → `read_profile_volumes` → `cache_grid` → `resolve_profile_roles` → `order_nav_sources` → `prepare_ordered_profile`), and all 3 C++ helper sources + prebuilt binaries (`source_nav_clip.dll`, `nav_boundary_walk.dll`, `nav_mcp.pyd`) are bundled. Live-verified exact byte-for-byte SHA-256 match on `SK_VALLEY01` (`HUMAN` & `BIG` `.HKT`/`.NVMD`).
+- **Remaining alpha note:** A single uninterrupted clean-machine test run from `INSTALL_EDF41_IN_EDF6.bat` through all stages into a launched EDF 6 session has not yet been performed (individual stages are verified). Active `--from-scratch` NAV splitting requires Python 3.12 + `shapely`.
 
 ---
 

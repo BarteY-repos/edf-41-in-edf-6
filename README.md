@@ -21,8 +21,10 @@
    - **Preflight checks** (EDF 4.1 + MP1/MP2 DLCs, EDF 6 `EDF.dll` SHA-256 `0x678CCB46`, Python `Pillow`/`numpy`/`scipy`/optional `shapely`, collision & NAV backends, `cmake` or prebuilt `EDF41Compatibility.dll`).
    - **147-mission source-stage build** (`source/tools/build_original_147_from_install.py`) — missions, metadata, weather, map scenes, visuals, objects (`R6`), audio (`R5`), `map_render41` shaders, and `EDF41Compatibility.dll`.
    - **All 16 `.MAD` collision files** (`--build-all-mad`):
-     - 7 `SK_*.MAD` via `bundle_tools/build_sk_collision_from_shfb.py` (live-verified byte-for-byte on `SK_HEIGEN02.MAD`)
-     - 9 non-SK `*.MAD` via `bundle_tools/build_nonsk_mad.py` + `nonsk_mad_recipes.json` (5/9 exact byte-for-byte SHA-256 match; remaining 4 within `< 0.03%` byte delta)
+     - 7 `SK_*.MAD` via `bundle_tools/build_sk_collision_from_shfb.py` (live-verified exact byte-for-byte SHA-256 match on `SK_HEIGEN02.MAD`)
+     - 9 non-SK `*.MAD` via `bundle_tools/build_nonsk_mad.py` + `nonsk_mad_recipes.json` (**9/9 exact byte-for-byte SHA-256 match — 16/16 total!**)
+   - **Active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD` with `B`/`C` modifiers)** via `bundle_tools/build_active_nav.py` (`--build-active-nav` / `--build-all-nav`) — uses bundled Authoring Suite `suite_tools`, Recast `navbake_research.dll`, and C++ helpers (`source_nav_clip.dll`, `nav_boundary_walk.dll`, `nav_mcp.pyd`). Live-verified exact byte-for-byte SHA-256 match on `SK_VALLEY01` (`HUMAN` & `BIG` `.HKT`/`.NVMD`).
+   - **Complete MissionBundle assembly** via `bundle_tools/assemble_edf41_bundle.py`: `rabpool.unpack`, `complete_stock`, `Light6` exposure tweak (**`79/79` exact byte-for-byte SHA-256 match**), `EDF41_EN_DRAGON.ACB` copied from EDF 4.1, `plugins/EDF41Compatibility.dll` (`dev.41-s4.5`), and valid `bundle.json` (`version` = `0.2.0-alpha-s4.5`).
 
 See [INSTALL.md](INSTALL.md) for CLI flags, prerequisites, and troubleshooting.
 

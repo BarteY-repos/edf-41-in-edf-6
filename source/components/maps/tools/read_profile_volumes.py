@@ -3,7 +3,7 @@ import sys,json,hashlib
 from collections import Counter
 import numpy as np
 p,game,output,dll=map(Path,sys.argv[1:5])
-sys.path[1:1]=[str(p/path) for path in ('source/components/missions/tools','source/components/missions/pylib','source/components/maps/pylib','reference_r338/components/maps/backend')]
+sys.path[1:1]=[str(p/path) for path in ('source/components/missions/tools','source/components/missions/pylib','source/components/maps/pylib','source/components/maps/collision_backend')]
 from build_raw_edf41_missions import ArchiveSet
 from source_nav_groups import SourceGroups
 from source_collision_lifecycle import placements

@@ -9,7 +9,7 @@ from cached_nav_tiles import cached_workers
 from build_raw_edf41_missions import ArchiveSet
 
 def prepare(project,game,folder,name,workers=4):
-    nav=project/'collision_r195b_replay/private/R325_WIP80_ALT/components/maps/nav_backend'
+    nav=project/'source/components/maps/nav_backend'
     sys.path[:0]=[str(nav),str(nav.parent/'backend')]
     from fresh_navmesh_multitile_bundle import prepare_tiles
     base=project/'source/components/maps/evidence/active_nav_source_2026_12_11'

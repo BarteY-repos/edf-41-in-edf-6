@@ -211,6 +211,8 @@ def main() -> int:
     parser.add_argument("--build-nonsk-mad", action="store_true", help="Also build the 9 non-SK *.MAD collision files from EDF 4.1 CPKs")
     parser.add_argument("--build-all-mad", action="store_true", help="Build all 16 *.MAD collision files (7 SK + 9 non-SK) from EDF 4.1 CPKs")
     parser.add_argument("--build-all-nav", action="store_true", help="Also bake HUMAN/BIG NAV (.HKT/.NVMD) using bundled Authoring Suite + Recast")
+    parser.add_argument("--build-active-nav", action="store_true", help="Build active HUMAN/BIG NAV (B/C modifiers) via bundle_tools/build_active_nav.py")
+    parser.add_argument("--active-nav-work", type=Path, help="Optional existing active NAV work dir (ordered22/tile25) to serialize directly")
     parser.add_argument("--update-dll-only", action="store_true", help="Only copy prebuilt EDF41Compatibility.dll into existing EDF41_Standalone")
     args = parser.parse_args()
 
@@ -322,7 +324,49 @@ def main() -> int:
             print(f"[FAIL] non-SK MAD build exited with code {nonsk_res.returncode}.")
             return nonsk_res.returncode
         print(f"[OK] non-SK MAD build completed: {nonsk_out}")
-    if args.build_all_nav:
+    if args.build_active_nav:
+        nav_out = output_root / f"active_nav_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        act_script = ROOT / "bundle_tools" / "build_active_nav.py"
+        if args.active_nav_work is not None:
+            act_cmd = [
+                sys.executable, "-B", str(act_script),
+                "--edf41", str(edf41),
+                "--work-dir", str(args.active_nav_work.resolve()),
+                "--output", str(nav_out),
+            ]
+        else:
+            # First assemble MADs/MACs into a temp bundle root for Stage 1..6 active NAV
+            act_work = output_root / f"active_nav_work_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+            tmp_bundle = output_root / BUNDLE_FOLDER
+            asm_script = ROOT / "bundle_tools" / "assemble_edf41_bundle.py"
+            pre_asm = [
+                sys.executable, "-B", str(asm_script),
+                "--source-stage", str(stage_out),
+                "--edf41", str(edf41),
+                "--edf6", str(edf6),
+                "--output", str(tmp_bundle),
+            ]
+            if sk_out is not None:
+                pre_asm.extend(["--sk-mad", str(sk_out)])
+            if nonsk_out is not None:
+                pre_asm.extend(["--nonsk-mad", str(nonsk_out)])
+            subprocess.run(pre_asm, check=True)
+            act_cmd = [
+                sys.executable, "-B", str(act_script),
+                "--edf41", str(edf41),
+                "--bundle-dir", str(tmp_bundle),
+                "--work-dir", str(act_work),
+                "--output", str(nav_out),
+                "--from-scratch",
+            ]
+        print()
+        print("=== Building Active HUMAN/BIG NAV (B/C modifiers) ===")
+        act_res = subprocess.run(act_cmd, check=False)
+        if act_res.returncode != 0:
+            print(f"[FAIL] Active NAV build exited with code {act_res.returncode}.")
+            return act_res.returncode
+        print(f"[OK] Active NAV build completed: {nav_out}")
+    elif args.build_all_nav:
         nav_out = output_root / f"nav_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         nav_script = ROOT / "bundle_tools" / "build_all_nav.py"
         nav_cmd = [

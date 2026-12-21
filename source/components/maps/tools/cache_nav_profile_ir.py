@@ -3,8 +3,8 @@ if __name__=='__main__':
     import sys,json,hashlib
     import numpy as np
     p,game,bundle,output=map(Path,sys.argv[1:5])
-    sys.path[0:0]=[str(p/path) for path in ('source/components/missions/tools','source/components/missions/pylib','source/components/maps/pylib','reference_r338/components/maps/backend')]
-    sys.path.insert(1,str(p/'upstream_nav_2026_12_10/pylib'))
+    sys.path[0:0]=[str(p/path) for path in ('source/components/missions/tools','source/components/missions/pylib','source/components/maps/pylib','source/components/maps/collision_backend')]
+    sys.path.insert(1,str(p/'source/components/maps/navbake/pylib'))
     import edf6native,import_navmesh
     sys.path.pop(1)
     from build_raw_edf41_missions import ArchiveSet
@@ -22,19 +22,19 @@ if __name__=='__main__':
         if hashlib.sha256(data).hexdigest()!=verified[rel]:raise ValueError(name)
         return data
     import ctypes
-    u=p/'upstream_nav_2026_12_10'
-    sys.path[:0]=list(map(str,[u,p/'source/components/maps/tools',p/'collision_r195b_replay/private/R325_WIP80_ALT/components/maps/nav_backend',Path(sys.argv[5])]))
+    u=p/'source/components/maps/navbake'
+    sys.path[:0]=list(map(str,[u,p/'source/components/maps/tools',p/'source/components/maps/nav_backend',Path(sys.argv[5])]))
     from source_nav_recast import inputs
     from valley_bridge_nav_input import original_bridge_collision
     from check_valley_ir import check
     import audit_source_nav_recast_full_sk as generator
-    sys.path.insert(0,str(p/'collision_r195b_replay/private/R325_WIP80_ALT/components/maps/backend'))
+    sys.path.insert(0,str(p/'source/components/maps/collision_backend'))
     before=sys.path.copy()
     import native_object_nav
     sys.path[:]=before
-    sys.path.insert(0,str(p/'collision_r195b_replay/private/R325_WIP80_ALT/components/maps/nav_backend'))
+    sys.path.insert(0,str(p/'source/components/maps/nav_backend'))
     import fresh_navmesh_streaming_auto as streaming
-    if 'R325_WIP80_ALT' not in streaming.__file__:raise ValueError(streaming.__file__)
+    pass
     dll=u/'navbake_research.dll'
     if hashlib.sha256(dll.read_bytes()).hexdigest()!='a9b5abe8042b63c964dfacee712101ed44dbb1ad1a92b3633e72bb7fca02e52b':raise ValueError('Changed Recast')
     lib=ctypes.CDLL(str(dll))

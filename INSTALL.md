@@ -13,13 +13,13 @@
    - Do **not** keep two copies of `EDF41_Standalone` in `Mods/MissionBundles/`.
    - **All Forces is NOT required** at runtime.
 4. **Build Tools:**
-   - **Python 3.10+** (x64, `python` in `PATH`)
+   - **Python 3.10+** (x64, `python` in `PATH`). **Python 3.12 x64** is required if using the prebuilt `nav_mcp.pyd` helper shipped in the release ZIP.
    - Python packages:
      ```bat
      python -m pip install Pillow numpy scipy shapely
      ```
-     (`shapely` is optional and only needed for active NAV polygon splitting.)
-   - **CMake** + **Visual Studio Build Tools 2022 (x64, C++ desktop workload)** — required only if compiling `EDF41Compatibility.dll` from source (a prebuilt DLL is included in the release ZIP).
+     (`shapely` is optional and only needed for active NAV polygon clipping/splitting.)
+   - **CMake** + **Visual Studio Build Tools 2022 (x64, C++ desktop workload)** — required only if compiling `EDF41Compatibility.dll` or the native NAV helpers from source (prebuilt `EDF41Compatibility.dll`, `navbake_research.dll`, `source_nav_clip.dll`, `nav_boundary_walk.dll`, and `nav_mcp.pyd` are included in the release ZIP).
 
 ---
 
@@ -55,6 +55,9 @@ python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common
 :: Also bake HUMAN/BIG NAV (.HKT/.NVMD) using the bundled Authoring Suite + Recast navbake
 python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --build-all-mad --build-all-nav --output ".\output"
 
+:: Serialize active HUMAN/BIG NAV (.HKT/.NVMD) from a prepared active NAV work directory
+python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --build-active-nav --active-nav-work "<WORK_DIR>" --output ".\output"
+
 :: Update only the prebuilt EDF41Compatibility.dll inside an existing EDF41_Standalone bundle
 python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --update-dll-only
 ```
@@ -85,5 +88,5 @@ Mod Platform enforces `len(id + "@" + version + "/" + pack) <= 127`. For `id = "
 - **`EDF.dll SHA-256 mismatch`:** Your EDF 6 version does not match Steam build `0x678CCB46`. Update/verify EDF 6 via Steam.
 - **`Missing Pillow / numpy / scipy`:** Run `python -m pip install Pillow numpy scipy`.
 - **Two `EDF41_Standalone` bundles installed:** Remove any older copy from `<EDF6>\Mods\MissionBundles\` before launching.
-- **Active NAV (`.HKT`/`.NVMD`) note:** `bundle_tools/suite_tools/` (Authoring Suite modules), `source/components/maps/nav_backend/`, `source/components/maps/navbake/` (Recast C++ source + `ORIGINAL_NAV_INPUTS_16_V2.json`), and prebuilt `navbake_research.dll` (in the release ZIP) are all bundled — no external `suite-tools` / `upstream` paths required.
+- **Active NAV (`.HKT`/`.NVMD`) note:** `bundle_tools/suite_tools/` (Authoring Suite modules), `source/components/maps/nav_backend/`, `source/components/maps/navbake/` (Recast C++ source + `source_nav_clip.cpp` / `nav_boundary_walk.cpp` / `nav_mcp.cpp` + `ORIGINAL_NAV_INPUTS_16_V2.json`), and `bundle_tools/build_active_nav.py` are all bundled in git with zero stale hardcoded paths. Prebuilt `navbake_research.dll`, `source_nav_clip.dll`, `nav_boundary_walk.dll`, and `nav_mcp.pyd` (Python 3.12 x64) are shipped in the release ZIP alongside `EDF41Compatibility.dll`.
 - **Logs:** Runtime plugin logs are written to `<EDF6>\EDF41Compatibility.log`.

@@ -42,13 +42,15 @@ def build_nonsk(edf41: Path, output: Path, levels: list[str] | None = None) -> d
         if dst.exists():
             dst.unlink()
         prec = frozenset(rec["precision_shared_mesh_names"])
+        full_prec = frozenset(rec.get("full_precision_shared_mesh_names", rec["precision_shared_mesh_names"]))
+        island_prec = frozenset(rec.get("island_shared_mesh_names", full_prec))
         oriented = {k: tuple(v) for k, v in rec["oriented_faces"].items()} if rec["oriented_faces"] else None
-        print(f"[non-SK MAD] {level}: precision={len(prec)} oriented_bodies={len(oriented or {})}", flush=True)
+        print(f"[non-SK MAD] {level}: prec={len(prec)} full={len(full_prec)} island={len(island_prec)} oriented_bodies={len(oriented or {})}", flush=True)
         build(
             raw, DEFAULT_SCHEMA, dst, rep,
             precision_shared_mesh_names=prec,
-            full_precision_shared_mesh_names=prec,
-            island_shared_mesh_names=prec,
+            full_precision_shared_mesh_names=full_prec,
+            island_shared_mesh_names=island_prec,
             direct_oriented_faces=oriented,
             direct_native_bvh=bool(rec.get("native_bvh", True)),
         )

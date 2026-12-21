@@ -2,12 +2,16 @@
   "IG_CAVE01": {
     "precision_shared_mesh_names": [],
     "oriented_faces": {},
-    "native_bvh": true
+    "native_bvh": true,
+    "full_precision_shared_mesh_names": [],
+    "island_shared_mesh_names": []
   },
   "IG_HORNETCAVE01": {
     "precision_shared_mesh_names": [],
     "oriented_faces": {},
-    "native_bvh": true
+    "native_bvh": true,
+    "full_precision_shared_mesh_names": [],
+    "island_shared_mesh_names": []
   },
   "IG_WRECKTOWN01": {
     "precision_shared_mesh_names": [
@@ -26,7 +30,13 @@
         32381
       ]
     },
-    "native_bvh": true
+    "native_bvh": true,
+    "full_precision_shared_mesh_names": [
+      "nw_hai_haikyofield01.polymsh"
+    ],
+    "island_shared_mesh_names": [
+      "nw_hai_haikyofield01.polymsh"
+    ]
   },
   "NW_UNDERGROUND01": {
     "precision_shared_mesh_names": [
@@ -35,7 +45,15 @@
       "nw_ugc_stationbf01.polymsh"
     ],
     "oriented_faces": {},
-    "native_bvh": true
+    "native_bvh": true,
+    "full_precision_shared_mesh_names": [
+      "ig_ug_cave.ig_ug_caveparts_subdiv3",
+      "nw_ugc_stationbf01.polymsh"
+    ],
+    "island_shared_mesh_names": [
+      "ig_ug_cave.ig_ug_caveparts_subdiv3",
+      "nw_ugc_stationbf01.polymsh"
+    ]
   },
   "NW_KASENJIKI01": {
     "precision_shared_mesh_names": [
@@ -79,7 +97,53 @@
         1374
       ]
     },
-    "native_bvh": true
+    "native_bvh": true,
+    "full_precision_shared_mesh_names": [
+      "nw_bld_dodai1010_01.nw_bld_dodai1020dummy_01",
+      "nw_bld_dodaikado1515dummy_01.nw_bld_dodaikado1515dummy_01",
+      "nw_sat_bigbridge3.polymsh",
+      "nw_sat_kansenkouka1st.polymsh",
+      "nw_sat_largebridgekb_gr.nw_sat_largebridgekb_col",
+      "nw_sat_riverfld1.polymsh",
+      "nw_sat_riverfld2.polymsh2",
+      "nw_sat_riverfld3.polymsh_detached4",
+      "nw_sat_riverfld4.polymsh_detached",
+      "nw_sat_soudentetto1.nw_sat_soudentetto2",
+      "nw_sat_soudentetto_gr.polymsh",
+      "sk_bd2020_1f04.sk_bd2020_1f04",
+      "sk_sat_fld1.sk_sat_fld3",
+      "sk_sat_mansiona_01.sk_sat_mansiona_01_col",
+      "sk_sat_mansiona_1f01.sk_sat_mansiona_1f01_col",
+      "sk_sat_mansiona_1f01_gr.polymsh1",
+      "sk_sat_mansiona_top01.sk_sat_mansiona_top01_col",
+      "sk_sat_schoola_1f01.sk_sat_schoola_1f01",
+      "sk_sat_schoola_top01.sk_sat_schoola_top01",
+      "sk_sat_supera_01.sk_sat_supera_01",
+      "sk_sat_supera_1f01.sk_sat_supera_1f01"
+    ],
+    "island_shared_mesh_names": [
+      "nw_bld_dodai1010_01.nw_bld_dodai1020dummy_01",
+      "nw_bld_dodaikado1515dummy_01.nw_bld_dodaikado1515dummy_01",
+      "nw_sat_bigbridge3.polymsh",
+      "nw_sat_kansenkouka1st.polymsh",
+      "nw_sat_largebridgekb_gr.nw_sat_largebridgekb_col",
+      "nw_sat_riverfld1.polymsh",
+      "nw_sat_riverfld2.polymsh2",
+      "nw_sat_riverfld3.polymsh_detached4",
+      "nw_sat_riverfld4.polymsh_detached",
+      "nw_sat_soudentetto1.nw_sat_soudentetto2",
+      "nw_sat_soudentetto_gr.polymsh",
+      "sk_bd2020_1f04.sk_bd2020_1f04",
+      "sk_sat_fld1.sk_sat_fld3",
+      "sk_sat_mansiona_01.sk_sat_mansiona_01_col",
+      "sk_sat_mansiona_1f01.sk_sat_mansiona_1f01_col",
+      "sk_sat_mansiona_1f01_gr.polymsh1",
+      "sk_sat_mansiona_top01.sk_sat_mansiona_top01_col",
+      "sk_sat_schoola_1f01.sk_sat_schoola_1f01",
+      "sk_sat_schoola_top01.sk_sat_schoola_top01",
+      "sk_sat_supera_01.sk_sat_supera_01",
+      "sk_sat_supera_1f01.sk_sat_supera_1f01"
+    ]
   },
   "NW_SINSUIKOUEN": {
     "precision_shared_mesh_names": [
@@ -139,7 +203,33 @@
         1717
       ]
     },
-    "native_bvh": true
+    "native_bvh": true,
+    "full_precision_shared_mesh_names": [
+      "nw_bld_dodai1010_01.nw_bld_dodai1020dummy_01",
+      "nw_bld_dodaikado1515dummy_01.nw_bld_dodaikado1515dummy_01",
+      "nw_sin_bridge1.cube5",
+      "nw_sin_bridge2.cube4",
+      "nw_sin_bridge3.cube3",
+      "nw_sin_field1.field1",
+      "nw_sin_field1.fld2",
+      "nw_sin_furukouen.polymsh_detached",
+      "nw_sin_ltower1f.polymsh86",
+      "nw_sin_soukos1.polymsh",
+      "nw_sin_towerparkfld.nw_sin_towerparkfld"
+    ],
+    "island_shared_mesh_names": [
+      "nw_bld_dodai1010_01.nw_bld_dodai1020dummy_01",
+      "nw_bld_dodaikado1515dummy_01.nw_bld_dodaikado1515dummy_01",
+      "nw_sin_bridge1.cube5",
+      "nw_sin_bridge2.cube4",
+      "nw_sin_bridge3.cube3",
+      "nw_sin_field1.field1",
+      "nw_sin_field1.fld2",
+      "nw_sin_furukouen.polymsh_detached",
+      "nw_sin_ltower1f.polymsh86",
+      "nw_sin_soukos1.polymsh",
+      "nw_sin_towerparkfld.nw_sin_towerparkfld"
+    ]
   },
   "NW_SOUKOGAI01": {
     "precision_shared_mesh_names": [
@@ -153,7 +243,27 @@
       "sk_bd2020_1f04.sk_bd2020_1f04"
     ],
     "oriented_faces": {},
-    "native_bvh": true
+    "native_bvh": true,
+    "full_precision_shared_mesh_names": [
+      "nw_sat_soudentetto1.nw_sat_soudentetto2",
+      "nw_sou_crane1_gr.polymsh",
+      "nw_sou_field.polymsh",
+      "nw_sou_soukobld1f01.polymsh",
+      "nw_sou_soukobld2f01.polymsh",
+      "nw_sou_soukolbld_01_gr.nw_sou_soukolbld_01_gr1",
+      "nw_sou_soukos1.polymsh",
+      "sk_bd2020_1f04.sk_bd2020_1f04"
+    ],
+    "island_shared_mesh_names": [
+      "nw_sat_soudentetto1.nw_sat_soudentetto2",
+      "nw_sou_crane1_gr.polymsh",
+      "nw_sou_field.polymsh",
+      "nw_sou_soukobld1f01.polymsh",
+      "nw_sou_soukobld2f01.polymsh",
+      "nw_sou_soukolbld_01_gr.nw_sou_soukolbld_01_gr1",
+      "nw_sou_soukos1.polymsh",
+      "sk_bd2020_1f04.sk_bd2020_1f04"
+    ]
   },
   "NW_HILLYCITY_LIGHT": {
     "precision_shared_mesh_names": [
@@ -227,7 +337,19 @@
         323
       ]
     },
-    "native_bvh": true
+    "native_bvh": true,
+    "full_precision_shared_mesh_names": [
+      "nw_hct_field.polymsh",
+      "nw_hct_ikekouenfld.polymsh_detached",
+      "sk_hct_park01.sk_hct_park01a4",
+      "sk_hct_park02.sk_hct_park02_col"
+    ],
+    "island_shared_mesh_names": [
+      "nw_hct_field.polymsh",
+      "nw_hct_ikekouenfld.polymsh_detached",
+      "sk_hct_park01.sk_hct_park01a4",
+      "sk_hct_park02.sk_hct_park02_col"
+    ]
   },
   "NW_KOUSOUBLD01": {
     "precision_shared_mesh_names": [
@@ -317,6 +439,42 @@
         2143
       ]
     },
-    "native_bvh": true
+    "native_bvh": true,
+    "full_precision_shared_mesh_names": [
+      "nw_kou_deck01.polymsh_detached",
+      "nw_kou_deck06.polymsh_detached",
+      "nw_kou_deck07.polymsh_detached",
+      "nw_kou_field1.polymsh",
+      "nw_kou_highway1.cube",
+      "sk_kou_flda001.fld10",
+      "sk_kou_flda001.fld11",
+      "sk_kou_flda001.fld12",
+      "sk_kou_flda001.fld13",
+      "sk_kou_flda001.fld2",
+      "sk_kou_flda001.fld3",
+      "sk_kou_flda001.fld5",
+      "sk_kou_flda001.fld6",
+      "sk_kou_flda001.fld7",
+      "sk_kou_flda001.fld8",
+      "sk_kou_flda001.fld9"
+    ],
+    "island_shared_mesh_names": [
+      "nw_kou_deck01.polymsh_detached",
+      "nw_kou_deck06.polymsh_detached",
+      "nw_kou_deck07.polymsh_detached",
+      "nw_kou_field1.polymsh",
+      "nw_kou_highway1.cube",
+      "sk_kou_flda001.fld10",
+      "sk_kou_flda001.fld11",
+      "sk_kou_flda001.fld12",
+      "sk_kou_flda001.fld13",
+      "sk_kou_flda001.fld2",
+      "sk_kou_flda001.fld3",
+      "sk_kou_flda001.fld5",
+      "sk_kou_flda001.fld6",
+      "sk_kou_flda001.fld7",
+      "sk_kou_flda001.fld8",
+      "sk_kou_flda001.fld9"
+    ]
   }
 }

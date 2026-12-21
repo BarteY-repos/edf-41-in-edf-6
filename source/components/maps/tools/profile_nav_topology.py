@@ -34,7 +34,7 @@ def reconstruct(path,order,digest,workers):
 
 def main():
     p,cache,out=map(Path,sys.argv[1:4])
-    nav=p/'collision_r195b_replay/private/R325_WIP80_ALT/components/maps/nav_backend'
+    nav=p/'source/components/maps/nav_backend'
     sys.path[:0]=[str(nav),str(nav.parent/'backend')]
     base=p/'source/components/maps/evidence/active_nav_source_2026_12_11'
     maps=json.loads((base/'NAV_PROFILE_RECAST_IR.json').read_bytes())['maps']
