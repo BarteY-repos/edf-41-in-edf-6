@@ -115,8 +115,8 @@ def section_corners(section):
 
 
 def section_ir(section):
-    maps = ROOT / "collision_r195b_replay/private/R325_WIP80_ALT/components/maps"
-    for component in ("backend", "nav_backend"):
+    maps = ROOT / "source/components/maps"
+    for component in ("collision_backend", "nav_backend"):
         location = str(maps / component)
         if location not in sys.path:
             sys.path.insert(0, location)
@@ -158,8 +158,8 @@ def section_ir(section):
 
 
 def plan_topology(nav, workers):
-    maps = ROOT / "collision_r195b_replay/private/R325_WIP80_ALT/components/maps"
-    for component in ("backend", "nav_backend"):
+    maps = ROOT / "source/components/maps"
+    for component in ("collision_backend", "nav_backend"):
         location = str(maps / component)
         if location not in sys.path:
             sys.path.insert(0, location)
@@ -250,7 +250,8 @@ def source_shfb_triangles(mac):
 
 
 def audit(edf41, suite_tools, upstream, output, serialize_dir, workers, map_name, profile,
-          full_sk_collision=None, full_sk_visuals=None, *, inspect_nav=None, active_source=None):
+          full_sk_collision=None, full_sk_visuals=None, *, inspect_nav=None, active_source=None,
+          mad_file=None, mac_file=None):
     if inspect_nav is not None and serialize_dir is not None:
         raise ValueError("Geometry inspection cannot export game files")
     if active_source is not None:
@@ -288,7 +289,7 @@ def audit(edf41, suite_tools, upstream, output, serialize_dir, workers, map_name
     bridge = bridge_mac = None
     if map_name == "SK_VALLEY01":
         sys.path[:0] = [str(ROOT / "source/components/maps/pylib"),
-                        str(ROOT / "reference_r338/components/maps/backend")]
+                        str(ROOT / "source/components/maps/collision_backend")]
         from valley_bridge_nav_input import original_bridge_collision, replace_intact_bridge
 
         evidence = ROOT / "source/components/maps/evidence/active_nav_source_2026_12_11"
@@ -300,7 +301,32 @@ def audit(edf41, suite_tools, upstream, output, serialize_dir, workers, map_name
         sys.path.insert(0, str(suite_tools))
         import native_map_collision
 
-        if full_sk_collision is not None:
+        if mad_file is not None and mac_file is not None:
+            mad_path = Path(mad_file)
+            mac_path = Path(mac_file)
+            mac, mad = mac_path.read_bytes(), mad_path.read_bytes()
+            expected_original_sha = original_mad_sha
+            expected_native_sha = sha256(mad).hexdigest()
+            object_mac = mac
+            world = native_map_collision.world_triangles(object_mac, mad)
+            if bridge is not None:
+                world = replace_intact_bridge(world, bridge)
+            placement_count = len(native_map_collision.fork._placements(mac))
+            triangles = world["triangles"]
+            collision_evidence = {
+                "rebuilt_mad_sha256": expected_native_sha,
+                "rebuilt_mac_sha256": sha256(mac).hexdigest(),
+                "represented_placement_indices": int(len(np.unique(world["owner"]))),
+                "collision_reader": world["stats"],
+            }
+            if map_name in SK_MAPS:
+                original_mac = archives.read(f"MAP/{map_name}.MAC")
+                ground = source_shfb_triangles(original_mac)
+                collision_evidence["shfb_ground_triangles"] = len(ground)
+                collision_evidence["mad_object_triangles"] = len(triangles)
+                triangles = np.concatenate((triangles, ground))
+            del world
+        elif full_sk_collision is not None:
             if map_name not in SK_MAPS:
                 raise ValueError("Full SHFB replay requires an original SK map")
             mad_relative = full_sk_collision / f"{map_name}.MAD"
@@ -361,7 +387,32 @@ def audit(edf41, suite_tools, upstream, output, serialize_dir, workers, map_name
                 "separate_wreck_resource": bridge.phases.wreck_resource,
                 "separate_wreck_triangles": len(bridge.wreck_triangles),
             }
-        if full_sk_collision is not None:
+        if mad_file is not None and mac_file is not None:
+            mad_path = Path(mad_file)
+            mac_path = Path(mac_file)
+            mac, mad = mac_path.read_bytes(), mad_path.read_bytes()
+            expected_original_sha = original_mad_sha
+            expected_native_sha = sha256(mad).hexdigest()
+            object_mac = mac
+            world = native_map_collision.world_triangles(object_mac, mad)
+            if bridge is not None:
+                world = replace_intact_bridge(world, bridge)
+            placement_count = len(native_map_collision.fork._placements(mac))
+            triangles = world["triangles"]
+            collision_evidence = {
+                "rebuilt_mad_sha256": expected_native_sha,
+                "rebuilt_mac_sha256": sha256(mac).hexdigest(),
+                "represented_placement_indices": int(len(np.unique(world["owner"]))),
+                "collision_reader": world["stats"],
+            }
+            if map_name in SK_MAPS:
+                original_mac = archives.read(f"MAP/{map_name}.MAC")
+                ground = source_shfb_triangles(original_mac)
+                collision_evidence["shfb_ground_triangles"] = len(ground)
+                collision_evidence["mad_object_triangles"] = len(triangles)
+                triangles = np.concatenate((triangles, ground))
+            del world
+        elif full_sk_collision is not None:
             from bigmap import MapB, Marc
             import hkcms
             from hktag import Tag
@@ -520,6 +571,8 @@ if __name__ == "__main__":
     parser.add_argument("--profile", choices=("HUMAN", "BIG"))
     parser.add_argument("--full-sk-collision", type=Path)
     parser.add_argument("--full-sk-visuals", type=Path)
+    parser.add_argument("--mad-file", type=Path, help="Directly supply freshly built <MAP>.MAD")
+    parser.add_argument("--mac-file", type=Path, help="Directly supply freshly built <MAP>.MAC")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new report path")
@@ -533,5 +586,6 @@ if __name__ == "__main__":
     if args.serialize_dir:
         args.serialize_dir.mkdir(parents=True, exist_ok=False)
     audit(args.edf41, args.suite_tools, args.upstream, args.output, args.serialize_dir, args.workers, args.map,
-          args.profile, args.full_sk_collision, args.full_sk_visuals, active_source=active)
+          args.profile, args.full_sk_collision, args.full_sk_visuals, active_source=active,
+          mad_file=args.mad_file, mac_file=args.mac_file)
 

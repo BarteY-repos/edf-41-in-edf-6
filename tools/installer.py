@@ -325,7 +325,16 @@ def main() -> int:
     if args.build_all_nav:
         nav_out = output_root / f"nav_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         nav_script = ROOT / "bundle_tools" / "build_all_nav.py"
-        nav_cmd = [sys.executable, "-B", str(nav_script), "--edf41", str(edf41), "--output", str(nav_out)]
+        nav_cmd = [
+            sys.executable, "-B", str(nav_script),
+            "--edf41", str(edf41),
+            "--source-stage", str(stage_out),
+            "--output", str(nav_out),
+        ]
+        if sk_out is not None:
+            nav_cmd.extend(["--sk-mad", str(sk_out)])
+        if nonsk_out is not None:
+            nav_cmd.extend(["--nonsk-mad", str(nonsk_out)])
         print()
         print("=== Baking HUMAN/BIG NAV (.HKT/.NVMD) with bundled Authoring Suite + Recast ===")
         nav_res = subprocess.run(nav_cmd, check=False)
@@ -340,6 +349,7 @@ def main() -> int:
         sys.executable, "-B", str(assemble_script),
         "--source-stage", str(stage_out),
         "--edf41", str(edf41),
+        "--edf6", str(edf6),
         "--output", str(bundle_dest),
     ]
     if sk_out is not None:

@@ -30,8 +30,9 @@ ALL_16_MAPS = (
 
 
 def build_nav(edf41: Path, output: Path, *, maps: list[str] | None = None,
-              sk_collision: Path | None = None, sk_visuals: Path | None = None,
-              workers: int = 4) -> None:
+              source_stage: Path | None = None, sk_mad: Path | None = None,
+              nonsk_mad: Path | None = None, sk_collision: Path | None = None,
+              sk_visuals: Path | None = None, workers: int = 4) -> None:
     suite_tools = ROOT / "bundle_tools" / "suite_tools"
     navbake_dir = ROOT / "source" / "components" / "maps" / "navbake"
     navbake_dll = navbake_dir / "navbake_research.dll"
@@ -82,6 +83,21 @@ def build_nav(edf41: Path, output: Path, *, maps: list[str] | None = None,
         ]
         if lvl.startswith("SK_") and sk_collision is not None and sk_visuals is not None:
             cmd.extend(["--full-sk-collision", str(sk_collision), "--full-sk-visuals", str(sk_visuals)])
+        # Pass freshly built MAD/MAC directly when available (zero stale hardcoded paths!)
+        mad_cand = None
+        if lvl.startswith("SK_") and sk_mad is not None and (sk_mad / f"{lvl}.MAD").is_file():
+            mad_cand = sk_mad / f"{lvl}.MAD"
+        elif not lvl.startswith("SK_") and nonsk_mad is not None and (nonsk_mad / f"{lvl}.MAD").is_file():
+            mad_cand = nonsk_mad / f"{lvl}.MAD"
+        mac_cand = None
+        if source_stage is not None:
+            for rel_mac in (f"MAP/{lvl}.MAC", f"map_visuals/sk/MAP/{lvl}.MAC"):
+                p_mac = source_stage / rel_mac
+                if p_mac.is_file():
+                    mac_cand = p_mac
+                    break
+        if mad_cand is not None and mac_cand is not None:
+            cmd.extend(["--mad-file", str(mad_cand), "--mac-file", str(mac_cand)])
         print(f"[NAV] Baking {lvl} (HUMAN + BIG)...", flush=True)
         res = subprocess.run(cmd, env=env, check=False)
         if res.returncode != 0:
@@ -94,6 +110,9 @@ if __name__ == "__main__":
     ap.add_argument("--edf41", required=True, type=Path)
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--map", dest="maps", action="append")
+    ap.add_argument("--source-stage", type=Path)
+    ap.add_argument("--sk-mad", type=Path)
+    ap.add_argument("--nonsk-mad", type=Path)
     ap.add_argument("--sk-collision", type=Path)
     ap.add_argument("--sk-visuals", type=Path)
     ap.add_argument("--workers", type=int, default=4)
@@ -101,6 +120,9 @@ if __name__ == "__main__":
     build_nav(
         args.edf41.resolve(), args.output.resolve(),
         maps=args.maps,
+        source_stage=args.source_stage.resolve() if args.source_stage else None,
+        sk_mad=args.sk_mad.resolve() if args.sk_mad else None,
+        nonsk_mad=args.nonsk_mad.resolve() if args.nonsk_mad else None,
         sk_collision=args.sk_collision.resolve() if args.sk_collision else None,
         sk_visuals=args.sk_visuals.resolve() if args.sk_visuals else None,
         workers=args.workers,

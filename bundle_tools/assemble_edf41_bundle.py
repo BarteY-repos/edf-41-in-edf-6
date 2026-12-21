@@ -69,14 +69,20 @@ def assemble_bundle(
     edf41: Path,
     output: Path,
     *,
+    edf6: Path | None = None,
     sk_mad: Path | None = None,
     nonsk_mad: Path | None = None,
     nav_dir: Path | None = None,
     plugin_dll: Path | None = None,
     apply_light6: bool = True,
 ) -> Path:
-    sys.path.insert(0, str(ROOT / "source/components/metadata/tools"))
+    sys.path[:0] = [
+        str(ROOT / "source/components/metadata/tools"),
+        str(ROOT / "source/components/objects/pylib"),
+        str(ROOT / "source/components/objects/tools"),
+    ]
     from build_edf41_missionpack_metadata import LOCALES, PACKS as SOURCE_PACKS  # type: ignore
+    import rabpool  # type: ignore
 
     report_path = source_stage / "MISSION_SOURCE_REPORT.json"
     if not report_path.is_file():
@@ -129,13 +135,49 @@ def assemble_bundle(
     obj_rep = source_stage / prereq["objects"]["report"]
     obj_ev = json.loads(obj_rep.read_text(encoding="utf-8"))
     obj_root = obj_rep.parent / "objects"
+    written_by_path = {entry["path"]: entry for entry in obj_ev["written"]}
+    seen_lower = {k.casefold() for k in hashes}
     for entry in obj_ev["written"]:
         rel = entry["path"]
         if rel.startswith("_members/"):
             continue
-        p = obj_root / rel
-        if p.is_file():
-            stage_copy(p, f"override/{rel}")
+        if rel.endswith(rabpool.MANIFEST):
+            archive_rel = rel[:-len(rabpool.MANIFEST)]
+            def _read_member(member_rel: str, base: Path = obj_root, wmap: dict = written_by_path) -> bytes:
+                info = wmap.get(member_rel)
+                if info is None:
+                    raise FileNotFoundError(f"Missing object manifest dependency {member_rel}")
+                mp = base / member_rel
+                if file_sha(mp) != info["sha256"]:
+                    raise ValueError(f"{member_rel}: SHA-256 mismatch")
+                return mp.read_bytes()
+            payload = rabpool.unpack(archive_rel, _read_member)
+            out_rel = f"override/{archive_rel}"
+            dst = staging / out_rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(payload)
+            hashes[out_rel] = file_sha(dst)
+            seen_lower.add(out_rel.casefold())
+        else:
+            p = obj_root / rel
+            if p.is_file():
+                stage_copy(p, f"override/{rel}")
+                seen_lower.add(f"override/{rel}".casefold())
+    if edf6 is not None and edf6.is_dir():
+        import make_edf41_objects  # type: ignore
+        games = make_edf41_objects.Games(str(edf41), str(edf6))
+        added_stock = 0
+        for stock_root in make_edf41_objects.STOCK_COMPLETIONS:
+            for rel, payload in make_edf41_objects.complete_stock(games, f"OBJECT/{stock_root}").items():
+                out_rel = f"override/{rel}"
+                if out_rel.casefold() not in seen_lower:
+                    dst = staging / out_rel
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_bytes(payload)
+                    hashes[out_rel] = file_sha(dst)
+                    seen_lower.add(out_rel.casefold())
+                    added_stock += 1
+        print(f"  [OK] Materialized {added_stock} stock-completion object archive(s).")
 
     # 4. Dragon original audio bank directly from EDF 4.1
     dragon_src = edf41 / "SOUND" / "PC" / "TIKYUU4_EN_DRAGON.ACB"
@@ -268,6 +310,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--source-stage", required=True, type=Path)
     ap.add_argument("--edf41", required=True, type=Path)
+    ap.add_argument("--edf6", type=Path, help="Optional EDF 6 root to materialize stock-completion object archives")
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--sk-mad", type=Path)
     ap.add_argument("--nonsk-mad", type=Path)
@@ -279,6 +322,7 @@ def main() -> int:
         args.source_stage.resolve(),
         args.edf41.resolve(),
         args.output.resolve(),
+        edf6=args.edf6.resolve() if args.edf6 else None,
         sk_mad=args.sk_mad.resolve() if args.sk_mad else None,
         nonsk_mad=args.nonsk_mad.resolve() if args.nonsk_mad else None,
         nav_dir=args.nav_dir.resolve() if args.nav_dir else None,
