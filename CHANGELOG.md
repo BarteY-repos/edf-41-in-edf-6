@@ -1,5 +1,13 @@
 # Changelog
 
+## `v0.1.2-alpha` (2026-12-21)
+
+- **Live-verified byte-for-byte `SK_*.MAD` rebuild straight from EDF 4.1 CPKs:**
+  - Added matching `material_palette_sk.py` and `mesh_compound_serializer_sk.py` to `source/components/maps/collision_backend/`.
+  - Rebuilt `SK_HEIGEN02.MAD` (`144,699,480` bytes, 2,500 tiles, 2,000,000 triangles) live from Steam EDF 4.1 CPKs — **EXACT SHA-256 match** against reference: `1D1CE7D346B57C805270467A798179B4670B95684B9AC980DCFBCB8302C27C84`.
+- **Preserved full 16-map Recast NAV baker script:**
+  - Added `bundle_tools/audit_source_nav_recast_full_sk.py` (recovered from `Codex 15.12.2026\2026-12-12`).
+
 ## `v0.1.1-alpha` (2026-12-21)
 
 - **Restored & preserved full collision and NAV backends in repository:**

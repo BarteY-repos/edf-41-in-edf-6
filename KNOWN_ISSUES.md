@@ -24,9 +24,10 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
   - One-frame hatch close animation before releasing the first Hector.
   - Dropping Hectors clip through the fortress geometry.
 
-### 4. Installer / Builder Gap (`v0.1.1-alpha`)
-- Full collision & NAV backend source modules (`collision_backend/` including `sk_field_collision.py` and `nav_backend/` including active `fresh_navmesh_multitile*.py`) are now preserved in the repo, and `--build-sk-mad` builds the 7 `SK_*.MAD` files from EDF 4.1 CPKs.
-- Zero-cache end-to-end regeneration of all **9 non-SK `.MAD` files** + **32-pair active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD`) files** inside the single `.bat` script is still pending integration.
+### 4. Installer / Builder Gap (`v0.1.2-alpha`)
+- **All 7 `SK_*.MAD` files** rebuild directly from EDF 4.1 CPKs via `--build-sk-mad` (live-verified byte-for-byte match on `SK_HEIGEN02.MAD`, SHA-256 `1D1CE7D346B57C805270467A798179B4670B95684B9AC980DCFBCB8302C27C84`).
+- Full collision & NAV backend source modules (`collision_backend/`, `nav_backend/`, `bundle_tools/audit_source_nav_recast_full_sk.py`) are preserved in the repo.
+- Zero-cache end-to-end orchestration of the **9 non-SK `.MAD` files** + **32-pair active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD`) files** inside the single `.bat` launcher is still pending.
 
 ---
 

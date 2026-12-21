@@ -42,8 +42,8 @@ from compressed_mesh import (
 )
 from edf6_type_writer import build_type_section
 from havok2020_serializer import Ser, build_marc, build_payload2
-from material_palette import palette_spec_from_storage, serialize_material_palette
-from mesh_compound_serializer import serialize_mesh_compound_streaming, serialize_source_mesh
+from material_palette_sk import palette_spec_from_storage, serialize_material_palette
+from mesh_compound_serializer_sk import serialize_mesh_compound_streaming, serialize_source_mesh
 from oriented_mopp_compound_r194 import serialize_oriented_mopp_compound
 from scene_serializer import (
     allocate_scene_scaffold,

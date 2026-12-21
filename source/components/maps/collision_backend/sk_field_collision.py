@@ -6,7 +6,7 @@ import struct
 import numpy as np
 
 import map_legacy
-from material_palette import PaletteSpec, storage_userdata_config
+from material_palette_sk import PaletteSpec, storage_userdata_config
 import sgo
 from source_mesh import SourceMesh
 
