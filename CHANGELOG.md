@@ -26,6 +26,10 @@ Consolidated alpha release replacing `v0.1.0-alpha`–`v0.1.2-alpha`.
   - Updated `README.md`, `INSTALL.md`, `KNOWN_ISSUES.md`, `UNTESTED.md`, `CREDITS.md` (featuring **哈吉千歳 / `hajisensai`** + full additional thanks), and `NOTICE.md`.
   - Fixed release-notes formatting (no escaped backtick corruption).
 
+- **Complete self-contained collision, Authoring Suite & Recast NAV stack:**
+  - Bundled `bundle_tools/suite_tools/` (26 Authoring Suite Python modules for `native_map_collision`).
+  - Bundled `source/components/maps/navbake/` (`navbake.cpp`, open-source `third_party/recastnavigation/`, `ORIGINAL_NAV_INPUTS_16_V2.json`), plus prebuilt `navbake_research.dll` in the release ZIP.
+  - Added `bundle_tools/build_all_nav.py` and `--build-all-nav` flag in `tools/installer.py`.
+
 ### Remaining Alpha Gaps
-- Zero-cache baking of the 32 active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD`) pairs still requires an external Recast voxelizer (`suite-tools` / `upstream`) not bundled in this repo.
 - See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [UNTESTED.md](UNTESTED.md) for the full list.

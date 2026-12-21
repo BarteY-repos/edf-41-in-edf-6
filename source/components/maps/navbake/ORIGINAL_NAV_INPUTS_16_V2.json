@@ -1,0 +1,359 @@
+{
+  "scope": "INSTALLED_EDF41_ORIGINAL_SOURCE_INPUTS",
+  "entries_checked": {
+    "base": 3238,
+    "mp02": 103,
+    "mp01": 93
+  },
+  "named_nav_entries": {
+    "base": [],
+    "mp02": [],
+    "mp01": []
+  },
+  "maps": {
+    "IG_CAVE01": {
+      "mad_sha256": "968e3507c6442bc4dbc5be6c87a3734fe8afae000f5b8bffc3bf0dd4813bcec3",
+      "mac_sha256": "884b9134cd0ae38303970ca230afb6b0150766905f6dc9ad6d5e7b94ba6438fb",
+      "mac_members": 4,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 4,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 4
+      },
+      "hkp_motion_types": {
+        "5": 4
+      },
+      "nonidentity_motion_transforms_by_type": {}
+    },
+    "IG_HORNETCAVE01": {
+      "mad_sha256": "a05c51792a7185abf90bd7dbf3ef0fa8d09d86d6114b579bef9188ad32414c25",
+      "mac_sha256": "887262d4d4b1c94f5ac791957227016c70ab1368129468f5092fb792439e7377",
+      "mac_members": 4,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 1,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 1
+      },
+      "hkp_motion_types": {
+        "5": 1
+      },
+      "nonidentity_motion_transforms_by_type": {}
+    },
+    "IG_WRECKTOWN01": {
+      "mad_sha256": "605f42aec84c851e4558b8ca19201c3644c7233e472f900cfac9b5dc408d7ae5",
+      "mac_sha256": "fc0652fd748976762cdd631652ae15c4e553106911b1e0eecb502efd054da996",
+      "mac_members": 10,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 2545,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 194,
+        "hkpListShape": 2313,
+        "hkpConvexVerticesShape": 24,
+        "hkpConvexTransformShape": 7,
+        "hkpCylinderShape": 1,
+        "hkpBoxShape": 6
+      },
+      "hkp_motion_types": {
+        "5": 2443,
+        "3": 102
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 2189
+      }
+    },
+    "NW_HILLYCITY_LIGHT": {
+      "mad_sha256": "be7e575f6e672d9b7745d61e0f9d8072ef9b4ecb57e15ae74c3d8d0e5648f3a5",
+      "mac_sha256": "328d5c9c85e4fbba683dedffe5401e4e2f9670aab609adcf48bc50e0a9eb3447",
+      "mac_members": 19,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 3204,
+      "root_shape_classes": {
+        "hkpConvexVerticesShape": 33,
+        "hkpListShape": 2855,
+        "hkpMoppBvTreeShape": 267,
+        "hkpBoxShape": 25,
+        "hkpConvexTranslateShape": 9,
+        "hkpCylinderShape": 8,
+        "hkpConvexTransformShape": 7
+      },
+      "hkp_motion_types": {
+        "5": 3063,
+        "3": 140,
+        "2": 1
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 2689
+      }
+    },
+    "NW_KASENJIKI01": {
+      "mad_sha256": "53f76e0fea08cc63fb87a5f98a4f88e2cf67454c43f8a123cd329278b55d67a6",
+      "mac_sha256": "241cbae54e69a291969fedd345bbdaae832ffeeed93ee7c21ad4b161a4a0d81d",
+      "mac_members": 21,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 3751,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 317,
+        "hkpListShape": 3303,
+        "hkpBoxShape": 16,
+        "hkpConvexVerticesShape": 16,
+        "hkpConvexTranslateShape": 48,
+        "hkpConvexTransformShape": 49,
+        "hkpCylinderShape": 1,
+        "hkpSphereShape": 1
+      },
+      "hkp_motion_types": {
+        "5": 3558,
+        "3": 191,
+        "2": 2
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 3052,
+        "3": 1
+      }
+    },
+    "NW_KOUSOUBLD01": {
+      "mad_sha256": "249a518483ac7db99ba634b482dbd84026218578896c2554de711929349f74c3",
+      "mac_sha256": "ba05aa46678240b5e95ebb5ac17c9a0ecfdce9ff2c33db3581368b2dea552c99",
+      "mac_members": 15,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 3379,
+      "root_shape_classes": {
+        "hkpConvexVerticesShape": 30,
+        "hkpListShape": 3051,
+        "hkpMoppBvTreeShape": 261,
+        "hkpBoxShape": 22,
+        "hkpConvexTranslateShape": 9,
+        "hkpConvexTransformShape": 5,
+        "hkpCylinderShape": 1
+      },
+      "hkp_motion_types": {
+        "5": 3253,
+        "3": 123,
+        "2": 3
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 2902
+      }
+    },
+    "NW_SINSUIKOUEN": {
+      "mad_sha256": "9a0f55c2484a52409e406ec450afa8452efb7a5119811b6ddc7b259e9b1de0ba",
+      "mac_sha256": "cea881759483f9c41fd19ad599d03ed371fc7bb9e664d92636ad48c3c8aa7cab",
+      "mac_members": 20,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 2911,
+      "root_shape_classes": {
+        "hkpListShape": 2464,
+        "hkpMoppBvTreeShape": 250,
+        "hkpConvexTranslateShape": 75,
+        "hkpConvexTransformShape": 67,
+        "hkpCylinderShape": 16,
+        "hkpBoxShape": 7,
+        "hkpConvexVerticesShape": 32
+      },
+      "hkp_motion_types": {
+        "5": 2750,
+        "3": 159,
+        "2": 2
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 2300
+      }
+    },
+    "NW_SOUKOGAI01": {
+      "mad_sha256": "d25d273c0f62dd1293e1eb8a4f77ec1a3a8e9b9e9ad9ca1712eb7283345ee83b",
+      "mac_sha256": "c5f873e0a7d895fb9eb00ec735e2d633bbd75b76c2772df9b1601cd20305c053",
+      "mac_members": 18,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 1601,
+      "root_shape_classes": {
+        "hkpListShape": 1353,
+        "hkpMoppBvTreeShape": 163,
+        "hkpCylinderShape": 5,
+        "hkpConvexVerticesShape": 28,
+        "hkpBoxShape": 8,
+        "hkpConvexTranslateShape": 27,
+        "hkpConvexTransformShape": 17
+      },
+      "hkp_motion_types": {
+        "5": 1493,
+        "3": 108
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 1240
+      }
+    },
+    "NW_UNDERGROUND01": {
+      "mad_sha256": "25f9630d07ba717880c5513d35ae7d469901e0f515853a17898a8cf0ef8689f4",
+      "mac_sha256": "c0f8d84c0abde0492fff698789970ecd33f57c69f94f33bcfdc9128d97060b27",
+      "mac_members": 6,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 386,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 48,
+        "hkpListShape": 331,
+        "hkpBoxShape": 6,
+        "hkpConvexVerticesShape": 1
+      },
+      "hkp_motion_types": {
+        "5": 364,
+        "3": 19,
+        "2": 3
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 275
+      }
+    },
+    "SK_CRATER01": {
+      "mad_sha256": "b8175a05843038b18a2e915810c5aed3a71f6d29a9a61d39737540e199704fa8",
+      "mac_sha256": "fa1de610577b924800e812d81fa1ac5368fa707f0a9e27e8a60c0b38bc4d9438",
+      "mac_members": 21,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 37,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 12,
+        "hkpListShape": 25
+      },
+      "hkp_motion_types": {
+        "5": 37
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 24
+      }
+    },
+    "SK_HEIGEN02": {
+      "mad_sha256": "ec82ff872ceb2d10cdb80032a5f16fa621871a67723b7296206050a0bfcc28e2",
+      "mac_sha256": "4567f498291fce01faeba00d2480529905a56fb66a37706171979ac57ac4b6b9",
+      "mac_members": 16,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 8,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 4,
+        "hkpListShape": 4
+      },
+      "hkp_motion_types": {
+        "5": 8
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 4
+      }
+    },
+    "SK_KAIGAN01": {
+      "mad_sha256": "0236f16b711a065bcd980edc120684b6f4f47253a95a85e0fe35130663262655",
+      "mac_sha256": "f1f87afdf4e8293b6057f646a6265939d223a797dddcb285582e507fa0441fc5",
+      "mac_members": 20,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 140,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 18,
+        "hkpListShape": 118,
+        "hkpConvexTransformShape": 4
+      },
+      "hkp_motion_types": {
+        "5": 140
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 125
+      }
+    },
+    "SK_SANGAKU01": {
+      "mad_sha256": "38ac22ef2fcae6492893f054b88e3b9d0a381cb67c2505d8970d2cb434070a29",
+      "mac_sha256": "93a33ee4628c54229b8f6bbd92171fdbb493e06342c316e48068393d053340c4",
+      "mac_members": 21,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 51,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 9,
+        "hkpListShape": 42
+      },
+      "hkp_motion_types": {
+        "5": 51
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 42
+      }
+    },
+    "SK_SANGAKU02": {
+      "mad_sha256": "0f618dc1ea653516a6d1c87f9f141b1d6bf20f0c13cfbbb12397d28be71b5eb2",
+      "mac_sha256": "edc1a9a54252a88913182a4914964d8e04fd13f9937a80143392322c6ace063a",
+      "mac_members": 17,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 118,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 14,
+        "hkpListShape": 104
+      },
+      "hkp_motion_types": {
+        "5": 118
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 105
+      }
+    },
+    "SK_STEPMOUNTAIN01": {
+      "mad_sha256": "3c2a2cfa0c40aa66ef2c90499663d9e077f99bb5aa7417a0700eecaee53db1d9",
+      "mac_sha256": "ad1db677d52d128d0b88bba1fc8a109e2e3624cad3ae1ff21cd716003578154a",
+      "mac_members": 18,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 117,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 13,
+        "hkpListShape": 104
+      },
+      "hkp_motion_types": {
+        "5": 117
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 104
+      }
+    },
+    "SK_VALLEY01": {
+      "mad_sha256": "34fbdaa2b8f02e2f3f2edef7a914233163242439985154fbdc59870b22b1aceb",
+      "mac_sha256": "8518655e398725969c2f85c004a34563c9ec3cc28d819102b500eae04c010f35",
+      "mac_members": 20,
+      "mad_members": 1,
+      "mac_nav_members": [],
+      "mad_nav_members": [],
+      "bodies": 89,
+      "root_shape_classes": {
+        "hkpMoppBvTreeShape": 17,
+        "hkpListShape": 72
+      },
+      "hkp_motion_types": {
+        "5": 89
+      },
+      "nonidentity_motion_transforms_by_type": {
+        "5": 73
+      }
+    }
+  }
+}

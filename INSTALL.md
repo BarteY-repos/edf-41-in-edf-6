@@ -52,6 +52,9 @@ python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common
 :: Build only the 9 non-SK *.MAD files
 python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --build-nonsk-mad --output ".\output"
 
+:: Also bake HUMAN/BIG NAV (.HKT/.NVMD) using the bundled Authoring Suite + Recast navbake
+python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --build-all-mad --build-all-nav --output ".\output"
+
 :: Update only the prebuilt EDF41Compatibility.dll inside an existing EDF41_Standalone bundle
 python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --update-dll-only
 ```
@@ -82,5 +85,5 @@ Mod Platform enforces `len(id + "@" + version + "/" + pack) <= 127`. For `id = "
 - **`EDF.dll SHA-256 mismatch`:** Your EDF 6 version does not match Steam build `0x678CCB46`. Update/verify EDF 6 via Steam.
 - **`Missing Pillow / numpy / scipy`:** Run `python -m pip install Pillow numpy scipy`.
 - **Two `EDF41_Standalone` bundles installed:** Remove any older copy from `<EDF6>\Mods\MissionBundles\` before launching.
-- **Active NAV (`.HKT`/`.NVMD`) note:** All `nav_backend/` serialization modules and `bundle_tools/audit_source_nav_recast_full_sk.py` are included, but baking the 32 active `HUMAN`/`BIG` NAV pairs from zero cache still requires an external Recast voxelizer (`suite-tools` / `upstream`).
+- **Active NAV (`.HKT`/`.NVMD`) note:** `bundle_tools/suite_tools/` (Authoring Suite modules), `source/components/maps/nav_backend/`, `source/components/maps/navbake/` (Recast C++ source + `ORIGINAL_NAV_INPUTS_16_V2.json`), and prebuilt `navbake_research.dll` (in the release ZIP) are all bundled — no external `suite-tools` / `upstream` paths required.
 - **Logs:** Runtime plugin logs are written to `<EDF6>\EDF41Compatibility.log`.

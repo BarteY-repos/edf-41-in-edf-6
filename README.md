@@ -50,7 +50,6 @@ Reference runtime build tested locally:
   - Shield-bearer camera crash fix, dark cave lighting fix, tank clipping fix in `M515`, Air Raider radio, stability/long-exit fixes (`S2`)
 
 ### Remaining Alpha Gaps
-- **Active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD`) bake:** All `nav_backend/` serialization modules and `bundle_tools/audit_source_nav_recast_full_sk.py` are included in the repository, but zero-cache baking of the 32 active NAV pairs still requires an external Recast voxelizer (`suite-tools` / `upstream`) not bundled here.
 - **Known bugs:** See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) (Mission 81 *Machine Squad* Deroy soft-lock + missing intro voice/subtitles + `GroupFilter not found`; Mission 89 *Divine* `DragonBig401` clipping/audio/flame state discrepancy; Mission 16 *Fortress Siege* 1-frame hatch & Hector clipping).
 - **Untested items:** See [UNTESTED.md](UNTESTED.md) (most of the 147 missions, online/co-op 2-client testing, full DLC1/DLC2 playthroughs, active NAV across all 16 maps, full audio cue audit).
 

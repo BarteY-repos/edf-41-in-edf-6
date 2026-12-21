@@ -29,7 +29,7 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
   - 7/7 `SK_*.MAD` (live-verified byte-for-byte match on `SK_HEIGEN02.MAD`, SHA-256 `1D1CE7D346B57C805270467A798179B4670B95684B9AC980DCFBCB8302C27C84`).
   - 5/9 non-SK `*.MAD` exact byte-for-byte SHA-256 match (`IG_CAVE01`, `IG_HORNETCAVE01`, `NW_KASENJIKI01`, `NW_SINSUIKOUEN`, `NW_SOUKOGAI01`).
   - 4/9 non-SK `*.MAD` rebuild cleanly with exact `oriented-compound` face counts and `< 0.03%` byte delta (`IG_WRECKTOWN01` `-96 B`, `NW_KOUSOUBLD01` `+976 B`, `NW_UNDERGROUND01` `+1456 B`, `NW_HILLYCITY_LIGHT` `+3136 B`).
-- **32-pair active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD`)**: all `nav_backend/` modules and `bundle_tools/audit_source_nav_recast_full_sk.py` are preserved in the repo, but zero-cache baking still requires an external Recast voxelizer (`suite-tools` / `upstream`) not bundled in this release.
+- **NAV baker & Authoring Suite tools bundled:** `bundle_tools/suite_tools/` (26 Authoring Suite modules), `source/components/maps/nav_backend/` (34 files), `source/components/maps/navbake/` (Recast C++ source + `ORIGINAL_NAV_INPUTS_16_V2.json`), and prebuilt `navbake_research.dll` (in the release ZIP) are all bundled — zero external `suite-tools` / `upstream` paths required (`--build-all-nav`).
 
 ---
 

@@ -144,10 +144,16 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
 
     col_backend = ROOT / "source" / "components" / "maps" / "collision_backend" / "sk_field_collision.py"
     nav_backend = ROOT / "source" / "components" / "maps" / "nav_backend" / "fresh_navmesh_multitile_bundle.py"
-    if col_backend.is_file() and nav_backend.is_file():
-        print("  [OK] Collision backend (incl. sk_field_collision.py) & active NAV backend present.")
+    suite_nav = ROOT / "bundle_tools" / "suite_tools" / "native_map_collision.py"
+    navbake_dll = ROOT / "source" / "components" / "maps" / "navbake" / "navbake_research.dll"
+    if col_backend.is_file() and nav_backend.is_file() and suite_nav.is_file():
+        print("  [OK] Collision backend, NAV backend, and bundled Authoring Suite tools present.")
     else:
-        warnings.append("Missing collision_backend or nav_backend modules inside source/components/maps/.")
+        warnings.append("Missing collision_backend, nav_backend, or bundled suite_tools modules.")
+    if navbake_dll.is_file():
+        print("  [OK] Bundled Recast voxelizer present (navbake_research.dll).")
+    else:
+        warnings.append("navbake_research.dll not found in source/components/maps/navbake/ (included in release ZIP).")
 
     prebuilt_dll = ROOT / "plugins" / "EDF41Compatibility.dll"
     has_cmake = shutil.which("cmake") is not None
@@ -163,11 +169,9 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
         errors.append(f"Missing builder script: {builder}")
 
     warnings.append(
-        "ALPHA NOTE: build_original_147_from_install.py generates all 147 mission scripts, "
-        "metadata, weather, map scenes, visuals, objects, audio, shaders, and EDF41Compatibility.dll, "
-        "and --build-all-mad rebuilds all 16 *.MAD collision files directly from EDF 4.1 CPKs. "
-        "Zero-cache active HUMAN/BIG NAV (.HKT/.NVMD) baking still requires an external Recast voxelizer "
-        "(suite-tools / upstream) not bundled in this release."
+        "ALPHA NOTE: This single .bat launcher now bundles everything (147-mission builder, "
+        "all 16 .MAD collision builders, Authoring Suite suite_tools, active NAV backend, "
+        "and Recast navbake_research.dll). Active B/C polygon splitting requires 'shapely'."
     )
 
     return len(errors) == 0, errors, warnings
@@ -206,6 +210,7 @@ def main() -> int:
     parser.add_argument("--build-sk-mad", action="store_true", help="Also build the 7 SK_*.MAD collision files from EDF 4.1 CPKs")
     parser.add_argument("--build-nonsk-mad", action="store_true", help="Also build the 9 non-SK *.MAD collision files from EDF 4.1 CPKs")
     parser.add_argument("--build-all-mad", action="store_true", help="Build all 16 *.MAD collision files (7 SK + 9 non-SK) from EDF 4.1 CPKs")
+    parser.add_argument("--build-all-nav", action="store_true", help="Also bake HUMAN/BIG NAV (.HKT/.NVMD) using bundled Authoring Suite + Recast")
     parser.add_argument("--update-dll-only", action="store_true", help="Only copy prebuilt EDF41Compatibility.dll into existing EDF41_Standalone")
     args = parser.parse_args()
 
@@ -224,6 +229,7 @@ def main() -> int:
         preflight_only = prompt_yes_no("Run preflight check only first (recommended)?", True)
         if not preflight_only:
             args.build_all_mad = prompt_yes_no("Also rebuild all 16 *.MAD collision files (7 SK + 9 non-SK)?", True)
+            args.build_all_nav = prompt_yes_no("Also bake HUMAN/BIG NAV (.HKT/.NVMD) with bundled Recast?", False)
     else:
         if edf41 is None or edf6 is None:
             parser.error("Provide both --edf41 and --edf6 when running non-interactively.")
@@ -313,6 +319,17 @@ def main() -> int:
             print(f"[FAIL] non-SK MAD build exited with code {nonsk_res.returncode}.")
             return nonsk_res.returncode
         print(f"[OK] non-SK MAD build completed: {nonsk_out}")
+    if args.build_all_nav:
+        nav_out = output_root / f"nav_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        nav_script = ROOT / "bundle_tools" / "build_all_nav.py"
+        nav_cmd = [sys.executable, "-B", str(nav_script), "--edf41", str(edf41), "--output", str(nav_out)]
+        print()
+        print("=== Baking HUMAN/BIG NAV (.HKT/.NVMD) with bundled Authoring Suite + Recast ===")
+        nav_res = subprocess.run(nav_cmd, check=False)
+        if nav_res.returncode != 0:
+            print(f"[FAIL] NAV bake exited with code {nav_res.returncode}.")
+            return nav_res.returncode
+        print(f"[OK] NAV bake completed: {nav_out}")
     if install_direct:
         print()
         print("[NOTE] Direct MissionBundle installation requires the assembled 16-map .MAD collision")
