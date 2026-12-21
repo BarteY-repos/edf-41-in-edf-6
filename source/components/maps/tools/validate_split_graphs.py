@@ -1,6 +1,6 @@
 """Recheck tile ordering, child-to-parent ownership and profile seams. No game files."""
 from pathlib import Path
-import sys,json,hashlib
+import os,sys,json,hashlib
 from collections import Counter
 import numpy as np
 p,cache,dest,*roots=map(Path,sys.argv[1:])
@@ -14,6 +14,7 @@ slots=json.loads((base/'NAV_SOURCE_SLOT_LAYOUT.json').read_bytes())['maps']
 ref=json.loads((base/'NAV_PROFILE_VOLUMES.json').read_bytes())['profiles']
 valley=json.loads((base/'NAV_VALLEY_SPLIT_IR.json').read_bytes())
 for name,metadata in sorted(ref.items()):
+    if os.environ.get('EDF_NAV_PROFILE',name)!=name:continue
     paths=[folder for folder in roots if (folder/(name+'.json')).exists()]
     if not paths or (dest/(name+'.json')).exists():continue
     level,profile=name.rsplit('_',1)

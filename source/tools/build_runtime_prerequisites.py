@@ -29,18 +29,28 @@ def build_runtime_prerequisites(edf41: Path, edf6: Path, stage: Path, scratch: P
         ('audio', 'run_full_audio_build.py', 'AUDIO_BUILD_SUMMARY.json'),
     )
     reports = {}
-    for kind, script, summary in prerequisites:
-        output = prerequisite_root / kind
-        command = [
-            sys.executable, '-B', str(COMPONENTS / kind / 'tools' / script),
-            '--edf41', str(edf41), '--edf6', str(edf6), '--out', str(output),
-        ]
-        if kind == 'objects' and object_cache is not None:
-            command.extend(('--cache-dir', str(object_cache)))
-        print(f'[runtime prerequisites] {kind}', flush=True)
-        log = scratch / f'{kind}.log'
-        with log.open('wb') as stream:
-            result = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=False)
+    running = []
+    try:
+        for kind, script, summary in prerequisites:
+            output = prerequisite_root / kind
+            command = [
+                sys.executable, '-B', str(COMPONENTS / kind / 'tools' / script),
+                '--edf41', str(edf41), '--edf6', str(edf6), '--out', str(output),
+            ]
+            if kind == 'objects' and object_cache is not None:
+                command.extend(('--cache-dir', str(object_cache)))
+            print(f'[runtime prerequisites] {kind}', flush=True)
+            log = scratch / f'{kind}.log'
+            with log.open('wb') as stream:
+                running.append((kind, summary, output, log,
+                                subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT)))
+        for *_, process in running:
+            process.wait()
+    except BaseException:
+        for *_, process in running:
+            process.kill()
+        raise
+    for kind, summary, output, log, result in running:
         if result.returncode:
             tail = '\n'.join(log.read_text(encoding='utf-8', errors='replace').splitlines()[-16:])
             raise RuntimeError(f'{kind} source stage failed with exit code {result.returncode}\n{tail}')

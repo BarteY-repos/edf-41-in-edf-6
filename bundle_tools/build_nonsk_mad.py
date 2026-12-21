@@ -17,7 +17,35 @@ sys.path[:0] = [
 ]
 
 from build_raw_edf41_missions import ArchiveSet  # noqa: E402
+import build_pool  # noqa: E402
 from build_edf41_source_only_mad import DEFAULT_SCHEMA, build  # noqa: E402
+
+
+def _build_level(edf41: Path, output: Path, level: str, rec: dict) -> str:
+    source = ArchiveSet(edf41)
+    inputs = output / "inputs"
+    raw = inputs / f"{level}.MAD"
+    raw.write_bytes(source.read(f"MAP/{level}.MAD"))
+    dst = output / f"{level}.MAD"
+    rep = output / f"{level}_BUILD.json"
+    if dst.exists():
+        dst.unlink()
+    prec = frozenset(rec["precision_shared_mesh_names"])
+    full_prec = frozenset(rec.get("full_precision_shared_mesh_names", rec["precision_shared_mesh_names"]))
+    island_prec = frozenset(rec.get("island_shared_mesh_names", full_prec))
+    oriented = {k: tuple(v) for k, v in rec["oriented_faces"].items()} if rec["oriented_faces"] else None
+    print(f"[non-SK MAD] {level}: prec={len(prec)} full={len(full_prec)} island={len(island_prec)} oriented_bodies={len(oriented or {})}", flush=True)
+    build(
+        raw, DEFAULT_SCHEMA, dst, rep,
+        precision_shared_mesh_names=prec,
+        full_precision_shared_mesh_names=full_prec,
+        island_shared_mesh_names=island_prec,
+        direct_oriented_faces=oriented,
+        direct_native_bvh=bool(rec.get("native_bvh", True)),
+    )
+    digest = sha256(dst.read_bytes()).hexdigest()
+    print(f"  -> {dst.stat().st_size} bytes, SHA-256={digest}", flush=True)
+    return digest
 
 
 def build_nonsk(edf41: Path, output: Path, levels: list[str] | None = None) -> dict[str, str]:
@@ -30,34 +58,8 @@ def build_nonsk(edf41: Path, output: Path, levels: list[str] | None = None) -> d
     output.mkdir(parents=True, exist_ok=True)
     inputs = output / "inputs"
     inputs.mkdir(exist_ok=True)
-    source = ArchiveSet(edf41)
-    hashes: dict[str, str] = {}
-
-    for level in selected:
-        rec = recipes[level]
-        raw = inputs / f"{level}.MAD"
-        raw.write_bytes(source.read(f"MAP/{level}.MAD"))
-        dst = output / f"{level}.MAD"
-        rep = output / f"{level}_BUILD.json"
-        if dst.exists():
-            dst.unlink()
-        prec = frozenset(rec["precision_shared_mesh_names"])
-        full_prec = frozenset(rec.get("full_precision_shared_mesh_names", rec["precision_shared_mesh_names"]))
-        island_prec = frozenset(rec.get("island_shared_mesh_names", full_prec))
-        oriented = {k: tuple(v) for k, v in rec["oriented_faces"].items()} if rec["oriented_faces"] else None
-        print(f"[non-SK MAD] {level}: prec={len(prec)} full={len(full_prec)} island={len(island_prec)} oriented_bodies={len(oriented or {})}", flush=True)
-        build(
-            raw, DEFAULT_SCHEMA, dst, rep,
-            precision_shared_mesh_names=prec,
-            full_precision_shared_mesh_names=full_prec,
-            island_shared_mesh_names=island_prec,
-            direct_oriented_faces=oriented,
-            direct_native_bvh=bool(rec.get("native_bvh", True)),
-        )
-        digest = sha256(dst.read_bytes()).hexdigest()
-        hashes[level] = digest
-        print(f"  -> {dst.stat().st_size} bytes, SHA-256={digest}", flush=True)
-    return hashes
+    jobs = [(edf41, output, level, recipes[level]) for level in selected]
+    return dict(zip(selected, build_pool.run(_build_level, jobs), strict=True))
 
 
 if __name__ == "__main__":

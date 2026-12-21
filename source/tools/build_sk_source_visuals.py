@@ -12,6 +12,7 @@ sys.path.extend(str(ROOT / path) for path in ('components/maps/pylib', 'componen
 
 from build_raw_edf41_missions import ArchiveSet, ORIGINAL_MAP_FAMILIES, sha
 
+import build_pool
 import bigmap
 import fmb
 import fmex
@@ -128,97 +129,104 @@ def verify_authored_uv(fmb_data: bytes, field: sk_terrain.Shfb, origin: tuple[fl
     return {'authored_affine_projections': checked, 'maximum_corner_uv_delta': max_error}
 
 
+def _build_map(root: Path, stage: Path, name: str, step_samples: int, authored_uv: bool, vertex_readback,
+               source_shader: bool, source_lod: bool) -> dict:
+    source, rows = ArchiveSet(root), {}
+    vertex_report = (json.loads((vertex_readback / 'SOURCE_SK_VERTEX_READBACK.json').read_bytes())
+                     if vertex_readback else None)
+    mac_path, rab_path = f'MAP/{name}.MAC', f'MAP/{name}.RAB'
+    original_mac, original_rab = source.read(mac_path), source.read(rab_path)
+    converted = bigmap.Marc.parse(map_legacy.mac_from_legacy(original_mac, scene_sgos='edf6'))
+    cables = map_legacy.cable_graph(converted.get('map.mapb'))
+    converted.files = [
+        (member, rmpa_legacy.rmpa_from_legacy(data, cables)) if member.lower().endswith('.rmpa')
+        else (member, map_legacy.trb_from_legacy(data)) if member.lower().endswith('.trb')
+        else (member, data) for member, data in converted.files
+    ]
+    shfb = converted.get(sk_map.find_shfb(converted))
+    field = sk_terrain.parse(shfb)
+    origin = sk_map.field_origin(converted.get('map.mapb'), sk_map.find_shfb(converted))
+    vertices = None
+    if vertex_report is not None:
+        record = vertex_report['maps'][name]
+        raw = (vertex_readback / f'{name}.vertices').read_bytes()
+        if (sha(shfb) != record['shfb_sha256'] or sha(raw) != record['positions_and_normals_sha256']
+                or record['samples'] != 1025 * 1025):
+            raise ValueError(f'{name}: shader readback does not match the original field')
+        capture = np.frombuffer(raw, dtype='<f4').reshape(1025, 1025, 6)
+        vertices = np.concatenate((capture[:, :, 3:] + np.asarray(origin, dtype=np.float32),
+                                   capture[:, :, :3]), axis=2)
+    vegetation = sk_terrain.vegetation(shfb, field.extent[0])
+    normals = sk_normal_inputs.read_normals(field, converted.files, original_rab)
+    converted_rab = legacy_assets.convert_archive(original_rab, map_part=True)
+    terrain = sk_map.terrain(converted, converted_rab, None, name, step_samples=step_samples,
+                             authored_uv=authored_uv, source_vertices=vertices, source_shader=source_shader,
+                             authored_normals=normals if source_shader else None, source_lod=source_lod)
+    rendered_mac = terrain.mac.build()
+    fmb_doc = fmb.parse(terrain.fmb)
+    if fmb.build(fmb_doc) != terrain.fmb:
+        raise ValueError(f'{name}: complete FMB roundtrip changed bytes')
+    groups = fmex.read_table2(terrain.fmb)
+    at = int.from_bytes(terrain.fmb[0x18:0x1C], 'little')
+    if terrain.fmb[at:at + len(vegetation.jitters)] != vegetation.jitters:
+        raise ValueError(f'{name}: vegetation jitter bytes changed')
+    assets = {
+        mac_path: rendered_mac, rab_path: terrain.rab,
+        f'MAP/{sk_map.fmb_file(name)}': terrain.fmb,
+    }
+    for path, data in assets.items():
+        (stage / path).write_bytes(data)
+    rows[name] = {
+        'source_mac_sha256': sha(original_mac), 'source_rab_sha256': sha(original_rab),
+        'files_sha256': {path: sha(data) for path, data in assets.items()},
+        'fmb_chunks': len(fmb_doc.chunks), 'vegetation_group_count': len(groups),
+        'normal_texture': ('SOURCE_BC3' if normals else 'SOURCE_ABSENT') if source_shader
+                          else 'R228_GENERATED_NEUTRAL_BC5',
+        'authored_normal_input': None if normals is None else {
+            'source_name': normals.source_name,
+            'source_sha256': sha(normals.source_bytes),
+            'bc3_array_sha256': sha(normals.bc3_array),
+            'layer_slices': normals.layer_slices,
+        },
+    }
+    if step_samples == 1:
+        rows[name]['full_lattice_readback'] = verify_full_lattice(fmb_doc, field, shfb, origin, vertices, source_lod)
+    if authored_uv:
+        extent = rows[name].get('full_lattice_readback', {}).get('draw_extent_xz_m', field.extent)
+        rows[name]['authored_color_uv_readback'] = verify_authored_uv(terrain.fmb, field, origin, extent)
+    if source_shader:
+        texture = [file for file in sk_normal_inputs.mdb.rab_read(terrain.rab).files
+                   if file.name == f'{name.lower()}_normal.dds']
+        expected = [] if normals is None else [normals.bc3_array]
+        if [file.data for file in texture] != expected:
+            raise ValueError(f'{name}: source BC3 differs after packing the map RAB')
+        for leaf in fmb_doc.leaves.values():
+            mesh, = leaf.meshes
+            count = mesh.grid[2] * mesh.grid[3]
+            header = mesh.weight_off + count * sk_shader_data.MASS_BYTES
+            version = sk_shader_data.VERSION + int(source_lod)
+            if struct.unpack_from('<2I', leaf.blob, header) != (sk_shader_data.MARKER, version):
+                raise ValueError(f'{name}: packed FMB mass buffer lost source shader data')
+            shader_table = struct.unpack_from('<I', terrain.fmb, 0x20)[0]
+            shader_index = struct.unpack_from('<I', leaf.blob, mesh.base + 0x28)[0]
+            mode = struct.unpack_from('<I', terrain.fmb, shader_table + shader_index * 28 + 4)[0]
+            expected_mode = sk_shader_data.LOD_FIELD_MODE if source_lod else sk_shader_data.FIELD_MODE
+            if mode != expected_mode:
+                raise ValueError(f'{name}: packed FMB chose the wrong shader mode')
+        rows[name]['source_shader_mass_blocks'] = len(fmb_doc.leaves)
+        rows[name]['source_shader_mode'] = sk_shader_data.LOD_FIELD_MODE if source_lod else sk_shader_data.FIELD_MODE
+    print(f'[terrain] {name}: {len(fmb_doc.chunks)} FMB chunks, {len(groups)} vegetation groups', flush=True)
+    return rows[name]
+
+
 def build_sk_visuals(source: ArchiveSet, stage: Path, *, step_samples: int = sk_map.STEP,
                      authored_uv: bool = False, vertex_readback: Path | None = None,
                      source_shader: bool = False, source_lod: bool = False, levels=None) -> dict:
-    rows = {}
-    vertex_report = (json.loads((vertex_readback / 'SOURCE_SK_VERTEX_READBACK.json').read_bytes())
-                     if vertex_readback else None)
-    for name in sorted(ORIGINAL_MAP_FAMILIES):
-        if not name.startswith('SK_') or (levels is not None and name not in levels):
-            continue
-        mac_path, rab_path = f'MAP/{name}.MAC', f'MAP/{name}.RAB'
-        original_mac, original_rab = source.read(mac_path), source.read(rab_path)
-        converted = bigmap.Marc.parse(map_legacy.mac_from_legacy(original_mac, scene_sgos='edf6'))
-        cables = map_legacy.cable_graph(converted.get('map.mapb'))
-        converted.files = [
-            (member, rmpa_legacy.rmpa_from_legacy(data, cables)) if member.lower().endswith('.rmpa')
-            else (member, map_legacy.trb_from_legacy(data)) if member.lower().endswith('.trb')
-            else (member, data) for member, data in converted.files
-        ]
-        shfb = converted.get(sk_map.find_shfb(converted))
-        field = sk_terrain.parse(shfb)
-        origin = sk_map.field_origin(converted.get('map.mapb'), sk_map.find_shfb(converted))
-        vertices = None
-        if vertex_report is not None:
-            record = vertex_report['maps'][name]
-            raw = (vertex_readback / f'{name}.vertices').read_bytes()
-            if (sha(shfb) != record['shfb_sha256'] or sha(raw) != record['positions_and_normals_sha256']
-                    or record['samples'] != 1025 * 1025):
-                raise ValueError(f'{name}: shader readback does not match the original field')
-            capture = np.frombuffer(raw, dtype='<f4').reshape(1025, 1025, 6)
-            vertices = np.concatenate((capture[:, :, 3:] + np.asarray(origin, dtype=np.float32),
-                                       capture[:, :, :3]), axis=2)
-        vegetation = sk_terrain.vegetation(shfb, field.extent[0])
-        normals = sk_normal_inputs.read_normals(field, converted.files, original_rab)
-        converted_rab = legacy_assets.convert_archive(original_rab, map_part=True)
-        terrain = sk_map.terrain(converted, converted_rab, None, name, step_samples=step_samples,
-                                 authored_uv=authored_uv, source_vertices=vertices, source_shader=source_shader,
-                                 authored_normals=normals if source_shader else None, source_lod=source_lod)
-        rendered_mac = terrain.mac.build()
-        fmb_doc = fmb.parse(terrain.fmb)
-        if fmb.build(fmb_doc) != terrain.fmb:
-            raise ValueError(f'{name}: complete FMB roundtrip changed bytes')
-        groups = fmex.read_table2(terrain.fmb)
-        at = int.from_bytes(terrain.fmb[0x18:0x1C], 'little')
-        if terrain.fmb[at:at + len(vegetation.jitters)] != vegetation.jitters:
-            raise ValueError(f'{name}: vegetation jitter bytes changed')
-        assets = {
-            mac_path: rendered_mac, rab_path: terrain.rab,
-            f'MAP/{sk_map.fmb_file(name)}': terrain.fmb,
-        }
-        for path, data in assets.items():
-            (stage / path).write_bytes(data)
-        rows[name] = {
-            'source_mac_sha256': sha(original_mac), 'source_rab_sha256': sha(original_rab),
-            'files_sha256': {path: sha(data) for path, data in assets.items()},
-            'fmb_chunks': len(fmb_doc.chunks), 'vegetation_group_count': len(groups),
-            'normal_texture': ('SOURCE_BC3' if normals else 'SOURCE_ABSENT') if source_shader
-                              else 'R228_GENERATED_NEUTRAL_BC5',
-            'authored_normal_input': None if normals is None else {
-                'source_name': normals.source_name,
-                'source_sha256': sha(normals.source_bytes),
-                'bc3_array_sha256': sha(normals.bc3_array),
-                'layer_slices': normals.layer_slices,
-            },
-        }
-        if step_samples == 1:
-            rows[name]['full_lattice_readback'] = verify_full_lattice(fmb_doc, field, shfb, origin, vertices, source_lod)
-        if authored_uv:
-            extent = rows[name].get('full_lattice_readback', {}).get('draw_extent_xz_m', field.extent)
-            rows[name]['authored_color_uv_readback'] = verify_authored_uv(terrain.fmb, field, origin, extent)
-        if source_shader:
-            texture = [file for file in sk_normal_inputs.mdb.rab_read(terrain.rab).files
-                       if file.name == f'{name.lower()}_normal.dds']
-            expected = [] if normals is None else [normals.bc3_array]
-            if [file.data for file in texture] != expected:
-                raise ValueError(f'{name}: source BC3 differs after packing the map RAB')
-            for leaf in fmb_doc.leaves.values():
-                mesh, = leaf.meshes
-                count = mesh.grid[2] * mesh.grid[3]
-                header = mesh.weight_off + count * sk_shader_data.MASS_BYTES
-                version = sk_shader_data.VERSION + int(source_lod)
-                if struct.unpack_from('<2I', leaf.blob, header) != (sk_shader_data.MARKER, version):
-                    raise ValueError(f'{name}: packed FMB mass buffer lost source shader data')
-                shader_table = struct.unpack_from('<I', terrain.fmb, 0x20)[0]
-                shader_index = struct.unpack_from('<I', leaf.blob, mesh.base + 0x28)[0]
-                mode = struct.unpack_from('<I', terrain.fmb, shader_table + shader_index * 28 + 4)[0]
-                expected_mode = sk_shader_data.LOD_FIELD_MODE if source_lod else sk_shader_data.FIELD_MODE
-                if mode != expected_mode:
-                    raise ValueError(f'{name}: packed FMB chose the wrong shader mode')
-            rows[name]['source_shader_mass_blocks'] = len(fmb_doc.leaves)
-            rows[name]['source_shader_mode'] = sk_shader_data.LOD_FIELD_MODE if source_lod else sk_shader_data.FIELD_MODE
-        print(f'[terrain] {name}: {len(fmb_doc.chunks)} FMB chunks, {len(groups)} vegetation groups', flush=True)
+    root = Path(source.handles[0].path).parent
+    names = [name for name in sorted(ORIGINAL_MAP_FAMILIES)
+             if name.startswith('SK_') and (levels is None or name in levels)]
+    jobs = [(root, stage, name, step_samples, authored_uv, vertex_readback, source_shader, source_lod) for name in names]
+    rows = dict(zip(names, build_pool.run(_build_map, jobs), strict=True))
     return {'maps': rows, 'renderer_runtime': 'NOT_TESTED', 'collision_built': False}
 
 

@@ -30,8 +30,15 @@ SHIELD_ROOTS={
 }
 SHIELD_PROXY='OBJECT/HECTOR401_SHIELD_PROXY.SGO'
 SHIELD_SOURCE_RAGDOLL='OBJECT/RAGDOLL_HECTOR401SHIELD_HAS_HKA.SHKT'
+FRIEND_APPEAL_PREFIX='OBJECT/EDF41/ARMYSOLDIER/APPEAL/'
+FRIEND_TALK_PREFIX='SOUND/EDF41/'
 
 def norm(s:str)->str:return s.replace('\\','/').upper()
+
+def is_friend_appeal_or_talk(key:str)->bool:
+    k=norm(key)
+    return ((k.startswith(FRIEND_APPEAL_PREFIX) and k.endswith('.CANM'))
+            or (k.startswith(FRIEND_TALK_PREFIX) and k.endswith('_TALK.SGO')))
 
 def reachable_generated(files:dict[str,bytes],root:str,games=None,ignored:list[str]|None=None)->set[str]:
     """Logical generated-file closure reachable through app:/ references from one SGO."""
@@ -86,8 +93,11 @@ def validate_shield_proxy_delta(closure:dict,data:dict,files:dict[str,bytes],exp
 
     ignored_refs=[]
     proxy_closure=reachable_generated(files,SHIELD_PROXY,games,ignored_refs)
+    friend_assets={k for k in actual_files if is_friend_appeal_or_talk(k)}
+    if not friend_assets:
+        raise RuntimeError('expected friend appeal/talk files (OBJECT/EDF41/ARMYSOLDIER/APPEAL/*.CANM, SOUND/EDF41/*_TALK.SGO) were not generated')
     added=proxy_closure-set(expected_files)
-    extra=set(actual_files)-set(expected_files)
+    extra=set(actual_files)-set(expected_files)-friend_assets
     if extra!=added:
         raise RuntimeError(f'unauthorized mission-object closure extension: expected proxy delta={sorted(added)} extra={sorted(extra)}')
     if norm(SHIELD_PROXY) not in added:
@@ -110,7 +120,7 @@ def validate_shield_proxy_delta(closure:dict,data:dict,files:dict[str,bytes],exp
         efiles={norm(x) for x in exp.get('files',[])}
         gfiles={norm(x) for x in got.get('files',[])}
         if key in shield_keys:
-            if gfiles!=efiles|proxy_closure:
+            if gfiles-friend_assets!=efiles|added:
                 raise RuntimeError(f'{key}: Shield Hector dependency delta drift; expected only source proxy closure')
             root=gen.sgo.load(data=files[actual_files[key]])
             h=root.get('edf41_hector')
@@ -122,17 +132,19 @@ def validate_shield_proxy_delta(closure:dict,data:dict,files:dict[str,bytes],exp
             proxy_ref=h.get('shield_proxy')
             if not isinstance(proxy_ref,str) or norm(gen.rel_of(proxy_ref))!=norm(SHIELD_PROXY):
                 raise RuntimeError(f'{key}: shield_proxy metadata drift {proxy_ref!r}')
-        elif gfiles!=efiles:
+        elif gfiles-friend_assets!=efiles:
             raise RuntimeError(f'{key}: dependency-file closure drift')
 
     return {
         'status':'PASS',
-        'policy':'FROZEN_114_333_BASE_PLUS_SOURCE_REACHABLE_OBJECT_ONLY_SHIELD_PROXY',
+        'policy':'FROZEN_114_333_BASE_PLUS_SHIELD_PROXY_AND_FRIEND_APPEAL_TALK',
         'root_count':len(shield_keys),
         'base_logical_file_count':len(expected_files),
         'proxy_closure_file_count':len(proxy_closure),
         'added_logical_file_count':len(added),
         'added_files':[actual_files[x] for x in sorted(added)],
+        'expected_friend_file_count':len(friend_assets),
+        'expected_friend_files':[actual_files[x] for x in sorted(friend_assets)],
         'proxy_closure_files':[actual_files[x] for x in sorted(proxy_closure)],
         'absent_optional_light_references':sorted(set(ignored_refs)),
     }
@@ -198,7 +210,7 @@ def main()->int:
     # semantic-gated below rather than compared to an R10 HF3 hash that cannot exist.
     reference_audit=refcheck.reconcile(
         data,files,ref,closure,sgo_loader=lambda payload:gen.sgo.load(data=payload),
-        exempt_added=set(shield_delta['added_files']))
+        exempt_added=set(shield_delta['added_files'])|set(shield_delta['expected_friend_files']))
     exact_delta=json.loads((HERE/'tools/OBJECT_REFERENCE_EXACT_DELTAS_R68.json').read_text(encoding='utf-8'))
     reference_audit['exact_delta_gate']=refcheck.exact_delta_gate(
         reference_audit,files,lambda payload:gen.sgo.load(data=payload),exact_delta)

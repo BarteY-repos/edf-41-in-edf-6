@@ -1,5 +1,5 @@
 """Join the final ordered graph to source roles and field material evidence without writing game assets."""
-import sys,json,hashlib
+import os,sys,json,hashlib
 from pathlib import Path
 from collections import Counter
 import numpy as np
@@ -96,4 +96,4 @@ def run(name):
     with out.with_suffix('.json').open('x') as f:json.dump(info,f,indent=2)
     print(name,counts,flush=True)
 for path in sorted(roles.glob('*.json')):
-    if not (dest/path.name).exists():run(path.stem)
+    if os.environ.get('EDF_NAV_PROFILE',path.stem)==path.stem and not (dest/path.name).exists():run(path.stem)

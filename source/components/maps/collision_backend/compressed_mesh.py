@@ -302,9 +302,7 @@ def build_aabb_tree(leaves):
     leaf_pos = {}
 
     def build(indices):
-        sub = None
-        for ix in indices:
-            sub = aabb_union(sub, leaves[ix][0])
+        sub = _union_all([leaves[ix][0] for ix in indices])
         node_idx = len(nodes)
         nodes.append(None)
         if len(indices) == 1:
@@ -374,6 +372,44 @@ def encode_tree_nodes(nodes, domain, four_byte=False):
     return bytes(out)
 
 
+_NIBBLE = tuple(n * n / 226.0 for n in range(16))
+
+
+def _encode_decode_box(parent, child, margin=0.001):
+    """hkshape.encode_box + decode_box on plain floats: the same double operations in the same order."""
+    code = []
+    low = []
+    high = []
+    for k in (0, 1, 2):
+        p0 = parent[k]
+        p1 = parent[k + 3]
+        ext = p1 - p0
+        a = c = 0
+        if ext > 0:
+            want_lo = child[k] - margin
+            want_hi = child[k + 3] + margin
+            lo = (want_lo - p0) / ext * 226.0
+            hi = (p1 - want_hi) / ext * 226.0
+            if lo > 0.0:
+                a = min(15, int(math.sqrt(lo)))
+                while a and p0 + _NIBBLE[a] * ext > want_lo:
+                    a -= 1
+            if hi > 0.0:
+                c = min(15, int(math.sqrt(hi)))
+                while c and p1 - _NIBBLE[c] * ext < want_hi:
+                    c -= 1
+        code.append(a << 4 | c)
+        low.append(p0 + _NIBBLE[a] * ext)
+        high.append(p1 - _NIBBLE[c] * ext)
+    return bytes(code), (*low, *high)
+
+
+def _union_all(boxes):
+    """aabb_union over all boxes, in order."""
+    x0, y0, z0, x1, y1, z1 = zip(*boxes)
+    return min(x0), min(y0), min(z0), max(x1), max(y1), max(z1)
+
+
 def encode_tree_nodes_native_readback_guarded(nodes,domain,*,four_byte=False):
     """Opt-in research: encode each node against its actual decoded parent.
 
@@ -382,11 +418,8 @@ def encode_tree_nodes_native_readback_guarded(nodes,domain,*,four_byte=False):
     Aabb4 codec (226 divisor), and ensures each *internal* node encodes the
     union of its two children, never just its left child.
     """
-    from hkshape import encode_box,decode_box
-    import numpy as np
     if not nodes:
         return b''
-    d=np.asarray([domain[:3],domain[3:]],dtype=np.float64)
     out=[None]*len(nodes)
 
     def walk(index,parent):
@@ -395,9 +428,7 @@ def encode_tree_nodes_native_readback_guarded(nodes,domain,*,four_byte=False):
             xyz=b'\x00\x00\x00'
             box=parent
         else:
-            target=np.asarray([sub[:3],sub[3:]],dtype=np.float64)
-            xyz=encode_box(parent,target,margin=.001)
-            box=decode_box(parent,xyz)
+            xyz,box=_encode_decode_box(parent,sub)
         if four_byte:
             marker=bytes([(data | 1) if inner else ((data<<1)&0xFE)])
         else:
@@ -410,7 +441,7 @@ def encode_tree_nodes_native_readback_guarded(nodes,domain,*,four_byte=False):
         if inner:
             walk(index+1,box)
             walk(index+data,box)
-    walk(0,d)
+    walk(0,tuple(map(float,domain)))
     if any(x is None for x in out):
         raise AssertionError('native Aabb4/5 mesh tree did not visit every node')
     return b''.join(out)
@@ -837,9 +868,7 @@ def build_simd_tree(s, sections):
         return keys + [0xFFFFFFFF] * (4 - len(keys))
 
     def build(items):
-        aabb = None
-        for _k, pa in items:
-            aabb = union(aabb, pa)
+        aabb = _union_all([pa for _k, pa in items])
         # the SDK's SMALL_RANGE_THRESHOLD = 32: the small ranges become a
         # connector node + up-to-4-key leaf nodes (the processSmallRange)
         if len(items) <= 32:
@@ -886,9 +915,7 @@ def build_simd_tree(s, sections):
         # largest axis.  The old implementation sorted once and cut four
         # median quartiles, which is not the SDK allocator's partition rule.
         def split_large(part):
-            pa = None
-            for _key, p_aabb in part:
-                pa = union(pa, p_aabb)
+            pa = _union_all([p_aabb for _key, p_aabb in part])
             axis = max(range(3), key=lambda i: pa[3 + i] - pa[i])
             pivot = (pa[axis] + pa[axis + 3]) * 0.5
             left = [entry for entry in part

@@ -890,6 +890,11 @@ def build_clearance_seed_data(
 ) -> ClearanceSeedData:
     """Build complete native-shaped clearance seeding arrays for fresh geometry."""
     profile = profile or ClearanceProfile()
+    profile.validate()
+    import nav_native
+    native = nav_native.seed_arrays(ir, profile)
+    if native is not None:
+        return _seed_data(ir, profile, *native)
     # Stage A and Stage B use the same per-face obstacles and edge MCPs.
     # Sharing them avoids expensive duplicate traversal and golden-search MCP
     # work without changing the exact arithmetic, ordering or wire output.
@@ -900,11 +905,16 @@ def build_clearance_seed_data(
                                            boundary_cache=boundaries, mcp_cache=mcps)
     stage_b = build_edge_pair_stage(ir, profile, by_face=by_face,
                                     boundary_cache=boundaries, mcp_cache=mcps)
+    return _seed_data(ir, profile, stage_a.mcp_data, stage_a.vertex_clearances,
+                      [row.pair_clearances for row in stage_b.faces])
+
+
+def _seed_data(ir, profile, mcp_data, vertex_clearances, rows) -> ClearanceSeedData:
     face_offsets: list[int] = []
     edge_pairs: list[int] = []
-    for row in stage_b.faces:
+    for row in rows:
         face_offsets.append(len(edge_pairs))
-        edge_pairs.extend(row.pair_clearances)
+        edge_pairs.extend(row)
         edge_pairs.append(EDGE_PAIR_CLEARANCE_TERMINATOR)
     if len(face_offsets) != len(ir.faces):
         raise ValueError("clearance face-offset count mismatch")
@@ -912,8 +922,8 @@ def build_clearance_seed_data(
         profile=profile,
         face_offsets=tuple(face_offsets),
         edge_pair_clearances=tuple(edge_pairs),
-        mcp_data=stage_a.mcp_data,
-        vertex_clearances=stage_a.vertex_clearances,
+        mcp_data=mcp_data,
+        vertex_clearances=vertex_clearances,
         unused_edge_pair_elements=0,
         uncalculated_faces_lower_bound=len(ir.faces),
     )

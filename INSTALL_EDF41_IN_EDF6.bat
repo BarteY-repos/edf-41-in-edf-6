@@ -2,10 +2,10 @@
 setlocal enabledelayedexpansion
 chcp 65001 >nul
 
-title EDF 4.1 in EDF 6 - Alpha Installer (v0.2.0-alpha)
+title EDF 4.1 in EDF 6 - Alpha Installer (v0.3.0-alpha)
 
 echo ========================================================================
-echo   EDF 4.1 in EDF 6  ^|  v0.2.0-alpha Installer / Local Builder
+echo   EDF 4.1 in EDF 6  ^|  v0.3.0-alpha Installer / Local Builder
 echo ========================================================================
 echo.
 echo   WARNING: Early ALPHA release (NOT beta, NOT fully playable yet).
@@ -17,8 +17,8 @@ cd /d "%~dp0"
 where python >nul 2>nul
 if errorlevel 1 (
     echo [ERROR] Python 3 was not found in PATH.
-    echo         Install Python 3.10+ ^(x64^) and check "Add Python to PATH".
-    echo         Then install dependencies: python -m pip install Pillow numpy scipy shapely
+    echo         Install Python 3.12 ^(x64^) and check "Add Python to PATH".
+    echo         Then install dependencies: python -m pip install Pillow numpy scipy shapely texture2ddecoder ispc_texcomp
     echo.
     pause
     exit /b 1

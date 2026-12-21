@@ -1,7 +1,10 @@
 """Approved pass10 rendering for generated EDF41 Standalone bundles."""
 import json
 import os
+import sys
 from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parents[2]/'missions/tools'))
+import build_pool
 from map_materials import MaterialRules, require, sha, here
 
 NAMESPACE = 'E41MAPS_'
@@ -41,8 +44,38 @@ def lighting(raw, preset):
     return out, rgb
 
 
-def publish(stage, report, bundle, hashes, scenes, pairs, copy_bytes):
+def _finish(target, raw, result):
+    """Write a changed file beside the target; the parent replaces the target after it checked the digest."""
+    digest = sha(result)
+    if digest == sha(raw):
+        return digest, False
+    with target.with_name(target.name+'.render41').open('xb') as f:
+        f.write(result)
+    return digest, True
+
+
+def _source(target, expected):
+    raw = target.read_bytes()
+    require(sha(raw)==expected, target.name)
+    return raw
+
+
+def _map_job(target, expected, prepared):
+    rules = MaterialRules(None, NAMESPACE, prepared=prepared)
+    raw = _source(target, expected)
+    return (*_finish(target, raw, rules.convert(raw)), rules.count, rules.matte, rules.shaders)
+
+
+def _weather_job(mae_target, mae_expected, rab_target, rab_expected, preset, profile):
     import weather_probe as wp
+    raw = _source(mae_target, mae_expected)
+    mae, rgb = lighting(raw, preset)
+    rab = _source(rab_target, rab_expected)
+    result = wp.convert(rab, mae, preset, profile)
+    return _finish(mae_target, raw, mae), _finish(rab_target, rab, result), rgb
+
+
+def publish(stage, report, bundle, hashes, scenes, pairs, copy_bytes):
     require(report['version']==VERSION, 'rebuild map prerequisites')
     prepared = {}
     rules = MaterialRules(None, NAMESPACE, prepared=prepared)
@@ -54,36 +87,40 @@ def publish(stage, report, bundle, hashes, scenes, pairs, copy_bytes):
         require(sha(data)==report['shaders'][name]==rule['out'],name)
         prepared[name] = data
     profile = json.loads((here/'weather_probe_profile.json').read_text())
-    def replace(name, transform):
+    def checked(name):
         rel = 'override/MAP/' + name
         target = bundle/rel
         require(target.resolve().parent==(bundle/'override/MAP').resolve() and
                 not target.is_symlink(), rel)
-        raw = target.read_bytes()
-        require(sha(raw)==hashes[rel], rel)
-        result = transform(raw)
-        digest = sha(result)
-        if digest != hashes[rel]:
+        require(not target.with_name(name+'.render41').exists(), rel)
+        return target, hashes[rel]
+    def accept(name, digest, changed):
+        rel = 'override/MAP/' + name
+        target = bundle/rel
+        if changed:
             # The publisher can hardlink prior bundle files. Always replace a new inode.
             tmp = target.with_name(name+'.render41')
-            with tmp.open('xb') as f:
-                f.write(result)
             require(sha(tmp.read_bytes())==digest,rel)
             os.replace(tmp,target)
             hashes[rel] = digest
-    for level in sorted(scenes):
-        replace(level+'.RAB',rules.convert)
+    levels = sorted(scenes)
+    done = build_pool.run(_map_job, [(*checked(level+'.RAB'),prepared) for level in levels])
+    for level, (digest, changed, count, matte, shaders) in zip(levels, done, strict=True):
+        accept(level+'.RAB', digest, changed)
+        rules.count.update(count)
+        rules.matte.update(matte)
+        rules.shaders.update({n:b for n,b in shaders.items() if n not in rules.shaders})
     for name, payload in rules.shaders.items():
         copy_bytes(payload,'override/SHADER/DX11/'+name+'.SGO')
     prior = {}
-    for stem,row in sorted(pairs.items()):
-        preset = row['weather']
-        def adjust(raw):
-            out, prior[stem] = lighting(raw,preset)
-            return out
-        replace(stem+'.MAE',adjust)
-        mae = (bundle/'override/MAP'/(stem+'.MAE')).read_bytes()
-        replace(stem+'.RAB',lambda raw: wp.convert(raw,mae,preset,profile))
+    stems = sorted(pairs)
+    done = build_pool.run(_weather_job, [
+        (*checked(stem+'.MAE'), *checked(stem+'.RAB'), pairs[stem]['weather'].lower(), profile) for stem in stems],
+        gb_per_job=1.5)
+    for stem, (mae, rab, rgb) in zip(stems, done, strict=True):
+        accept(stem+'.MAE', *mae)
+        accept(stem+'.RAB', *rab)
+        prior[stem] = rgb
     return {'version':VERSION, 'materials':dict(rules.count), 'matte':dict(rules.matte),
             'aliases':len(rules.shaders), 'maps':len(scenes), 'original_main_specular':prior,
             'probe_profile':sha((here/'weather_probe_profile.json').read_bytes())}

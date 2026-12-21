@@ -10,7 +10,7 @@ from edf41_source_mad import e41_bodies
 from build_raw_edf41_missions import ArchiveSet
 from active_nav_multitile import validate_live_pair
 from collections import defaultdict,Counter
-import json,sys,hashlib
+import json,os,sys,hashlib
 game,base,graphdir,target,*roots=map(Path,sys.argv[1:])
 arch=ArchiveSet(game)
 layout=json.loads((base/'NAV_SOURCE_SLOT_LAYOUT.json').read_bytes())['maps']
@@ -61,6 +61,7 @@ def resolve_high(level,groups,coords):
             yield index,max(options)[1] if options else None,len(options)
 for file in sorted(graphdir.glob('*.json')):
     name=file.stem
+    if os.environ.get('EDF_NAV_PROFILE',name)!=name:continue
     if (target/file.name).exists():continue
     level,profile=name.rsplit('_',1)
     split,rows,coords,uniform=next(rows_for(name))

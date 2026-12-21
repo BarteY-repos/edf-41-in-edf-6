@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.2.0-alpha)."""
+"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.3.0-alpha)."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import importlib.util
+import os
 import shutil
 import subprocess
 import sys
@@ -12,6 +13,8 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT / "source" / "components" / "missions" / "tools"))
+import build_pool  # noqa: E402
 TARGET_EDF6_DLL_SHA256 = "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916"
 BUNDLE_FOLDER = "EDF41_Standalone"
 
@@ -93,6 +96,13 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
 
+    if sys.version_info[:2] != (3, 12):
+        warnings.append(
+            f"Running Python {sys.version_info.major}.{sys.version_info.minor}; "
+            "prebuilt nav_mcp.pyd (active NAV) requires Python 3.12 x64."
+        )
+    if not build_pool.has_avx2():
+        warnings.append("This CPU has no AVX2: active NAV built from scratch will stop at stage 3/8 (hash check).")
     if not (edf41 / "EDF41.exe").is_file():
         errors.append(f"EDF41.exe not found in: {edf41}")
     dlc_ok = False
@@ -132,9 +142,15 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
     if not (edf6 / "Mods").is_dir():
         warnings.append(f"Mods folder not found in {edf6} — make sure EDF 6 Mod Platform is installed.")
 
-    for pkg, pip_name in (("PIL", "Pillow"), ("numpy", "numpy"), ("scipy", "scipy")):
+    for pkg, pip_name in (
+        ("PIL", "Pillow"),
+        ("numpy", "numpy"),
+        ("scipy", "scipy"),
+        ("texture2ddecoder", "texture2ddecoder"),
+        ("ispc_texcomp", "ispc_texcomp"),
+    ):
         if not check_module(pkg):
-            errors.append(f"Missing Python package '{pip_name}'. Run: python -m pip install Pillow numpy scipy")
+            errors.append(f"Missing Python package '{pip_name}'. Run: python -m pip install Pillow numpy scipy texture2ddecoder ispc_texcomp")
         else:
             print(f"  [OK] Python package available: {pip_name}")
     if check_module("shapely"):
@@ -156,6 +172,15 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
         print("  [OK] All 4 native NAV helpers present (navbake_research.dll, source_nav_clip.dll, nav_boundary_walk.dll, nav_mcp.pyd).")
     else:
         warnings.append(f"Missing native NAV helper(s) in source/components/maps/navbake/: {', '.join(missing_helpers)} (included in release ZIP).")
+    speed_helpers = ("edf6_nav_clearance.dll", "edf6_nav_cluster.dll", "edf6cmpl.dll")
+    missing_speed = [h for h in speed_helpers if not (navbake_dir / h).is_file()]
+    print(f"  [OK] Parallel jobs: up to {build_pool.worker_count(build_pool.MAX_PROCESSES)} now "
+          f"({build_pool.core_count()} CPU core(s) and free memory; EDF_BUILD_WORKERS overrides).")
+    if missing_speed:
+        warnings.append(f"Missing speed helper(s) in source/components/maps/navbake/: {', '.join(missing_speed)}. The result is the same, "
+                        "but the build takes hours longer (included in release ZIP, or run source/components/maps/native/build_speed_helpers.cmd).")
+    else:
+        print("  [OK] All 3 native speed helpers present (edf6_nav_clearance.dll, edf6_nav_cluster.dll, edf6cmpl.dll).")
 
     prebuilt_dll = ROOT / "plugins" / "EDF41Compatibility.dll"
     has_cmake = shutil.which("cmake") is not None
@@ -217,6 +242,7 @@ def main() -> int:
     parser.add_argument("--active-nav-work", type=Path, help="Optional existing active NAV work dir (ordered22/tile25) to serialize directly")
     parser.add_argument("--update-dll-only", action="store_true", help="Only copy prebuilt EDF41Compatibility.dll into existing EDF41_Standalone")
     args = parser.parse_args()
+    build_pool.pin_numpy(os.environ)  # inherited by every build step
 
     interactive = args.edf41 is None and args.edf6 is None
     edf41 = args.edf41
@@ -245,11 +271,12 @@ def main() -> int:
     edf41 = edf41.resolve()
     edf6 = edf6.resolve()
 
+    target_label = f"<EDF6>\\Mods\\MissionBundles\\{BUNDLE_FOLDER}" if install_direct else str(args.output.resolve())
     print()
     print("=== Preflight Verification ===")
     print(f"  EDF 4.1: {edf41}")
     print(f"  EDF 6:   {edf6}")
-    print(f"  Target:  {'<EDF6>\\Mods\\MissionBundles\\' + BUNDLE_FOLDER if install_direct else args.output.resolve()}")
+    print(f"  Target:  {target_label}")
     print()
 
     ok, errors, warnings = preflight(edf41, edf6)
@@ -350,6 +377,10 @@ def main() -> int:
             tmp_map.mkdir(parents=True)
             for mac_src in (stage_out / "MAP").glob("*.MAC"):
                 shutil.copy2(mac_src, tmp_map / mac_src.name)
+            sk_mac_dir = stage_out / "map_visuals" / "sk" / "MAP"
+            if sk_mac_dir.is_dir():
+                for mac_src in sk_mac_dir.glob("*.MAC"):
+                    shutil.copy2(mac_src, tmp_map / mac_src.name)
             for mad_dir in (sk_out, nonsk_out):
                 if mad_dir is not None and mad_dir.is_dir():
                     for mad_src in mad_dir.glob("*.MAD"):

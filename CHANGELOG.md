@@ -1,5 +1,41 @@
 # Changelog
 
+## `v0.3.0-alpha` (2026-12-21)
+
+Much faster local build with the same output, plus fixes for the full one-click run.
+
+### Build speed
+Measured on a Ryzen 7 9800X3D (8 cores, 32 GB RAM):
+
+| Stage | Before | `v0.3.0-alpha` |
+|---|---|---|
+| Source stage (models, objects, audio) | ~30.5 min | 5 min |
+| 7 `SK_*.MAD` | ~13 min | 1.5 min |
+| 9 non-SK `.MAD` | ~1.5 min | 20 s |
+| Active NAV, stages 1–7 | ~24 min | 5.5 min |
+| Active NAV, stage 8 | 1 h 26 min | 2 min 49 s |
+| **Whole build** | **~3 h** | **~20 min** |
+
+- **C++ helpers:** NAV clearance (`edf6_nav_clearance.cpp`, from EDF6 Authoring Suite), NAV clustering (`nav_cluster.cpp`), and CMPL/CRILAYLA compression (`edf6cmpl.dll`). Build script: `source/components/maps/native/build_speed_helpers.cmd`. Python fallbacks stay in place.
+- **Parallel builds:** maps, weather pairs, and NAV profiles run in separate processes. The number follows physical CPU cores and free memory; `EDF_BUILD_WORKERS` overrides it.
+- **`.MAD` trees:** faster AABB tree encoding with the same numbers.
+
+### Verified output
+- `64/64` active NAV files match `NAV_ACTIVE_READBACK_32.json`.
+- `16/16` `.MAD` files match the reference bundle.
+- `1072/1072` payload files match a build made with the previous, slow code.
+- The new bundle has not been launched in EDF 6 yet.
+
+### Fixes
+- `make_edf41_objects.py`: added the missing `cas_legacy` import; appeal animations already in the new format are no longer converted twice.
+- `run_mission_object_build.py`, `object_reference_reconciliation.py`: the friend appeal/talk files are now expected output instead of an error.
+- `map_render41.py`: weather presets are looked up in lower case (`KeyError: 'FINE'`).
+- `installer.py`: active NAV now gets the converted `SK_*.MAC` maps instead of the raw EDF 4.1 ones.
+- `installer.py`: no more `SyntaxError` on Python older than 3.12; a warning says that active NAV needs Python 3.12 x64.
+- Preflight and the `.bat` now also ask for `texture2ddecoder` and `ispc_texcomp`.
+- Every CPU with AVX2 now runs the same numpy matrix code, instead of whatever numpy picks for the CPU model. Without AVX2 the numbers differ slightly and the hash check in active NAV stage 3/8 stops the build; preflight now warns about such CPUs.
+- `build_active_nav.py --work-dir <work> --output <same folder>` continues an interrupted stage 8 and skips finished profiles.
+
 ## `v0.2.0-alpha` (2026-12-21)
 
 Consolidated alpha release replacing `v0.1.0-alpha`–`v0.1.2-alpha`.

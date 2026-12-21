@@ -36,7 +36,11 @@ _PROTOTYPES = {
 
 def path() -> str:
     base = getattr(sys, '_MEIPASS', None)
-    return os.path.join(base, NAME) if base else os.path.join(HERE, '..', 'build', 'pylib', NAME)
+    if base:
+        return os.path.join(base, NAME)
+    dev = os.path.join(HERE, '..', 'build', 'pylib', NAME)
+    # the release ships it with the other native helpers, in components/maps/navbake
+    return dev if os.path.isfile(dev) else os.path.join(HERE, '..', '..', 'maps', 'navbake', NAME)
 
 
 def lib() -> ctypes.CDLL | None:

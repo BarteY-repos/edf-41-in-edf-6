@@ -9,6 +9,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT / "source" / "components" / "missions" / "tools"))
+import build_pool  # noqa: E402
 ALL_16_MAPS = (
     "NW_HILLYCITY_LIGHT",
     "IG_HORNETCAVE01",
@@ -115,7 +117,7 @@ if __name__ == "__main__":
     ap.add_argument("--nonsk-mad", type=Path)
     ap.add_argument("--sk-collision", type=Path)
     ap.add_argument("--sk-visuals", type=Path)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=min(4, build_pool.core_count()))
     args = ap.parse_args()
     build_nav(
         args.edf41.resolve(), args.output.resolve(),

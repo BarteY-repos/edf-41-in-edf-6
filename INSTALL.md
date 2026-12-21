@@ -1,4 +1,4 @@
-# Installation Guide (`v0.2.0-alpha`)
+# Installation Guide (`v0.3.0-alpha`)
 
 > **Important:** Because this is an **alpha**, read [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [NOTICE.md](NOTICE.md) before installing. Back up your EDF 6 saves and any existing `Mods/MissionBundles/EDF41_Standalone` folder first.
 
@@ -19,13 +19,13 @@
      python -m pip install Pillow numpy scipy shapely
      ```
      (`shapely` is optional and only needed for active NAV polygon clipping/splitting.)
-   - **CMake** + **Visual Studio Build Tools 2022 (x64, C++ desktop workload)** — required only if compiling `EDF41Compatibility.dll` or the native NAV helpers from source (prebuilt `EDF41Compatibility.dll`, `navbake_research.dll`, `source_nav_clip.dll`, `nav_boundary_walk.dll`, and `nav_mcp.pyd` are included in the release ZIP).
+   - **CMake** + **Visual Studio Build Tools 2022 (x64, C++ desktop workload)** — required only if compiling `EDF41Compatibility.dll` or the native NAV helpers from source (prebuilt `EDF41Compatibility.dll`, `navbake_research.dll`, `source_nav_clip.dll`, `nav_boundary_walk.dll`, `nav_mcp.pyd`, and the speed helpers `edf6_nav_clearance.dll`, `edf6_nav_cluster.dll`, `edf6cmpl.dll` are included in the release ZIP).
 
 ---
 
 ## Option A — Single `.bat` Launcher (Recommended)
 
-1. Extract `edf-41-in-edf-6-v0.2.0-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
+1. Extract `edf-41-in-edf-6-v0.3.0-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
 2. Double-click **`INSTALL_EDF41_IN_EDF6.bat`**.
 3. Follow the prompts:
    - **EDF 4.1 install directory:** Press Enter to accept auto-detected path, or paste your full path (e.g. `D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1`).
@@ -89,4 +89,7 @@ Mod Platform enforces `len(id + "@" + version + "/" + pack) <= 127`. For `id = "
 - **`Missing Pillow / numpy / scipy`:** Run `python -m pip install Pillow numpy scipy`.
 - **Two `EDF41_Standalone` bundles installed:** Remove any older copy from `<EDF6>\Mods\MissionBundles\` before launching.
 - **Active NAV (`.HKT`/`.NVMD`) note:** `bundle_tools/suite_tools/` (Authoring Suite modules), `source/components/maps/nav_backend/`, `source/components/maps/navbake/` (Recast C++ source + `source_nav_clip.cpp` / `nav_boundary_walk.cpp` / `nav_mcp.cpp` + `ORIGINAL_NAV_INPUTS_16_V2.json`), and `bundle_tools/build_active_nav.py` are all bundled in git with zero stale hardcoded paths. Prebuilt `navbake_research.dll`, `source_nav_clip.dll`, `nav_boundary_walk.dll`, and `nav_mcp.pyd` (Python 3.12 x64) are shipped in the release ZIP alongside `EDF41Compatibility.dll`.
+- **Build speed:** `edf6_nav_clearance.dll`, `edf6_nav_cluster.dll`, and `edf6cmpl.dll` in `source/components/maps/navbake/` replace slow Python loops and give the same bytes. They are in the release ZIP; from a git checkout, build them with `source/components/maps/native/build_speed_helpers.cmd` (Visual Studio Build Tools). Without them the build is much slower, and preflight prints a warning.
+- **CPU:** active NAV from scratch needs AVX2 (preflight warns if it is missing).
+- **Parallel jobs:** maps, weather files, and NAV profiles are built in separate processes: one per physical CPU core, fewer when free memory is low (1.5–3 GB per job). The number changes only the time, not the output. To set it yourself, run `set EDF_BUILD_WORKERS=2` before the installer (`1` = one at a time).
 - **Logs:** Runtime plugin logs are written to `<EDF6>\EDF41Compatibility.log`.

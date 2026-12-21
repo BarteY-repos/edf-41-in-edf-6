@@ -1,6 +1,6 @@
 # EDF 4.1 in EDF 6
 
-> **Status: `v0.2.0-alpha` — Early Alpha (NOT Beta, NOT fully playable yet!)**
+> **Status: `v0.3.0-alpha` — Early Alpha (NOT Beta, NOT fully playable yet!)**
 >
 > This is an **alpha research/developer release** so you can run the local builder, inspect the complete source tree (including collision & active NAV backends), and follow development. It still has known soft-locks, missing mission voice/subtitle lines, visual/audio rough edges, and many untested missions. **If you want a polished playthrough, please wait for a later beta release.**
 
@@ -12,7 +12,7 @@
 
 ## Quick Start (One-Click `.bat`)
 
-1. Download **`edf-41-in-edf-6-v0.2.0-alpha-installer.zip`** from **Releases**.
+1. Download **`edf-41-in-edf-6-v0.3.0-alpha-installer.zip`** from **Releases**.
 2. Extract it anywhere **outside** your EDF 4.1 and EDF 6 game folders.
 3. Double-click **`INSTALL_EDF41_IN_EDF6.bat`**.
 4. Enter your **EDF 4.1** installation path (common Steam locations are auto-detected).
@@ -23,14 +23,16 @@
    - **All 16 `.MAD` collision files** (`--build-all-mad`):
      - 7 `SK_*.MAD` via `bundle_tools/build_sk_collision_from_shfb.py` (live-verified exact byte-for-byte SHA-256 match on `SK_HEIGEN02.MAD`)
      - 9 non-SK `*.MAD` via `bundle_tools/build_nonsk_mad.py` + `nonsk_mad_recipes.json` (**9/9 exact byte-for-byte SHA-256 match — 16/16 total!**)
-   - **Active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD` with `B`/`C` modifiers)** via `bundle_tools/build_active_nav.py` (`--build-active-nav` / `--build-all-nav`) — uses bundled Authoring Suite `suite_tools`, Recast `navbake_research.dll`, and C++ helpers (`source_nav_clip.dll`, `nav_boundary_walk.dll`, `nav_mcp.pyd`). Live-verified exact byte-for-byte SHA-256 match on `SK_VALLEY01` (`HUMAN` & `BIG` `.HKT`/`.NVMD`).
-   - **Complete MissionBundle assembly** via `bundle_tools/assemble_edf41_bundle.py`: `rabpool.unpack`, `complete_stock`, `Light6` exposure tweak (**`79/79` exact byte-for-byte SHA-256 match**), `EDF41_EN_DRAGON.ACB` copied from EDF 4.1, `plugins/EDF41Compatibility.dll` (`dev.41-s4.5`), and valid `bundle.json` (`version` = `0.2.0-alpha-s4.5`).
+   - **Active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD` with `B`/`C` modifiers)** via `bundle_tools/build_active_nav.py` (`--build-active-nav` / `--build-all-nav`) — uses bundled Authoring Suite `suite_tools`, Recast `navbake_research.dll`, and C++ helpers (`source_nav_clip.dll`, `nav_boundary_walk.dll`, `nav_mcp.pyd`). **64/64 `.HKT`/`.NVMD` files match the reference hashes byte for byte.**
+   - **Complete MissionBundle assembly** via `bundle_tools/assemble_edf41_bundle.py`: `rabpool.unpack`, `complete_stock`, `Light6` exposure tweak (**`79/79` exact byte-for-byte SHA-256 match**), `EDF41_EN_DRAGON.ACB` copied from EDF 4.1, `plugins/EDF41Compatibility.dll` (`dev.41-s4.5`), and valid `bundle.json` (`version` = `0.3.0-alpha-s4.5`).
+
+A full build took about **20 minutes** on an 8-core Ryzen 7 9800X3D with 32 GB RAM (`v0.2.0-alpha`: about 3 hours). The number of parallel jobs follows your CPU cores and free memory, so slower PCs need longer.
 
 See [INSTALL.md](INSTALL.md) for CLI flags, prerequisites, and troubleshooting.
 
 ---
 
-## Current Alpha State (`v0.2.0-alpha`)
+## Current Alpha State (`v0.3.0-alpha`)
 
 Reference runtime build tested locally:
 - **Bundle version:** `0.5.0-active-rc1.7-hector.9-dragon.1-fort.1-flight.1-shield.1-light.6-filterdiag.1-hsdk.3-dev.41-s4.5` (`101` chars — exact max for Mod Platform's `127`-char `session_key` limit)
@@ -62,11 +64,11 @@ Reference runtime build tested locally:
 | Document | Contents |
 |---|---|
 | [INSTALL.md](INSTALL.md) | Requirements, one-click `.bat` installer usage, CLI options, manual build |
-| [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | Confirmed bugs and technical limitations in `v0.2.0-alpha` |
+| [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | Confirmed bugs and technical limitations in `v0.3.0-alpha` |
 | [UNTESTED.md](UNTESTED.md) | Missions, systems, and features not yet verified in-game |
 | [CREDITS.md](CREDITS.md) | Special thanks to **哈吉千歳 (`hajisensai`)** & additional contributors |
 | [NOTICE.md](NOTICE.md) | Upstream license status & no-game-assets redistribution policy |
-| [CHANGELOG.md](CHANGELOG.md) | Release notes for `v0.2.0-alpha` |
+| [CHANGELOG.md](CHANGELOG.md) | Release notes for `v0.3.0-alpha` |
 
 ---
 

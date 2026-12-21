@@ -67,6 +67,7 @@ import acb  # noqa: E402
 import edf41_sound  # noqa: E402
 import edf5port  # noqa: E402
 import cas_graft  # noqa: E402
+import cas_legacy  # noqa: E402
 import cas_pose  # noqa: E402
 import dsgo  # noqa: E402
 import edf41dlc  # noqa: E402
@@ -1756,7 +1757,8 @@ def friend_look(games: 'Games', root: str) -> dict[str, bytes]:
             ts_node.items[0] = private_talk_sgo(games, out, ts_node.items[0], anim_map)
     if cls == 'AssultSoldier' and 'appeal_animation' in mine:
         _port_ranger_appeals(games, out)
-        mab6 = mab_legacy.mab_from_edf5(mine['appeal_animation'][0])
+        raw_mab = mine['appeal_animation'][0]
+        mab6 = mab_legacy.mab_from_edf5(raw_mab) if mab_legacy.mab_layout(raw_mab).flag == mab_legacy.LEGACY else raw_mab
         root_node.set('appeal_animation', dsgo.Node([dsgo.Blob(mab6), RANGER_APPEAL_APP]))
     for k, v in FRIEND_OVERRIDE[cls]:
         root_node.set(k, dsgo_value(v))
@@ -4210,7 +4212,9 @@ def build(edf41: str, edf6: str, only: tuple[str, ...] = ()) -> tuple[dict, dict
                 t = members['game_object_talk_setting']
                 members['game_object_talk_setting'] = [private_talk_sgo(games, out, t[0], RANGER_APPEAL_MAP), *t[1:]]
                 if 'appeal_animation' in members:
-                    members['appeal_animation'] = [mab_legacy.mab_from_edf5(members['appeal_animation'][0]), RANGER_APPEAL_APP]
+                    raw_mab = members['appeal_animation'][0]
+                    mab6 = mab_legacy.mab_from_edf5(raw_mab) if mab_legacy.mab_layout(raw_mab).flag == mab_legacy.LEGACY else raw_mab
+                    members['appeal_animation'] = [mab6, RANGER_APPEAL_APP]
             out[rel] = sgo.write_depth_first(version, members)
         if not why and root not in ALIASES:
             try:

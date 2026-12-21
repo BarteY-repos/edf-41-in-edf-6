@@ -50,20 +50,26 @@ def _union(bounds, ids):
 
 
 def build_bvh(bounds):
-    """Build deterministic median BVH, splitting the largest centroid extent."""
+    """Build deterministic median BVH, splitting the largest centroid extent.
+
+    The same tree, box for box, as `_union` of the faces under each node and an order by `sorted`: the box is the same
+    min/max over the same rows in the same order (zeros keep their sign), taken from one array instead of a stack of
+    the faces; the order by (centroid, face) comes from `np.lexsort`."""
+    if not bounds: raise ValueError('navmesh has no faces')
     cents=np.asarray([(a+b)*F(0.5) for a,b in bounds],dtype=np.float32)
+    los=np.asarray([a for a,_b in bounds],dtype=np.float32); his=np.asarray([b for _a,b in bounds],dtype=np.float32)
     def rec(ids):
-        lo,hi=_union(bounds,ids)
-        if len(ids)==1:return BvhNode(lo,hi,face=ids[0])
+        if len(ids)==1:
+            i=int(ids[0]); return BvhNode(los[i].copy(),his[i].copy(),face=i)
+        lo=los[ids].min(axis=0); hi=his[ids].max(axis=0)
         c=cents[ids]
         span=c.max(axis=0)-c.min(axis=0)
         axis=int(np.argmax(span))
-        ordered=sorted(ids,key=lambda i:(float(cents[i][axis]),i))
+        ordered=ids[np.lexsort((ids,c[:,axis]))]
         mid=len(ordered)//2
         left=rec(ordered[:mid]); right=rec(ordered[mid:])
         return BvhNode(lo,hi,left=left,right=right)
-    if not bounds: raise ValueError('navmesh has no faces')
-    return rec(list(range(len(bounds))))
+    return rec(np.arange(len(bounds),dtype=np.int64))
 
 
 def flatten_preorder(root:BvhNode):
@@ -117,16 +123,42 @@ def _encode_payload(n:BvhNode):
     return 0x80|((packed>>16)&0x7f), packed&0xffff
 
 
+_SQUARES=np.asarray([n*n for n in range(1,16)],dtype=np.float32)
+
+
 def encode_tree(navmesh:dict):
+    """`encode_xyz` and `decode_xyz` of every node, a level of the tree at a time: the same float32 operations on
+    arrays as on scalars, so the same nibbles and boxes, without numpy work for each of 3 x 15 steps of each node."""
     bounds=face_bounds(navmesh); root=build_bvh(bounds); flat=flatten_preorder(root)
     domain=(root.lo.copy(),root.hi.copy())
-    records=[None]*len(flat); decoded=[None]*len(flat)
-    def rec(n,parent):
-        xyz=encode_xyz(parent,(n.lo,n.hi)); box=decode_xyz(parent,xyz)
-        hi,lo=_encode_payload(n); records[n.flat_index]=(xyz,hi,lo); decoded[n.flat_index]=box
+    N=len(flat)
+    true_lo=np.asarray([n.lo for n in flat],dtype=np.float32); true_hi=np.asarray([n.hi for n in flat],dtype=np.float32)
+    parent=np.full(N,-1,dtype=np.int64); depth=np.zeros(N,dtype=np.int64)
+    for n in flat:  # preorder: a parent comes before its children
         if n.face is None:
-            rec(n.left,box); rec(n.right,box)
-    rec(root,domain)
+            for ch in (n.left,n.right):
+                parent[ch.flat_index]=n.flat_index; depth[ch.flat_index]=depth[n.flat_index]+1
+    dec_lo=np.empty((N,3),dtype=np.float32); dec_hi=np.empty((N,3),dtype=np.float32)
+    nib=np.empty((N,3),dtype=np.int64)
+    for d in range(int(depth.max())+1):
+        idx=np.nonzero(depth==d)[0]
+        if d==0:
+            p0=domain[0][None,:]; p1=domain[1][None,:]
+        else:
+            p0=dec_lo[parent[idx]]; p1=dec_hi[parent[idx]]
+        ext=(p1-p0)*INV226
+        steps=ext[:,:,None]*_SQUARES
+        low_ok=(p0[:,:,None]+steps)<=true_lo[idx][:,:,None]
+        high_ok=(p1[:,:,None]-steps)>=true_hi[idx][:,:,None]
+        mn=np.where(low_ok.all(axis=2),15,low_ok.argmin(axis=2))  # the steps kept before the first that fails
+        mx=np.where(high_ok.all(axis=2),15,high_ok.argmin(axis=2))
+        dec_lo[idx]=p0+ext*(mn*mn).astype(np.float32)
+        dec_hi[idx]=p1-ext*(mx*mx).astype(np.float32)
+        nib[idx]=(mn<<4)|mx
+    records=[None]*N; decoded=[None]*N
+    for n,xyz in zip(flat,nib.tolist()):
+        hi,lo=_encode_payload(n); records[n.flat_index]=(xyz,hi,lo)
+        decoded[n.flat_index]=(dec_lo[n.flat_index],dec_hi[n.flat_index])
     raw=b''.join(struct.pack('<4BH',xyz[0],xyz[1],xyz[2],hi,lo) for xyz,hi,lo in records)
     return {'domain':domain,'nodes':records,'flat_nodes':flat,'raw_nodes':raw,'decoded_bounds':decoded,'face_bounds':bounds}
 

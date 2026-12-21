@@ -92,6 +92,9 @@ def persisted(arg):
 
 def batch(irs,*,workers=1):
     if not irs or type(workers)!=int or not 1<=workers<=8:raise ValueError('Bad tile set')
+    if workers==1:
+        # The profiles run in parallel already: no second process, no copies of the tiles between processes.
+        return tuple(persisted((ir,i)) for i,ir in enumerate(irs))
     tasks=sorted(((ir,i) for i,ir in enumerate(irs)),key=lambda t:-len(t[0].faces))
     with ProcessPoolExecutor(max_workers=min(workers,len(irs)),mp_context=get_context('spawn')) as pool:
         return tuple(sorted(pool.map(persisted,tasks),key=lambda answer:answer.tile.uid))

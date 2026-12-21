@@ -1,4 +1,4 @@
-# Untested & Unverified Items (`v0.2.0-alpha`)
+# Untested & Unverified Items (`v0.3.0-alpha`)
 
 This document tracks every area identified during development (Sessions **S1–S8** and execution ledger **B00–B16**) that has **not yet been confirmed in live EDF 6 gameplay**.
 
@@ -50,7 +50,7 @@ This document tracks every area identified during development (Sessions **S1–S
 ## 6. Plugin Isolation, Clean Environment & Rebuild (S7, `B14`, `B15`)
 - Regression testing on **vanilla EDF 6 missions** and alongside **other EDF 6 mods** (since hooks/classes/audio register globally at startup).
 - Clean test on a machine **without** `All Forces` ever installed.
-- Full clean rebuild of all 147 missions after `map_render41.py` / `17.12` changes (plus full automated collision/NAV rebuild in the `.bat` installer).
+- Launching a bundle from the full automated build in EDF 6. The build itself, including collision and NAV, runs through and its files match the reference hashes.
 - Authoring Suite smoke test placing `UFOMOTHER301.SGO`, `HECTOR301CC.SGO`, or `DRAGONBIG401.SGO` in a test `MissionBundle` / `runtime_test_kit`.
 
 ## 7. Multiplayer / Co-op (S8, `B12`, `B13`)

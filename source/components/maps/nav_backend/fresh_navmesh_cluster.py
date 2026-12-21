@@ -486,13 +486,8 @@ def _merge_singletons(
     return merge_count
 
 
-def generate_clusters(ir: FreshNavMeshIR, settings: ClusterSettings | None = None) -> ClusterResult:
-    ir.validate()
-    settings = settings or ClusterSettings()
-    settings.validate()
-    if not ir.faces:
-        raise FreshNavMeshClusterError("fresh navmesh clustering requires at least one face")
-
+def _partition(ir: FreshNavMeshIR, settings: ClusterSettings):
+    """The Python partition of every component, before the singleton merges (nav_native.clusters gives the same)."""
     centroids = tuple(_face_centroid(ir, i) for i in range(len(ir.faces)))
     normals = tuple(_face_normal(ir, i) for i in range(len(ir.faces)))
     edge_starts = _face_edge_starts(ir)
@@ -583,6 +578,28 @@ def generate_clusters(ir: FreshNavMeshIR, settings: ClusterSettings | None = Non
         for li, node in enumerate(region):
             cluster_of_face[node] = local_group[li] + offset
         reports.append(ClusterRegionReport(len(region), group_count, iterations))
+    return cluster_of_face, representatives, reports, centroids, edge_starts
+
+
+def generate_clusters(ir: FreshNavMeshIR, settings: ClusterSettings | None = None) -> ClusterResult:
+    ir.validate()
+    settings = settings or ClusterSettings()
+    settings.validate()
+    if not ir.faces:
+        raise FreshNavMeshClusterError("fresh navmesh clustering requires at least one face")
+
+    import nav_native
+    native = nav_native.clusters(ir, settings, _DEFAULT_SEED)
+    if native is not None:
+        cluster_of_face, representatives, iterations, centroids = native
+        edge_starts = _face_edge_starts(ir)
+        reports = [
+            ClusterRegionReport(len(region), (len(region) + settings.desired_faces_per_cluster - 1)
+                                // settings.desired_faces_per_cluster, count)
+            for region, count in zip(ir.components, iterations, strict=True)
+        ]
+    else:
+        cluster_of_face, representatives, reports, centroids, edge_starts = _partition(ir, settings)
 
     if any(cluster < 0 for cluster in cluster_of_face):
         raise FreshNavMeshClusterError("cluster partition did not cover every face")
