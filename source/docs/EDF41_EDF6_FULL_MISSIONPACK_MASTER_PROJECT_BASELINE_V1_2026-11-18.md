@@ -50,7 +50,7 @@ Na H: w EDF41_Standalone zmieniono tylko bundle.json i plugins/EDF41Compatibilit
 
 ### Active RC1 zainstalowany jako MissionBundle — 13.12.2026
 
-Za zgodą właściciela zainstalowano wersję 0.5.0-active-rc1 w `H:\Games\EARTH DEFENSE FORCE 6\Mods\MissionBundles\EDF41_Standalone`. Format edf6-mission-bundle-v1. SHA-256 każdego z 1968 plików sprawdzono przed przeniesieniem kompletnego katalogu. Po instalacji sprawdzono spis, rozmiar 8 067 683 294 bajtów oraz skróty manifestu, trzech pack.json i EDF41Compatibility.dll. Dotychczasowe pakiety pozostały na miejscu. Bez uruchamiania EDF6 ani Prepare na instalacji gry. Przydział MP49, MP48 i MP51 pochodzi z odizolowanej próby. Do sprawdzenia przez właściciela w menu offline EDF4.1 Main Story, 1 Reconvene (M190), załadowanie mapy, zachowanie NPC i odblokowanie misji 2 po zwycięstwie.
+Za zgodą właściciela zainstalowano wersję 0.5.0-active-rc1 w `<EDF6>\Mods\MissionBundles\EDF41_Standalone`. Format edf6-mission-bundle-v1. SHA-256 każdego z 1968 plików sprawdzono przed przeniesieniem kompletnego katalogu. Po instalacji sprawdzono spis, rozmiar 8 067 683 294 bajtów oraz skróty manifestu, trzech pack.json i EDF41Compatibility.dll. Dotychczasowe pakiety pozostały na miejscu. Bez uruchamiania EDF6 ani Prepare na instalacji gry. Przydział MP49, MP48 i MP51 pochodzi z odizolowanej próby. Do sprawdzenia przez właściciela w menu offline EDF4.1 Main Story, 1 Reconvene (M190), załadowanie mapy, zachowanie NPC i odblokowanie misji 2 po zwycięstwie.
 
 ### Active RC1 po zmianie lokalnej Mod Platform — 13.12.2026
 

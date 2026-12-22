@@ -21,7 +21,7 @@ Reguły powstały z porównania lokalnych DX11.cpk i kodu oświetlenia EDF41.exe
 Z katalogu projektu. Konwerter zapisuje wyniki w katalogu roboczym i nie publikuje sam innych map. Przestrzeń nazw to siedem wielkich liter lub cyfr i podkreślenie. Dołącz wygenerowane SHADER/DX11 razem z MAP. Skrypt testu pomija prywatną mapę pilota.
 
 ~~~powershell
-$game="H:/Games/EARTH DEFENSE FORCE 6"
+$game="<EDF6>"
 $maps="$game/Mods/MissionBundles/EDF41_Standalone/override/MAP"
 $tools="source/components/maps/tools"
 python "$tools/test_map_materials.py" "$game" "$maps"

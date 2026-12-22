@@ -9,14 +9,15 @@ per the display rule EDF5_Mxxx.dds / EDF5_DMxxx.dds).
 EDF6 lists/TXTs are NOT overridden - the game keeps reading them from the CPK.
 """
 import json
+import os
 import shutil
 import struct
 import sys
 from pathlib import Path
 
-WORKSPACE = Path(r"D:\EDF6 Modding Structured")
-GAME_MISSION = Path(r"D:\Games\EARTH DEFENSE FORCE 6\Root.cpk_unpacked\MISSION")
-TEMP = Path(r"D:\EDF6 Modding Structured\Tools and helpers (new)\persisted_from_temp")
+WORKSPACE = Path(os.environ["EDF_WORKSPACE"])
+GAME_MISSION = Path(os.environ["EDF6_DIR"]) / "Root.cpk_unpacked" / "MISSION"
+TEMP = WORKSPACE / "Tools and helpers (new)" / "persisted_from_temp"
 OUT = WORKSPACE / "Mods" / "MISSION" / "EDF5_PACKS_BUILD"
 
 
@@ -50,13 +51,13 @@ def main():
     # 2. EDF5 entries from the pack builds (already display-rule named)
     edf5 = {}
     for pk, stem in [("03", "MISSIONLIST"), ("04", "DLC1_MISSIONLIST"), ("05", "DLC2_MISSIONLIST")]:
-        imgs = extract_rab(Path(r"D:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 5\Root.cpk_unpacked\MISSION") / f"{stem}.OFFLINE.IMAGE.RAB")
+        imgs = extract_rab(Path(os.environ["EDF5_DIR"]) / "Root.cpk_unpacked" / "MISSION" / f"{stem}.OFFLINE.IMAGE.RAB")
         list_d = json.loads((TEMP / f"edf5packs_{stem}_OFFLINE_LIST_SGO.json").read_text(encoding="utf-8")) if False else None
         # rebuild the list mapping from the EDF5 LIST SGO
         import subprocess
         sgott = WORKSPACE / "Tools and helpers (new)" / "sgott.exe"
         j = TEMP / f"edf5packs_{stem}_OFFLINE_LIST_SGO.json"
-        subprocess.run([str(sgott), str(Path(r"D:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 5\Root.cpk_unpacked\MISSION") / f"{stem}.OFFLINE.LIST.SGO"), str(j)], capture_output=True, text=True)
+        subprocess.run([str(sgott), str(Path(os.environ["EDF5_DIR"]) / "Root.cpk_unpacked" / "MISSION" / f"{stem}.OFFLINE.LIST.SGO"), str(j)], capture_output=True, text=True)
         missions = [r["value"][1]["value"] for r in json.loads(j.read_text(encoding="utf-8"))["variables"][0]["value"]]
         imgs_by_name = {n: c for n, c in imgs}
         for m in missions:

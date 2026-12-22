@@ -25,23 +25,11 @@ BUILD_GB = 15  # temporary build files (7.3 GB measured before assembly, plus a 
 BUNDLE_GB = 9  # finished bundle
 MAX_OUTPUT_PATH = 110  # the longest build file adds about 142 characters; Windows stops at 259
 
-COMMON_EDF41_PATHS = [
-    r"C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1",
-    r"D:\SteamLibrary\steamapps\common\Earth Defense Force 4.1",
-    r"E:\SteamLibrary\steamapps\common\Earth Defense Force 4.1",
-    r"G:\SteamLibrary\steamapps\common\Earth Defense Force 4.1",
-    r"H:\SteamLibrary\steamapps\common\Earth Defense Force 4.1",
-    r"H:\Games\Earth Defense Force 4.1",
-]
-
-COMMON_EDF6_PATHS = [
-    r"C:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 6",
-    r"D:\SteamLibrary\steamapps\common\EARTH DEFENSE FORCE 6",
-    r"E:\SteamLibrary\steamapps\common\EARTH DEFENSE FORCE 6",
-    r"G:\SteamLibrary\steamapps\common\EARTH DEFENSE FORCE 6",
-    r"H:\SteamLibrary\steamapps\common\EARTH DEFENSE FORCE 6",
-    r"H:\Games\EARTH DEFENSE FORCE 6",
-]
+EDF41_FOLDER = "Earth Defense Force 4.1"
+EDF6_FOLDER = "EARTH DEFENSE FORCE 6"
+GAME_PARENTS = (  # looked up on every drive, after the Steam libraries
+    r"Program Files (x86)\Steam\steamapps\common", r"SteamLibrary\steamapps\common", r"Steam\steamapps\common", "Games",
+)
 
 
 def sha256_file(path: Path) -> str:
@@ -74,11 +62,15 @@ def steam_libraries() -> list[Path]:
     return libraries
 
 
-def detect_path(candidates: list[str], marker: str) -> Path | None:
-    steam = [library / "steamapps" / "common" / Path(candidates[0]).name for library in steam_libraries()]
-    for p in [*steam, *map(Path, candidates)]:
-        if (p / marker).is_file():
-            return p
+def detect_path(folder: str, marker: str) -> Path | None:
+    steam = [library / "steamapps" / "common" / folder for library in steam_libraries()]
+    others = [Path(drive) / parent / folder for drive in os.listdrives() for parent in GAME_PARENTS]
+    for p in [*steam, *others]:
+        try:
+            if (p / marker).is_file():
+                return p
+        except OSError:  # for example an empty card reader
+            pass
     return None
 
 
@@ -302,8 +294,8 @@ def main() -> int:
     preflight_only = args.preflight_only
 
     if interactive:
-        edf41 = prompt_path("EDF 4.1", detect_path(COMMON_EDF41_PATHS, "EDF41.exe"), "EDF41.exe")
-        edf6 = prompt_path("EDF 6", detect_path(COMMON_EDF6_PATHS, "EDF.dll"), "EDF.dll")
+        edf41 = prompt_path("EDF 4.1", detect_path(EDF41_FOLDER, "EDF41.exe"), "EDF41.exe")
+        edf6 = prompt_path("EDF 6", detect_path(EDF6_FOLDER, "EDF.dll"), "EDF.dll")
         # No more questions: build everything and install it, unless --output asks for another place.
         install_direct = install_direct or args.output is None
         args.build_all_mad = args.build_active_nav = True

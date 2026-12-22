@@ -14,7 +14,7 @@ Wymagane są Python, NumPy, texture2ddecoder 1.0.6, ispc_texcomp 1.0.1 oraz SciP
 ~~~powershell
 $env:PYTHONPATH="m515_test_2026_12_15/pass3/libs"
 $tools="source/components/maps/tools"
-$game="H:/Games/EARTH DEFENSE FORCE 6"
+$game="<EDF6>"
 python "$tools/test_weather_probe.py"
 python "$tools/weather_probe.py" calibrate "$game" ./profil-kontrolny.json
 python "$tools/weather_probe.py" build "$game/Mods/MissionBundles/EDF41_Standalone/override/MAP/NW_HILLYCITY_LIGHT_EVENING.MAE" evening ./pilot

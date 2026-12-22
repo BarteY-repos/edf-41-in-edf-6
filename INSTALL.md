@@ -38,25 +38,25 @@ From a git checkout, install **Python 3.12 x64** and run `python -m pip install 
 
 ```bat
 :: Preflight check only (no files modified)
-python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --preflight-only
+python tools\installer.py --edf41 "C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "C:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 6" --preflight-only
 
 :: Full source-stage build (147 missions, metadata, weather, scenes, objects, audio, shaders, DLL) + all 16 .MAD collision files
-python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --build-all-mad --output ".\output"
+python tools\installer.py --edf41 "C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "C:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 6" --build-all-mad --output ".\output"
 
 :: Build only the 7 SK_*.MAD files
-python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --build-sk-mad --output ".\output"
+python tools\installer.py --edf41 "C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "C:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 6" --build-sk-mad --output ".\output"
 
 :: Build only the 9 non-SK *.MAD files
-python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --build-nonsk-mad --output ".\output"
+python tools\installer.py --edf41 "C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "C:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 6" --build-nonsk-mad --output ".\output"
 
 :: Also bake HUMAN/BIG NAV (.HKT/.NVMD) using the bundled Authoring Suite + Recast navbake
-python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --build-all-mad --build-all-nav --output ".\output"
+python tools\installer.py --edf41 "C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "C:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 6" --build-all-mad --build-all-nav --output ".\output"
 
 :: Serialize active HUMAN/BIG NAV (.HKT/.NVMD) from a prepared active NAV work directory
-python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --build-active-nav --active-nav-work "<WORK_DIR>" --output ".\output"
+python tools\installer.py --edf41 "C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "C:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 6" --build-active-nav --active-nav-work "<WORK_DIR>" --output ".\output"
 
 :: Update only the prebuilt EDF41Compatibility.dll inside an existing EDF41_Standalone bundle
-python tools\installer.py --edf41 "D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "H:\Games\EARTH DEFENSE FORCE 6" --update-dll-only
+python tools\installer.py --edf41 "C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1" --edf6 "C:\Program Files (x86)\Steam\steamapps\common\EARTH DEFENSE FORCE 6" --update-dll-only
 ```
 
 ---

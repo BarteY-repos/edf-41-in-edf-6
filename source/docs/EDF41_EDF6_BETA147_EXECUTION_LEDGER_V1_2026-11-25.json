@@ -1415,7 +1415,7 @@
       },
       "inventory_sha256": "163be3bf00cc32819abe08df75dfbe9c8d1256b7af83331a4c2b159beadde346",
       "candidate": "EDF41_Standalone_MissionBundle_2026-12-13_Active_RC1_3",
-      "installed": "H:\\Games\\EARTH DEFENSE FORCE 6\\Mods\\MissionBundles\\EDF41_Standalone",
+      "installed": "<EDF6>\\Mods\\MissionBundles\\EDF41_Standalone",
       "prior_failure": "Deiroi FAIL, required plugin rollback 19:50:37 E9",
       "guardfile_slots": [
         [
@@ -1456,7 +1456,7 @@
       },
       "inventory_sha256": "f25ec0ba36e7f292982895b07768f21ada33d9171f01cf276030262bbbd16337",
       "candidate": "EDF41_Standalone_MissionBundle_2026-12-13_Active_RC1_2",
-      "installed": "H:\\Games\\EARTH DEFENSE FORCE 6\\Mods\\MissionBundles\\EDF41_Standalone",
+      "installed": "<EDF6>\\Mods\\MissionBundles\\EDF41_Standalone",
       "prior_failure": "Deiroi FAIL, required plugin rollback 19:41",
       "fixture_mutations_rejected": 195,
       "test_log_lines": 3,
@@ -1483,7 +1483,7 @@
       },
       "inventory_sha256": "837fdc788e68dfa2ee079f5348e99c2e34a84808792cea3247f61e26b23231c2",
       "candidate": "EDF41_Standalone_MissionBundle_2026-12-13_Active_RC1_1",
-      "installed": "H:\\Games\\EARTH DEFENSE FORCE 6\\Mods\\MissionBundles\\EDF41_Standalone",
+      "installed": "<EDF6>\\Mods\\MissionBundles\\EDF41_Standalone",
       "crash": {
         "old_rva": "0x5c308",
         "code": "0xc0000409",
@@ -1505,7 +1505,7 @@
     "status": "INSTALLED_AWAITING_OWNER_PLAYTEST",
     "production_ready": false,
     "installation": {
-      "target": "H:\\Games\\EARTH DEFENSE FORCE 6\\Mods\\MissionBundles\\EDF41_Standalone",
+      "target": "<EDF6>\\Mods\\MissionBundles\\EDF41_Standalone",
       "version": "0.5.0-active-rc1",
       "format": "edf6-mission-bundle-v1",
       "counts": {
@@ -2757,7 +2757,7 @@
     }
   },
   "local_sk_bc3_lod_missionbundle_2026_12_11": {
-    "candidate_path": "D:\\EDF\\EDF41_TO_EDF6_STANDALONE\\EDF41_Standalone_MissionBundle_2026-12-11_SK_BC3_LOD_Test_v2",
+    "candidate_path": "<PROJECT>\\EDF41_Standalone_MissionBundle_2026-12-11_SK_BC3_LOD_Test_v2",
     "inventory_sha256": "86474584f79e2d78ef0ad26dd06294f5e2532209e037c597073867e881e098e4",
     "file_count": 1968,
     "map_files": 326,
@@ -3242,7 +3242,7 @@
     }
   },
   "local_full_sk_missionbundle_2026_12_11": {
-    "candidate_path": "D:\\EDF\\EDF41_TO_EDF6_STANDALONE\\EDF41_Standalone_MissionBundle_2026-12-11_Terrain_Test",
+    "candidate_path": "<PROJECT>\\EDF41_Standalone_MissionBundle_2026-12-11_Terrain_Test",
     "inventory_sha256": "6d3f898759f63a354e8713361c57e66e2704dcdc8edb38ea3fb21d1f26f830e6",
     "build_stage": {
       "map_count": 7,
@@ -3630,7 +3630,7 @@
     "runtime_tested": false,
     "active_nvmd_qualified": false,
     "terrain_contact_qualified": false,
-    "candidate_path": "D:\\EDF\\EDF41_TO_EDF6_STANDALONE\\EDF41_Standalone_MissionBundle_2026-12-10",
+    "candidate_path": "<PROJECT>\\EDF41_Standalone_MissionBundle_2026-12-10",
     "payload_file_count": 1923,
     "payload_bytes": 6018824601,
     "inventory_sha256": "f5653f3b67f898bfb3a53a67c0a1c007dd2fe8785aacf9703278656cff33658a",

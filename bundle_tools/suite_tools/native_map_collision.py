@@ -1,6 +1,6 @@
 """NB-8.2: the collision of a native map as world triangles, for building NAV again where a copy was edited.
 
-Measured on game maps (D:/EDF/Knowledge/_AGENT_NOTES/2026-12-05_NAV_od_nowa_kopie_map_gry.md):
+Measured on game maps (research notes, 2026-12-05):
 - every `bodyCinfoWithAttachment` of a MAD stands at the origin (position 0, rotation 0,0,0,1);
 - a body belongs to a model by the prefix of its name, `<model>.<piece>`; the prefixes of a part are the `.hkt` names
   of its MAPO slot, and each slot carries the part's offset and turn inside the model (`placement_parts`; multi-part

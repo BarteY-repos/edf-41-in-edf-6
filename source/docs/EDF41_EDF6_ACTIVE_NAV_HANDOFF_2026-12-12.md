@@ -22,13 +22,13 @@ Ta sekcja zastępuje starsze zadania dotyczące podłączenia zapisu i testu ci�
 - `NAV_SOURCE_ROLE_BOUNDS_32.json` zawiera wstępne przecięcia obwiedni wszystkich 32 starych siatek, także dla Valley sprzed korekty. `source_nav_bounds.role_candidates` zwraca pary ściana/MAPB. Potrzeba jeszcze pełnej klasyfikacji po zmianie stanów z podziałem ścian częściowo pokrytych, weryfikacji przejścia po odsłoniętym podłożu i dowodu kosztu. Nie wybierać najbliższego obiektu ani nie zastępować producenta C obrysami. `NAV_NEUTRAL_TILE_READBACK.json` potwierdza walidator na 546 starych kaflach. Testy `source/components/maps/tools/test_active_nav_multitile.py` uruchamiać z katalogu projektu z deps w PYTHONPATH. Walidatory korzystają z lokalnych danych. MCP EDF i Wiki #4196, #29488, #17909 oraz #56378, lokalny kod Authoring Suite i zamrożony Recast All Forces służą do badań. Brak zależności gry od All Forces.
 - Dopiero po kwalifikacji źródeł i budowie oddzielnego aktywnego kandydata właściciel uruchamia offline kampanię **43 Crossing (M501)**. Potwierdzono SK_VALLEY01 w MISSION.AC. Najpierw sprawdzić przejście po stojącym moście i suchym dnem. Następnie zniszczyć most raz, wrócić na przyczółek i przelecieć dawną trasą. W sondzie dla obu adresów świata oczekiwane A[311] różne od ffff oraz to samo B w BEFORE/AFTER, maska 1 → 0. Nie usztywniać indeksu B. Po zniszczeniu nie ma fizycznej przeprawy u góry, dolna pozostaje drożna. Zanotować reakcję NPC, także ewentualny upadek. Sonda nie wyjaśnia wyboru trasy. Obecny neutralny pakiet nie nadaje się do tego potwierdzenia.
 
-Stan na 12.12.2026. Projekt jest w `D:\EDF\EDF41_TO_EDF6_STANDALONE`. B01 pozostaje **IN_PROGRESS**. Kod źródłowy, diagnostyka i wyniki są zapisane lokalnie. Brakuje kompletnej klasyfikacji źródłowej B/C dla całego portu.
+Stan na 12.12.2026. Projekt jest w `<PROJECT>`. B01 pozostaje **IN_PROGRESS**. Kod źródłowy, diagnostyka i wyniki są zapisane lokalnie. Brakuje kompletnej klasyfikacji źródłowej B/C dla całego portu.
 
 ## Cel i decyzje właściciela
 
 - Samodzielny MissionBundle obejmujący 147 misji kampanii i obu DLC na 16 oryginalnych mapach. Zgodność z EDF4.1, bez mapowych donorów i bez zależności runtime od All Forces. Jedyna celowa różnica to rozszerzone menu offline.
 - Aktualny priorytet to aktywny NAV B/C ze źródeł dla HUMAN i BIG. Użytkownik polecił wstrzymać budowanie HKT, NVMD oraz MissionBundle do chwili skompletowania danych. Odczyty, edycje kodu i testy w emulatorze są już używane.
-- Użytkownik sam uruchamia grę. Nie otwieraj jej za niego ani nie modyfikuj żywej instalacji. W EDF6 była prowadzona osobna sesja testowa Authoring Suite. Zestaw `D:\EDF\InGameTest_2026-12-12` należy do osobnego testu.
+- Użytkownik sam uruchamia grę. Nie otwieraj jej za niego ani nie modyfikuj żywej instalacji. W EDF6 była prowadzona osobna sesja testowa Authoring Suite. Zestaw `<WORK>\InGameTest_2026-12-12` należy do osobnego testu.
 - NAV i pakiet z dotychczasowego kandydata pozostały na dysku bez przebudowy. W 32 NVMD obu profili są neutralne modyfikatory. Pakiet zachowuje dotychczasowy stan normalnych BC3, UV, LOD, mieszania materiałów i kolizji SK.
 
 ## Punkty startowe
@@ -38,7 +38,7 @@ Stan na 12.12.2026. Projekt jest w `D:\EDF\EDF41_TO_EDF6_STANDALONE`. B01 pozost
 - Ledger `source/docs/EDF41_EDF6_BETA147_EXECUTION_LEDGER_V1_2026-11-25.json`, klucze `local_active_nav_source_2026_12_11` i `local_sk_bc3_lod_missionbundle_2026_12_11`.
 - Historyczne handoffy R340–R343 i ich rozbieżności `research_r343`. Ślady bezpośrednio z zainstalowanych archiwów `upstream_nav_2026_12_10/ORIGINAL_NAV_INPUTS_16_V2.json`.
 - Kandydat lokalny `EDF41_Standalone_MissionBundle_2026-12-11_SK_BC3_LOD_Test_v2`, SHA256 `BUILD_REPORT.json` `86474584f79e2d78ef0ad26dd06294f5e2532209e037c597073867e881e098e4`.
-- Źródło EDF4.1 `D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1`, testowy EDF6 `H:\Games\EARTH DEFENSE FORCE 6`. Używany Python `C:\Program Files\Python312\python.exe` i pakiety `D:\EDF\EDF41_TO_EDF6_STANDALONE\deps`. Narzędzia Authoring Suite `D:\EDF\EDF6-AuthoringSuite-Work-2026-12-05\opt_base\Project\Automation\knowledge_integration`.
+- Źródło EDF4.1 `<EDF41>`, testowy EDF6 `<EDF6>`. Używany Python `C:\Program Files\Python312\python.exe` i pakiety `<PROJECT>\deps`. Narzędzia Authoring Suite `<AUTHORING_SUITE>\opt_base\Project\Automation\knowledge_integration`.
 - Ghidra w `ghidra_b01`, projekty `EDF41_SK` i `EDF6_B01` oraz `scripts/AuditShfbRuntime.java`. Odczyty z emulatora używają lokalnego Unicorn. Referencyjny `EDF41.exe` ma SHA256 `39b4abf7fe722175741a5e0a154063b27ef8c589a1aa5f86c84853571ac7bda8`, a `EDF.dll` ma `0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916`.
 
 ## Co już sprawdzono w MCP, Wiki i All Forces
@@ -86,9 +86,9 @@ Wyniki są w `source/components/maps/evidence/active_nav_source_2026_12_11/`.
 Odczyt geometrii i grafu BIG z uruchamianego kodu projektu:
 
 ```powershell
-$p = 'D:\EDF\EDF41_TO_EDF6_STANDALONE'
+$p = '<PROJECT>'
 $env:PYTHONPATH = "$p\deps"
-& 'C:\Program Files\Python312\python.exe' -B "$p\source\components\maps\tools\audit_valley_big_gap_geometry.py" --project $p --edf41 'D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1' --bundle "$p\EDF41_Standalone_MissionBundle_2026-12-11_SK_BC3_LOD_Test_v2" --suite-tools 'D:\EDF\EDF6-AuthoringSuite-Work-2026-12-05\opt_base\Project\Automation\knowledge_integration' --output BIG_GAP_RECHECK.json
+& 'C:\Program Files\Python312\python.exe' -B "$p\source\components\maps\tools\audit_valley_big_gap_geometry.py" --project $p --edf41 '<EDF41>' --bundle "$p\EDF41_Standalone_MissionBundle_2026-12-11_SK_BC3_LOD_Test_v2" --suite-tools '<AUTHORING_SUITE>\opt_base\Project\Automation\knowledge_integration' --output BIG_GAP_RECHECK.json
 ```
 
 `source/components/maps/tools/audit_valley_bridge_nav_support.py` da się uruchomić z tymi samymi ścieżkami plus `--pose-replay` do odczytu rejestracji i opcjami `--route-check --clearance-check`. Zawsze podawaj nową nazwę pliku odczytu. `replay_edf41_model_collision_pose.py` i `replay_nvmd_mixed_owner_faces.py` wymagają lokalnego Unicorn. Te audyty niczego nie eksportują do HKT/NVMD.

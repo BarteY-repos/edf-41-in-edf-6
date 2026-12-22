@@ -18,7 +18,7 @@ def main() -> int:
     bundle = pathlib.Path(
         sys.argv[1]
         if len(sys.argv) > 1
-        else r"D:\EDF\EDF41_TO_EDF6_STANDALONE\EDF41_Standalone_MissionBundle_2026-12-13_Active_RC1_6\Mods\MissionBundles\EDF41_Standalone\override"
+        else "EDF41_Standalone/override"
     )
     print(f"Fallback table: {len(fallbacks)} pairs ({inc_path.name})")
     if not bundle.exists():

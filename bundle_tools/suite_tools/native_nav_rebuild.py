@@ -132,7 +132,7 @@ def edit_areas(before: list, after: list, world_before: dict, world_after: dict,
 
 
 # ---------------------------------------------------------------- baking (step 3) and links (step 4)
-# Rules measured on the NAV of the game (D:/EDF/Knowledge/_AGENT_NOTES/2026-12-05_NAV_od_nowa_kopie_map_gry.md):
+# Rules measured on the NAV of the game (research notes, 2026-12-05):
 # - walkable: terrain and objects the NVMD does not know (no B in this world), not steeper than 45 degrees; in HUMAN
 #   also the base of a tall object (B state 1: its slab and first floor, up to BASE_REACH above its origin), whose
 #   faces lie on the object (C row field0 = its B: closed once it is destroyed);

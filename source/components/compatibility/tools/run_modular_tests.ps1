@@ -1,6 +1,6 @@
 param(
     [string]$CompatRoot = (Split-Path -Parent $PSScriptRoot),
-    [string]$TempRoot = "E:\AI Projects\EDF41_Independent_Enemies_SDK\sdk3\temp\modular_tests"
+    [string]$TempRoot = (Join-Path ([IO.Path]::GetTempPath()) 'edf41_modular_tests')
 )
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force -Path $TempRoot | Out-Null
