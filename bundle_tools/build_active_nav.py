@@ -195,7 +195,7 @@ def run_from_scratch(edf41: Path, bundle_dir: Path, work_dir: Path, output: Path
     try:
         import shapely  # noqa: F401
     except ImportError as exc:
-        raise RuntimeError("Active NAV from scratch requires 'shapely'. Run: python -m pip install shapely") from exc
+        raise RuntimeError("Active NAV from scratch requires 'shapely'. Run: python -m pip install -r requirements.txt") from exc
 
     env = _env([NAVBAKE])
     work_dir.mkdir(parents=True, exist_ok=True)

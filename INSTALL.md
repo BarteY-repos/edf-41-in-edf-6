@@ -1,4 +1,4 @@
-# Installation Guide (`v0.3.0-alpha`)
+# Installation Guide (`v0.3.1-alpha`)
 
 > **Important:** Because this is an **alpha**, read [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [NOTICE.md](NOTICE.md) before installing. Back up your EDF 6 saves and any existing `Mods/MissionBundles/EDF41_Standalone` folder first.
 
@@ -13,19 +13,19 @@
    - Do **not** keep two copies of `EDF41_Standalone` in `Mods/MissionBundles/`.
    - **All Forces is NOT required** at runtime.
 4. **Build Tools:**
-   - **Python 3.10+** (x64, `python` in `PATH`). **Python 3.12 x64** is required if using the prebuilt `nav_mcp.pyd` helper shipped in the release ZIP.
+   - **Python 3.12 x64**, with `python` in `PATH`. The prebuilt `nav_mcp.pyd` helper works only with this version.
    - Python packages:
      ```bat
-     python -m pip install Pillow numpy scipy shapely
+     python -m pip install -r requirements.txt
      ```
-     (`shapely` is optional and only needed for active NAV polygon clipping/splitting.)
+     Run it in the extracted installer folder. The versions are exact on purpose: with newer numpy, scipy, and shapely the active NAV hash checks stop the build.
    - **CMake** + **Visual Studio Build Tools 2022 (x64, C++ desktop workload)** — required only if compiling `EDF41Compatibility.dll` or the native NAV helpers from source (prebuilt `EDF41Compatibility.dll`, `navbake_research.dll`, `source_nav_clip.dll`, `nav_boundary_walk.dll`, `nav_mcp.pyd`, and the speed helpers `edf6_nav_clearance.dll`, `edf6_nav_cluster.dll`, `edf6cmpl.dll` are included in the release ZIP).
 
 ---
 
 ## Option A — Single `.bat` Launcher (Recommended)
 
-1. Extract `edf-41-in-edf-6-v0.3.0-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
+1. Extract `edf-41-in-edf-6-v0.3.1-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
 2. Double-click **`INSTALL_EDF41_IN_EDF6.bat`**.
 3. Follow the prompts:
    - **EDF 4.1 install directory:** Press Enter to accept auto-detected path, or paste your full path (e.g. `D:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1`).
@@ -86,7 +86,7 @@ Mod Platform enforces `len(id + "@" + version + "/" + pack) <= 127`. For `id = "
 ## Troubleshooting
 
 - **`EDF.dll SHA-256 mismatch`:** Your EDF 6 version does not match Steam build `0x678CCB46`. Update/verify EDF 6 via Steam.
-- **`Missing Pillow / numpy / scipy`:** Run `python -m pip install Pillow numpy scipy`.
+- **`The build needs these exact Python package versions`:** Run the command shown by the installer. If other programs use the same Python with newer packages, create a separate environment first: `python -m venv .venv`, then `.venv\Scripts\activate`, and start the `.bat` from that window.
 - **Two `EDF41_Standalone` bundles installed:** Remove any older copy from `<EDF6>\Mods\MissionBundles\` before launching.
 - **Active NAV (`.HKT`/`.NVMD`) note:** `bundle_tools/suite_tools/` (Authoring Suite modules), `source/components/maps/nav_backend/`, `source/components/maps/navbake/` (Recast C++ source + `source_nav_clip.cpp` / `nav_boundary_walk.cpp` / `nav_mcp.cpp` + `ORIGINAL_NAV_INPUTS_16_V2.json`), and `bundle_tools/build_active_nav.py` are all bundled in git with zero stale hardcoded paths. Prebuilt `navbake_research.dll`, `source_nav_clip.dll`, `nav_boundary_walk.dll`, and `nav_mcp.pyd` (Python 3.12 x64) are shipped in the release ZIP alongside `EDF41Compatibility.dll`.
 - **Build speed:** `edf6_nav_clearance.dll`, `edf6_nav_cluster.dll`, and `edf6cmpl.dll` in `source/components/maps/navbake/` replace slow Python loops and give the same bytes. They are in the release ZIP; from a git checkout, build them with `source/components/maps/native/build_speed_helpers.cmd` (Visual Studio Build Tools). Without them the build is much slower, and preflight prints a warning.

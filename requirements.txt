@@ -1,0 +1,7 @@
+# Exact versions: newer numpy/scipy/shapely give a different polygon split and the active NAV hash checks stop the build.
+Pillow==13.0.0
+numpy==2.3.5
+scipy==1.16.3
+shapely==2.1.2
+texture2ddecoder==1.0.6
+ispc_texcomp==1.0.1

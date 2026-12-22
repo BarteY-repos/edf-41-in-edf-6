@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE_FOLDER = "EDF41_Standalone"
 BUNDLE_ID = "edf41-standalone"
-BUNDLE_VERSION = "0.3.0-alpha-s4.5"  # 16 chars (well under Mod Platform's 101-char limit!)
+BUNDLE_VERSION = "0.3.1-alpha-s4.5"  # 16 chars (well under Mod Platform's 101-char limit!)
 SKIP_CAVE_MAES = {
     "IG_CAVE01_FINE.MAE",
     "IG_HORNETCAVE01_FINE.MAE",

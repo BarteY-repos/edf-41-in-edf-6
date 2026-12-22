@@ -1,4 +1,4 @@
-# Known Issues (`v0.3.0-alpha`)
+# Known Issues (`v0.3.1-alpha`)
 
 This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-12-21`).
 
@@ -24,13 +24,13 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
   - One-frame hatch close animation before releasing the first Hector.
   - Dropping Hectors clip through the fortress geometry.
 
-### 4. Build Pipeline Verification Status (`v0.3.0-alpha`)
+### 4. Build Pipeline Verification Status (`v0.3.1-alpha`)
 - **All 16 `.MAD` collision files** rebuild directly from EDF 4.1 CPKs with **exact byte-for-byte SHA-256 match** (`7/7 SK_*` verified on `SK_HEIGEN02.MAD` + `9/9 non-SK` verified across `IG_CAVE01`, `IG_HORNETCAVE01`, `IG_WRECKTOWN01`, `NW_UNDERGROUND01`, `NW_KASENJIKI01`, `NW_SINSUIKOUEN`, `NW_SOUKOGAI01`, `NW_HILLYCITY_LIGHT`, `NW_KOUSOUBLD01`).
 - **`Light6` exterior exposure tweak** (`_tone[0] × 0.88`, 3 caves untouched): **`79/79` exact byte-for-byte SHA-256 match**.
 - **Active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD` with `B`/`C` modifiers)**: `bundle_tools/build_active_nav.py`, all 6 pipeline stages (`cache_nav_profile_ir` → `read_profile_volumes` → `cache_grid` → `resolve_profile_roles` → `order_nav_sources` → `prepare_ordered_profile`), and all 3 C++ helper sources + prebuilt binaries (`source_nav_clip.dll`, `nav_boundary_walk.dll`, `nav_mcp.pyd`) are bundled. All `64/64` files match `NAV_ACTIVE_READBACK_32.json` byte for byte.
 - **Remaining alpha note:** `tools/installer.py --build-all-mad --build-active-nav` has run through all stages without a break on the development PC. The bundle from that run has not been launched in EDF 6 yet, and no clean-machine run has been done.
 - **Other CPUs:** active NAV from scratch needs a CPU with **AVX2**. The hash checks between its stages reject the slightly different matrix products that numpy computes on older CPUs. On CPUs with AVX2 the installer now selects the same numpy code everywhere. Weather `.RAB` files also go through the ISPC texture compressor, which was tested on one CPU only, so their hashes on other CPUs are not guaranteed.
-- Active `--from-scratch` NAV splitting requires Python 3.12 + `shapely`.
+- Active `--from-scratch` NAV splitting requires Python 3.12 x64 and the exact package versions in `requirements.txt`.
 
 ---
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## `v0.3.1-alpha` (2026-12-22)
+
+Fixes the build on a PC with freshly installed Python packages.
+
+- With the newest numpy, scipy, and shapely, `v0.3.0-alpha` stopped at active NAV stage 8/8 (`Changed profile`): 18 of 32 profiles failed the hash check. `requirements.txt` now lists the exact versions that give matching files.
+- Preflight checks these versions before the build starts and prints the install command.
+- Preflight stops if active NAV is selected and Python is not 3.12. The package command in `INSTALL.md` is now complete.
+- The game files produced by the build are the same as in `v0.3.0-alpha`.
+
 ## `v0.3.0-alpha` (2026-12-21)
 
 Much faster local build with the same output, plus fixes for the full one-click run.

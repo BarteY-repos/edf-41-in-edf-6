@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.3.0-alpha)."""
+"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.3.1-alpha)."""
 from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
+import importlib.metadata
 import os
 import shutil
 import subprocess
@@ -13,6 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REQUIREMENTS = ROOT / "requirements.txt"
 sys.path.append(str(ROOT / "source" / "components" / "missions" / "tools"))
 import build_pool  # noqa: E402
 TARGET_EDF6_DLL_SHA256 = "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916"
@@ -88,16 +89,24 @@ def prompt_yes_no(label: str, default: bool = True) -> bool:
         print("  [!] Enter Y or N.")
 
 
-def check_module(name: str) -> bool:
-    return importlib.util.find_spec(name) is not None
+def pinned_packages() -> list[tuple[str, str]]:
+    lines = REQUIREMENTS.read_text(encoding="utf-8").splitlines()
+    return [tuple(line.strip().split("==")) for line in lines if "==" in line and not line.startswith("#")]
 
 
-def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
+def installed_version(name: str) -> str | None:
+    try:
+        return importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+        return None
+
+
+def preflight(edf41: Path, edf6: Path, active_nav: bool = False) -> tuple[bool, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
 
     if sys.version_info[:2] != (3, 12):
-        warnings.append(
+        (errors if active_nav else warnings).append(
             f"Running Python {sys.version_info.major}.{sys.version_info.minor}; "
             "prebuilt nav_mcp.pyd (active NAV) requires Python 3.12 x64."
         )
@@ -142,21 +151,17 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
     if not (edf6 / "Mods").is_dir():
         warnings.append(f"Mods folder not found in {edf6} — make sure EDF 6 Mod Platform is installed.")
 
-    for pkg, pip_name in (
-        ("PIL", "Pillow"),
-        ("numpy", "numpy"),
-        ("scipy", "scipy"),
-        ("texture2ddecoder", "texture2ddecoder"),
-        ("ispc_texcomp", "ispc_texcomp"),
-    ):
-        if not check_module(pkg):
-            errors.append(f"Missing Python package '{pip_name}'. Run: python -m pip install Pillow numpy scipy texture2ddecoder ispc_texcomp")
+    pip_command = f'"{sys.executable}" -m pip install -r "{REQUIREMENTS}"'
+    bad_packages = []
+    for name, wanted in pinned_packages():
+        found = installed_version(name)
+        if found == wanted:
+            print(f"  [OK] Python package: {name} {found}")
         else:
-            print(f"  [OK] Python package available: {pip_name}")
-    if check_module("shapely"):
-        print("  [OK] Python package available: shapely")
-    else:
-        warnings.append("Optional package 'shapely' not installed (needed for active NAV polygon splitting). Run: python -m pip install shapely")
+            bad_packages.append(f"{name} {wanted} (found: {found or 'none'})")
+    if bad_packages:
+        errors.append("The build needs these exact Python package versions: " + ", ".join(bad_packages)
+                      + f"\n    Run: {pip_command}")
 
     col_backend = ROOT / "source" / "components" / "maps" / "collision_backend" / "sk_field_collision.py"
     nav_backend = ROOT / "source" / "components" / "maps" / "nav_backend" / "fresh_navmesh_multitile_bundle.py"
@@ -198,7 +203,7 @@ def preflight(edf41: Path, edf6: Path) -> tuple[bool, list[str], list[str]]:
     warnings.append(
         "ALPHA NOTE: This single .bat launcher now bundles everything (147-mission builder, "
         "all 16 .MAD collision builders, Authoring Suite suite_tools, active NAV backend, "
-        "and Recast navbake_research.dll). Active B/C polygon splitting requires 'shapely'."
+        "and Recast navbake_research.dll)."
     )
 
     return len(errors) == 0, errors, warnings
@@ -259,10 +264,8 @@ def main() -> int:
         preflight_only = prompt_yes_no("Run preflight check only first (recommended)?", True)
         if not preflight_only:
             args.build_all_mad = prompt_yes_no("Rebuild all 16 *.MAD collision files (7 SK + 9 non-SK)?", True)
-            if check_module("shapely"):
-                args.build_active_nav = prompt_yes_no("Bake active HUMAN/BIG NAV (.HKT/.NVMD with B/C modifiers)?", True)
-            else:
-                print("  [!] 'shapely' is not installed — active B/C NAV requires: python -m pip install shapely")
+            args.build_active_nav = prompt_yes_no("Bake active HUMAN/BIG NAV (.HKT/.NVMD with B/C modifiers)?", True)
+            if not args.build_active_nav:
                 args.build_all_nav = prompt_yes_no("Fallback to neutral Recast HUMAN/BIG NAV instead?", True)
     else:
         if edf41 is None or edf6 is None:
@@ -279,7 +282,7 @@ def main() -> int:
     print(f"  Target:  {target_label}")
     print()
 
-    ok, errors, warnings = preflight(edf41, edf6)
+    ok, errors, warnings = preflight(edf41, edf6, args.build_active_nav)
     for w in warnings:
         print(f"  [WARN] {w}")
     for e in errors:
