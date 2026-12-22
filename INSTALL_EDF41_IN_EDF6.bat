@@ -1,11 +1,11 @@
 @echo off
-setlocal enabledelayedexpansion
+setlocal
 chcp 65001 >nul
 
-title EDF 4.1 in EDF 6 - Alpha Installer (v0.3.1-alpha)
+title EDF 4.1 in EDF 6 - Alpha Installer (v0.3.2-alpha)
 
 echo ========================================================================
-echo   EDF 4.1 in EDF 6  ^|  v0.3.1-alpha Installer / Local Builder
+echo   EDF 4.1 in EDF 6  ^|  v0.3.2-alpha Installer / Local Builder
 echo ========================================================================
 echo.
 echo   WARNING: Early ALPHA release (NOT beta, NOT fully playable yet).
@@ -14,17 +14,37 @@ echo.
 
 cd /d "%~dp0"
 
-where python >nul 2>nul
-if errorlevel 1 (
-    echo [ERROR] Python 3 was not found in PATH.
-    echo         Install Python 3.12 ^(x64^) and check "Add Python to PATH".
-    echo         Then install dependencies: python -m pip install -r requirements.txt
+if not exist "%~dp0tools\installer.py" (
+    echo [ERROR] The installer files are missing next to this .bat.
+    echo         Extract the whole ZIP to a folder first, then run the .bat from there.
     echo.
     pause
     exit /b 1
 )
 
-python tools\installer.py %*
+rem The release ZIP has its own Python in runtime\. Python settings of this PC must not affect it.
+set "PYTHONHOME="
+set "PYTHONPATH="
+set "PYTHONSTARTUP="
+set "PYTHONNOUSERSITE=1"
+set "PYTHONUTF8=1"
+set "PYTHONUNBUFFERED=1"
+set "PY=%~dp0runtime\python.exe"
+if exist "%PY%" goto run
+
+rem Git checkout without runtime\: use the installed Python.
+set "PYTHONNOUSERSITE="
+set "PY=python"
+where python >nul 2>nul
+if errorlevel 1 (
+    echo [ERROR] runtime\python.exe is missing. Download the installer ZIP from Releases and extract all of it.
+    echo.
+    pause
+    exit /b 1
+)
+
+:run
+"%PY%" "%~dp0tools\installer.py" %*
 set "RC=%ERRORLEVEL%"
 
 echo.

@@ -1,4 +1,4 @@
-# Untested & Unverified Items (`v0.3.1-alpha`)
+# Untested & Unverified Items (`v0.3.2-alpha`)
 
 This document tracks every area identified during development (Sessions **S1–S8** and execution ledger **B00–B16**) that has **not yet been confirmed in live EDF 6 gameplay**.
 

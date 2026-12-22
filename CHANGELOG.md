@@ -1,5 +1,15 @@
 # Changelog
 
+## `v0.3.2-alpha` (2026-12-22)
+
+Install with a double-click: nothing else has to be installed for the build.
+
+- The release ZIP has its own Python 3.12 with all packages (`runtime/`). No Python, `PATH`, pip, or internet access needed, and Python settings of the PC no longer affect the build.
+- The `.bat` asks only for the two game folders. Steam libraries on every drive are found automatically; a folder can be dragged into the window.
+- Free disk space and write access are checked before the build. Temporary build files are removed at the end.
+- Clear message when the `.bat` is started from inside the ZIP.
+- The game files produced by the build are the same as in `v0.3.1-alpha`.
+
 ## `v0.3.1-alpha` (2026-12-22)
 
 Fixes the build on a PC with freshly installed Python packages.

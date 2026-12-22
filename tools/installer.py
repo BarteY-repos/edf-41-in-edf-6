@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.3.1-alpha)."""
+"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.3.2-alpha)."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import importlib.metadata
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import winreg
 from datetime import datetime
 from pathlib import Path
 
@@ -18,6 +21,9 @@ sys.path.append(str(ROOT / "source" / "components" / "missions" / "tools"))
 import build_pool  # noqa: E402
 TARGET_EDF6_DLL_SHA256 = "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916"
 BUNDLE_FOLDER = "EDF41_Standalone"
+BUILD_GB = 15  # temporary build files (7.3 GB measured before assembly, plus a margin)
+BUNDLE_GB = 9  # finished bundle
+MAX_OUTPUT_PATH = 110  # the longest build file adds about 142 characters; Windows stops at 259
 
 COMMON_EDF41_PATHS = [
     r"C:\Program Files (x86)\Steam\steamapps\common\Earth Defense Force 4.1",
@@ -46,9 +52,31 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def steam_libraries() -> list[Path]:
+    """Every Steam library folder on this PC."""
+    roots = []
+    for hive, key, name in (
+        (winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath"),
+        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
+    ):
+        try:
+            with winreg.OpenKey(hive, key) as handle:
+                roots.append(Path(winreg.QueryValueEx(handle, name)[0]))
+        except OSError:
+            pass
+    libraries = list(roots)
+    for root in roots:
+        try:
+            text = (root / "steamapps" / "libraryfolders.vdf").read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        libraries += [Path(raw.replace("\\\\", "\\")) for raw in re.findall(r'"path"\s+"([^"]+)"', text)]
+    return libraries
+
+
 def detect_path(candidates: list[str], marker: str) -> Path | None:
-    for raw in candidates:
-        p = Path(raw)
+    steam = [library / "steamapps" / "common" / Path(candidates[0]).name for library in steam_libraries()]
+    for p in [*steam, *map(Path, candidates)]:
         if (p / marker).is_file():
             return p
     return None
@@ -61,32 +89,24 @@ def strip_quotes(value: str) -> str:
     return value
 
 
-def prompt_path(label: str, default: Path | None) -> Path:
-    suffix = f" [{default}]" if default else ""
+def prompt_path(game: str, default: Path | None, marker: str) -> Path:
+    print()
+    if default:
+        print(f"{game} found: {default}")
+        question = "Press Enter to use it, or drag another folder here: "
+    else:
+        question = f"Drag your {game} folder here (or paste its path) and press Enter: "
     while True:
-        raw = strip_quotes(input(f"{label}{suffix}: "))
+        raw = strip_quotes(input(question))
         if not raw and default:
             return default
         if raw:
             p = Path(raw)
-            if p.is_dir():
+            if p.is_file():
+                p = p.parent
+            if (p / marker).is_file():
                 return p
-            print(f"  [!] Directory not found: {p}")
-        else:
-            print("  [!] Please enter a valid directory path.")
-
-
-def prompt_yes_no(label: str, default: bool = True) -> bool:
-    hint = "[Y/n]" if default else "[y/N]"
-    while True:
-        raw = input(f"{label} {hint}: ").strip().lower()
-        if not raw:
-            return default
-        if raw in ("y", "yes", "t", "tak"):
-            return True
-        if raw in ("n", "no", "nie"):
-            return False
-        print("  [!] Enter Y or N.")
+            print(f"  [!] {marker} is not in this folder: {p}")
 
 
 def pinned_packages() -> list[tuple[str, str]]:
@@ -209,6 +229,31 @@ def preflight(edf41: Path, edf6: Path, active_nav: bool = False) -> tuple[bool, 
     return len(errors) == 0, errors, warnings
 
 
+def space_and_access_errors(output_root: Path, edf6: Path | None) -> list[str]:
+    """Problems that would otherwise show up only at the end of a long build."""
+    errors = []
+    if len(str(output_root)) > MAX_OUTPUT_PATH:
+        errors.append(f"The build folder path is too long ({len(str(output_root))} characters, limit {MAX_OUTPUT_PATH}): {output_root}\n"
+                      "    Move the extracted installer to a shorter folder, for example C:\\EDF41_Builder.")
+        return errors
+    need: dict[str, int] = {}
+    folders = [(output_root, BUILD_GB)] + ([(edf6 / "Mods", BUNDLE_GB)] if edf6 else [])
+    for folder, gb in folders:
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryFile(dir=folder):
+                pass
+        except OSError as exc:
+            errors.append(f"Cannot write to {folder} ({exc.strerror}).")
+            continue
+        need[folder.drive] = need.get(folder.drive, 0) + gb
+    for drive, gb in need.items():
+        free = shutil.disk_usage(drive + "\\").free / 1024**3
+        if free < gb:
+            errors.append(f"Not enough free space on {drive} {free:.0f} GB free, about {gb} GB needed during the build.")
+    return errors
+
+
 def install_prebuilt_dll_if_requested(edf6: Path) -> None:
     prebuilt = ROOT / "plugins" / "EDF41Compatibility.dll"
     if not prebuilt.is_file():
@@ -236,7 +281,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edf41", type=Path, help="Path to EDF 4.1 installation folder")
     parser.add_argument("--edf6", type=Path, help="Path to EDF 6 installation folder")
-    parser.add_argument("--output", type=Path, default=ROOT / "output", help="Output folder for local build stage")
+    parser.add_argument("--output", type=Path, help="Folder for the build files (default: output\\ next to the .bat)")
     parser.add_argument("--install-to-edf6", action="store_true", help="Target EDF 6 Mods\\MissionBundles\\EDF41_Standalone")
     parser.add_argument("--preflight-only", action="store_true", help="Validate environment and paths without building")
     parser.add_argument("--build-sk-mad", action="store_true", help="Also build the 7 SK_*.MAD collision files from EDF 4.1 CPKs")
@@ -250,23 +295,18 @@ def main() -> int:
     build_pool.pin_numpy(os.environ)  # inherited by every build step
 
     interactive = args.edf41 is None and args.edf6 is None
+    output_root = (args.output or ROOT / "output").resolve()
     edf41 = args.edf41
     edf6 = args.edf6
     install_direct = args.install_to_edf6
     preflight_only = args.preflight_only
 
     if interactive:
-        detected41 = detect_path(COMMON_EDF41_PATHS, "EDF41.exe")
-        detected6 = detect_path(COMMON_EDF6_PATHS, "EDF.dll")
-        edf41 = prompt_path("Enter EDF 4.1 installation directory", detected41)
-        install_direct = prompt_yes_no("Install directly into EDF 6 (Mods\\MissionBundles\\EDF41_Standalone)?", True)
-        edf6 = prompt_path("Enter EDF 6 installation directory", detected6)
-        preflight_only = prompt_yes_no("Run preflight check only first (recommended)?", True)
-        if not preflight_only:
-            args.build_all_mad = prompt_yes_no("Rebuild all 16 *.MAD collision files (7 SK + 9 non-SK)?", True)
-            args.build_active_nav = prompt_yes_no("Bake active HUMAN/BIG NAV (.HKT/.NVMD with B/C modifiers)?", True)
-            if not args.build_active_nav:
-                args.build_all_nav = prompt_yes_no("Fallback to neutral Recast HUMAN/BIG NAV instead?", True)
+        edf41 = prompt_path("EDF 4.1", detect_path(COMMON_EDF41_PATHS, "EDF41.exe"), "EDF41.exe")
+        edf6 = prompt_path("EDF 6", detect_path(COMMON_EDF6_PATHS, "EDF.dll"), "EDF.dll")
+        # No more questions: build everything and install it, unless --output asks for another place.
+        install_direct = install_direct or args.output is None
+        args.build_all_mad = args.build_active_nav = True
     else:
         if edf41 is None or edf6 is None:
             parser.error("Provide both --edf41 and --edf6 when running non-interactively.")
@@ -274,7 +314,7 @@ def main() -> int:
     edf41 = edf41.resolve()
     edf6 = edf6.resolve()
 
-    target_label = f"<EDF6>\\Mods\\MissionBundles\\{BUNDLE_FOLDER}" if install_direct else str(args.output.resolve())
+    target_label = f"<EDF6>\\Mods\\MissionBundles\\{BUNDLE_FOLDER}" if install_direct else str(output_root)
     print()
     print("=== Preflight Verification ===")
     print(f"  EDF 4.1: {edf41}")
@@ -287,6 +327,11 @@ def main() -> int:
         print(f"  [WARN] {w}")
     for e in errors:
         print(f"  [FAIL] {e}")
+
+    if not args.update_dll_only and not args.preflight_only:
+        for e in space_and_access_errors(output_root, edf6 if install_direct else None):
+            print(f"  [FAIL] {e}")
+            ok = False
 
     if not ok:
         print()
@@ -304,7 +349,6 @@ def main() -> int:
         print("[OK] Preflight passed! Re-run without --preflight-only to execute the source-stage build.")
         return 0
 
-    output_root = args.output.resolve()
     if any(output_root.is_relative_to(p) for p in (edf41, edf6)):
         print("[FAIL] Output folder must be outside EDF 4.1 and EDF 6 game directories.")
         return 1
@@ -332,6 +376,7 @@ def main() -> int:
     sk_out = None
     nonsk_out = None
     nav_out = None
+    act_work = None
     if args.build_sk_mad or args.build_all_mad:
         sk_levels = [
             "SK_CRATER01", "SK_HEIGEN02", "SK_KAIGAN01",
@@ -449,6 +494,12 @@ def main() -> int:
         return asm_res.returncode
     print()
     print(f"[DONE] Playable MissionBundle ready at: {bundle_dest}")
+    if interactive:
+        # Only folders made by this run; on an error they stay for the bug report.
+        for folder in (stage_out, sk_out, nonsk_out, nav_out, act_work):
+            if folder is not None and folder != bundle_dest:
+                shutil.rmtree(folder, ignore_errors=True)
+        print("[OK] Temporary build files removed.")
     return 0
 
 
