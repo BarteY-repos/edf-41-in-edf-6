@@ -1,4 +1,4 @@
-# Installation Guide (`v0.3.2-alpha`)
+# Installation Guide (`v0.3.3-alpha`)
 
 > **Important:** Because this is an **alpha**, read [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [NOTICE.md](NOTICE.md) before installing. Back up your EDF 6 saves and any existing `Mods/MissionBundles/EDF41_Standalone` folder first.
 
@@ -21,7 +21,7 @@ Python is **not** required: the release ZIP has its own Python 3.12 with the exa
 
 ## Option A — Single `.bat` Launcher (Recommended)
 
-1. Extract `edf-41-in-edf-6-v0.3.2-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
+1. Extract `edf-41-in-edf-6-v0.3.3-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
 2. Double-click **`INSTALL_EDF41_IN_EDF6.bat`**.
 3. Confirm the EDF 4.1 folder, then the EDF 6 folder. If the installer finds a game, press Enter. If not, drag the game folder into the window (or paste its path) and press Enter.
 4. The installer checks both games and the free space, builds everything, and installs the bundle to `<EDF6>\Mods\MissionBundles\EDF41_Standalone`. Temporary build files are removed at the end. An older bundle is moved to `<EDF6>\Mods\_EDF41_Backups\`, about 7 GB per copy; delete old copies yourself.
@@ -82,6 +82,7 @@ Mod Platform enforces `len(id + "@" + version + "/" + pack) <= 127`. For `id = "
 
 ## Troubleshooting
 
+- **EDF 6 crashes while a mission loads, or subtitles show codes such as `E002_08`:** bundles built with `v0.3.0-alpha` to `v0.3.2-alpha` have 9 map files that EDF 6 cannot read and no subtitle text for EDF 4.1 voice lines. Close the game, start `REPAIR_EDF41_BUNDLE.bat`, and give your EDF 6 folder. The old files are kept in `<EDF6>\Mods\_EDF41_Backups\`.
 - **`EDF.dll SHA-256 mismatch`:** Your EDF 6 version does not match Steam build `0x678CCB46`. Update/verify EDF 6 via Steam.
 - **`The build needs these exact Python package versions`:** This appears only in a git checkout. Run the command shown by the installer. If other programs use the same Python with newer packages, create a separate environment first: `python -m venv .venv`, then `.venv\Scripts\activate`, and start the `.bat` from that window.
 - **`The build folder path is too long`:** Move the extracted installer to a short folder such as `C:\EDF41_Builder`.

@@ -21,6 +21,10 @@
 //    dot((target+Y30)-dragon.position, dragon.forward) < 0. Helper 0x1F02A0 reads that target point for steering but never
 //    writes it. The callback 0x1F1580 then plays source se_table[3]. R16 reproduces that one-shot event directly from
 //    the already recovered MAB flame windows and the target/transform fields; target DragonSmall slot 8 remains untouched.
+//  - The approach (edf41dragon_approach.h). DragonBig flies at a point 30 over its target, starts the attack 100..250 from it
+//    and gives up after 30 s (EDF41 0x1F0FC0: 0x1F1133, 0x1F107B / 0x1F1083, 0x1F1150); the class is the small dragon's, 10
+//    over it, 40..100, 15 s (0x330FD0: 0x3310DF, 0x331040 / 0x331048, 0x33110F), which takes the giant into the ground and
+//    the buildings. The steering call at 0x3310FF gets 4.1's point; the point is the caller's own, so its distance tests use it.
 //  - The ranges: 4.1 wanders to points up to 500 from home (0x1f0122) where the class picks within 100 (the calls at
 //    0x334A21 / 0x334A57 of 0x33AC10, radius in xmm2), stays on the ground to fight a target within 500 (EDF41 0x1efd83;
 //    the class writes 100 to [+0x1C70], 0x3346B0) and recovers from an attack with a factor 1.0 (0x1f000c; the class's
@@ -31,6 +35,7 @@
 // EDF.dll TimeDateStamp 0x678CCB46.
 #include "crew.h"
 #include "edf41classes.h"
+#include "edf41dragon_approach.h"
 #include "edf41dragon_wake.h"
 #include "dragon_breath.h"
 #include "enemy_control_native.h"
@@ -53,6 +58,8 @@ constexpr std::size_t kCruise=0x33AC10;
 constexpr std::size_t kCruiseSites[]={0x334A21,0x334A57};
 constexpr std::size_t kFireball=0x33AE30;
 constexpr std::size_t kGlideFireSite=0x3359CA;
+constexpr std::size_t kSteer=0x32FF90,kApproachSteerSite=0x3310FF;
+constexpr std::size_t kApproachRadiusAt=0x1CAC,kApproachClockAt=0x1C18;   // the start radius; a pointer to the state's seconds
 constexpr std::size_t kBodySetState=0x3389E0;   // (state machine, {fn, 0}*, 0)
 constexpr std::size_t kHoverAttackState=0x33A320;
 constexpr std::size_t kBodyMachineAt=0x1CD0;
@@ -123,6 +130,7 @@ using TargetOfFn=char*(__fastcall*)(void*);
 using RestSumFn=float(__fastcall*)(void*);
 using CruiseFn=void(__fastcall*)(void*,void*,float);
 using FireballFn=void(__fastcall*)(void*);
+using SteerFn=void(__fastcall*)(void*,float*,float,float,bool,float);
 using KeyNodeFn=const Node*(__fastcall*)(void*,const wchar_t*);
 using StateByNameFn=int(__fastcall*)(void*,int,const wchar_t*,bool);
 using PlayStateFn=bool(__fastcall*)(void*,int,int,int);
@@ -148,6 +156,8 @@ struct Dragon : edf41dragon::DragonBreath {
     unsigned probe=0;
     std::uint32_t knockTicks=0,knockLogged=0;
     std::uint32_t ticks=0;
+    float approachClock=0.0f;
+    int approachLogged=0;
 };
 
 TickFn nextTick=nullptr;
@@ -541,6 +551,28 @@ void __fastcall CruiseHook(void* self,void* out,float radius) {
     reinterpret_cast<CruiseFn>(image+kCruise)(self,out,radius);
 }
 
+// The approach's steering (0x330FD0): the giant's own height, start radius and patience (edf41dragon_approach.h).
+void __fastcall ApproachSteerHook(void* self,float* point,float a,float b,bool c,float e) {
+    if(IsEdf41ObjectScope()) {
+        std::lock_guard<std::mutex> hold(lock);
+        if(Dragon* d=Find(self)) {
+            char* me=static_cast<char*>(self);
+            float* radius=reinterpret_cast<float*>(me+kApproachRadiusAt);
+            const float before=*radius;
+            *radius=edf41dragon::StartRadius(before);
+            point[1]+=edf41dragon::kExtraHeight;
+            if(float* clock=*reinterpret_cast<float**>(me+kApproachClockAt))*clock=edf41dragon::SlowClock(*clock,d->approachClock);
+            if(before!=*radius && d->approachLogged<8) {
+                ++d->approachLogged;
+                const float* pos=reinterpret_cast<const float*>(me+kPosAt);
+                Log("EDF41DRAGON %p approach: from y %.0f to y %.0f (30 over the target), start radius %.0f -> %.0f",self,pos[1],
+                    point[1],before,*radius);
+            }
+        }
+    }
+    reinterpret_cast<SteerFn>(image+kSteer)(self,point,a,b,c,e);
+}
+
 void __fastcall GlideFireHook(void* self) {
     if(!IsEdf41ObjectScope())return reinterpret_cast<FireballFn>(image+kFireball)(self);
     char* me=static_cast<char*>(self);
@@ -589,7 +621,9 @@ bool InstallEdf41Dragon() noexcept {
     for(const std::size_t site:kCruiseSites)
         cruise+=RedirectCall(image+site,image+kCruise,reinterpret_cast<void*>(&CruiseHook),changed) ? 1 : 0;
     const bool glide=RedirectCall(image+kGlideFireSite,image+kFireball,reinterpret_cast<void*>(&GlideFireHook),changed);
-    Log("EDF41DRAGON hooked: tick=%d cruise=%d/2 glide fire=%d (MissionBundle Enemy Control disabled)",t ? 1 : 0,cruise,glide ? 1 : 0);
-    return t && cruise==2 && glide;
+    const bool approach=RedirectCall(image+kApproachSteerSite,image+kSteer,reinterpret_cast<void*>(&ApproachSteerHook),changed);
+    Log("EDF41DRAGON hooked: tick=%d cruise=%d/2 glide fire=%d approach=%d (MissionBundle Enemy Control disabled)",t ? 1 : 0,cruise,
+        glide ? 1 : 0,approach ? 1 : 0);
+    return t && cruise==2 && glide && approach;
 }
 }  // namespace crew

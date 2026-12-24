@@ -20,10 +20,10 @@ Four groups (GROUPS), each written whole or not at all:
              length in seconds from the wave's HCA header (what the subtitle stays up for).
   table      MISSION/EDF6_VOICETABLE.<CN|EN|JA|KR|SC>.SGO: EDF6's own table plus one row per 4.1 cue key. The game finds a
              cue's caption by its key with one trailing '_E' or '_S' removed (EDF.dll 0x7B17F0), so a row is the cut key; no row
-             prints '＊＊不明な再生キー＊＊'. The text is read at install from the subtitle plugin the player has in
-             EDF4.1/mods/Plugins (subtitles.txt: Simplified, subtitles_zh.txt: Traditional, subtitles_en.txt): CN gets the
-             Traditional, SC the Simplified, EN / JA / KR the English (the plugin has no Japanese or Korean text); a key
-             with no line there gets the English line, else its cue name. The speaker (name) member is empty. None of the text is shipped with the tools.
+             prints '＊＊不明な再生キー＊＊'. The English text is captions/edf41_captions_en.txt, transcribed from the voice lines
+             for this project; every language gets it. A player with the subtitle plugin in EDF4.1/mods/Plugins gets its
+             Traditional (subtitles_zh.txt) text for CN and its Simplified (subtitles.txt) for SC. A key with no line gets
+             its cue name. The speaker (name) member is empty.
 
     build(root6, root41)   -> {path under Mods: bytes}      everything, in memory (the voice AWBs are ~1.6 GB together)
     install(root6, root41, say) -> (written, skipped)       group by group, each written as soon as it is converted
@@ -54,8 +54,8 @@ from modfiles import load_json, sha256, sha256_file  # noqa: E402
 OWNER = 'edf41sound'   # pylib/ledger.py OWNERS
 # raise a group's number when its converter's output changes: that group (only) is converted again. table 2: the rows
 # gained the 'name' / 'caption' member names the game reads them by (version 1 wrote unnamed [speaker, text] lists).
-# table 4: the native lookup removes one trailing _E / _S, never an embedded one (E115_001_E_B keeps its full key).
-VERSIONS = {'weapon': 1, 'voice.JA': 1, 'voice.EN': 1, 'table': 4}
+# table 5: English text from captions/. table 4: the native lookup removes one trailing _E / _S, never an embedded one (E115_001_E_B keeps its full key).
+VERSIONS = {'weapon': 1, 'voice.JA': 1, 'voice.EN': 1, 'table': 5}
 STAMP = '.edf41sound.json'   # Mods/: {group: {'version': VERSIONS[group], 'source': {file: [size, mtime ns]}}}
 
 Blob = bytes | bytearray
@@ -73,6 +73,7 @@ VOICES = {'JA': ('TIKYUU4_VOICE.AWB', 'TIKYUU4_VOICE_LIST.AWE'),
 CAPTIONS = {'CN': 'subtitles_zh.txt', 'EN': 'subtitles_en.txt', 'JA': 'subtitles_en.txt', 'KR': 'subtitles_en.txt',
             'SC': 'subtitles.txt'}
 PLUGINS = ('mods', 'Plugins')   # under the EDF4.1 folder
+ENGLISH = os.path.join(HERE, '..', 'captions', 'edf41_captions_en.txt')   # KEY=text, as the plugin's files
 
 
 def voice_rels(lang: str) -> list[str]:
@@ -269,8 +270,13 @@ def voice_tables(root6: str, root41: str) -> dict[str, Blob]:
     game = rootcpk.Game(root6)
     keys = cue_keys(root41)
     out: dict[str, Blob] = {}
+    english = read_captions(ENGLISH)
+    own = set(dsgo.parse(game.read('MISSION', 'EDF6_VOICETABLE.EN.SGO')).root.items[0].names.values())
+    lost = [key for key in keys if key not in own and key not in SILENT_KEYS and not english.get(key)]
+    if lost:
+        raise ValueError(f'{ENGLISH}: no text for {len(lost)} voice lines, first {lost[:3]}')
     for lang, name in CAPTIONS.items():
-        text = {**read_captions(plugin_path(root41, CAPTIONS['EN'])), **read_captions(plugin_path(root41, name))}
+        text = english if name == CAPTIONS['EN'] else {**english, **read_captions(plugin_path(root41, name))}
         out[table_rel(lang)] = add_rows(game.read('MISSION', f'EDF6_VOICETABLE.{lang}.SGO'), keys, text)
     return out
 

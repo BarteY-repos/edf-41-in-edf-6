@@ -9,7 +9,7 @@
 // (Edf41DevShootBlast 20, damage 200, hundreds of shots at the 125 enabled panels) took nothing; plain bullets had destroyed 122 / 125
 // on 2026-10-15. In 4.1 rockets and missiles damage the panels.
 //
-// Collision filter info (hkpGroupFilterBase<Config<5, 5, 5, 16>>, composed by 0xD929F0): layer bits 0..4, subsystem 5..9, "don't
+// Collision filter info (composed by 0xD929F0): layer bits 0..4, subsystem 5..9, "don't
 // collide with" 10..14, system group 15..30. The filter enables layer pairs by its lookup table (32 words, word a bit b).
 #pragma once
 
@@ -36,20 +36,6 @@ constexpr int HitLayer(int part,int hull,int areaQuery,const std::uint32_t* tabl
     if(Sees(table,areaQuery,part))return part;
     if(Sees(table,areaQuery,hull))return hull;
     return part;
-}
-
-// Translate a source object that had a separate query/broadphase proxy onto a target that exposes only
-// the main body's layer at the compatibility seam.  Unlike HitLayer(), absence of the target table is
-// deliberately fail-closed: preserve the source body layer rather than assume the native body layer.
-// This is used by Mother401's ordinary panels, where EDF4.1 kept the rigid bodies on layer 0 but put the
-// ragdoll's internal query container on layer 13.
-constexpr int QueryProxyTranslation(int sourceBody,int nativeBody,int query,const std::uint32_t* table) noexcept {
-    if(sourceBody<0 || sourceBody>=kLayers)return sourceBody;
-    if(nativeBody<0 || nativeBody>=kLayers)return sourceBody;
-    if(!table)return sourceBody;
-    if(Sees(table,query,sourceBody))return sourceBody;
-    if(Sees(table,query,nativeBody))return nativeBody;
-    return sourceBody;
 }
 
 }  // namespace crew::edf41layer

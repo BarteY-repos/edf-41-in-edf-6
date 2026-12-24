@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE_FOLDER = "EDF41_Standalone"
 BUNDLE_ID = "edf41-standalone"
-BUNDLE_VERSION = "0.3.2-alpha-s4.5"  # 16 chars (well under Mod Platform's 101-char limit!)
+BUNDLE_VERSION = "0.3.3-alpha-s4.5"  # 16 chars (well under Mod Platform's 101-char limit!)
 SKIP_CAVE_MAES = {
     "IG_CAVE01_FINE.MAE",
     "IG_HORNETCAVE01_FINE.MAE",
@@ -126,6 +126,8 @@ def assemble_bundle(
     for level, info in source["map_visuals"]["sk"]["maps"].items():
         for rel in info["files_sha256"]:
             stage_copy(source_stage / "map_visuals/sk" / rel, f"override/{rel}")
+    for rel in source["map_visuals"]["sk"]["shaders"]:
+        stage_copy(source_stage / "map_visuals/sk" / rel, f"override/{rel}")
 
     # 3. Runtime prerequisites: audio & objects
     prereq = source["runtime_prerequisites"]
@@ -208,6 +210,24 @@ def assemble_bundle(
                 stage_copy(nf, f"override/MAP/{nf.name}")
                 nav_count += 1
     print(f"  [OK] Included {nav_count} built NAV file(s).")
+
+    # 6b. Routes and tree rules inside the .MAC files. Only here: active NAV reads the .MAC files of the source stage.
+    sys.path.insert(0, str(ROOT / "bundle_tools"))
+    import map_members
+    fixed = map_members.convert_maps(staging / "override/MAP")
+    for name, data in fixed.items():
+        map_members.replace_file(staging / "override/MAP" / name, data)
+        hashes[f"override/MAP/{name}"] = sha256(data).hexdigest()
+    print(f"  [OK] Converted routes and tree rules in {len(fixed)} .MAC file(s) to EDF 6's layout.")
+
+    # 6c. Subtitles of the lines that every soldier says in his own voice
+    import captions
+    cues = captions.wildcard_cues(staging)
+    for name, data in captions.fill_tables(staging / "override/MISSION", cues).items():
+        map_members.replace_file(staging / "override/MISSION" / name, data)
+        hashes[f"override/MISSION/{name}"] = sha256(data).hexdigest()
+    if captions.fix_missions(staging):
+        raise ValueError("a mission still names a voice line in EDF 4.1's form (%s)")
 
     # 7. Publish map_render41 shaders (override/SHADER/DX11/E41MAPS_*.SGO), material rules & weather_probe
     render_info = prereq.get("map_render41")
@@ -311,6 +331,10 @@ def assemble_bundle(
         "runtime_plugins": [{"path": plugin_rel, "sha256": plugin_sha, "required": True}],
     }
     (staging / "bundle.json").write_text(json.dumps(bundle_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # A route file in EDF 4.1's layout crashes EDF 6 while the mission loads: never publish such a bundle.
+    maps, missions = map_members.check_bundle_routes(staging)
+    print(f"  [OK] Checked the routes of {maps} maps and {missions} mission files.")
 
     # Backup existing output (outside Mods\MissionBundles\!), then swap staging into output
     if output.exists():

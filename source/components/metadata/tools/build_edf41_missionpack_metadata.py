@@ -41,7 +41,12 @@ PACKS={
    'descs':{'CN':'遊玩 EDF4.1 任務包２。','EN':'Play EDF4.1 Mission Pack 2.','JA':'EDF4.1 ミッションパック２をプレイします。','KR':'EDF4.1 미션 팩 2을(를) 플레이합니다.','SC':'游玩 EDF4.1 任务包２。'},
  },
 }
-M_NAME,M_DESC,M_BGM,M_MST,M_FILES,M_ONLINE,M_CONTENT,M_TYPE=0,1,3,5,6,8,9,10
+M_NAME,M_DESC,M_BGM,M_MST,M_FILES,M_DIFFICULTY,M_ONLINE,M_CONTENT,M_TYPE=0,1,3,5,6,7,8,9,10
+E41_DIFFICULTY=6  # EDF4.1 has no MST member, so its difficulties are one member earlier
+# Members of one difficulty that come from EDF4.1: enemy level range, player-count factors, online health and attack,
+# allied soldiers, and the pair next to them. 2 (weapon boxes), 6 and 7 (weapon and armor limits online) stay EDF6's,
+# because the player uses EDF6 equipment.
+E41_BALANCE=(0,1,3,4,5)
 REQ_CONFIG=('ModeList','PackageName','SoldierInit','SoldierWeaponCategory','WeaponTable','WeaponText')
 
 def sha_bytes(b:bytes)->str:return hashlib.sha256(b).hexdigest()
@@ -104,7 +109,17 @@ def _patch_text_rows(orig:list,zh_root:Path|None,app_id:int|None)->tuple[dict[st
    out['CN']=list(out['EN']);prov['CN']='fallback: EN (OpenCC unavailable)'
  return out,prov
 
-def _mode_config(stock_raw:bytes,cfg:dict)->bytes:
+def _source_balance(raw:bytes)->dict[int,list]:
+ """EDF4.1's five difficulties, offline (0) and online (1), from its CONFIG.SGO or a DLC's PACKAGE.SGO."""
+ table=sgo.read(raw)[1]['ModeList'];out={}
+ for online in (0,1):
+  levels=table[online][E41_DIFFICULTY]
+  if int(table[online][M_ONLINE-1])!=online or len(levels)!=5 or any(len(x)!=8 for x in levels):
+   raise RuntimeError('EDF4.1 ModeList has an unknown layout')
+  out[online]=levels
+ return out
+
+def _mode_config(stock_raw:bytes,cfg:dict,source_raw:bytes)->bytes:
  ver,members=sgo.read(stock_raw)
  if tuple(members)!=REQ_CONFIG:raise RuntimeError(f'DefaultPackage CONFIG roots {tuple(members)!r}, expected {REQ_CONFIG!r}')
  table=members['ModeList']
@@ -115,7 +130,7 @@ def _mode_config(stock_raw:bytes,cfg:dict)->bytes:
   except (TypeError,ValueError):continue
   if online==typ and content==cfg['like'] and online in (0,1):chosen[online]=row
  if set(chosen)!={0,1}:raise RuntimeError(f"stock CONFIG lacks exact offline/online profile for content {cfg['like']}")
- rows=[];slot=cfg['source_slot']
+ rows=[];slot=cfg['source_slot'];balance=_source_balance(source_raw)
  for online in (0,1):
   mode='ONLINE' if online else 'OFFLINE';title='Online' if online else 'Offline'
   r=copy.deepcopy(chosen[online])
@@ -123,6 +138,11 @@ def _mode_config(stock_raw:bytes,cfg:dict)->bytes:
   r[M_DESC]=f'GameMode_Desc_{title}_MissionPack{slot:02d}'
   r[M_BGM]=cfg['bgm'];r[M_MST]=cfg['mst']
   r[M_FILES]=[f'app:/Mission/MISSIONLIST_MISSIONPACK{slot:02d}.{mode}.LIST.SGO',f'app:/Mission/MISSIONLIST_MISSIONPACK{slot:02d}.{mode}.TXT.%LOCALE%.SGO',f'app:/Mission/MISSIONLIST_MISSIONPACK{slot:02d}.{mode}.IMAGE.RAB']
+  if len(r[M_DIFFICULTY])!=5 or any(len(x)!=8 for x in r[M_DIFFICULTY]):raise RuntimeError('EDF6 ModeList has an unknown layout')
+  for level,original in zip(r[M_DIFFICULTY],balance[online]):
+   for k in E41_BALANCE:
+    if len(level[k])!=len(original[k]):raise RuntimeError(f'ModeList difficulty member {k} differs in length')
+    level[k]=copy.deepcopy(original[k])
   r[M_ONLINE]=online;r[M_CONTENT]=slot;r[M_TYPE]=online
   rows.append(r)
  members['ModeList']=rows
@@ -214,6 +234,7 @@ def main()->int:
   'dlc1':(dlcs['mp01'].read('MISSION/MISSIONLIST.SGO'),dlcs['mp01'].read('MISSION/MISSIONTEXT.SGO'),dlcs['mp01'].read('MISSION/MISSIONIMAGE.RAB'),dlcs['mp01'].app_id),
   'dlc2':(dlcs['mp02'].read('MISSION/MISSIONLIST.SGO'),dlcs['mp02'].read('MISSION/MISSIONTEXT.SGO'),dlcs['mp02'].read('MISSION/MISSIONIMAGE.RAB'),dlcs['mp02'].app_id),
  }
+ balance_src={'campaign':e41.read('DEFAULTPACKAGE/CONFIG.SGO'),'dlc1':dlcs['mp01'].read('PACKAGE.SGO'),'dlc2':dlcs['mp02'].read('PACKAGE.SGO')}
  all_repl={};pack_reports={};all_keys=[];thumb_fallback=[]
  for pid,cfg in PACKS.items():
   list_src,text_src,image_src,app_id=source[pid];source_ids=mission_ids(list_src);ids=want[pid]
@@ -239,7 +260,7 @@ def main()->int:
     if origin!='ORIGINAL_EDF41_TEXTURE':thumb_fallback.append(mid)
   converted={mid:_resize_dds(raw_thumbs[mid]) for mid in ids}
   root=a.out/'packs'/pid/'metadata';root.mkdir(parents=True,exist_ok=True)
-  cfg_raw=_mode_config(stock_cfg,cfg);cfg_meta=_write(root/'CONFIG.SGO',cfg_raw)
+  cfg_raw=_mode_config(stock_cfg,cfg,balance_src[pid]);cfg_meta=_write(root/'CONFIG.SGO',cfg_raw)
   variants=[];mode_reports={};keys_ref=None
   for mode in ('OFFLINE','ONLINE'):
    lb,keys=_list_bytes(e6.read(f'MISSION/MISSIONLIST.{mode}.LIST.SGO'),ids,cfg)

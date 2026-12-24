@@ -149,7 +149,7 @@ def exact_delta_gate(report: dict, files: dict[str, bytes], sgo_loader,
                     errors.append(f'{path}: R12 collision paths or class were not verified')
             elif pin['reason'] == 'R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES':
                 h = obj.get('edf41_hector')
-                if cls != 'EDF6_Berserker_Large' or not isinstance(h, dict):
+                if cls != 'EDF41_Hector' or not isinstance(h, dict):
                     errors.append(f'{path}: Hector runtime class/metadata absent')
                 elif (not isinstance(h.get('ai'), list) or len(h['ai']) != 7
                       or not isinstance(h.get('ranges'), list) or len(h['ranges']) != 2

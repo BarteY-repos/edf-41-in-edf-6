@@ -416,7 +416,7 @@ void ReadShieldConfig(void* self,Entry& e) noexcept {
 }
 
 // EDF.dll 54808A calls this before applying damage. The native slot is
-// 54AA40 (true). Leave forced, area, ambiguous and unrelated hits untouched.
+// 54AA40 (true). Leave forced, ambiguous and unrelated hits untouched.
 // Diagnostic only. Do not query the actor table on the early bypass path.
 // The destructor runs after tableLock releases. No borrowed pointers are dereferenced there.
 struct FilterAudit {
@@ -435,6 +435,37 @@ struct FilterAudit {
                 actor,names[result],n,arms,bones,matrices,flags,amount,radius,length2);
     }
 };
+// A blast against a Hector with a shield. true: the Hector takes the damage. Call with tableLock held.
+bool BlastAccept(void* self,const Entry& e,const unsigned char* hit,FilterAudit& audit) noexcept {
+    audit.result=FilterAudit::area;
+    if(audit.flags&0x1000 || !Readable(hit,0x90))return true;  // 0x1000: the game itself ignores shields here
+    const auto* points=*reinterpret_cast<const unsigned char* const*>(hit+0x78);
+    const auto count=*reinterpret_cast<const std::size_t*>(hit+0x88);
+    if(!points || !count || count>256 || !Readable(points,count*0x30))return true;
+    const float* centre=reinterpret_cast<const float*>(hit+0x30);
+    const float* direction=reinterpret_cast<const float*>(hit+0x40);
+    float nearest2=3.4e38f;
+    for(std::size_t j=0;j<count;++j){
+        const auto* p=reinterpret_cast<const float*>(points+j*0x30);
+        const float dx=p[0]-centre[0],dy=p[1]-centre[1],dz=p[2]-centre[2];
+        nearest2=std::fmin(nearest2,dx*dx+dy*dy+dz*dz);
+    }
+    for(int i=0;i<hector::kArms;i++){
+        float m[16];
+        if(!e.shield[i] || e.shieldBone[i]<0 ||
+           !edf41c::BoneMatrix(static_cast<char*>(self)+kSkeletonAt,e.shieldBone[i],m))continue;
+        // In 4.1 a rocket bursts on the shield. Here the shield is no body, so the rocket goes on and bursts on the
+        // Hector: with the burst on its surface, the rocket's own path (+0x40) shows that it came through the shield.
+        if(shield41::blastBlocked(m,centre,points,count) ||
+           (nearest2<1.f && shield41::affineBlocks(m,centre,direction))){
+            audit.result=FilterAudit::blocked;
+            static std::atomic<unsigned> samples{0};
+            if(samples.fetch_add(1)<16)Log("EDF41AI shield blocked blast actor=%p arm=%d radius=%.3g",self,i,audit.radius);
+            return false;
+        }
+    }
+    return true;
+}
 bool __fastcall ShieldAccept(void* self,const void* info) noexcept {
     if(!IsEdf41ObjectScope() || !info || !Readable(info,0x64))return true;
     const auto* hit=static_cast<const unsigned char*>(info);
@@ -442,13 +473,13 @@ bool __fastcall ShieldAccept(void* self,const void* info) noexcept {
     audit.flags=*reinterpret_cast<const unsigned short*>(hit+0x60);
     if(audit.flags&0x40){audit.result=FilterAudit::forced;return true;}
     audit.radius=*reinterpret_cast<const float*>(hit+0x58);
-    if(audit.radius!=0){audit.result=FilterAudit::area;return true;}
     audit.amount=*reinterpret_cast<const float*>(hit+0x50);
     if(!(audit.amount>0)){audit.result=FilterAudit::nonpositive;return true;}
     std::lock_guard<std::mutex> hold(tableLock);
     Entry* e=Find(self);
     if(!e || (!e->shield[0] && !e->shield[1]))return true;
     const float* centre=reinterpret_cast<const float*>(hit+0x30);
+    if(audit.radius!=0)return BlastAccept(self,*e,hit,audit);
     const float* contact=nullptr;
     // As in edf41c::HitBody, use the sub-hit nearest the message centre.
     // Restrict this to direct damage. Never make a ray from a blast normal.
@@ -679,6 +710,19 @@ void StartController(void* self,Entry& e,std::uint64_t seed) noexcept {
     }
     Log("HSDK actor=%p model=%d%c%c controller=%d",self,def.generation,def.left,def.right,ok?1:0);
 }
+// Turns a path explorer round (4.1 0x2235F6..0x223605 and 0x22366F..0x223684): its direction (EDF6 +0x30 `m_direction`,
+// 4.1 +0x28; 0 toward the target, 1 away) and, when it changes, the explorer's own slot for that (EDF6 slot 2, 4.1 slot 0:
+// the mesh explorer goes back to the node it came from, the others do nothing).
+void TurnExplorer(unsigned char* explorer,bool away) noexcept {
+    if(!Readable(explorer,0x34))return;
+    int& direction=*reinterpret_cast<int*>(explorer+0x30);
+    const int wanted=away ? 1 : 0;
+    if(direction==wanted)return;
+    direction=wanted;
+    using TurnFn=void(__fastcall*)(void*);
+    void* const* vtable=*reinterpret_cast<void* const* const*>(explorer);
+    if(Readable(vtable,sizeof(void*)*3))reinterpret_cast<TurnFn>(vtable[2])(explorer);
+}
 void Tick(void* self) noexcept {
     hector::Config cfg;
     const bool marked=ReadConfig(self,cfg);
@@ -774,25 +818,24 @@ void Tick(void* self) noexcept {
         facing[0]=facing[1]=0.f;
         const float* pos=reinterpret_cast<const float*>(raw+kPosAt);
         float goal[3]{};
-        float speed=1.0f;
-        bool go=false;
-        // Native priority as the Berserker state chain does it (0x34DA7F: the follow state is
-        // registered only once the object has encountered, +0x4A0): combat first, then the route.
-        if(e->intent.simulated && have && e->dist>1.e-5f) {
-            goal[0]=target[0]; goal[1]=target[1]; goal[2]=target[2];
-            const auto& order=e->intent.walk;
-            speed=(order.retreat?-1.f:1.f)*order.speed;
-            go=true;
-        } else if(*reinterpret_cast<void* const*>(raw+0x4A8) && *reinterpret_cast<const unsigned char*>(raw+0x4D0)) {
-            // A mission route explorer (+0x4A8) with a live point (+0x4D0): follow it exactly like the
-            // class's own route state does (0x34D910: MoveTo(+0x4C0, ..., +0x1A68) and FaceTarget(+0x4C0, 0.1)).
-            const float* p=reinterpret_cast<const float*>(raw+0x4C0);
-            goal[0]=p[0]; goal[1]=p[1]; goal[2]=p[2];
-            go=std::isfinite(goal[0]+goal[1]+goal[2]);
-            if(go && !e->routeDriven) {
+        const bool fights=e->intent.simulated && have && e->dist>1.e-5f;
+        auto* explorer=*reinterpret_cast<unsigned char* const*>(raw+0x4A8);
+        const float* point=reinterpret_cast<const float*>(raw+0x4C0);
+        const bool routePoint=explorer && *reinterpret_cast<const unsigned char*>(raw+0x4D0) &&
+            std::isfinite(point[0]+point[1]+point[2]);
+        const hector::Drive drive=hector::Choose(routePoint,fights,e->intent.walk,
+            *reinterpret_cast<const float*>(raw+0x4B8));
+        if(explorer)TurnExplorer(explorer,drive.backward);
+        const float speed=drive.backward ? -drive.speed : drive.speed;
+        const bool go=drive.goal!=hector::Goal::None;
+        if(drive.goal==hector::Goal::Route) {
+            goal[0]=point[0]; goal[1]=point[1]; goal[2]=point[2];
+            if(!e->routeDriven) {
                 e->routeDriven=true;
-                Log("HSDK route drives %p: the mission's explorer owns the movement",self);
+                Log("HSDK route drives %p: the mission's explorer owns the movement (fights=%d speed=%g)",self,fights ? 1 : 0,drive.speed);
             }
+        } else if(go) {
+            goal[0]=target[0]; goal[1]=target[1]; goal[2]=target[2];
         }
         if(go) {
             const float dx=goal[0]-pos[0],dz=goal[2]-pos[2];
@@ -802,20 +845,16 @@ void Tick(void* self) noexcept {
             if(std::isfinite(bodyYaw) && std::isfinite(accYaw) && std::isfinite(len) && len>1.e-5f){
                 // +0x12A4 is the yaw channel and +0x12A0 the pitch one: FaceTarget (0x33E840, 0x33E8D1..0x33E946)
                 // computes atan2(dx, dz) - +0x1454 (target yaw accumulator), wraps to [-pi, pi] and clamps to +/-0.1.
-                const float yawErr=std::remainder(std::atan2(dx,dz)-accYaw,2.0f*hector::kPi);
+                const float turn=drive.faceAway ? hector::kPi : 0.f;
+                const float yawErr=std::remainder(std::atan2(dx,dz)+turn-accYaw,2.0f*hector::kPi);
                 facing[0]=0.f;
                 facing[1]=(std::max)(-0.1f,(std::min)(0.1f,yawErr));
                 // +0x1290 is in the body's LOCAL frame, not world space: MoveTo (0x33E3B0, 0x33E48E..0x33E4E7) rotates
                 // (goal - pos) by -bodyYaw (+0x1444), and 0x53D560 (0x53D89C) rotates +0x1290 by +bodyYaw back to world.
                 // Basis from 0x4CD10: xax = (cos y, 0, -sin y), zax = (sin y, 0, cos y).
-                if(speed<0.f) {              // 4.1 0x2238A6..0x2238BF: back off along local -Z while facing the target
-                    command[0]=0.f;
-                    command[2]=speed;
-                } else {
-                    const float cy=std::cos(bodyYaw),sy=std::sin(bodyYaw);
-                    command[0]=(cy*dx-sy*dz)/len*speed;
-                    command[2]=(sy*dx+cy*dz)/len*speed;
-                }
+                // 4.1 0x22389E..0x2238BF: along the body's own facing, forward or (backing off) backward, never sideways.
+                command[0]=0.f;
+                command[2]=speed;
             }
         }
     }
@@ -824,7 +863,9 @@ void Tick(void* self) noexcept {
         ++e->diagTicks;
         float player[3]{};
         const bool playerOk=edf41c::NearestPlayer(reinterpret_cast<const float*>(raw+kPosAt),player);
-        Log("HSDK drive %p native=%d have=%d sim=%d cmd=%g,%g yaw=%g move=%u face=%u gait=%x vel=%g,%g tgt=%p id=%d enc=%u weak=%p rvalid=%u hp=%g state=%u dist=%g tpos=%g,%g,%g player=%d,%g pos=%g,%g zax=%g,%g acc=%g,%g",
+        const auto* path=*reinterpret_cast<const unsigned char* const*>(raw+0x4A8);
+        const bool pathOk=path && Readable(path,0x34);
+        Log("HSDK drive %p native=%d have=%d sim=%d cmd=%g,%g yaw=%g move=%u face=%u gait=%x vel=%g,%g tgt=%p id=%d enc=%u weak=%p rvalid=%u hp=%g state=%u dist=%g tpos=%g,%g,%g player=%d,%g pos=%g,%g zax=%g,%g acc=%g,%g path=%p dir=%d node=%d pick=%p/%p speed=%g",
             self,e->native ? 1 : 0,have ? 1 : 0,e->intent.simulated ? 1 : 0,
             *reinterpret_cast<const float*>(raw+kWalkVectorAt),*reinterpret_cast<const float*>(raw+kWalkVectorAt+8),
             *reinterpret_cast<const float*>(raw+0x12A4),
@@ -839,7 +880,10 @@ void Tick(void* self) noexcept {
             playerOk ? FlatDistance(self,player) : -1.0f,
             reinterpret_cast<const float*>(raw+kPosAt)[0],reinterpret_cast<const float*>(raw+kPosAt)[2],
             reinterpret_cast<const float*>(raw+kAxisZAt)[0],reinterpret_cast<const float*>(raw+kAxisZAt)[2],
-            reinterpret_cast<const float*>(raw+0x1440)[0],reinterpret_cast<const float*>(raw+0x1440)[1]);
+            reinterpret_cast<const float*>(raw+0x1440)[0],reinterpret_cast<const float*>(raw+0x1440)[1],
+            path,pathOk ? *reinterpret_cast<const int*>(path+0x30) : -1,pathOk ? *reinterpret_cast<const int*>(path+0x18) : -1,
+            *reinterpret_cast<void* const*>(raw+0x518),*reinterpret_cast<void* const*>(raw+0x520),
+            *reinterpret_cast<const float*>(raw+0x4B8));
     }
 }
 
@@ -1743,11 +1787,7 @@ bool InstallEdf41Ai() noexcept {
     const auto enabled=[](const wchar_t* name) noexcept {
         wchar_t value[2]{};
         if(GetEnvironmentVariableW(name,value,2)==1)return value[0]==L'1';
-#ifdef EDF41_HECTOR_PLAYTEST
-        return true;
-#else
-        return false;
-#endif
+        return true;   // set the variable to 0 to switch the part off
     };
     wchar_t opt[3]{};
     if(GetEnvironmentVariableW(L"EDF41_HECTOR_FX_MASK",opt,3)==1 && opt[0]>=L'0' && opt[0]<=L'8')
@@ -1755,7 +1795,7 @@ bool InstallEdf41Ai() noexcept {
     const auto flag=[](const wchar_t* name,const wchar_t* key) noexcept {
         wchar_t value[2]{};
         if(GetEnvironmentVariableW(name,value,2)==1)return value[0]==L'1';
-        return GetPrivateProfileIntW(L"Hector",key,0,L".\\EDF41HectorSDK.ini")==1;
+        return GetPrivateProfileIntW(L"Hector",key,1,L".\\EDF41HectorSDK.ini")==1;   // on without the file; 0 switches it off
     };
     shieldContacts=flag(L"EDF41_HECTOR_CONTACTS",L"Contacts");
     wchar_t ragdoll[2]{};

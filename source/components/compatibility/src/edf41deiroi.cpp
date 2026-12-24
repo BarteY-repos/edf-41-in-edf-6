@@ -6,6 +6,9 @@
 // The call is redirected: with a world the stock function runs; without one the same ray is cast through EDF6's map ray (edf41c::
 // GroundHit, 0x11A7EE0) and the result block is filled as 0xA954F0 fills it for the caller: +0x10 the hit fraction along the ray,
 // +0x50 non-null on a hit (0x32221E only tests it; a hit switches the walker to its landing state 0x321490).
+//
+// The watch (WatchTick, vtable slot 0 = the update 0x31ED90): writes where every EDF4.1 Deiroi is once a second and says so when
+// one stops being updated, with its last place and health. It changes nothing; it is there to find Deiroi that vanish.
 #include "crew.h"
 #include "edf41classes.h"
 #include "memory.h"
@@ -13,6 +16,8 @@
 #include <atomic>
 #include <cmath>
 #include <cstring>
+#include <mutex>
+#include <unordered_map>
 
 namespace crew {
 namespace {
@@ -22,6 +27,54 @@ constexpr unsigned char kSiteBytes[7]={0x33,0xC9,0xE8,0xF1,0x33,0x77,0x00};
 constexpr unsigned char kRayBytes[8]={0x48,0x89,0x5C,0x24,0x08,0x48,0x89,0x6C};
 using RayFn=void(__fastcall*)(void*,const float*,char*);
 char hitMarker;
+
+constexpr std::size_t kVtable=0x17AA668,kUpdate=0x31ED90;
+constexpr std::size_t kPosAt=0x90,kHpAt=0x2F8,kDeadAt=0x2E8,kFallingAt=0x1600;
+using UpdateFn=void(__fastcall*)(void*,void*);
+struct Seen { ULONGLONG first=0,last=0,said=0; float pos[3]{},hp=0.0f; bool dead=false,falling=false; };
+UpdateFn nextUpdate=nullptr;
+std::mutex watchLock;
+std::unordered_map<const void*,Seen> watched;
+int watchLines=0;
+constexpr int kWatchLines=3000;
+
+void Tell(const void* self,const Seen& d,const char* what) noexcept {
+    if(watchLines++<kWatchLines)
+        Log("EDF41DEIROI %p %s: pos %.0f %.0f %.0f hp %.0f%s%s age %.1f s",self,what,d.pos[0],d.pos[1],d.pos[2],d.hp,
+            d.dead ? " dead" : "",d.falling ? " falling" : "",static_cast<double>(d.last-d.first)/1000.0);
+}
+
+void __fastcall WatchTick(void* self,void* arg) {
+    if(IsEdf41ObjectScope()) {
+        const char* me=static_cast<const char*>(self);
+        const ULONGLONG now=GetTickCount64();
+        std::lock_guard<std::mutex> hold(watchLock);
+        for(auto i=watched.begin();i!=watched.end();) {
+            if(now-i->second.last<=3000) { ++i; continue; }
+            Tell(i->first,i->second,"is gone, last seen");
+            i=watched.erase(i);
+        }
+        Seen& d=watched[self];
+        const bool fresh=!d.first;
+        if(fresh)d.first=now;
+        d.last=now;
+        std::memcpy(d.pos,me+kPosAt,12);
+        std::memcpy(&d.hp,me+kHpAt,4);
+        const bool dead=me[kDeadAt]!=0,falling=me[kFallingAt]!=0;
+        if(fresh || dead!=d.dead || falling!=d.falling || now-d.said>=1000) {
+            d.dead=dead; d.falling=falling; d.said=now;
+            Tell(self,d,fresh ? "first update" : "track");
+        }
+    }
+    nextUpdate(self,arg);
+}
+
+bool InstallWatch() noexcept {
+    void** slot=reinterpret_cast<void**>(image+kVtable);
+    if(!Readable(slot,8) || *slot!=image+kUpdate)return false;
+    nextUpdate=reinterpret_cast<UpdateFn>(image+kUpdate);
+    return PatchVtableSlot(slot,image+kUpdate,reinterpret_cast<void*>(&WatchTick));
+}
 
 void __fastcall FallRay(void* world,const float* in,char* out) {
     if(world || !IsEdf41ObjectScope()) { reinterpret_cast<RayFn>(image+kWorldRay)(world,in,out); return; }
@@ -119,6 +172,7 @@ unsigned char* ScopedRayReplay() noexcept {
 }  // namespace
 
 bool InstallEdf41Deiroi() noexcept {
+    Log("EDF41DEIROI watch %s",InstallWatch() ? "on" : "NOT hooked");   // a log only: the install does not depend on it
     if(!Readable(image+kCallSite-2,7) || !Readable(image+kWorldRay,8)
        || std::memcmp(image+kWorldRay,kRayBytes,8)!=0) {
         Log("EDF41DEIROI the falling state's ray call is not what this was written for: not hooked");

@@ -40,6 +40,7 @@ def verify(stage: Path) -> dict:
         hashes[f'MAP/{stem}.RAB'] = row['rab_sha256']
     for name, row in source['map_visuals']['non_sk']['maps'].items():
         hashes[f'map_visuals/non_sk/MAP/{name}.RAB'] = row['native_sha256']
+    hashes.update({f'map_visuals/sk/{path}': digest for path, digest in source['map_visuals']['sk']['shaders'].items()})
     for row in source['map_visuals']['sk']['maps'].values():
         hashes.update({f'map_visuals/sk/{path}': digest for path, digest in row['files_sha256'].items()})
     for path, digest in hashes.items():

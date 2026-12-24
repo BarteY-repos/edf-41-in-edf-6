@@ -176,9 +176,12 @@ def _build_map(root: Path, stage: Path, name: str, step_samples: int, authored_u
     }
     for path, data in assets.items():
         (stage / path).write_bytes(data)
+    table, count = struct.unpack_from('<2I', terrain.fmb, 0x20)
+    shader_rows = sorted({struct.unpack_from('<3I', terrain.fmb, table + 28 * i) for i in range(count)})
     rows[name] = {
         'source_mac_sha256': sha(original_mac), 'source_rab_sha256': sha(original_rab),
         'files_sha256': {path: sha(data) for path, data in assets.items()},
+        'shader_rows': shader_rows,
         'fmb_chunks': len(fmb_doc.chunks), 'vegetation_group_count': len(groups),
         'normal_texture': ('SOURCE_BC3' if normals else 'SOURCE_ABSENT') if source_shader
                           else 'R228_GENERATED_NEUTRAL_BC5',
@@ -235,7 +238,7 @@ if __name__ == '__main__':
     parser.add_argument('--edf41', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--vertex-readback', type=Path, required=True,
-                        help='Directory produced by run_sk_source_vertex_readback.py')
+                        help='Directory produced by read_sk_vertices.py')
     parser.add_argument('--source-shader', action='store_true', help='Emit source material and normal data for the SK shader')
     parser.add_argument('--source-lod', action='store_true')
     parser.add_argument('--map', action='append', choices=sorted(name for name in ORIGINAL_MAP_FAMILIES if name.startswith('SK_')))

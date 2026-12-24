@@ -1034,7 +1034,7 @@
   },
   {
    "object": "OBJECT/HECTOR301CC.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 14,
    "files": [
     "OBJECT/HECTOR301CC.SGO",
@@ -1045,7 +1045,7 @@
   },
   {
    "object": "OBJECT/HECTOR301CG.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 10,
    "files": [
     "OBJECT/HECTOR301CG.SGO",
@@ -1056,7 +1056,7 @@
   },
   {
    "object": "OBJECT/HECTOR301CL.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 4,
    "files": [
     "OBJECT/HECTOR301CL.SGO",
@@ -1067,7 +1067,7 @@
   },
   {
    "object": "OBJECT/HECTOR301GC.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 5,
    "files": [
     "OBJECT/HECTOR301GC.SGO",
@@ -1078,7 +1078,7 @@
   },
   {
    "object": "OBJECT/HECTOR301GG.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 6,
    "files": [
     "OBJECT/HECTOR301GG.SGO",
@@ -1089,7 +1089,7 @@
   },
   {
    "object": "OBJECT/HECTOR301GL.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 8,
    "files": [
     "OBJECT/HECTOR301GL.SGO",
@@ -1100,7 +1100,7 @@
   },
   {
    "object": "OBJECT/HECTOR301LC.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 3,
    "files": [
     "OBJECT/HECTOR301LC.SGO",
@@ -1111,7 +1111,7 @@
   },
   {
    "object": "OBJECT/HECTOR301LG.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 4,
    "files": [
     "OBJECT/HECTOR301LG.SGO",
@@ -1122,7 +1122,7 @@
   },
   {
    "object": "OBJECT/HECTOR301LL.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 7,
    "files": [
     "OBJECT/HECTOR301LL.SGO",
@@ -1133,7 +1133,7 @@
   },
   {
    "object": "OBJECT/HECTOR401CC.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 4,
    "files": [
     "OBJECT/HECTOR401CC.SGO",
@@ -1144,7 +1144,7 @@
   },
   {
    "object": "OBJECT/HECTOR401CG.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 1,
    "files": [
     "OBJECT/HECTOR401CG.SGO",
@@ -1155,7 +1155,7 @@
   },
   {
    "object": "OBJECT/HECTOR401CS.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 4,
    "files": [
     "OBJECT/HECTOR401CS.SGO",
@@ -1166,7 +1166,7 @@
   },
   {
    "object": "OBJECT/HECTOR401GG.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 4,
    "files": [
     "OBJECT/HECTOR401GG.SGO",
@@ -1177,7 +1177,7 @@
   },
   {
    "object": "OBJECT/HECTOR401GL.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 1,
    "files": [
     "OBJECT/HECTOR401GL.SGO",
@@ -1188,7 +1188,7 @@
   },
   {
    "object": "OBJECT/HECTOR401LC.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 1,
    "files": [
     "OBJECT/HECTOR401LC.SGO",
@@ -1199,7 +1199,7 @@
   },
   {
    "object": "OBJECT/HECTOR401LG.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 4,
    "files": [
     "OBJECT/HECTOR401LG.SGO",
@@ -1210,7 +1210,7 @@
   },
   {
    "object": "OBJECT/HECTOR401LL.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 2,
    "files": [
     "OBJECT/HECTOR401LL.SGO",
@@ -1221,7 +1221,7 @@
   },
   {
    "object": "OBJECT/HECTOR401LS.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 7,
    "files": [
     "OBJECT/HECTOR401LS.SGO",
@@ -1232,7 +1232,7 @@
   },
   {
    "object": "OBJECT/HECTOR401SC.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 2,
    "files": [
     "OBJECT/HECTOR401SC.SGO",
@@ -1243,7 +1243,7 @@
   },
   {
    "object": "OBJECT/HECTOR401SG.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 6,
    "files": [
     "OBJECT/HECTOR401SG.SGO",
@@ -1254,7 +1254,7 @@
   },
   {
    "object": "OBJECT/HECTOR401SS.SGO",
-   "class": "EDF6_Berserker_Large",
+   "class": "EDF41_Hector",
    "missions": 2,
    "files": [
     "OBJECT/HECTOR401SS.SGO",

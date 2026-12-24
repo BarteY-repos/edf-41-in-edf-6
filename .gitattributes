@@ -1,0 +1,3 @@
+# The build checks SHA-256 of many of these files: git must not change line endings.
+* -text
+*.bat text eol=crlf

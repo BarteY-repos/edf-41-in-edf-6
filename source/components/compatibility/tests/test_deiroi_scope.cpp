@@ -6,6 +6,7 @@
 namespace crew {
 unsigned char* image;
 void Log(const char*,...) noexcept {}
+bool IsEdf41ObjectScope() noexcept { return false; }
 bool edf41c::GroundHit(const float*,const float*,float*,void*) noexcept {return false;}
 }
 int main(){

@@ -17,6 +17,8 @@ def build_metadata(story, retail, dlc: dict, roster: dict[str, list[str]],
     config = retail.read('DEFAULTPACKAGE/CONFIG.SGO')
     offline_ids = metadata.mission_ids(story.read('MISSION/MISSIONLIST.SGO'))
     online_ids = metadata.mission_ids(story.read('MISSION/ONLINEMISSIONLIST.SGO'))
+    balance = {'campaign': story.read('DEFAULTPACKAGE/CONFIG.SGO'),
+               'dlc1': dlc['mp01'].read('PACKAGE.SGO'), 'dlc2': dlc['mp02'].read('PACKAGE.SGO')}
     counts = {}
     additions = {}
     stock_images = {
@@ -53,7 +55,7 @@ def build_metadata(story, retail, dlc: dict, roster: dict[str, list[str]],
 
         thumbs = {mid: metadata._resize_dds(raw_thumbs[mid]) for mid in ids}
         pack_root = stage / kind / 'metadata'
-        metadata._write(pack_root / 'CONFIG.SGO', metadata._mode_config(config, cfg))
+        metadata._write(pack_root / 'CONFIG.SGO', metadata._mode_config(config, cfg, balance[kind]))
         counts[kind] = {}
         for mode in MODES:
             list_template = retail.read(f'MISSION/MISSIONLIST.{mode}.LIST.SGO')

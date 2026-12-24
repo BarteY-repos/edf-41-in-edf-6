@@ -184,15 +184,14 @@ bool HoldRest(void* obj,edf41pose::Group g,std::size_t casAt,std::size_t indexAt
 // A body's collision filter info: 0x11B1240(body handle) (handle = ragdoll body +0x50; the world's body +0x8C); a ragdoll's bodies
 // to a layer, keeping their groups: 0x6E9320(ragdoll, layer) (0x106170 recomposes, 0x11B1840 sets); the area damage's query filter:
 // 0x106070 = `xor edx,edx; xor r9d,r9d; xor r8d,r8d; lea ecx,[rdx+13]; jmp 0xD929F0` (the layer is the byte at +0xA). The filter
-// itself (hkpGroupFilterBase<Config<5,5,5,16>>, vtable 0x17E0788; its constructor 0xA3E710 fills the 32-word lookup table at +0x58
-// with ones, the game's own copy comes from data, 0x67DE40) is found from the physics world ([0x20B2958] + 0x68, the object
-// GroundHit and the gravity read use) by its vtable, read only.
-constexpr std::size_t kBodyFilterInfo=0x11B1240,kRagdollSetLayer=0x6E9320,kAreaQueryFilter=0x106070,kSceneAt=0x20B2958,
-    kScenePhysics=0x68,kGroupFilterVtable=0x17E0788,kGroupFilterDerivedVtable=0x18325A8,kGroupFilterTable=0x58,kGroupFilterCtor=0xA3E710;
+// itself (vtable 0x18BBFC0; its pair test 0xD93250 reads the table) has 32 words at +0x24, word a bit b: a meets b. The game makes it
+// with its rules in 0x105510 and keeps the holder at 0x20B2970, the filter at the holder's +8; read only.
+constexpr std::size_t kBodyFilterInfo=0x11B1240,kRagdollSetLayer=0x6E9320,kAreaQueryFilter=0x106070,
+    kFilterHolderAt=0x20B2970,kFilterVtable=0x18BBFC0,kFilterTable=0x24,kFilterCtor=0xD92730;
 constexpr MPrint kLayerPrints[]={
     {kBodyFilterInfo,{0x48,0x83,0xEC,0x28,0x48,0x8B,0x81,0x00}},{kRagdollSetLayer,{0x48,0x89,0x5C,0x24,0x10,0x48,0x89,0x6C}},
     {kAreaQueryFilter,{0x33,0xD2,0x45,0x33,0xC9,0x45,0x33,0xC0}},
-    {kGroupFilterCtor+0x24,{0x48,0x8D,0x4B,0x58,0x48,0x8D,0x05,0x71}},   // lea rcx,[rbx+0x58]: the table
+    {kFilterCtor+0x21,{0x48,0x83,0xC1,0x24,0x41,0xB8,0x20,0x00}},   // add rcx,0x24; mov r8d,0x20: the table
 };
 std::atomic<int> layerPrims{0};
 bool LayerPrims() noexcept {
@@ -219,58 +218,17 @@ int RagdollLayer(void* ragdoll,std::size_t* count=nullptr) noexcept {
     if(!handle || !Readable(static_cast<char*>(handle)+0xF0,0x18))return -1;
     return edf41layer::LayerOf(reinterpret_cast<std::uint32_t(__fastcall*)(void*)>(image+kBodyFilterInfo)(handle));
 }
-// The game's group filter table, found from the physics world (two pointer levels, or embedded), cached per physics world.
+// The game's layer table (null: not there, or not the filter this was written for).
 const std::uint32_t* GroupFilterTable() noexcept {
-    static const char* seenPhysics=nullptr;
-    static const std::uint32_t* table=nullptr;
-    const char* scene=Readable(image+kSceneAt,8) ? *reinterpret_cast<const char* const*>(image+kSceneAt) : nullptr;
-    const char* physics=scene && Readable(scene+kScenePhysics,8) ? *reinterpret_cast<const char* const*>(scene+kScenePhysics) : nullptr;
-    if(!physics)return nullptr;
-    if(physics==seenPhysics)return table;
-    seenPhysics=physics;
-    table=nullptr;
-    const void* vt=image+kGroupFilterVtable;
-    const void* vtDerived=image+kGroupFilterDerivedVtable;
-    std::size_t hitVt=0,hitOff0=0,hitOff1=0,hitOff2=0;
-    int hitDepth=-1;
-    const auto filterAt=[&](const char* q) -> const std::uint32_t* {
-        if(!q || (reinterpret_cast<std::uintptr_t>(q)&7) || !Readable(q,kGroupFilterTable+edf41layer::kLayers*4))return nullptr;
-        const void* v=*reinterpret_cast<const void* const*>(q);
-        if(v==vt || v==vtDerived) {
-            hitVt=v==vtDerived ? kGroupFilterDerivedVtable : kGroupFilterVtable;
-            return reinterpret_cast<const std::uint32_t*>(q+kGroupFilterTable);
-        }
-        return nullptr;
-    };
-    const auto isPtr=[](const char* p) noexcept -> bool {
-        const auto a=reinterpret_cast<std::uintptr_t>(p);
-        return p && !(a&7) && a>=0x10000 && a<0x00007FFFFFFFFFFFull;
-    };
-    for(std::size_t i=0;i<0x800 && !table;i+=8) {
-        if(!Readable(physics+i,8))continue;
-        if((table=filterAt(physics+i))!=nullptr) { hitDepth=0; hitOff0=i; break; }
-        const char* q=*reinterpret_cast<const char* const*>(physics+i);
-        if(!isPtr(q))continue;
-        if((table=filterAt(q))!=nullptr) { hitDepth=1; hitOff0=i; break; }
-        for(std::size_t j=0;j<0x800 && !table;j+=8) {
-            if(!Readable(q+j,8))break;
-            const char* r=*reinterpret_cast<const char* const*>(q+j);
-            if(!isPtr(r))continue;
-            if((table=filterAt(r))!=nullptr) { hitDepth=2; hitOff0=i; hitOff1=j; break; }
-            for(std::size_t k=0;k<0x400 && !table;k+=8) {
-                if(!Readable(r+k,8))break;
-                const char* s=*reinterpret_cast<const char* const*>(r+k);
-                if(isPtr(s) && (table=filterAt(s))!=nullptr) { hitDepth=3; hitOff0=i; hitOff1=j; hitOff2=k; break; }
-            }
-        }
-    }
-    if(table) {
-        Log("EDF41MOTHER collision filter (vtable EDF+0x%zX depth=%d chain=+0x%zX/+0x%zX/+0x%zX) found, lookup table at %p",
-            hitVt,hitDepth,hitOff0,hitOff1,hitOff2,static_cast<const void*>(table));
-        Log("EDF41MOTHER   table %p: word 13 %08X, word 7 %08X, word 0x11 %08X",static_cast<const void*>(table),table[13],table[7],table[0x11]);
-    } else {
-        Log("EDF41MOTHER collision filter (vtable EDF+0x%zX/0x%zX) not found from the physics world (the parts go to the hull's layer)",
-            kGroupFilterVtable,kGroupFilterDerivedVtable);
+    const char* holder=Readable(image+kFilterHolderAt,8) ? *reinterpret_cast<const char* const*>(image+kFilterHolderAt) : nullptr;
+    const char* filter=holder && Readable(holder+8,8) ? *reinterpret_cast<const char* const*>(holder+8) : nullptr;
+    const bool ok=filter && Readable(filter,kFilterTable+edf41layer::kLayers*4) &&
+        *reinterpret_cast<const void* const*>(filter)==image+kFilterVtable;
+    const auto* table=ok ? reinterpret_cast<const std::uint32_t*>(filter+kFilterTable) : nullptr;
+    static std::atomic<int> said{0};
+    if(said.fetch_add(1)<1) {
+        if(table)Log("EDF41MOTHER collision filter found: layer 6 %08X, 7 %08X, 13 %08X, 0x11 %08X, 0x16 %08X",table[6],table[7],table[13],table[0x11],table[0x16]);
+        else Log("EDF41MOTHER collision filter not found (the parts go to the hull's layer)");
     }
     return table;
 }

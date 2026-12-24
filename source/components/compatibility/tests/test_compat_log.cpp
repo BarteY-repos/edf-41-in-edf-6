@@ -24,7 +24,7 @@ int wmain(int argc,wchar_t**argv){
     if(!init||GetModuleHandleW(L"EDF.dll"))return 5;
     for(int i=0;i<3;i++){
         PluginInfo info{};
-        if(init(&info)||info.version.patch!=18||info.version.minor!=7)return 6;
+        if(init(&info)||info.version.patch!=23||info.version.minor!=7)return 6;
         std::printf("%s v%d.%d.%d.%d\n",info.name,info.version.major,info.version.minor,info.version.patch,info.version.build);
     }
     std::ifstream in("EDF41Compatibility.log");

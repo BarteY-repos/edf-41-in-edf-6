@@ -13,22 +13,8 @@ int main() {
     static_assert(shouldHaveShell(true, 0));
     static_assert(shouldHaveShell(true, -5));
 
-    // Layer policy
-    std::uint32_t table[32]{};
-    // Keyframed core is always layer 7 even without a table.
-    CHECK(targetLayer(true, 13, nullptr) == 7);
-    CHECK(targetLayer(true, 13, table) == 7);
-    // Ordinary panel with null table fails closed to source authored layer 0.
-    CHECK(targetLayer(false, 13, nullptr) == 0);
-    // Query 13 sees 0 -> keep 0.
-    table[13] = (1u << 0) | (1u << 7);
-    CHECK(targetLayer(false, 13, table) == 0);
-    // Query 13 sees 7 only -> translate 0 -> 7.
-    table[13] = (1u << 7);
-    CHECK(targetLayer(false, 13, table) == 7);
-    // Query 13 sees neither -> fail closed to 0.
-    table[13] = 0u;
-    CHECK(targetLayer(false, 13, table) == 0);
+    // Layer: the loader's 6, the keyframed core's 7, never the SHKT's 0
+    static_assert(panelLayer(false) == 6 && panelLayer(true) == 7);
 
     // Hit gate (AcceptDamage 0x26FE60)
     HitQuery q{};

@@ -110,7 +110,7 @@ constexpr float kWalkSpeed=1.0f;       // 4.1's walk command (+0x278)
 constexpr float kRetreatSpeed=kWalkSpeed;  // 4.1 0x2238BB: -1 x the same command, facing the target
 
 // How the walk is steered this frame (4.1's AI 0x2234B6..0x2238BF, every frame, at any distance): with a target the
-// heading is the target itself (its position minus the Hector's; 4.1 has no route), the body turns to it
+// heading is the target itself (its position minus the Hector's) unless a route gives a point (Drive below), the body turns to it
 // (clamp(10 x angle, -1, 1) x 0.03 rad a frame: EDF6's FaceTarget with limit 0.1 x TurnSpeed 0.3) and the walk command
 // is along the body's own facing only (+0x338, the local z: forward 1, backing off -1 while still facing the
 // target, 0 inside the stop radius). It never walks sideways. EDF6's Berserker in a fight (its follow state 0x34D890)
@@ -126,14 +126,39 @@ struct Walk {
 };
 
 inline Walk Steer(const Cycle& y,const Config& c,float dist,bool haveTarget=true,float dist3d=-1.0f) noexcept {
-    (void)c; (void)dist; (void)dist3d;
+    (void)c;
     Walk w;
     if(!haveTarget)return w;
     w.takeover=true;
     w.speed=kWalkSpeed;
-    w.go=true;
+    // 0x223607..0x223649: on the way to the target itself it stands, without turning, inside the stop radius.
+    w.go=y.phase==Phase::Retreat || (dist3d>=0.0f ? dist3d : dist)>=y.stopRadius;
     if(y.phase==Phase::Retreat) { w.retreat=true; w.speed=kRetreatSpeed; }
     return w;
+}
+
+// Where the walk goes (EDF41.exe 0x22342A..0x2238BF). A live point of the mission's route or path network (SetAiRoute,
+// SetAiPath: 4.1 +0x270 / +0x280 / +0x290) comes before the target, in a fight too: the network's explorer itself picks the
+// next point toward the target. The target is the heading only without such a point. Backing off turns the explorer round
+// (0x223675: its direction becomes 1, the points lead away) and the body walks backward to them, its back first.
+// Inside the stop radius it stands only when it heads for the target, not on a route (0x223640).
+// It walks along its own facing only (+0x338), so it turns in an arc and never slides sideways.
+// The speed is the script's (SetAiMoveSpeed, 4.1 +0x278, EDF6 +0x4B8), 1.0 by default.
+enum class Goal { None, Route, Target };
+struct Drive {
+    Goal goal=Goal::None;
+    bool backward=false;        // walk along the body's local -z
+    bool faceAway=false;        // the body turns its back to the goal
+    float speed=kWalkSpeed;     // always positive
+};
+inline float ScriptSpeed(float v) noexcept { return std::isfinite(v) && v>=0.0f ? v : kWalkSpeed; }
+inline Drive Choose(bool routePoint,bool fights,const Walk& walk,float scriptSpeed) noexcept {
+    Drive d;
+    d.goal=routePoint ? Goal::Route : fights && walk.go ? Goal::Target : Goal::None;
+    d.backward=fights && walk.retreat;
+    d.faceAway=d.backward && routePoint;
+    d.speed=walk.speed*ScriptSpeed(scriptSpeed);
+    return d;
 }
 
 // ---- the walk animation (4.1: mode 0x2220E0, state and rate 0x2224E0, re-chosen every frame) --------------------------

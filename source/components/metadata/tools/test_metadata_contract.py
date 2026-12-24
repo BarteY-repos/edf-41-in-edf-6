@@ -12,13 +12,21 @@ mb=importlib.util.module_from_spec(spec); assert spec.loader; spec.loader.exec_m
 def dds(w=440,h=220,seed=0):
  im=Image.new('RGB',(w,h),(20+seed,40+seed,60+seed)); b=io.BytesIO(); im.save(b,'DDS',pixel_format='DXT1'); return b.getvalue()
 
+def levels(base):
+ """Five difficulties, every number different, so that a value from the wrong game shows."""
+ return [[[base+d,base+d+.5],[base+d+.1]*4,[base+d,base+d,.5],[base+d,base+d,1.0],[base+d,.5],[base+d,1.5],[base+d]*2,[int(base)+d]*2] for d in range(5)]
+
+def source_config():
+ """EDF4.1: no MST member, so everything after it is one member earlier."""
+ return mb.sgo.write_depth_first(1,{'ModeList':[[f'Mode{o}','Desc',0,'BGM',0,['A','B','C'],levels(100.0),o,o] for o in (0,1)]})
+
 def stock_config():
  rows=[]
  for like in (0,1,2):
   for online in (0,1):
    title='OnlineScenario' if online else 'Scenario'
    rows.append([f'GameMode_{title}',f'Desc_{title}',0,f'BGM_STOCK_{like}',0,f'STOCK{like}.MST',
-                ['app:/Mission/A.LIST.SGO','app:/Mission/A.TXT.%LOCALE%.SGO','app:/Mission/A.IMAGE.RAB'],0,online,like,online])
+                ['app:/Mission/A.LIST.SGO','app:/Mission/A.TXT.%LOCALE%.SGO','app:/Mission/A.IMAGE.RAB'],levels(10.0),online,like,online])
  members={'ModeList':rows,'PackageName':'DefaultPackage','SoldierInit':'SI','SoldierWeaponCategory':'SWC','WeaponTable':'WT','WeaponText':'WX'}
  return mb.sgo.write_depth_first(1,members)
 
@@ -30,11 +38,15 @@ def text_template():
 
 def main():
  for pid,cfg in mb.PACKS.items():
-  out=mb._mode_config(stock_config(),cfg); ver,m=mb.sgo.read(out); assert tuple(m)==mb.REQ_CONFIG
+  out=mb._mode_config(stock_config(),cfg,source_config()); ver,m=mb.sgo.read(out); assert tuple(m)==mb.REQ_CONFIG
   rows=mb.sgo.plain(m['ModeList']); assert len(rows)==2
   for online,row in enumerate(rows):
    mode='ONLINE' if online else 'OFFLINE'; title='Online' if online else 'Offline'; slot=cfg['source_slot']
    assert row[0]==f'GameMode_{title}_MissionPack{slot:02d}'; assert row[3]==cfg['bgm']; assert row[5]==cfg['mst']; assert row[8]==online and row[9]==slot and row[10]==online
+   for d,level in enumerate(row[7]):
+    for k,value in enumerate(level):
+     ours,at=(source_config(),6) if k in (0,1,3,4,5) else (stock_config(),7)
+     assert value==mb.sgo.plain(mb.sgo.read(ours)[1]['ModeList'])[online][at][d][k],(d,k)
    assert row[6][0].endswith(f'MISSIONPACK{slot:02d}.{mode}.LIST.SGO')
   raw,keys=mb._list_bytes(list_template(),['M001','M002'],cfg); table=mb.dsgo.parse(raw).root.get('table').items
   assert keys==[f"{cfg['tag']}/M001",f"{cfg['tag']}/M002"]

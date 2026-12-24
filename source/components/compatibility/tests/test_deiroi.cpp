@@ -10,10 +10,12 @@ bool Readable(const void* p,std::size_t n,bool) noexcept {
  return d<0xb00000 && n<=0xb00000-d;
 }
 bool RedirectCall(unsigned char*,void*,void*,bool& changed) noexcept { ++writes; return changed=true; }
+bool PatchVtableSlot(void**,void*,void*) noexcept { return false; }
 }
 namespace crew {
 unsigned char* image;
 void Log(const char*,...) noexcept {}
+bool IsEdf41ObjectScope() noexcept { return false; }
 bool edf41c::GroundHit(const float*,const float*,float*,void*) noexcept {return false;}
 }
 int main(int argc,char** argv){

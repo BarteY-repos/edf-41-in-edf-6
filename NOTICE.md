@@ -8,6 +8,9 @@ Users must supply their own legitimate PC installations of both games. All conve
 ## Bundled Python Runtime
 The `runtime/` folder of the release ZIP contains unmodified files of Python 3.12.10 (PSF License), numpy, scipy, shapely (with GEOS, LGPL), Pillow, texture2ddecoder, and ispc_texcomp, plus the Microsoft Visual C++ runtime DLLs that ship with them. Their licenses are in `runtime/LICENSE.txt` and `runtime/Lib/site-packages/*.dist-info/`. `tools/make_portable_python.py` lists the exact sources and hashes.
 
+## Shader Tools
+`source/components/maps/vendor/edf6shader/` is from edf6-shader-tools (MIT License, see `LICENSE` in that folder).
+
 ## Upstream Source License Status
 Portions of the EDF 4.1 compatibility plugin source (`source/components/compatibility/`) contain a narrowly selected and adapted subset of code derived from [`hajisensai/edf6-all-forces`](https://github.com/hajisensai/edf6-all-forces) (by **哈吉千歳 / `hajisensai`**).
 

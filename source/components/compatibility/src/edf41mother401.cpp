@@ -69,9 +69,6 @@ constexpr std::size_t kRagdollAt=0xAA0;                 // EventAnimationObject'
 constexpr std::size_t kRagdollDisable=0x6E97C0,kRagdollEnable=0x6E9840; // remove / restore all ragdoll bodies from the physics world
 constexpr std::size_t kRagdollSetLayer=0x6E9320;       // native EDF6 layer setter: preserves subsystem/system-group bits
 constexpr std::size_t kBodyFilterInfo=0x11B1240;          // body handle -> hkp collisionFilterInfo (same primitive used by UfoMother301)
-constexpr std::size_t kAreaQueryFilter=0x106070;       // ApplyAreaDamage query filter: layer immediate is stored at +0xA
-constexpr std::size_t kSceneAt=0x20B2958,kScenePhysics=0x68;
-constexpr std::size_t kGroupFilterVtable=0x17E0788,kGroupFilterDerivedVtable=0x18325A8,kGroupFilterTable=0x58,kGroupFilterCtor=0xA3E710;
 constexpr std::size_t kCasAt=0x8F0,kCasPlayerAt=0xC80;  // CAS players (+0x60 the players, 0x160 each: time +0xE8, length +0xF0)
 constexpr float kFps=60.0f;
 constexpr float kPi=3.14159265f;
@@ -298,108 +295,14 @@ void TracePanelFilters(Part& p,const char* phase) noexcept {
     Log("%s",line);
 }
 
-// EDF4.1's non-keyframed PanelBase path has two distinct collision-layer decisions.  The loaded ragdoll
-// rigid bodies keep their SHKT-authored layer 0, while the ragdoll's legacy internal collision/query
-// container (object+0x3F0 == ragdoll wrapper +0xC8) is moved to layer 13.  EDF6's hknp-era ragdoll
-// wrapper no longer has that source container at the same ABI surface, so blindly restoring only body
-// layer 0 loses part of the source query contract.  Translate that missing container conservatively:
-// keep body layer 0 when EDF6's *actual deserialized* group-filter table lets its layer-13 area/query
-// path see layer 0; otherwise use native damageable-enemy body layer 7 only when the same table proves
-// that 13 sees 7.  If the target table cannot be found, retain R12's source body layer 0.
-bool PanelLayerPrims() noexcept {
-    static std::atomic<int> state{0};
-    const int s=state.load();
-    if(s)return s==1;
-    static const unsigned char queryHead[8]={0x33,0xD2,0x45,0x33,0xC9,0x45,0x33,0xC0};
-    static const unsigned char tableHead[8]={0x48,0x8D,0x4B,0x58,0x48,0x8D,0x05,0x71};
-    bool ok=Readable(image+kAreaQueryFilter,0x0C) && std::memcmp(image+kAreaQueryFilter,queryHead,8)==0 &&
-        image[kAreaQueryFilter+8]==0x8D && image[kAreaQueryFilter+9]==0x4A && image[kAreaQueryFilter+0xB]==0xE9;
-    ok=ok && Readable(image+kGroupFilterCtor+0x24,8) && std::memcmp(image+kGroupFilterCtor+0x24,tableHead,8)==0;
-    if(!ok)Fail("the panel target collision-filter translation primitives are not what this was written for");
-    state=ok ? 1 : 2;
-    return ok;
-}
-int PanelAreaQueryLayer() noexcept { return static_cast<int>(image[kAreaQueryFilter+0xA]); }
-
-const std::uint32_t* PanelGroupFilterTable() noexcept {
-    static const char* seenPhysics=nullptr;
-    static const std::uint32_t* table=nullptr;
-    const char* scene=Readable(image+kSceneAt,8) ? *reinterpret_cast<const char* const*>(image+kSceneAt) : nullptr;
-    const char* physics=scene && Readable(scene+kScenePhysics,8) ? *reinterpret_cast<const char* const*>(scene+kScenePhysics) : nullptr;
-    if(!physics)return nullptr;
-    if(physics==seenPhysics)return table;
-    seenPhysics=physics;
-    table=nullptr;
-    const void* vt=image+kGroupFilterVtable;
-    const void* vtDerived=image+kGroupFilterDerivedVtable;
-    std::size_t hitVt=0,hitOff0=0,hitOff1=0,hitOff2=0;
-    int hitDepth=-1;
-    const auto filterAt=[&](const char* q) -> const std::uint32_t* {
-        if(!q || (reinterpret_cast<std::uintptr_t>(q)&7) || !Readable(q,kGroupFilterTable+edf41layer::kLayers*4))return nullptr;
-        const void* v=*reinterpret_cast<const void* const*>(q);
-        if(v==vt || v==vtDerived) {
-            hitVt=v==vtDerived ? kGroupFilterDerivedVtable : kGroupFilterVtable;
-            return reinterpret_cast<const std::uint32_t*>(q+kGroupFilterTable);
-        }
-        return nullptr;
-    };
-    const auto isPtr=[](const char* p) noexcept -> bool {
-        const auto a=reinterpret_cast<std::uintptr_t>(p);
-        return p && !(a&7) && a>=0x10000 && a<0x00007FFFFFFFFFFFull;
-    };
-    for(std::size_t i=0;i<0x800 && !table;i+=8) {
-        if(!Readable(physics+i,8))continue;
-        if((table=filterAt(physics+i))!=nullptr) { hitDepth=0; hitOff0=i; break; }
-        const char* q=*reinterpret_cast<const char* const*>(physics+i);
-        if(!isPtr(q))continue;
-        if((table=filterAt(q))!=nullptr) { hitDepth=1; hitOff0=i; break; }
-        for(std::size_t j=0;j<0x800 && !table;j+=8) {
-            if(!Readable(q+j,8))break;
-            const char* r=*reinterpret_cast<const char* const*>(q+j);
-            if(!isPtr(r))continue;
-            if((table=filterAt(r))!=nullptr) { hitDepth=2; hitOff0=i; hitOff1=j; break; }
-            for(std::size_t k=0;k<0x400 && !table;k+=8) {
-                if(!Readable(r+k,8))break;
-                const char* s=*reinterpret_cast<const char* const*>(r+k);
-                if(isPtr(s) && (table=filterAt(s))!=nullptr) { hitDepth=3; hitOff0=i; hitOff1=j; hitOff2=k; break; }
-            }
-        }
-    }
-    static std::atomic<int> said{0};
-    if(said.fetch_add(1)<2) {
-        if(table) {
-            Log("EDF41M401 target collision filter found (vtable EDF+0x%zX depth=%d chain=+0x%zX/+0x%zX/+0x%zX); ordinary panels may translate the missing source layer-13 query container",
-                hitVt,hitDepth,hitOff0,hitOff1,hitOff2);
-            Log("EDF41M401   table %p: word 13 %08X, word 7 %08X, word 0 %08X",static_cast<const void*>(table),table[13],table[7],table[0]);
-        } else {
-            Log("EDF41M401 target collision filter not found; retaining source body layer 0");
-        }
-    }
-    return table;
-}
-
-int OrdinaryPanelTargetLayer(bool* tableFound=nullptr,bool* sourceVisible=nullptr,bool* nativeVisible=nullptr) noexcept {
-    if(tableFound)*tableFound=false;
-    if(sourceVisible)*sourceVisible=false;
-    if(nativeVisible)*nativeVisible=false;
-    if(!PanelLayerPrims())return 0;
-    const std::uint32_t* table=PanelGroupFilterTable();
-    if(!table)return 0; // preserve R12/source rigid-body semantics when target policy cannot be read
-    const int query=PanelAreaQueryLayer();
-    const bool sees0=edf41layer::Sees(table,query,0),sees7=edf41layer::Sees(table,query,7);
-    if(tableFound)*tableFound=true;
-    if(sourceVisible)*sourceVisible=sees0;
-    if(nativeVisible)*nativeVisible=sees7;
-    return mother401::targetLayer(false,query,table);
-}
-
 bool RestoreSourcePanelLayer(Part& p) noexcept {
     if(!IsPanel(p.kind))return true;
-    // EDF4.1 PanelBase 0x26FAB0 loads the ragdoll in mode 1 unless the preserved SGO key
-    // is_keyframe_ragdoll is non-zero. The normal path leaves the SHKT-authored layer untouched (all
-    // collected MotherShip401 panel SHKT bodies author layer 0); the keyframed path calls the source
-    // ragdoll layer setter with 7. EDF6 EventAnimationObject instead rewrites every loaded ragdoll to
-    // layer 0x11. Restore the source runtime layer after the target constructor and before Disable().
+    // EDF4.1 PanelBase 0x26FAB0 loads the ragdoll (0x3327E0), and the loader gives every body layer 6, whatever the SHKT says
+    // (0x333FB0, `or ecx,6`, always run; the panels' SHKT value 0 never reaches the world). A set is_keyframe_ragdoll (the core)
+    // then moves the bodies to 7. The layer 13 that branch 0x26FC52 sets is not a body's: it is the ragdoll's AABB phantom.
+    // EDF6's loader gives 6 too (0x106160 at 0x6EB9A7), but EventAnimationObject moves the bodies to 0x11.
+    // Up to v0.3.2 the panels were put on 0. Layer 0 meets every layer in both games, so also the Deiroi's ground ray
+    // (0x106100, layer 0x16) and layer 2; layer 6 meets neither, in 4.1 or in EDF6 (the tables: 4.1 0xEBC70, EDF6 0x105510).
     static const unsigned char print[8]={0x48,0x89,0x5C,0x24,0x10,0x48,0x89,0x6C};
     if(!Readable(image+kRagdollSetLayer,8) || std::memcmp(image+kRagdollSetLayer,print,8)!=0) {
         Fail("the panel ragdoll source-layer setter is not what this was written for");
@@ -408,19 +311,14 @@ bool RestoreSourcePanelLayer(Part& p) noexcept {
     int keyframed=0;
     const SgoNode* key=Key(p.obj,L"is_keyframe_ragdoll");
     if(key)Int(key,&keyframed);
-    bool tableFound=false,sees0=false,sees7=false;
-    const int layer=keyframed ? 7 : OrdinaryPanelTargetLayer(&tableFound,&sees0,&sees7);
+    const int layer=mother401::panelLayer(keyframed!=0);
     char* ragdoll=static_cast<char*>(p.obj)+kRagdollAt;
     if(!Rd(ragdoll,0x90,"panel ragdoll source-layer restore"))return false;
     reinterpret_cast<void(__fastcall*)(void*,int)>(image+kRagdollSetLayer)(ragdoll,layer);
-    TracePanelFilters(p,keyframed ? "source-runtime-core-layer7" : (layer==7 ? "source-query-contract-target-layer7" : "source-rigid-layer0"));
+    TracePanelFilters(p,keyframed ? "source-core-layer7" : "source-panel-layer6");
     static std::atomic<int> traced{0};
     if(traced.fetch_add(1)<24) {
-        if(keyframed)
-            Log("EDF41M401 trace: %s %p restored source keyframed ragdoll layer 7 (target EAO default was 0x11)",KindName(p.kind),p.obj);
-        else
-            Log("EDF41M401 trace: %s %p translated source ordinary-panel collision contract: rigid=0 query-container=13 -> target rigid=%d (table=%d query13_sees0=%d query13_sees7=%d; target EAO default was 0x11)",
-                KindName(p.kind),p.obj,layer,tableFound ? 1 : 0,sees0 ? 1 : 0,sees7 ? 1 : 0);
+        Log("EDF41M401 trace: %s %p ragdoll on EDF4.1's layer %d (EventAnimationObject's own is 0x11)",KindName(p.kind),p.obj,layer);
     }
     return true;
 }
@@ -440,7 +338,7 @@ bool PanelRagdollWorld(Part& p,bool on) noexcept {
     TracePanelFilters(p,on ? "after-enable" : "after-disable");
     static std::atomic<int> traced{0};
     if(traced.fetch_add(1)<24)
-        Log("EDF41M401 trace: %s %p ragdoll %s at source lifecycle boundary (triggered=%d delay=%d arrived=%d; source SHKT layer 0; EDF6 EventAnimationObject constructs on 0x11)",
+        Log("EDF41M401 trace: %s %p ragdoll %s at source lifecycle boundary (triggered=%d delay=%d arrived=%d; EDF6 EventAnimationObject constructs on 0x11)",
             KindName(p.kind),p.obj,on ? "ENABLED" : "DISABLED",p.triggered?1:0,p.delay,p.arrived?1:0);
     return true;
 }

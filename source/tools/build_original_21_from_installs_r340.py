@@ -113,7 +113,7 @@ def retail_preflight(source, retail) -> dict:
         if len(entries) != 147:
             raise ValueError(f'EDF6 {mode} native image count differs from expected 147')
     stock_config = retail.read('DEFAULTPACKAGE/CONFIG.SGO')
-    metadata._mode_config(stock_config, metadata.PACKS['campaign'])
+    metadata._mode_config(stock_config, metadata.PACKS['campaign'], source.read('DEFAULTPACKAGE/CONFIG.SGO'))
     return {'EDF41_original_mission_count': len(ids),
             'EDF41_original_map_core_inputs': 12,
             'EDF6_original_stock_thumbnail_entries_per_mode': 147,
@@ -154,7 +154,7 @@ def build_metadata(source, retail, ids: list[str], dest: Path, scratch: Path) ->
         written[relative] = {'bytes': len(raw), 'sha256': sha(raw)}
 
     store('metadata/CONFIG.SGO', metadata._mode_config(
-        retail.read('DEFAULTPACKAGE/CONFIG.SGO'), cfg))
+        retail.read('DEFAULTPACKAGE/CONFIG.SGO'), cfg, source.read('DEFAULTPACKAGE/CONFIG.SGO')))
     for mode in MODES:
         ls, keys = metadata._list_bytes(
             retail.read(f'MISSION/MISSIONLIST.{mode}.LIST.SGO'), ids, cfg)

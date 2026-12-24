@@ -42,97 +42,97 @@
     },
     {
       "path": "OBJECT/HECTOR301CC.SGO",
-      "generated_sha256": "5f0b437514c892049ff216d1ecdc353907ebbaea47246884e390dfd0ec0b31a8",
+      "generated_sha256": "7641bdb47ed663f75fc2f9093a5dc2bd86a0b9b0302fda07de4d39de09e6facc",
       "legacy_reference_sha256": "cc2dbed35c0889db7d6ba302721da3da8bfd4a4802a3ce7faf63db80c993f7cc",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR301CG.SGO",
-      "generated_sha256": "0a0078bfcb526e79733f5f4bd1da2284f8b92e1f9e3ff1824d2a166f439aaee1",
+      "generated_sha256": "7a96647c78b6bebf6de30dd0274e19e5e2f664f7067dc4d9e6545264da32523d",
       "legacy_reference_sha256": "93bf3a60f9c437e1e82214be41eaef6aa499fdca1fb42cad57820f8bd600d41d",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR301CL.SGO",
-      "generated_sha256": "4d30f0cc8a2f6ffc665be7104af9de8e841a3782f12957b54c52cd9bdbafcc2f",
+      "generated_sha256": "c20c83b5dc65d138670548d304032392fbde833a39aac5d3404350e5f96270aa",
       "legacy_reference_sha256": "ca76f50cb192f5301b2092151db64268cb0f2cf56fa57b2a1e0983182c367f74",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR301GC.SGO",
-      "generated_sha256": "01f04b60cfeb869e507141449b230a3bc1d455509c6d176fd66c6fdf4f77cb9d",
+      "generated_sha256": "927fb9f3045d99f1378b2a7e9c124eae8118bbd052652c753df4d6f54b9fc972",
       "legacy_reference_sha256": "a434453385079f82cd17a855d1304eba7218c2ca0ceaddd5dd3bd2ef4df90dc3",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR301GG.SGO",
-      "generated_sha256": "9f2bae4c18de1fe736569dddd1755ebe527b3ad6a6f1e0f0b0f93b4dafeadaa4",
+      "generated_sha256": "a305ff5ceaeccd8766c5a1dacb17fbf2c3803cd784fa051313f25c391ba16231",
       "legacy_reference_sha256": "d41d2be81ee6fe1ab3cbbfe7ebecea5ac438169ebb26cd461467ff871f6b418f",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR301GL.SGO",
-      "generated_sha256": "70ed1d6fb2e5dec24d2930ed2e9a012699585ca881896440fab483ab5de725b6",
+      "generated_sha256": "04b0e23f3a1cee408e0418754dedee9c4a1d9ca94ae4b9f5b53729fd771d270d",
       "legacy_reference_sha256": "49375d6194aa9e438a838437b363264ffeb57003467e5c4964a4f414ae082bed",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR301LC.SGO",
-      "generated_sha256": "6ccadaf26bca53b7d2a2c2983a9ccb93770967f5ab43e20fd1dfe545bf6bfbf2",
+      "generated_sha256": "d47958684191d26f3564e8e22ddcf68d06a28a573b4d1a22fbbb2275ad8b3b01",
       "legacy_reference_sha256": "4d657fd2b83e4601c9c01074169856aadb5e533a43670a01952471eb974555b7",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR301LG.SGO",
-      "generated_sha256": "c84ffebe359915f3d1f4cb1fe175aabfa597f30c6d4bf97012ccd94f574b5987",
+      "generated_sha256": "eeeffeb21034998888888bd980a830335ae4f23cf462bbae8a19f6cbd3471e3f",
       "legacy_reference_sha256": "f7d99c677618167315ee0993471f7d9aef7d5a02d2be0c18631b208e7745d635",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR301LL.SGO",
-      "generated_sha256": "a649e357516668a7cc3d4cc1a35af345f852226719117dff8ce12bdaae801569",
+      "generated_sha256": "5f008072d3bee50d3521f708f57c44f8a3ba7b06c47713853e29c1b667633268",
       "legacy_reference_sha256": "5fe9e9c6d1fc193f1b8fdb5cf6b4d1fbff98216c89282ddad8448c68d2a115ab",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR401CC.SGO",
-      "generated_sha256": "89975ca419299efb3b116c0785f0ef143b91edd16d1de8bd89f33a4221d144a5",
+      "generated_sha256": "fba987fd4777a5a5bcbd10fabfae9f8422c024c22c890004ecd2f8bc19b0cc28",
       "legacy_reference_sha256": "00dcd794894e5e8aa8eec360bb6ba63a7a4aa8772ec8c54ec9959bd75d152685",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR401CG.SGO",
-      "generated_sha256": "8e52fac0b5c616c931fd2470875a9c9e5463564721d778b8d9944a52053ffea5",
+      "generated_sha256": "5fc3795e20dd8a7d55e8e311d0b2d505da29d8bf1aedc7704e5389256ab7a58a",
       "legacy_reference_sha256": "3add653079879dea509d479b386f6031b984c36d3f12f23f166457cf1bfececf",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR401GG.SGO",
-      "generated_sha256": "f81f5d8aefdd1dc300a4c4e922fbfd9cad40d32e4fcec30924453cf359229ee2",
+      "generated_sha256": "3295d8a19c0ac366aec53cbcfa8bd0a13c1a68c3444a2e88be86836cf7fbe3ec",
       "legacy_reference_sha256": "3332503ff098e264ecca44cda2275c8d6ee2a80f31fe32ba5c0a6c977c042ed1",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR401GL.SGO",
-      "generated_sha256": "166014300102e753408cc4f5bdb471d244617a17a80085d0aa08a81058a9115e",
+      "generated_sha256": "316fbd0ee7de88c905fe0bb38e1073fe3288884b3af2fbef14b5edeef4814713",
       "legacy_reference_sha256": "510fe5f92d1678988b76fde2db6b9981291cc15fe6253d5357efb33cd63d211a",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR401LC.SGO",
-      "generated_sha256": "8d4c10640ba65205365e7fccf9d4c501e46a19fc6449fee4db84cc46330ae9ad",
+      "generated_sha256": "de5ec19f479a84d4ed5dc98d8a9063b4825ce9299770ee31fb938c78245ea8c3",
       "legacy_reference_sha256": "8ca4fe0f2be10fae153d41f37aa14d4ab488608506a08a490f2406e567b5a740",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR401LG.SGO",
-      "generated_sha256": "514e452c0111520ec0c841b7e369eb81a6dcb77311f71e3048345ed9d0e79664",
+      "generated_sha256": "272fd4ec9b3783efd4abbb14019db782a1e42660c4c8011ed4bc1ce2f33f18b9",
       "legacy_reference_sha256": "35086f60fbe3d9a9c6a3b8cb221ba9da4830d20ecd760afaf45c08099361b966",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     },
     {
       "path": "OBJECT/HECTOR401LL.SGO",
-      "generated_sha256": "be685a81bb2fb087aab3fc11b4605e2f2f4a108c18a3e3e462a4e04423630d76",
+      "generated_sha256": "be1384abf2e1a534879063279c11a67d65ced87f46c743ffc53b941b2d3cf7ea",
       "legacy_reference_sha256": "1c5106335d4c78415142c062727f427043160a1693721e0a2d87a1ba5db1b237",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
     }

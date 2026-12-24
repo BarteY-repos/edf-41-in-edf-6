@@ -21,7 +21,9 @@ from build_147_source_metadata import build_metadata, metadata
 from build_source_weather import build_weather
 from build_runtime_prerequisites import build_runtime_prerequisites
 from build_non_sk_source_models import build_non_sk_models
+from build_sk_shaders import build_shaders
 from build_sk_source_visuals import build_sk_visuals
+from read_sk_vertices import capture
 
 
 def run(edf41: Path, edf6: Path, output: Path, *, object_cache: Path | None = None) -> dict:
@@ -110,10 +112,15 @@ def run(edf41: Path, edf6: Path, output: Path, *, object_cache: Path | None = No
         non_sk, sk = visuals / 'non_sk', visuals / 'sk'
         (non_sk / 'MAP').mkdir(parents=True)
         (sk / 'MAP').mkdir(parents=True)
+        vertices = scratch / 'sk_vertices'
+        capture(edf41, vertices)
         report['map_visuals'] = {
             'non_sk': build_non_sk_models(story, non_sk),
-            'sk': build_sk_visuals(story, sk),
+            'sk': build_sk_visuals(story, sk, step_samples=1, authored_uv=True, vertex_readback=vertices,
+                                   source_shader=True, source_lod=True),
         }
+        report['map_visuals']['sk']['shaders'] = build_shaders(
+            edf6, sk, {tuple(row) for info in report['map_visuals']['sk']['maps'].values() for row in info['shader_rows']})
         report['runtime_prerequisites'] = build_runtime_prerequisites(
             edf41, edf6, stage, scratch, object_cache
         )

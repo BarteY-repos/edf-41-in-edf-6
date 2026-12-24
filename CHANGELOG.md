@@ -1,5 +1,24 @@
 # Changelog
 
+## `v0.3.3-alpha` (unreleased)
+
+Fixes the crash while a mission loads, adds the missing English subtitles, and corrects Hectors, the ground of the 7 `SK_*` maps, and the big dragon.
+
+- In `v0.3.0-alpha` to `v0.3.2-alpha` the installer left the routes (`map.rmpa`) of 9 maps (`IG_*` and `NW_*`) in the EDF 4.1 layout, and the tree rules (`.trb`) of 6 of them. EDF 6 cannot read this. 109 of the 147 missions use these maps, including the first mission of each pack.
+- The installer now converts these files. It checks the routes of all 16 maps and all missions, and stops if one is still in the old layout.
+- English subtitles for all EDF 4.1 voice lines (12,277). Before, the installer showed only the line's code, for example `E002_08`, unless EDF 4.1 had a subtitle plugin. The text is a speech-to-text transcription checked against a second one, so some lines can still be wrong. All game languages show it in English.
+- `REPAIR_EDF41_BUNDLE.bat` fixes both in a bundle built with `v0.3.0-alpha` to `v0.3.2-alpha` in a few seconds. No new build needed. The changes below are not part of the repair: they need a new build.
+- Radio lines whose name the mission puts together while it runs no longer show `%s` as the subtitle.
+- Hectors use the plugin's own class `EDF41_Hector` in all 21 objects, and walk, turn, and aim in the order EDF 4.1 does. Before, they were built on EDF 6's Berserker class.
+- The ground of the 7 `SK_*` maps gets its own shaders, built from the EDF 4.1 vertex data. They were missing before.
+- The big dragon (*Divine* and 3 more missions) flies at its target as in EDF 4.1: 30 m above it instead of 10 m, from 100 to 250 m away instead of 40 to 100 m, and it gives up after 30 s instead of 15 s. This should keep it out of the ground and buildings more often.
+- The panels of the Earth Eater (*Machine Squad* and 16 more missions) use EDF 4.1's collision layer. Before, they touched everything, also the ray Deroys use to find the ground and the movement checks of other enemies. This should stop enemies from climbing on panels or getting stuck on them.
+- The plugin log now follows every Deroy (place, health, falling) and says when one is gone. This is only for finding out why some disappear.
+- The walking, turning, and shield code for Hectors is now on for everybody. Up to `v0.3.2-alpha` it only ran with a settings file (`EDF41HectorSDK.ini`) that the installer never created. With `Controller=0`, `Native=0`, or `Contacts=0` in that file a part can be switched off.
+- The Hector shield also stops explosions, as in EDF 4.1: when the shield is between the blast and the Hector, or is the nearest part to the blast. Before, it stopped only direct hits.
+- Enemy level, health, and attack for each difficulty come from EDF 4.1, for the campaign and both Mission Packs, offline and online. Before, the packs used EDF 6's numbers. The largest change is in the Mission Packs, for example Mission Pack 1 on Hard: level 44 to 70 instead of 70 to 90. Weapon drops and the online weapon and armor limits stay as in EDF 6, because players use EDF 6 equipment.
+- Not tested in EDF 6 yet: Hectors, their shields, `SK_*` ground, the big dragon, the Earth Eater's panels, and the new difficulty numbers.
+
 ## `v0.3.2-alpha` (2026-12-22)
 
 Install with a double-click: nothing else has to be installed for the build.

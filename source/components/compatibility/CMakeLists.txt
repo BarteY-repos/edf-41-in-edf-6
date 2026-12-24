@@ -33,11 +33,6 @@ endif()
 target_link_libraries(EDF41Compatibility PRIVATE user32)
 set_target_properties(EDF41Compatibility PROPERTIES OUTPUT_NAME "EDF41Compatibility")
 
-option(EDF41_HECTOR_PLAYTEST "Enable Hector hit response and bounded shot tracing at startup" OFF)
-if(EDF41_HECTOR_PLAYTEST)
-  target_compile_definitions(EDF41Compatibility PRIVATE EDF41_HECTOR_PLAYTEST=1)
-endif()
-
 option(EDF41_HECTOR_ENTITY_PILOT "Build standalone Hector logic without engine registration" OFF)
 if(EDF41_HECTOR_ENTITY_PILOT)
   add_executable(HectorEntityPilot tests/hector_entity_test.cpp)

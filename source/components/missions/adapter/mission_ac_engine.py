@@ -36,6 +36,11 @@ OBJECT_CASE_FIXES = {
     "Giantant01.sgo":    "GiantAnt01.sgo",
 }
 
+def voice_cue(literal: str) -> str:
+    """EDF 4.1 marks the speaker's voice letter in a cue name with %s, EDF 6 with * (EDF.dll 0x5DABF0)."""
+    return literal.replace("%s", "*")
+
+
 def normalize_path(p):
     """Normalize each asset path without destroying EDF5's list delimiter.
 
@@ -3265,11 +3270,11 @@ def handle_cuscall(ctx, inst, stack, out, ind, func_name,
         out.append(ind() + "TalkEnd();")
         return 0
     elif op == "4102":
-        delay = pop_arg(); anim = pop_arg(); voice = pop_arg(); obj = pop_arg()
+        delay = pop_arg(); anim = pop_arg(); voice = voice_cue(pop_arg()); obj = pop_arg()
         out.append(ind() + f"Talk_AddSingle({obj}, {voice}, {anim}, {delay});")
         return 0
     elif op == "4103":
-        delay = pop_arg(); anim = pop_arg(); voice = pop_arg(); soldier_sv = pop_sv()
+        delay = pop_arg(); anim = pop_arg(); voice = voice_cue(pop_arg()); soldier_sv = pop_sv()
         if soldier_sv.k == "obj":
             # Exact-pair 4103 normally lowers to Talk_AddSingleSoldier(index,...).
             # Some legacy source BVMs (shipping M038) carry an actual squad Object
@@ -3286,25 +3291,25 @@ def handle_cuscall(ctx, inst, stack, out, ind, func_name,
         # Exact signature match in canonical EDF6 AngelScript:
         # Talk_AddSoldiers(int,string,string,float,float).
         spacing = pop_expected("float"); delay = pop_expected("float")
-        anim = pop_arg(); voice = pop_arg(); count = pop_expected("int")
+        anim = pop_arg(); voice = voice_cue(pop_arg()); count = pop_expected("int")
         out.append(ind() + f"Talk_AddSoldiers({count}, {voice}, {anim}, {delay}, {spacing});")
         return 0
     elif op == "4105":
-        delay = pop_arg(); anim = pop_arg(); voice = pop_arg()
+        delay = pop_arg(); anim = pop_arg(); voice = voice_cue(pop_arg())
         follower = pop_arg(); obj = pop_arg()
         out.append(ind() + f"Talk_AddSingleFollower({obj}, {follower}, {voice}, {anim}, {delay});")
         return 0
     elif op == "4106":
-        spread = pop_arg(); delay = pop_arg(); anim = pop_arg(); voice = pop_arg()
+        spread = pop_arg(); delay = pop_arg(); anim = pop_arg(); voice = voice_cue(pop_arg())
         count = pop_arg(); obj = pop_arg()
         out.append(ind() + f"Talk_AddFollowers({obj}, {count}, {voice}, {anim}, {delay}, {spread});")
         return 0
     elif op == "4107":
-        mask = pop_arg(); delay = pop_arg(); anim = pop_arg(); voice = pop_arg(); soldier = pop_arg()
+        mask = pop_arg(); delay = pop_arg(); anim = pop_arg(); voice = voice_cue(pop_arg()); soldier = pop_arg()
         out.append(ind() + f"Talk_AddSingleSoldier2({soldier}, {voice}, {anim}, {delay}, {mask});")
         return 0
     elif op == "4110":
-        spread = pop_arg(); delay = pop_arg(); anim = pop_arg(); voice = pop_arg(); count = pop_arg()
+        spread = pop_arg(); delay = pop_arg(); anim = pop_arg(); voice = voice_cue(pop_arg()); count = pop_arg()
         out.append(ind() + f"Talk_AddEnemies({count}, {voice}, {anim}, {delay}, {spread});")
         return 0
     elif op == "4120":

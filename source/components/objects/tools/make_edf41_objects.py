@@ -419,7 +419,7 @@ def hector_alias(generation: str, left: str, right: str) -> 'Alias':
     guns = tuple(Gun(node, HECTOR_WEAPONS[(generation, letter)].mdb, muzzle, entry,
                      HECTOR_WEAPONS[(generation, letter)]) for letter, node, muzzle, entry in arms)
     return Alias(
-        'EDF6_Berserker_Large', 'E602_BERSERKER_LARGE.SGO', ('damage', 'random'),
+        'EDF41_Hector', 'E602_BERSERKER_LARGE.SGO', ('damage', 'random'),
         override=HECTOR_COMMON,
         variables=('v_move_angle', 'v_tilt_dir', 'v_tilt_lerp', 'v_damage_reaction_ratio', 'v_tilt_factor',
                    'v_tilt_lerp_factor'),

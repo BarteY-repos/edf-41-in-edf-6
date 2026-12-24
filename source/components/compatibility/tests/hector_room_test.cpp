@@ -5,7 +5,7 @@
 using namespace crew::hector41;
 int main(){
  const float factors[][4]={{1.2f,.8f,1,1.2f},{1.2f,.8f,1,1.2f},{1.2f,.9f,1.05f,1.2f},{1.2f,1,1.1f,1.2f},{1.2f,1.1f,1.15f,1.2f}};
- const float target[]={1.5f,2.2f,2.1f,2,2};
+ const float target[]={1.5f,2.4f,2.4f,2.4f,2.4f};  // the CONFIG.SGO of the bundle carries EDF4.1's own factors
  int count=0,solo=0;
  for(auto& row:onlineRows){
   const Profile *l=nullptr,*r=nullptr;

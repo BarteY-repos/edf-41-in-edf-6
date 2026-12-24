@@ -38,16 +38,12 @@ int main() {
     Check(HitLayer(7,7,13,nullptr)==7,"already the hull's");
     Check(HitLayer(-1,7,13,nullptr)==-1 && HitLayer(0x11,-1,13,nullptr)==0x11,"unknown layers: unchanged");
 
-    // Mother401's source ordinary panel: rigid bodies layer 0 + a separate query proxy on layer 13.
-    // Target translation must be conservative when the actual target filter table is unavailable.
-    for(std::uint32_t& w:t)w=0xFFFFFFFFu;
-    Check(QueryProxyTranslation(0,7,13,t)==0,"query proxy: source body already visible, keep 0");
-    t[13]&=~(1u<<0);
-    Check(QueryProxyTranslation(0,7,13,t)==7,"query proxy: source 0 hidden, native 7 visible -> 7");
-    t[13]&=~(1u<<7);
-    Check(QueryProxyTranslation(0,7,13,t)==0,"query proxy: neither visible -> preserve source 0");
-    Check(QueryProxyTranslation(0,7,13,nullptr)==0,"query proxy: no target table -> preserve source 0");
-    Check(QueryProxyTranslation(-1,7,13,t)==-1 && QueryProxyTranslation(0,-1,13,t)==0,"query proxy: invalid layers unchanged");
+    // The game's own rules (EDF.dll 0x105510), the rows this plugin relies on.
+    for(std::uint32_t& w:t)w=1u;
+    t[0]=0xFFFFFFFFu; t[2]=0x060B8101u; t[6]=0x061FADC3u; t[7]=0x061FADDBu; t[13]=0x0019C3E1u; t[0x11]=0x19E017DFu; t[0x16]=0x041F8001u;
+    Check(Sees(t,13,6) && Sees(t,13,7) && !Sees(t,13,0x11),"explosions meet panels on 6 and 7, not on 0x11");
+    Check(Sees(t,0x16,0) && !Sees(t,0x16,6) && Sees(t,2,0) && !Sees(t,2,6),"the ground ray and layer 2 meet layer 0, not 6");
+    Check(HitLayer(0x11,7,13,t)==7,"mothership 301's parts: the hull's 7");
 
     std::printf("edf41_hitlayer: %d checks passed\n",checks);
     return 0;

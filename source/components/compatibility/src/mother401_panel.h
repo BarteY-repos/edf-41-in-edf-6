@@ -3,8 +3,6 @@
 // without any EventAnimationObject memory layout or Havok runtime dependency.
 #pragma once
 
-#include "edf41_hitlayer.h"
-
 #include <cstdint>
 
 namespace mother401 {
@@ -14,14 +12,9 @@ constexpr bool shouldHaveShell(bool triggered, int delay) noexcept {
     return triggered && delay <= 0;
 }
 
-// Source runtime collision-layer policy:
-// - keyframed panels (COREPANEL, is_keyframe_ragdoll=1) use layer 7;
-// - ordinary panels author SHKT layer 0 (source query container was layer 13), translated to 7
-//   only when EDF6's deserialized group-filter table proves query sees 7 and not 0 (fail-closed to 0).
-constexpr int targetLayer(bool keyframed, int queryLayer, const std::uint32_t* table) noexcept {
-    if(keyframed) return 7;
-    return crew::edf41layer::QueryProxyTranslation(0, 7, queryLayer, table);
-}
+// The collision layer of a panel's ragdoll bodies while the game runs: 6 from the ragdoll loader (4.1 0x333FB0), 7 for a keyframed
+// one (the core, is_keyframe_ragdoll=1, 0x26FC43). The layer 0 in the SHKT files is overwritten by the loader.
+constexpr int panelLayer(bool keyframed) noexcept { return keyframed ? 7 : 6; }
 
 struct HitQuery {
     bool isPanel          = true;
