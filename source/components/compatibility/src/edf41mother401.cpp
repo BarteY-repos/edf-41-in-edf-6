@@ -296,20 +296,24 @@ void TracePanelFilters(Part& p,const char* phase) noexcept {
 }
 
 bool RestoreSourcePanelLayer(Part& p) noexcept {
-    if(!IsPanel(p.kind))return true;
+    if(p.kind==Kind::hull)return true;   // no body in 4.1: HullFirst takes the borrowed one out of the world
     // EDF4.1 PanelBase 0x26FAB0 loads the ragdoll (0x3327E0), and the loader gives every body layer 6, whatever the SHKT says
     // (0x333FB0, `or ecx,6`, always run; the panels' SHKT value 0 never reaches the world). A set is_keyframe_ragdoll (the core)
     // then moves the bodies to 7. The layer 13 that branch 0x26FC52 sets is not a body's: it is the ragdoll's AABB phantom.
     // EDF6's loader gives 6 too (0x106160 at 0x6EB9A7), but EventAnimationObject moves the bodies to 0x11.
     // Up to v0.3.2 the panels were put on 0. Layer 0 meets every layer in both games, so also the Deiroi's ground ray
     // (0x106100, layer 0x16) and layer 2; layer 6 meets neither, in 4.1 or in EDF6 (the tables: 4.1 0xEBC70, EDF6 0x105510).
+    // The Deiroi places each foot with a 10 m sphere swept from y 1000 to y -1000 (EDF6 0x3254F0 on layer 0x16, 4.1 0x1E5830 on
+    // 0x13): anything overhead on a layer that sweep meets becomes its ground, and it climbs up there.
+    // The batteries too: 4.1's (0x2691E0) come from the same loader and stay on 6. EventAnimationObject's 0x11 is met by the sweep,
+    // and explosions (layer 13) do not meet 0x11.
     static const unsigned char print[8]={0x48,0x89,0x5C,0x24,0x10,0x48,0x89,0x6C};
     if(!Readable(image+kRagdollSetLayer,8) || std::memcmp(image+kRagdollSetLayer,print,8)!=0) {
         Fail("the panel ragdoll source-layer setter is not what this was written for");
         return false;
     }
     int keyframed=0;
-    const SgoNode* key=Key(p.obj,L"is_keyframe_ragdoll");
+    const SgoNode* key=IsPanel(p.kind) ? Key(p.obj,L"is_keyframe_ragdoll") : nullptr;   // only PanelBase reads it
     if(key)Int(key,&keyframed);
     const int layer=mother401::panelLayer(keyframed!=0);
     char* ragdoll=static_cast<char*>(p.obj)+kRagdollAt;
@@ -1973,8 +1977,8 @@ template<Kind K> void CreatePart(void* info) noexcept {
     Register(obj,K);
     // 4.1 does not build a panel's physics shell in its constructor. Remove EventAnimationObject's eagerly-created
     // ragdoll immediately, before the object can participate in spawn/ground/leg queries; MovePanel restores it at
-    // the source shell-creation boundary. Batteries are separate 4.1 weapon objects and keep their normal bodies.
-    if(IsPanel(K)) {
+    // the source shell-creation boundary. Batteries are separate 4.1 weapon objects: their bodies stay in the world.
+    {
         std::lock_guard<std::recursive_mutex> hold(lock);
         if(Part* p=Find(obj)) {
             RestoreSourcePanelLayer(*p);

@@ -13,6 +13,7 @@ Fixes the crash while a mission loads, adds the missing English subtitles, and c
 - The ground of the 7 `SK_*` maps gets its own shaders, built from the EDF 4.1 vertex data. They were missing before.
 - The big dragon (*Divine* and 3 more missions) flies at its target as in EDF 4.1: 30 m above it instead of 10 m, from 100 to 250 m away instead of 40 to 100 m, and it gives up after 30 s instead of 15 s. This should keep it out of the ground and buildings more often.
 - The panels of the Earth Eater (*Machine Squad* and 16 more missions) use EDF 4.1's collision layer. Before, they touched everything, also the ray Deroys use to find the ground and the movement checks of other enemies. This should stop enemies from climbing on panels or getting stuck on them.
+- The guns under the Earth Eater use the same layer, as in EDF 4.1. Before, a Deroy could take a gun above it for ground and climb up to it, and explosions did not reach the guns.
 - The plugin log now follows every Deroy (place, health, falling) and says when one is gone. This is only for finding out why some disappear.
 - The walking, turning, and shield code for Hectors is now on for everybody. Up to `v0.3.2-alpha` it only ran with a settings file (`EDF41HectorSDK.ini`) that the installer never created. With `Controller=0`, `Native=0`, or `Contacts=0` in that file a part can be switched off.
 - The Hector shield also stops explosions, as in EDF 4.1: when the shield is between the blast and the Hector, or is the nearest part to the blast. Before, it stopped only direct hits.

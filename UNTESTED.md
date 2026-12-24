@@ -23,7 +23,7 @@ This document tracks every area identified during development (Sessions **S1–S
 - **`DragonBig401` approach (`v0.3.3-alpha`):** EDF 4.1 height, distance, and time; check that it stays clear of the ground and buildings and still attacks.
 - **Hector shield against explosions (`v0.3.3-alpha`):** a rocket or grenade in front of the shield does no damage, one behind the Hector does.
 - **`EDF41_Hector` class in all 21 Hector objects (`v0.3.3-alpha`):** walking, turning, and aiming.
-- **Earth Eater panels on layer 6 (`v0.3.3-alpha`, `M412` and 16 more missions):** bullets and explosions still damage the panels, enemies no longer climb or snag on them, and the mission reaches `CLEAR`.
+- **Earth Eater panels and guns on layer 6 (`v0.3.3-alpha`, `M412` and 16 more missions):** bullets and explosions still damage the panels and guns, enemies no longer climb or snag on them, and the mission reaches `CLEAR`.
 - **`Genocide Cannon`:** Verify explosion, contact, AoE, and FX on Mothership (historic `P0`).
 - **DLC insects & special enemies:** `GiantBeeQueen02`, `Nephila02L/03L`, and `Deiroi` (`M412` regression through `CLEAR`).
 - **`UfoMother301`:** Verify all 16 exhaust vent emitters in gameplay and clean shutdown.

@@ -40,10 +40,12 @@ int main() {
 
     // The game's own rules (EDF.dll 0x105510), the rows this plugin relies on.
     for(std::uint32_t& w:t)w=1u;
-    t[0]=0xFFFFFFFFu; t[2]=0x060B8101u; t[6]=0x061FADC3u; t[7]=0x061FADDBu; t[13]=0x0019C3E1u; t[0x11]=0x19E017DFu; t[0x16]=0x041F8001u;
+    t[0]=0xFFFFFFFFu; t[2]=0x060B8101u; t[6]=0x061FADC3u; t[7]=0x061FADDBu; t[11]=0x000043E1u; t[13]=0x0019C3E1u; t[0x11]=0x19E017DFu; t[0x16]=0x041F8001u;
     Check(Sees(t,13,6) && Sees(t,13,7) && !Sees(t,13,0x11),"explosions meet panels on 6 and 7, not on 0x11");
     Check(Sees(t,0x16,0) && !Sees(t,0x16,6) && Sees(t,2,0) && !Sees(t,2,6),"the ground ray and layer 2 meet layer 0, not 6");
     Check(HitLayer(0x11,7,13,t)==7,"mothership 301's parts: the hull's 7");
+    Check(Sees(t,0x16,0x11) && !Sees(t,0x16,7),"the Deiroi's foot sweep meets EventAnimationObject's 0x11 (a battery left there), not 7");
+    Check(Sees(t,11,6) && !Sees(t,11,0x11),"a bullet's hit cast (11) meets a battery on 6");
 
     std::printf("edf41_hitlayer: %d checks passed\n",checks);
     return 0;
