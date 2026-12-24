@@ -1,4 +1,4 @@
-# Known Issues (`v0.3.3-alpha`)
+# Known Issues (`v0.4.0-alpha`)
 
 This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-12-21`).
 
@@ -10,12 +10,12 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
 
 ### 1. Campaign — Mission 81: *Machine Squad* (Earth Eater / `UfoMother401`)
 - **Deroy soft-lock:** Deroys spawned by the Earth Eater (`y = 284` vs `300`) can catch their legs on the mountain and ground simultaneously, which can soft-lock mission completion due to `Factor_AllEnemyDestroy`.
-- **Disappearing Deroys:** reported, cause not known. `v0.3.3-alpha` writes every Deroy's place and health to `EDF41Compatibility.log` (`EDF41DEIROI`); please attach this file to a report.
+- **Disappearing Deroys:** reported, cause not known. `v0.4.0-alpha` writes every Deroy's place and health to `EDF41Compatibility.log` (`EDF41DEIROI`); please attach this file to a report.
 - **Missing intro voice & subtitles:** Opening voice lines and corresponding subtitles are missing at the start of the mission.
-- **Active panel collisions (`UfoMother401`):** enemies snagging on panels, Deroys climbing them, spiders falling out of bounds and blocking `CLEAR`, and "boarding-like SFX" on spawns. Up to `v0.3.2-alpha` the plugin put the panels on collision layer 0, which touches everything; `v0.3.3-alpha` uses layer 6, as EDF 4.1 does while the game runs, for the panels and for the guns under them. A Deroy looks for ground from high above the map downward, so it took a panel or gun over its head for ground. Not confirmed in game yet. The same panels are in 14 more campaign missions and in missions 7 and 23 of Mission Pack 2.
+- **Active panel collisions (`UfoMother401`):** enemies snagging on panels, Deroys climbing them, spiders falling out of bounds and blocking `CLEAR`, and "boarding-like SFX" on spawns. Up to `v0.3.2-alpha` the plugin put the panels on collision layer 0, which touches everything; `v0.4.0-alpha` uses layer 6, as EDF 4.1 does while the game runs, for the panels and for the guns under them. A Deroy looks for ground from high above the map downward, so it took a panel or gun over its head for ground. Not confirmed in game yet. The same panels are in 14 more campaign missions and in missions 7 and 23 of Mission Pack 2.
 
 ### 2. Campaign — Mission 89: *Divine* (`DragonBig401`)
-- **Clipping & audio volume:** `DragonBig401` clips into terrain, buildings, and rocks; its hit sound is too loud. EDF 6's dragon class flies lower and turns closer than EDF 4.1's; `v0.3.3-alpha` gives it the EDF 4.1 numbers. Not confirmed in game yet.
+- **Clipping & audio volume:** `DragonBig401` clips into terrain, buildings, and rocks; its hit sound is too loud. EDF 6's dragon class flies lower and turns closer than EDF 4.1's; `v0.4.0-alpha` gives it the EDF 4.1 numbers. Not confirmed in game yet.
 - **Flame breath:** newer logs do record breath states `27` and `8` with a first flame, so the older report that they are never entered no longer holds. State `12` has not been seen.
 - **Original dragon bank:** `EDF41_EN_DRAGON.ACB` now loads cleanly (`PASS`, `type=0x41`), with zero `FlameBullet02 impact SE preset unavailable` warnings, but full live flame-breath listening verification is still pending.
 
@@ -24,11 +24,11 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
   - One-frame hatch close animation before releasing the first Hector.
   - Dropping Hectors clip through the fortress geometry.
 
-### 4. Build Pipeline Verification Status (`v0.3.3-alpha`)
+### 4. Build Pipeline Verification Status (`v0.4.0-alpha`)
 - **All 16 `.MAD` collision files** rebuild directly from EDF 4.1 CPKs with **exact byte-for-byte SHA-256 match** (`7/7 SK_*` verified on `SK_HEIGEN02.MAD` + `9/9 non-SK` verified across `IG_CAVE01`, `IG_HORNETCAVE01`, `IG_WRECKTOWN01`, `NW_UNDERGROUND01`, `NW_KASENJIKI01`, `NW_SINSUIKOUEN`, `NW_SOUKOGAI01`, `NW_HILLYCITY_LIGHT`, `NW_KOUSOUBLD01`).
 - **`Light6` exterior exposure tweak** (`_tone[0] × 0.88`, 3 caves untouched): **`79/79` exact byte-for-byte SHA-256 match**.
 - **Active `HUMAN`/`BIG` NAV (`.HKT`/`.NVMD` with `B`/`C` modifiers)**: `bundle_tools/build_active_nav.py`, all 6 pipeline stages (`cache_nav_profile_ir` → `read_profile_volumes` → `cache_grid` → `resolve_profile_roles` → `order_nav_sources` → `prepare_ordered_profile`), and all 3 C++ helper sources + prebuilt binaries (`source_nav_clip.dll`, `nav_boundary_walk.dll`, `nav_mcp.pyd`) are bundled. All `64/64` files match `NAV_ACTIVE_READBACK_32.json` byte for byte.
-- **Remaining alpha note:** `tools/installer.py --build-all-mad --build-active-nav` has run through all stages without a break on the development PC. The bundle from that run has not been launched in EDF 6 yet. A player who built `v0.3.x` reported a crash while missions load; `v0.3.3-alpha` fixes the map files that match this crash, and missions 1, 2 and 14 loaded with the repaired files in a local test. The player has not confirmed it yet.
+- **Remaining alpha note:** `tools/installer.py --build-all-mad --build-active-nav` has run through all stages without a break on the development PC. The bundle from that run has not been launched in EDF 6 yet. A player who built `v0.3.x` reported a crash while missions load; `v0.4.0-alpha` fixes the map files that match this crash, and missions 1, 2 and 14 loaded with the repaired files in a local test. The player has not confirmed it yet.
 - **Other CPUs:** active NAV from scratch needs a CPU with **AVX2**. The hash checks between its stages reject the slightly different matrix products that numpy computes on older CPUs. On CPUs with AVX2 the installer now selects the same numpy code everywhere. Weather `.RAB` files also go through the ISPC texture compressor, which was tested on one CPU only, so their hashes on other CPUs are not guaranteed.
 - Active `--from-scratch` NAV splitting requires Python 3.12 x64 and the exact package versions in `requirements.txt`; both are in `runtime\` of the release ZIP.
 
@@ -54,7 +54,7 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
 - **`NW_KOUSOUBLD01`:** Destroyed building `HUMAN` holes are not filled in the same way as stock EDF 6.
 
 ### 8. Native `EDF41_Hector` Limitations
-- **Shield is not a solid object:** it stops direct hits and, since `v0.3.3-alpha`, explosions, by EDF 4.1's own rule (not confirmed in game yet). A shot that flies through the shield and misses the Hector still goes on, and a rocket stopped by the shield bursts on the Hector's body instead of on the shield, without damage to it.
+- **Shield is not a solid object:** it stops direct hits and, since `v0.4.0-alpha`, explosions, by EDF 4.1's own rule (not confirmed in game yet). A shot that flies through the shield and misses the Hector still goes on, and a rocket stopped by the shield bursts on the Hector's body instead of on the shield, without damage to it.
 - **SDK minor items:** `PlayerHuman()` returns `nullptr` in this build.
 - **Online/Co-op:** `hectorNative::construct` currently activates only outside network sessions (`!InSession()`).
 

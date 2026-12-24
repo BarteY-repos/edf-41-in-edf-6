@@ -2,10 +2,10 @@
 setlocal
 chcp 65001 >nul
 
-title EDF 4.1 in EDF 6 - Alpha Installer (v0.3.3-alpha)
+title EDF 4.1 in EDF 6 - Alpha Installer (v0.4.0-alpha)
 
 echo ========================================================================
-echo   EDF 4.1 in EDF 6  ^|  v0.3.3-alpha Installer / Local Builder
+echo   EDF 4.1 in EDF 6  ^|  v0.4.0-alpha Installer / Local Builder
 echo ========================================================================
 echo.
 echo   WARNING: Early ALPHA release (NOT beta, NOT fully playable yet).

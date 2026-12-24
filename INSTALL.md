@@ -1,4 +1,4 @@
-# Installation Guide (`v0.3.3-alpha`)
+# Installation Guide (`v0.4.0-alpha`)
 
 > **Important:** Because this is an **alpha**, read [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [NOTICE.md](NOTICE.md) before installing. Back up your EDF 6 saves and any existing `Mods/MissionBundles/EDF41_Standalone` folder first.
 
@@ -21,7 +21,7 @@ Python is **not** required: the release ZIP has its own Python 3.12 with the exa
 
 ## Option A — Single `.bat` Launcher (Recommended)
 
-1. Extract `edf-41-in-edf-6-v0.3.3-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
+1. Extract `edf-41-in-edf-6-v0.4.0-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
 2. Double-click **`INSTALL_EDF41_IN_EDF6.bat`**.
 3. Confirm the EDF 4.1 folder, then the EDF 6 folder. If the installer finds a game, press Enter. If not, drag the game folder into the window (or paste its path) and press Enter.
 4. The installer checks both games and the free space, builds everything, and installs the bundle to `<EDF6>\Mods\MissionBundles\EDF41_Standalone`. Temporary build files are removed at the end. An older bundle is moved to `<EDF6>\Mods\_EDF41_Backups\`, about 7 GB per copy; delete old copies yourself.

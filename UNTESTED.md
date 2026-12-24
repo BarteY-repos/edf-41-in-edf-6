@@ -1,4 +1,4 @@
-# Untested & Unverified Items (`v0.3.3-alpha`)
+# Untested & Unverified Items (`v0.4.0-alpha`)
 
 This document tracks every area identified during development (Sessions **S1–S8** and execution ledger **B00–B16**) that has **not yet been confirmed in live EDF 6 gameplay**.
 
@@ -20,11 +20,11 @@ This document tracks every area identified during development (Sessions **S1–S
   - `PlasmaBullet01` explosion position edge case.
 - **Hector shield (`Shield1`):** Verify in Campaign M55 (`M121 Pincer`) that removing the physical proxy eliminated jitter/floating/blocking; check historic Shield Bearer airstrike vulnerability (`R13`).
 - **`DragonBig401` (`Dragon1`) & `SmallDragon`:** Actual live hearing of `EDF41_EN_DRAGON.ACB` flame breath, `fly_glide_attack`, and `SmallDragon` hit-reaction ragdoll.
-- **`DragonBig401` approach (`v0.3.3-alpha`):** EDF 4.1 height, distance, and time; check that it stays clear of the ground and buildings and still attacks.
-- **Hector shield against explosions (`v0.3.3-alpha`):** a rocket or grenade in front of the shield does no damage, one behind the Hector does.
-- **`EDF41_Hector` class in all 21 Hector objects (`v0.3.3-alpha`):** walking, turning, and aiming.
-- **Earth Eater panels and guns on layer 6 (`v0.3.3-alpha`, `M412` and 16 more missions):** bullets and explosions still damage the panels and guns, enemies no longer climb or snag on them, and the mission reaches `CLEAR`.
-- **Closer squads in combat (`v0.3.3-alpha`, `M206` and every mission with soldiers to recruit):** Rangers and Fencers led by the player stay near the player while fighting and still shoot; also online.
+- **`DragonBig401` approach (`v0.4.0-alpha`):** EDF 4.1 height, distance, and time; check that it stays clear of the ground and buildings and still attacks.
+- **Hector shield against explosions (`v0.4.0-alpha`):** a rocket or grenade in front of the shield does no damage, one behind the Hector does.
+- **`EDF41_Hector` class in all 21 Hector objects (`v0.4.0-alpha`):** walking, turning, and aiming.
+- **Earth Eater panels and guns on layer 6 (`v0.4.0-alpha`, `M412` and 16 more missions):** bullets and explosions still damage the panels and guns, enemies no longer climb or snag on them, and the mission reaches `CLEAR`.
+- **Closer squads in combat (`v0.4.0-alpha`, `M206` and every mission with soldiers to recruit):** Rangers and Fencers led by the player stay near the player while fighting and still shoot; also online.
 - **`Genocide Cannon`:** Verify explosion, contact, AoE, and FX on Mothership (historic `P0`).
 - **DLC insects & special enemies:** `GiantBeeQueen02`, `Nephila02L/03L`, and `Deiroi` (`M412` regression through `CLEAR`).
 - **`UfoMother301`:** Verify all 16 exhaust vent emitters in gameplay and clean shutdown.
@@ -33,7 +33,7 @@ This document tracks every area identified during development (Sessions **S1–S
 - **Destructible bridge in `SK_VALLEY01` (`MAPB 311`, Campaign M43 `M501 Crossing`):** Offline emulator shows upper path severed and lower path open after destruction, but live NPC behavior (turn around vs detour vs fall) is not yet measured.
 - **Active `B`/`C` modifiers across all 16 maps:** 32/32 `HKT`/`NVMD` pairs built (7,493 tiles, 36,772 active `B`), but AI behavior has **not** been tested on all 16 maps. Cost classes (`0/1/2`) on 6 mixed maps are custom approximations following EDF 6 conventions.
 - **Caves / underground maps (`IG_CAVE01`, `IG_HORNETCAVE01`, `NW_UNDERGROUND01`):** Re-check historic reports of NPCs getting stuck.
-- **`SK_*` ground shaders (`v0.3.3-alpha`):** ground texture, light, and shadows on the 7 `SK_*` maps.
+- **`SK_*` ground shaders (`v0.4.0-alpha`):** ground texture, light, and shadows on the 7 `SK_*` maps.
 - **Steep SK terrain collision & contact materials (`B03`):** `SK_SANGAKU01/02`, `SK_STEPMOUNTAIN01`, `SK_HEIGEN02`.
 - **Allies (`B10`):** Squad spread, Ranger/Wing Diver recruitment, NPC capsule spawn in `M304`, and building snags.
 
@@ -64,7 +64,7 @@ This document tracks every area identified during development (Sessions **S1–S
 - Native networking for `EDF41_Hector` (`edf41net` / ownership / `hector_flight.h`).
 - `R9` flag `EDF41_HECTOR_ROOM_TEST=1` (default OFF) in a live room.
 - `Fort1` (`Decides` offline vs online `+0x1970`), `UfoMother301/401`, and `UfoRobo` in a real 2-player room.
-- **Difficulty balance (`B12`, `v0.3.3-alpha`):** the packs now carry EDF 4.1's enemy levels, health, and attack. How it plays with EDF 6 weapons and armor is not tested, offline or online.
+- **Difficulty balance (`B12`, `v0.4.0-alpha`):** the packs now carry EDF 4.1's enemy levels, health, and attack. How it plays with EDF 6 weapons and armor is not tested, offline or online.
 
 ## 8. Execution Ledger Snapshot (`B00–B16`, reference `2026-12-13`)
 - `DONE`: `B00`

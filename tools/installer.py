@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.3.3-alpha)."""
+"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.4.0-alpha)."""
 from __future__ import annotations
 
 import argparse

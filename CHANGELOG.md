@@ -1,6 +1,6 @@
 # Changelog
 
-## `v0.3.3-alpha` (unreleased)
+## `v0.4.0-alpha` (unreleased)
 
 Fixes the crash while a mission loads, adds the missing English subtitles, and corrects Hectors, the ground of the 7 `SK_*` maps, and the big dragon.
 
