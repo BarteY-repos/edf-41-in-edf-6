@@ -485,6 +485,7 @@ bool CompatibilityInstall() noexcept {
     required("Insects",InstallEdf41Insects());
     required("SmallDragon",InstallEdf41SmallDragon());
     required("Before",InstallEdf41Before());
+    required("Squad",InstallEdf41Squad());
     required("Sound",InstallEdf41Sound());
     required("Mother301",InstallEdf41Mother());
     required("UfoRobo",InstallEdf41Robo());

@@ -18,6 +18,7 @@ add_library(EDF41Compatibility SHARED
   src/edf41mother401.cpp
   src/edf41robo.cpp
   src/edf41deiroi.cpp
+  src/edf41squad.cpp
   src/edf41before.cpp
   src/edf41sound.cpp
   src/edf41net.cpp

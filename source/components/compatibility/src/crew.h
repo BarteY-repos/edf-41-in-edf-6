@@ -635,6 +635,8 @@ bool InstallEdf41MechBoost() noexcept;
 bool InstallEdf41Natives() noexcept;
 // edf41before.cpp: EDF4.1's pre-mission scenes (BEFORE.BVM) play with the menu's UIs (its black fade) closed, as in 4.1.
 bool InstallEdf41Before() noexcept;
+// Soldiers led by a player keep their normal distance in combat (edf41squad.cpp).
+bool InstallEdf41Squad() noexcept;
 // edf41mother.cpp: UfoMother301 (EDF4.1's mothership) and its part classes, registered in the game's own factory table.
 bool InstallEdf41Mother() noexcept;
 bool InstallEdf41Robo() noexcept;      // edf41robo.cpp: EDF4.1's UfoRobo (ini Edf41Robo)
