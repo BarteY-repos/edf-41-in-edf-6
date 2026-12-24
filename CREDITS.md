@@ -8,7 +8,7 @@
 
 **First and foremost, a massive thank you to 哈吉千歳 (`hajisensai`)**, author of [`hajisensai/edf6-all-forces`](https://github.com/hajisensai/edf6-all-forces).
 
-The overwhelming majority of our EDF 4.1 → EDF 6 compatibility foundation, runtime research, file-format documentation (`map-format.md`, `fmb-format.md`, `edf41-*` reverse-engineering notes), and adapted compatibility source lineage derives from 哈吉千歳's extraordinary work. Without that research and open sharing, this project would not exist in its current form.
+Our compatibility plugin is built on 哈吉千歳's All Forces code: the object framework, networking, and much of the boss, object, and audio code come from it. We also learned a great deal from the published format documentation (`map-format.md`, `fmb-format.md`, `edf41-*` reverse-engineering notes). Most of the mission, map, collision, navigation, and metadata conversion, and the parts added to the plugin for EDF 4.1, are this project's own work.
 
 Thank you, 哈吉千歳 (`hajisensai`)!
 
