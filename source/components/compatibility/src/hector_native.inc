@@ -14,6 +14,7 @@ static std::uint64_t __fastcall destroy(void* object,unsigned flags) noexcept {
             }
         }
     }
+    hectorWalk::Detach(object);
     auto* p=static_cast<unsigned char*>(object);
     *reinterpret_cast<Ptr*>(p)=image+0x17ccb98;
     *reinterpret_cast<Ptr*>(p+secondary)=image+0x17ccde0;
@@ -113,7 +114,8 @@ bool construct(void* info) noexcept {
     }
     *reinterpret_cast<Ptr*>(p+secondary)=network.slot;
     *reinterpret_cast<Ptr*>(p)=primary.slot;
-    Log("HSDK2 native object=%p",p);
+    const bool walks=hectorWalk::Attach(p);
+    Log("HSDK2 native object=%p walk=%d",p,walks?1:0);
     return true;
 }
 }

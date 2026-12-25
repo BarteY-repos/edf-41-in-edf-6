@@ -13,8 +13,8 @@
 //    is 4.1's, level x 0.00375 (0x1ed3e3..0x1ed474; level = [+0x49C], as the class's own init 0x334660 reads it).
 //  - The glide pass. In a glide, the class fires a fireball volley (0x3359CA -> 0x33AE30); 4.1 chooses at the approach,
 //    half the time a pass over the target breathing (fly_glide_attack), half the time a hover breathing (fly_attack:
-//    EDF41 0x1f0fc0). The call at 0x3359CA does that instead: a pass plays fly_glide_attack on the main player (and glide
-//    again once it ends), a hover enters the class's own fly_attack state (0x33A320, as the call next to it does).
+//    EDF41 0x1f0fc0). The approach below draws; the call at 0x3359CA then plays a pass, fly_glide_attack on the main player
+//    (and glide again once it ends), or enters the class's own fly_attack state (0x33A320, as the call next to it does).
 //  - The pass-by SE. 4.1 does not play `ドラゴン大通過` at glide entry. In the fly_glide_attack update (EDF41
 //    0x1F13F0), after resolving the live target and adding +30 to target Y, it advances to the pass-by callback when either
 //    the source flame-active byte (+0xF20, set/cleared by 火炎開始/火炎終了 at 0x1EE7C0/0x1EE7E0) is set, or
@@ -60,6 +60,12 @@ constexpr std::size_t kFireball=0x33AE30;
 constexpr std::size_t kGlideFireSite=0x3359CA;
 constexpr std::size_t kSteer=0x32FF90,kApproachSteerSite=0x3310FF;
 constexpr std::size_t kApproachRadiusAt=0x1CAC,kApproachClockAt=0x1C18;   // the start radius; a pointer to the state's seconds
+constexpr std::size_t kCruiseStep=0x32FCC0,kCruiseStepSite=0x330F8A;   // (self) -> true: the approach starts
+constexpr std::size_t kApproachCountAt=0x1CA4,kApproachShotsAt=0x1CB0;   // frames to the next approach; shots left in this one
+constexpr std::size_t kFlightMachineAt=0x1C10,kCircleState=0x330EA0,kClimbState=0x3312A0,kAttackRequestAt=0xFF1;
+constexpr std::size_t kIsState=0x333AF0,kGlideState=0x33A3D0;   // (state machine, {fn, 0}*) -> bool
+constexpr float kApproachTime=15.0f;             // the class's limit on its clock (0x33110F)
+constexpr std::size_t kHomeAt=0x1C40,kCruisePointAt=0x1C50,kForwardAt=0x80;
 constexpr std::size_t kBodySetState=0x3389E0;   // (state machine, {fn, 0}*, 0)
 constexpr std::size_t kHoverAttackState=0x33A320;
 constexpr std::size_t kBodyMachineAt=0x1CD0;
@@ -129,6 +135,7 @@ using TickFn=std::uint64_t(__fastcall*)(void*,void*);
 using TargetOfFn=char*(__fastcall*)(void*);
 using RestSumFn=float(__fastcall*)(void*);
 using CruiseFn=void(__fastcall*)(void*,void*,float);
+using CruiseStepFn=bool(__fastcall*)(void*);
 using FireballFn=void(__fastcall*)(void*);
 using SteerFn=void(__fastcall*)(void*,float*,float,float,bool,float);
 using KeyNodeFn=const Node*(__fastcall*)(void*,const wchar_t*);
@@ -157,6 +164,8 @@ struct Dragon : edf41dragon::DragonBreath {
     std::uint32_t knockTicks=0,knockLogged=0;
     std::uint32_t ticks=0;
     float approachClock=0.0f;
+    edf41dragon::Approach approach;
+    bool wantPass=false;                 // what the attack request of this frame is
     int approachLogged=0;
 };
 
@@ -544,33 +553,98 @@ bool ControlledSeed(void* self,std::uint64_t seed) noexcept {
 
 void __fastcall CruiseHook(void* self,void* out,float radius) {
     if(!IsEdf41ObjectScope())return reinterpret_cast<CruiseFn>(image+kCruise)(self,out,radius);
+    bool ours=false;
     {
         std::lock_guard<std::mutex> hold(lock);
-        if(Find(self))radius=kCruiseRadius;
+        ours=Find(self)!=nullptr;
     }
-    reinterpret_cast<CruiseFn>(image+kCruise)(self,out,radius);
+    reinterpret_cast<CruiseFn>(image+kCruise)(self,out,ours ? kCruiseRadius : radius);
+    if(!ours)return;
+    char* me=static_cast<char*>(self);
+    float* point=reinterpret_cast<float*>(me+kCruisePointAt);
+    point[1]=edf41dragon::CruiseHeight(reinterpret_cast<const float*>(me+kHomeAt)[1],point[1]);
 }
 
-// The approach's steering (0x330FD0): the giant's own height, start radius and patience (edf41dragon_approach.h).
+// Cruising: the frames to the next approach count as in 4.1 (edf41dragon_approach.h).
+bool __fastcall CruiseStepHook(void* self) {
+    int* count=reinterpret_cast<int*>(static_cast<char*>(self)+kApproachCountAt);
+    const int before=*count;
+    const bool started=reinterpret_cast<CruiseStepFn>(image+kCruiseStep)(self);
+    if(!IsEdf41ObjectScope())return started;
+    std::lock_guard<std::mutex> hold(lock);
+    if(Find(self))*count=edf41dragon::CruiseCount(before,*count,started);
+    return started;
+}
+
+void SetState(char* machine,std::size_t fn) {
+    struct { void* fn; std::uint64_t adj; } state{image+fn,0};
+    reinterpret_cast<SetStateFn>(image+kBodySetState)(machine,&state,0);
+}
+bool Gliding(char* me) {
+    struct { void* fn; std::uint64_t adj; } state{image+kGlideState,0};
+    return reinterpret_cast<bool(__fastcall*)(void*,void*)>(image+kIsState)(me+kBodyMachineAt,&state);
+}
+
+// The approach (0x330FD0) as 4.1 has it (edf41dragon_approach.h): the giant's own height, start radius and patience, and one
+// attack. The class's own part of the state is left with its clock only: no shots, and a target that is always ahead.
 void __fastcall ApproachSteerHook(void* self,float* point,float a,float b,bool c,float e) {
+    char* me=static_cast<char*>(self);
+    bool ours=false;
     if(IsEdf41ObjectScope()) {
         std::lock_guard<std::mutex> hold(lock);
         if(Dragon* d=Find(self)) {
-            char* me=static_cast<char*>(self);
+            ours=true;
             float* radius=reinterpret_cast<float*>(me+kApproachRadiusAt);
             const float before=*radius;
             *radius=edf41dragon::StartRadius(before);
             point[1]+=edf41dragon::kExtraHeight;
-            if(float* clock=*reinterpret_cast<float**>(me+kApproachClockAt))*clock=edf41dragon::SlowClock(*clock,d->approachClock);
-            if(before!=*radius && d->approachLogged<8) {
-                ++d->approachLogged;
-                const float* pos=reinterpret_cast<const float*>(me+kPosAt);
-                Log("EDF41DRAGON %p approach: from y %.0f to y %.0f (30 over the target), start radius %.0f -> %.0f",self,pos[1],
-                    point[1],before,*radius);
+            if(float* clock=*reinterpret_cast<float**>(me+kApproachClockAt)) {
+                if(*clock<d->approachClock)d->approach.Restart();
+                *clock=edf41dragon::SlowClock(*clock,d->approachClock);
+            }
+            if(before!=*radius) {
+                d->approach.Restart();
+                if(d->approachLogged<8) {
+                    ++d->approachLogged;
+                    const float* pos=reinterpret_cast<const float*>(me+kPosAt);
+                    Log("EDF41DRAGON %p approach: from y %.0f to y %.0f (30 over the target), start radius %.0f -> %.0f",self,pos[1],
+                        point[1],before,*radius);
+                }
             }
         }
     }
     reinterpret_cast<SteerFn>(image+kSteer)(self,point,a,b,c,e);
+    if(!ours)return;
+    const float* pos=reinterpret_cast<const float*>(me+kPosAt);
+    const float* ahead=reinterpret_cast<const float*>(me+kForwardAt);
+    const float way[3]={point[0]-pos[0],point[1]-pos[1],point[2]-pos[2]};
+    const float range=std::sqrt(way[0]*way[0]+way[1]*way[1]+way[2]*way[2]);
+    const float cosine=range>1e-3f ? (way[0]*ahead[0]+way[1]*ahead[1]+way[2]*ahead[2])/range : 1.0f;
+    const float* clock=*reinterpret_cast<const float* const*>(me+kApproachClockAt);
+    const bool late=clock && *clock>kApproachTime;      // the class goes back to circling by itself
+    const bool gliding=Gliding(me);
+    auto order=edf41dragon::Order::Turn;
+    if(!late) {
+        std::lock_guard<std::mutex> hold(lock);
+        if(Dragon* d=Find(self)) {
+            const char* clip=MainPlayer(me);
+            const bool flame=clip && d->active(*reinterpret_cast<const int*>(clip+kPlayerState),*reinterpret_cast<const float*>(clip+kPlayerTime));
+            order=d->approach.Step(cosine,range,*reinterpret_cast<const float*>(me+kApproachRadiusAt),flame,Uniform(d->rng));
+            d->wantPass=order==edf41dragon::Order::Pass;
+            if(order!=edf41dragon::Order::Turn && d->logged<220) {
+                ++d->logged;
+                Log("EDF41DRAGON %p %s: range %.0f, %.0f degrees off, gliding=%d",self,order==edf41dragon::Order::Pass ? "pass" :
+                    order==edf41dragon::Order::Hover ? "hover" : "climb",range,std::acos(std::fmax(-1.0f,std::fmin(1.0f,cosine)))*57.29578f,
+                    gliding ? 1 : 0);
+            }
+        }
+    }
+    *reinterpret_cast<int*>(me+kApproachShotsAt)=0;
+    for(int k=0;k<3;++k)point[k]=pos[k]+ahead[k]*1000.0f;
+    // 4.1 takes the pass's request in a glide only (0x1EE68D), the hover's in any flight; the flight path is the same either way.
+    if(order==edf41dragon::Order::Hover || (order==edf41dragon::Order::Pass && gliding))me[kAttackRequestAt]=1;
+    if(order==edf41dragon::Order::Hover)SetState(me+kFlightMachineAt,kCircleState);
+    else if(order==edf41dragon::Order::Climb)SetState(me+kFlightMachineAt,kClimbState);
 }
 
 void __fastcall GlideFireHook(void* self) {
@@ -586,17 +660,14 @@ void __fastcall GlideFireHook(void* self) {
         }
         char* clip=MainPlayer(me);
         if(clip && *reinterpret_cast<int*>(clip+kPlayerState)==d->glideAttack)return;   // a pass under way
-        pass=d->start(Uniform(d->rng));
-        Log("EDF41DRAGON %p glide attack: %s",self,pass ? "pass (fly_glide_attack)" : "hover (fly_attack)");
+        pass=d->wantPass && d->start(0.0f);
+        d->wantPass=false;
         if(pass) {
             reinterpret_cast<PlayStateFn>(image+kPlayState)(me+kCasAt,*reinterpret_cast<int*>(me+kMainPlayerAt),
                                                             d->glideAttack,0);
         }
     }
-    if(!pass) {
-        struct { void* fn; std::uint64_t adj; } state{image+kHoverAttackState,0};
-        reinterpret_cast<SetStateFn>(image+kBodySetState)(me+kBodyMachineAt,&state,0);
-    }
+    if(!pass)SetState(me+kBodyMachineAt,kHoverAttackState);
 }
 }  // namespace
 
@@ -622,8 +693,9 @@ bool InstallEdf41Dragon() noexcept {
         cruise+=RedirectCall(image+site,image+kCruise,reinterpret_cast<void*>(&CruiseHook),changed) ? 1 : 0;
     const bool glide=RedirectCall(image+kGlideFireSite,image+kFireball,reinterpret_cast<void*>(&GlideFireHook),changed);
     const bool approach=RedirectCall(image+kApproachSteerSite,image+kSteer,reinterpret_cast<void*>(&ApproachSteerHook),changed);
-    Log("EDF41DRAGON hooked: tick=%d cruise=%d/2 glide fire=%d approach=%d (MissionBundle Enemy Control disabled)",t ? 1 : 0,cruise,
+    const bool step=RedirectCall(image+kCruiseStepSite,image+kCruiseStep,reinterpret_cast<void*>(&CruiseStepHook),changed);
+    Log("EDF41DRAGON hooked: tick=%d cruise=%d/2 step=%d glide fire=%d approach=%d (MissionBundle Enemy Control disabled)",t ? 1 : 0,cruise,step ? 1 : 0,
         glide ? 1 : 0,approach ? 1 : 0);
-    return t && cruise==2 && glide && approach;
+    return t && cruise==2 && step && glide && approach;
 }
 }  // namespace crew

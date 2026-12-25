@@ -3,7 +3,9 @@
 #include "hector_ragdoll.h"
 #include "hector_weapons.h"
 #include "hector_abi.h"
-// EDF4.1 Hector's attack behaviour on EDF6_Berserker_Large (src/hector_ai.h has the rules and where they come from in
+#include "hector_walk.h"
+// EDF4.1 Hector's behaviour, for our own class EDF41_Hector (hector_native.inc) and for EDF6_Berserker_Large, its
+// stand-in online and when our class is off (src/hector_ai.h has the rules and where they come from in
 // EDF41.exe). Only an object whose SGO carries the key `edf41_hector` is touched (tools/make_edf41_objects.py writes
 // it into every Hector variant); EDF6's own Berserkers go through unchanged.
 //
@@ -183,6 +185,8 @@ struct Entry {
     bool routeSeen=false;            // the mission's AI route explorer was seen
     bool stackLogged=false;          // the follow state's caller chain was logged
     bool routeDriven=false;          // the mission's route explorer owns the movement
+    hector::Unstick unstick;
+    int detours=0;
     unsigned moveCalls=0,faceCalls=0,gaitOverrides=0,diagTicks=0,aimTicks=0;   // who drives the object
     edf41c::SoundHandle gatling[hector::kArms];   // the gatling fire loop per arm
     bool gatlingHeld[hector::kArms]{};
@@ -201,6 +205,8 @@ struct Entry {
     // bone and what this file last wrote there (the CAS may or may not write it again before the next build)
     bool bonesTried=false;
     int arm[hector::kArms]{-1,-1};
+    int pivot[hector::kArms]{-1,-1};     // the bone the aim turns: shoulder_l1, shoulder_r1
+    hector::ChestAim chestAim;
     std::vector<int> below[hector::kArms];
     hector::ArmAim aim[hector::kArms];
     float base[hector::kArms][16]{};
@@ -723,6 +729,68 @@ void TurnExplorer(unsigned char* explorer,bool away) noexcept {
     void* const* vtable=*reinterpret_cast<void* const* const*>(explorer);
     if(Readable(vtable,sizeof(void*)*3))reinterpret_cast<TurnFn>(vtable[2])(explorer);
 }
+// The cling controller asks a filter of its own (+0xC0: slot 1 the question, slot 5 whether it has one) about every contact
+// (0x6DAD41) and every ground probe hit (0x6DBCCD). WalkingEnemyBase's constructor puts its own there (class at 0x17CD198,
+// 0x53BC8A..0x53BCC9), which asks the object's slot 56. A Hector's also asks hector::Carries; no other robot is touched.
+constexpr std::size_t kClingAt=0x1160,kClingFilterAt=0xC0,kClingFilter=0x17CD198,kClingAsk=0x541C90,kClingMove=0x6DAF80,kClingMoveSite=0x53DCE8,
+                      kClingAdd=0x6DAE50,kBodyVelocity=0x11B1300;
+void* clingFilter[7]{};      // the class descriptor, then slots 0..5
+bool clingReady=false;
+bool __fastcall ClingAsks(void* filter,void* body,const float* normal) {
+    return hector::Carries(normal) && reinterpret_cast<bool(__fastcall*)(void*,void*,const float*)>(image+kClingAsk)(filter,body,normal);
+}
+
+void WalkOnGround(void* self) noexcept {
+    if(!clingReady)return;
+    auto** filter=reinterpret_cast<void**>(static_cast<char*>(self)+kClingAt+kClingFilterAt);
+    const bool known=*filter==image+kClingFilter;
+    if(known)*filter=clingFilter+1;
+    static std::atomic<unsigned> seen{0};
+    if(!known || seen.fetch_add(1)<4)Log("EDF41AI hector %p ground filter=%d",self,known ? 1 : 0);
+}
+
+namespace hectorWalk { bool Move(void* cling,const float* velocity) noexcept; }
+
+// Cling's "set the velocity while attached", at WalkingEnemyBase's call. A Hector in the air keeps walking.
+void __fastcall ClingMoveHook(void* control,const float* velocity) {
+    if(hectorWalk::Move(control,velocity))return;
+    auto* raw=static_cast<char*>(control);
+    const bool ours=*reinterpret_cast<void**>(raw+kClingFilterAt)==clingFilter+1;
+    if(ours && *reinterpret_cast<const int*>(raw)==0 && !raw[0x70] && *reinterpret_cast<const int*>(raw+0xB8)==0) {
+        const float walk[4]={velocity[0],0.f,velocity[2],0.f};
+        if(std::isfinite(walk[0]+walk[2]))
+            reinterpret_cast<void(__fastcall*)(void*,const float*)>(image+kClingAdd)(control,walk);
+        void* body=*reinterpret_cast<void**>(raw+0x10);
+        if(body) {
+            const float* real=reinterpret_cast<const float*(__fastcall*)(void*)>(image+kBodyVelocity)(body);
+            float* fall=reinterpret_cast<float*>(raw+0x84);
+            if(real)*fall=hector::FallSpeed(*fall,real[1]);
+        }
+        return;
+    }
+    reinterpret_cast<void(__fastcall*)(void*,const float*)>(image+kClingMove)(control,velocity);
+}
+
+bool InstallClingMove(bool& changed) noexcept {
+    static const bool done=RedirectCall(image+kClingMoveSite,image+kClingMove,reinterpret_cast<void*>(&ClingMoveHook),changed);
+    return done;
+}
+
+bool InstallWalkOnGround(bool& changed) noexcept {
+    constexpr unsigned char add[]={0x48,0x83,0xEC,0x18,0x0F,0x10,0x89,0x20,0x01,0x00,0x00};
+    constexpr unsigned char ask[]={0x48,0x8B,0x49,0x08,0x48,0x8B,0x01,0x48,0xFF,0xA0,0xC0,0x01},has[]={0xB0,0x01,0xC3};
+    auto** slots=reinterpret_cast<void**>(image+kClingFilter);
+    if(!Readable(slots-1,7*sizeof(void*)) || slots[1]!=image+kClingAsk || slots[5]!=image+0x541CD0 ||
+       std::memcmp(image+kClingAsk,ask,sizeof(ask))!=0 || std::memcmp(image+0x541CD0,has,sizeof(has))!=0 ||
+       std::memcmp(image+kClingAdd,add,sizeof(add))!=0)return false;
+    std::memcpy(clingFilter,slots-1,sizeof(clingFilter));
+    clingFilter[2]=reinterpret_cast<void*>(&ClingAsks);
+    clingReady=InstallClingMove(changed);
+    return clingReady;
+}
+
+#include "hector_walk.inc"
+
 void Tick(void* self) noexcept {
     hector::Config cfg;
     const bool marked=ReadConfig(self,cfg);
@@ -756,6 +824,7 @@ void Tick(void* self) noexcept {
     if(!e) {
         e=&table[self];
         e->native=hectorNative::isNative(self);
+        if(!dead)WalkOnGround(self);
         e->ref=ref;
         e->cfg=cfg;
         const auto seed=reinterpret_cast<std::uintptr_t>(self)^(now*0x9E3779B97F4A7C15ull);
@@ -825,6 +894,10 @@ void Tick(void* self) noexcept {
             std::isfinite(point[0]+point[1]+point[2]);
         const hector::Drive drive=hector::Choose(routePoint,fights,e->intent.walk,
             *reinterpret_cast<const float*>(raw+0x4B8));
+        const bool walks=drive.goal!=hector::Goal::None && drive.speed>0.f;
+        const float detour=e->unstick.Step(pos[0],pos[2],walks ? drive.speed : 0.f);
+        if(e->unstick.detour==hector::kDetourFrames-1 && e->detours++<4)
+            Log("EDF41AI hector %p is held at %.0f %.0f: detour %d",self,pos[0],pos[2],e->unstick.tries);
         if(explorer)TurnExplorer(explorer,drive.backward);
         const float speed=drive.backward ? -drive.speed : drive.speed;
         const bool go=drive.goal!=hector::Goal::None;
@@ -845,7 +918,7 @@ void Tick(void* self) noexcept {
             if(std::isfinite(bodyYaw) && std::isfinite(accYaw) && std::isfinite(len) && len>1.e-5f){
                 // +0x12A4 is the yaw channel and +0x12A0 the pitch one: FaceTarget (0x33E840, 0x33E8D1..0x33E946)
                 // computes atan2(dx, dz) - +0x1454 (target yaw accumulator), wraps to [-pi, pi] and clamps to +/-0.1.
-                const float turn=drive.faceAway ? hector::kPi : 0.f;
+                const float turn=(drive.faceAway ? hector::kPi : 0.f)+(walks ? detour : 0.f);
                 const float yawErr=std::remainder(std::atan2(dx,dz)+turn-accYaw,2.0f*hector::kPi);
                 facing[0]=0.f;
                 facing[1]=(std::max)(-0.1f,(std::min)(0.1f,yawErr));
@@ -884,6 +957,7 @@ void Tick(void* self) noexcept {
             path,pathOk ? *reinterpret_cast<const int*>(path+0x30) : -1,pathOk ? *reinterpret_cast<const int*>(path+0x18) : -1,
             *reinterpret_cast<void* const*>(raw+0x518),*reinterpret_cast<void* const*>(raw+0x520),
             *reinterpret_cast<const float*>(raw+0x4B8));
+        hectorWalk::Report(self);
     }
 }
 
@@ -1029,17 +1103,21 @@ void AimArms(void* self,Entry& e) noexcept {
             Log("EDF41AI H3 actor=%p chest=%d children=%zu waist=%d lower=%zu",self,e.chest,e.upper.size(),e.waist,e.lower.size());
         }
         const wchar_t* names[hector::kArms]={L"arms_l",L"arms_r"};
+        const wchar_t* pivots[hector::kArms]={L"shoulder_l1",L"shoulder_r1"};
         for(int i=0;i<hector::kArms;++i) {
             e.arm[i]=edf41c::BoneIndex(skel,names[i]);
+            e.pivot[i]=edf41c::BoneIndex(skel,pivots[i]);
             e.below[i].clear();
             if(e.arm[i]<0)continue;
-            for(std::int64_t b=0;b<count;++b) {                // every bone whose parent chain passes the arm bone
+            for(std::int64_t b=0;b<count;++b) {                // every bone whose parent chain passes the shoulder
                 std::int64_t p=parentOf(b);
                 for(int guard=0;p>=0 && p<count && guard<256;++guard,p=parentOf(p))
-                    if(p==e.arm[i]) { e.below[i].push_back(static_cast<int>(b)); break; }
+                    if(p==e.pivot[i]) { e.below[i].push_back(static_cast<int>(b)); break; }
             }
+            if(std::find(e.below[i].begin(),e.below[i].end(),e.arm[i])==e.below[i].end())e.pivot[i]=-1;   // not our skeleton
         }
-        Log("EDF41AI hector %p arm bones %d (%zu below) / %d (%zu below)",self,e.arm[0],e.below[0].size(),e.arm[1],e.below[1].size());
+        Log("EDF41AI hector %p arms %d on %d (%zu below) / %d on %d (%zu below)",self,e.arm[0],e.pivot[0],e.below[0].size(),
+            e.arm[1],e.pivot[1],e.below[1].size());
     }
     if(!e.animRead) {
         e.animRead=true;
@@ -1110,17 +1188,32 @@ void AimArms(void* self,Entry& e) noexcept {
             const auto* waist=reinterpret_cast<const float*>(recs+parent*kBoneSize+kBoneWorldAt);
             if(!e.chestApplied || std::memcmp(local,e.chestWritten,64)!=0)
                 std::memcpy(e.chestBase,local,64);
-            float base[16];
-            hector::Mul4(e.chestBase,waist,base);
+            const float* const bx=reinterpret_cast<const float*>(static_cast<char*>(self)+kAxisXAt);
+            const float* const bz=reinterpret_cast<const float*>(static_cast<char*>(self)+kAxisZAt);
+            const float dx=e.target[0]-world[12],dy=e.target[1]-world[13],dz=e.target[2]-world[14];
+            const float to[3]={dx*bx[0]+dy*bx[1]+dz*bx[2],0.f,dx*bz[0]+dy*bz[1]+dz*bz[2]};
+            e.chestAim.Step(!dead && e.native && e.haveTarget && std::isfinite(to[0]+to[2]) &&
+                (e.weapons.arm[0].active() || e.weapons.arm[1].active()),to);
+            const bool turned=std::fabs(e.chestAim.yaw)>1.e-4f;
+            float base[16],aimed[16];
+            {
+                float rot[16];
+                hector::AimRotation(hector::ArmAim{0.f,e.chestAim.yaw,0.f},rot);
+                hector::TurnLocal(e.chestBase,rot,aimed);
+            }
+            hector::Mul4(aimed,waist,base);
             e.centreValid=Finite16(base) && !dead;
             std::memcpy(e.centre,base+12,12);
             if(dead) {
                 if(e.chestApplied)std::memcpy(local,e.chestBase,64);
                 e.chestApplied=false;
-            } else if(e.centreValid && (e.response.active || e.chestApplied)) {
+            } else if(e.centreValid && (e.response.active || turned || e.chestApplied)) {
                 float move[16],target[16],inverse[16],delta[16],invParent[16],next[16];
-                e.response.transform(e.centre,move);
-                hector::Mul4(base,move,target);
+                std::memcpy(target,base,sizeof(target));
+                if(e.response.active) {
+                    e.response.transform(e.centre,move);
+                    hector::Mul4(base,move,target);
+                }
                 if(Finite16(target) && hector::InverseAffine(world,inverse) && hector::InverseAffine(waist,invParent)) {
                     hector::Mul4(inverse,target,delta);
                     hector::Mul4(target,invParent,next);
@@ -1132,10 +1225,10 @@ void AimArms(void* self,Entry& e) noexcept {
                             if(Finite16(result))std::memcpy(m,result,64);
                         }
                         std::memcpy(world,target,64);
-                        std::memcpy(local,e.response.active?next:e.chestBase,64);
+                        std::memcpy(local,e.response.active?next:turned?aimed:e.chestBase,64);
                         std::memcpy(e.chestWritten,local,64);
-                        e.chestApplied=e.response.active;
-                        if(e.poseSamples<8) {
+                        e.chestApplied=e.response.active || turned;
+                        if(e.response.active && e.poseSamples<8) {
                             ++e.poseSamples;
                             Log("EDF41AI H3 pose actor=%p tick=%llu shift=%g,%g,%g yaw=%g",self,e.tick,
                                 world[12]-base[12],world[13]-base[13],world[14]-base[14],e.response.yaw);
@@ -1146,8 +1239,8 @@ void AimArms(void* self,Entry& e) noexcept {
         }
     }
     for(int i=0;i<hector::kArms;++i) {
-        const int bone=e.arm[i];
-        if(bone<0 || bone>=count)continue;
+        const int bone=e.pivot[i],weapon=e.arm[i];
+        if(bone<0 || bone>=count || weapon<0 || weapon>=count)continue;
         char* rec=recs+static_cast<std::size_t>(bone)*kBoneSize;
         const std::int32_t parent=parentOf(bone);
         float cur[16];
@@ -1160,29 +1253,29 @@ void AimArms(void* self,Entry& e) noexcept {
             e.aim[i]=hector::ArmAim{};
             continue;
         }
-        // HECTOR.CAS already poses arms_l/arms_r forward (Z=(0,-0.34,0.94), Y=(0,0.94,0.34)
-        // in stand/walk_*), matching every weapon barrel and glassshield normal (+Z).
-        // Aim directly in the animated bone's own frame: no bind-pose swap and no extra raise.
-        float parentWorld[16],animWorld[16];
+        float parentWorld[16],rot[16],local[16],world[16],built[16],inv[16],move[16],held[16];
         std::memcpy(parentWorld,recs+static_cast<std::size_t>(parent)*kBoneSize+kBoneWorldAt,sizeof(parentWorld));
-        hector::Mul4(e.base[i],parentWorld,animWorld);
-        float pitch=0.0f,yaw=0.0f;
-        bool attacking=e.haveTarget && (e.native?e.weapons.arm[i].active():Attacking(self,i));
-        if(attacking) {
-            float l[3];
-            hector::InFrame(animWorld,e.target,l);
-            attacking=hector::AimAngles(l,i,pitch,yaw);
-            // 4.1 aims back to 0 at the same ease when the target is out of the arm's reach
-            if(!attacking) { pitch=0.0f; yaw=0.0f; attacking=true; }
-        }
-        hector::StepAim(e.aim[i],attacking,pitch,yaw);
-        float rot[16],local[16],world[16],built[16],inv[16],move[16];
-        hector::AimRotation(e.aim[i].pitch,e.aim[i].yaw,rot);
-        hector::Mul4(rot,e.base[i],local);
-        hector::Mul4(local,parentWorld,world);
         std::memcpy(built,rec+kBoneWorldAt,sizeof(built));
-        if(!Finite16(world) || !Finite16(built) || !hector::InverseAffine(built,inv))continue;
-        hector::Mul4(inv,world,move);                       // the arm as built -> the arm as aimed, for the bones below
+        if(!Finite16(parentWorld) || !Finite16(built) || !hector::InverseAffine(built,inv))continue;
+        // The arm as it is turned now: where the weapon is and where it points.
+        const auto turn=[&]() {
+            hector::AimRotation(e.aim[i],rot);
+            hector::TurnLocal(e.base[i],rot,local);
+            hector::Mul4(local,parentWorld,world);
+            hector::Mul4(inv,world,move);                   // the arm as built -> the arm as aimed, for the bones below
+        };
+        turn();
+        hector::Mul4(reinterpret_cast<const float*>(recs+static_cast<std::size_t>(weapon)*kBoneSize+kBoneWorldAt),move,held);
+        const bool attacking=e.haveTarget && (e.native?e.weapons.arm[i].active():Attacking(self,i));
+        float forward[3],to[3];
+        std::memcpy(world,parentWorld,sizeof(world));
+        std::memcpy(world+12,held+12,3*sizeof(float));      // the chest's axes at the weapon
+        const float ahead[3]={held[12]+held[8],held[13]+held[9],held[14]+held[10]};
+        hector::InFrame(world,ahead,forward);
+        hector::InFrame(world,e.target,to);
+        hector::StepAim(e.aim[i],attacking && Finite16(held),i,forward,to);
+        turn();
+        if(!Finite16(world) || !Finite16(move))continue;
         for(const int b:e.below[i]) {
             float* w=reinterpret_cast<float*>(recs+static_cast<std::size_t>(b)*kBoneSize+kBoneWorldAt);
             float moved[16];
@@ -1190,7 +1283,7 @@ void AimArms(void* self,Entry& e) noexcept {
             if(Finite16(moved))std::memcpy(w,moved,sizeof(moved));
         }
         std::memcpy(rec+kBoneWorldAt,world,sizeof(world));
-        PoseWeapon(e,i,recs,count,e.haveTarget && (e.native?e.weapons.arm[i].active():Attacking(self,i)));
+        PoseWeapon(e,i,recs,count,attacking);
         std::memcpy(rec+kBoneLocalAt,local,sizeof(local));
         std::memcpy(e.written[i],local,sizeof(local));
         e.haveWritten[i]=true;
@@ -1849,6 +1942,8 @@ bool InstallEdf41Ai() noexcept {
         gaits+=RedirectCall(image+site,image+kCasPlayState,reinterpret_cast<void*>(&GaitStateHook),changed) ? 1 : 0;
     for(const std::size_t site:kGaitRateSites)
         rates+=RedirectCall(image+site,image+kCasSetRate,reinterpret_cast<void*>(&GaitRateHook),changed) ? 1 : 0;
+    Log("EDF41AI Hectors stand on ground only=%d",enabled(L"EDF41_HECTOR_GROUND") && InstallWalkOnGround(changed) ? 1 : 0);
+    Log("EDF41AI Hectors on the walk controller=%d",flag(L"EDF41_HECTOR_WALK",L"Walk") && hectorWalk::Install(changed) ? 1 : 0);
     Log("EDF41AI hooked: update=%d walk=%d/3 face=%d/3 gun start=%d/2 gait state=%d/4 rate=%d/2 shield geometry=%d",ok ? 1 : 0,walks,faces,guns,
         gaits,rates,shieldOk ? 1 : 0);
     return ok && walks==3 && faces==3 && guns==2 && gaits==4 && rates==2 && shieldOk;

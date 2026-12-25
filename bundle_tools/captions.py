@@ -3,6 +3,8 @@
 v0.3.0 to v0.3.2 show a line's code instead of its text. Up to v0.3.2 the missions also name a line that every soldier
 says in his own voice as B002A%s. EDF 6 writes the voice letter in place of * only, so the line is not found. The subtitle
 is looked up by the name with the *, so the tables need a row for that name too.
+
+The Japanese table takes captions/edf41_captions_ja.txt, line by line; a line that file lacks stays English.
 """
 from __future__ import annotations
 
@@ -20,9 +22,18 @@ OLD_CUE = re.compile(rb'(\bTalk_\w+\([^;\r\n]*?"\w+)%s"')
 CUE = re.compile(rb'\bTalk_\w+\([^;\r\n]*?"(\w+\*)"')
 
 
-def read_text() -> dict[str, str]:
-    lines = (AUDIO / "captions/edf41_captions_en.txt").read_text(encoding="utf-8").splitlines()
+def read_text(lang: str = "en") -> dict[str, str]:
+    path = AUDIO / f"captions/edf41_captions_{lang}.txt"
+    if lang != "en" and not path.is_file():
+        return {}
+    lines = path.read_text(encoding="utf-8").splitlines()
     return {key: text for key, _, text in (line.partition("=") for line in lines) if text}
+
+
+def _said(cue: str, rows: dict[str, str]) -> str | None:
+    """One subtitle for all voices of NAME*: the text most of them say, the first one if they all differ."""
+    said = [rows[cue[:-1] + voice] for voice in VOICES if cue[:-1] + voice in rows]
+    return Counter(said).most_common(1)[0][0] if said else None
 
 
 def _dsgo():
@@ -84,21 +95,29 @@ def fix_missions(bundle: Path) -> dict[Path, bytes]:
 
 def fill_tables(mission_dir: Path, wildcards: set[str]) -> dict[str, bytes]:
     """New bytes of every voice table with rows whose subtitle is only the line's code, or without a row for one of
-    `wildcards` that has text. Other rows stay as they are."""
-    text = read_text()
+    `wildcards` that has text. In a language with a text file of its own, rows with our English text get that text.
+    Other rows stay as they are."""
+    english = read_text()
     changed = {}
     for name in TABLES:
+        own = read_text(name.split(".")[1].lower()) if ".EN." not in name else {}
+        text = english | own
         old = (mission_dir / name).read_bytes()
         dsgo, doc, rows = _table(old)
-        todo = {key: text[key] for index, key in rows.names.items() if rows.items[index].items[1] == key and key in text}
+        old_text = {key: rows.items[index].items[1] for index, key in rows.names.items()}
+        todo = {key: text[key] for key, now in old_text.items()
+                if key in text and now != text[key] and now in (key, english.get(key))}
+        new_text = old_text | todo
+        for cue in wildcards & old_text.keys():  # a row added earlier from the English text
+            if old_text[cue] == _said(cue, english) and (said := _said(cue, new_text)) and said != old_text[cue]:
+                todo[cue] = said
         for index, key in rows.names.items():
             if key in todo:
                 rows.items[index].items[1] = todo[key]
         have = {key: rows.items[index].items[1] for index, key in rows.names.items()}
         for cue in sorted(wildcards - have.keys()):
-            said = [have[cue[:-1] + voice] for voice in VOICES if cue[:-1] + voice in have]
-            if said:  # one row for all voices: the text most of them say, the first one if they all differ
-                todo[cue] = Counter(said).most_common(1)[0][0]
+            if said := _said(cue, have):
+                todo[cue] = said
                 rows.names[len(rows.items)] = cue
                 rows.items.append(dsgo.Node(["", todo[cue]], {0: "name", 1: "caption"}))
         if todo:

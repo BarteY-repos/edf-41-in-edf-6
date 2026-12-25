@@ -19,12 +19,13 @@
 //    (0x53D7CC); the class's own speeds are 0.125 in the chase state (0x34DA46) and 0.9..1.2 x linear_speed following,
 //    so Steer gives the speed 4.1 has.
 //  - Weapon aim (class Hector_WeaponBase, 0x22ADF0 with 0x22AA90): from the start of an attack (0x2259D8, +0xF2 = 1) to
-//    its end (0x229FFB) the weapon object on the arm bone turns towards the target: the target in the weapon's frame
-//    gives pitch -atan2(y, |xz|) and yaw atan2(x, z); pitch is held in [-pi/2, 0.4 pi]; the arm on side 1 (arms_r,
-//    hector_weapon's third field) gives up (aims back to 0) past a yaw of -0.6 pi and stops at 0.7 pi, side 0 the mirror;
-//    both angles ease 10 % a frame (0x22AFCA). Out of an attack they shrink 5 % a frame (x 0.95, 0x22B001). EDF6's
-//    Berserker turns no bone for its guns (gun_control's chase_speed / swing_angle move the battery's aim point,
-//    0x34F97D..0x34FB74, which only steers the shot, 0x6D2AAF): ArmAim does what 4.1's weapon did.
+//    its end (0x229FFB) the whole arm turns to the target. hector_weapon names two bones: the weapon hangs on the first
+//    (arms_l), the turn goes to the second (shoulder_l1: 0x222050 multiplies its local by the weapon's quaternion +0xE0).
+//    The turn is roll (z), pitch (x), yaw (y) in the chest's frame. Each frame the weapon's own direction is compared
+//    with the way to the target and the difference is added; pitch is held in [-pi/2, 0.4 pi]; the arm on side 1 (arms_r,
+//    hector_weapon's third field) gives up (back to 0) past a yaw of -0.6 pi and stops at 0.7 pi, side 0 the mirror; the
+//    roll is -0.6 of the yaw, outwards only. All ease 10 % a frame (0x22AFCA), out of an attack they shrink 5 % (0x22B001).
+//  - The chest (0x221E40) turns by half the angle to the target while a weapon attacks and 120 frames after, 10 % a frame.
 #pragma once
 #include <cmath>
 #include <cstddef>
@@ -161,6 +162,45 @@ inline Drive Choose(bool routePoint,bool fights,const Walk& walk,float scriptSpe
     return d;
 }
 
+// Not 4.1's: a Hector that is told to walk and does not get anywhere (caught on a building's edge; EDF6's collision is
+// another one than 4.1's) turns aside for a while. Once a second the way made is compared with the way commanded.
+constexpr float kStuckShare=0.25f,kDetourAngle=1.0f;   // radians
+constexpr int kStuckEvery=60,kStuckTimes=3,kDetourFrames=150;
+struct Unstick {
+    float x=0.0f,z=0.0f,wanted=0.0f;
+    int frames=0,slow=0,detour=0,tries=0;
+    // One frame; `speed`: the walk command (6 units a second for 1). The angle to add to the heading.
+    float Step(float px,float pz,float speed) noexcept {
+        if(frames==0) { x=px; z=pz; wanted=0.0f; }
+        wanted+=std::fabs(speed)*0.1f;
+        if(++frames>kStuckEvery) {
+            const float dx=px-x,dz=pz-z,made=std::sqrt(dx*dx+dz*dz);
+            frames=0;
+            if(wanted<1.5f)slow=0;                       // it mostly stood on purpose
+            else if(made<wanted*kStuckShare)++slow;
+            else { slow=0; if(detour==0)tries=0; }
+            if(slow>=kStuckTimes && detour==0) { slow=0; detour=kDetourFrames; ++tries; }
+        }
+        if(detour==0)return 0.0f;
+        --detour;
+        const float angle=tries>2 ? 2.0f*kDetourAngle : kDetourAngle;
+        return (tries&1)!=0 ? angle : -angle;
+    }
+};
+
+// What a Hector stands on. 4.1 moves it with CharacterControl_Walk (init 0x575F10, called at 0x21DBB3: a capsule of radius
+// 10, slope limit 1.09956 rad = 63 degrees at 0x21DB48): only a surface within the limit carries it, a steeper one is an
+// obstacle to slide along. EDF6's WalkingEnemyBase has CharacterControl_Cling (object +0x1160), a sphere. A Hector's data
+// (Cling 0, ClingTilt 0.7) already keep it off walls (0x53E612), and off slopes over 45 degrees too. In the air 4.1 still adds
+// the walk velocity (0x576554), Cling does not (0x6DAF80). hector_walk.h has 4.1's controller; this is the way back to Cling.
+constexpr float kSlopeCosine=0.45399f;   // cos 1.09956
+inline bool Carries(const float* normal) noexcept { return normal[1]>=kSlopeCosine; }
+// The falling speed to keep. A body caught between two steep faces does not fall, but its speed would grow without end.
+constexpr float kHeldFall=-6.0f;         // 4.1's push-down speed (walk +0x74, 0x5760A8)
+inline float FallSpeed(float ballistic,float real) noexcept {
+    return ballistic<kHeldFall && real>-1.0f ? kHeldFall : ballistic;
+}
+
 // ---- the walk animation (4.1: mode 0x2220E0, state and rate 0x2224E0, re-chosen every frame) --------------------------
 // 4.1 picks the legs' animation from what the body does, not from what it is told: the yaw change this frame (+0x1314),
 // the eased local velocity per frame (+0x12E0 x / +0x12E8 z) and the walk command per frame (+0x12F0, 0.1 x the AI's):
@@ -203,39 +243,58 @@ constexpr float kPi=3.14159265358979f;
 constexpr float kPitchMin=-0.5f*kPi,kPitchMax=0.4f*kPi;
 constexpr float kYawGiveUp=0.6f*kPi,kYawStop=0.7f*kPi;
 constexpr float kAimEase=0.1f,kAimRelax=0.95f;
+constexpr float kRollShare=0.6f;
+constexpr int kChestHold=120;
 
 struct ArmAim {
-    float pitch=0.0f,yaw=0.0f;
+    float pitch=0.0f,yaw=0.0f,roll=0.0f;
 };
 
-// The angles that point the arm's +Z at `l` (the target seen in the arm's frame as the animation has it), within 4.1's
-// limits for the arm on `side` (0 arms_l, 1 arms_r). false: the target is behind the arm's reach, aim back to 0.
-inline bool AimAngles(const float* l,int side,float& pitch,float& yaw) noexcept {
-    pitch=0.0f; yaw=0.0f;
-    const float flat=std::sqrt(l[0]*l[0]+l[2]*l[2]);
-    if(!(flat>1e-6f || std::fabs(l[1])>1e-6f))return false;
-    float p=-std::atan2(l[1],flat);
-    const float w=flat>1e-6f ? std::atan2(l[0],l[2]) : 0.0f;
-    const float out=side==1 ? w : -w;   // side 1's limits as 4.1 has them, side 0 the mirror
-    if(out<-kYawGiveUp)return false;
-    float y=out>kYawStop ? kYawStop : out;
-    if(side!=1)y=-y;
-    if(p<kPitchMin)p=kPitchMin;
-    if(p>kPitchMax)p=kPitchMax;
-    pitch=p; yaw=y;
-    return true;
+inline float Wrap(float a) noexcept { return std::remainder(a,2.0f*kPi); }
+inline float PitchOf(const float* v) noexcept {
+    const float flat=std::sqrt(v[0]*v[0]+v[2]*v[2]);
+    return flat>1e-6f || std::fabs(v[1])>1e-6f ? -std::atan2(v[1],flat) : 0.0f;
 }
+inline float YawOf(const float* v) noexcept { return std::fabs(v[0])+std::fabs(v[2])>1e-6f ? std::atan2(v[0],v[2]) : 0.0f; }
 
-// One frame: towards (pitch, yaw) by 10 % while attacking, else 5 % back to 0.
-inline void StepAim(ArmAim& a,bool attacking,float pitch,float yaw) noexcept {
-    if(attacking) {
-        a.pitch+=(pitch-a.pitch)*kAimEase;
-        a.yaw+=(yaw-a.yaw)*kAimEase;
-    } else {
+// One frame of the arm on `side` (0 arms_l, 1 arms_r). `forward`: where the weapon points now, with the arm turned by `a`;
+// `to`: the way from the weapon to the target. Both in the frame of the bone the arm hangs on.
+inline void StepAim(ArmAim& a,bool attacking,int side,const float* forward,const float* to) noexcept {
+    if(!attacking) {
         a.pitch*=kAimRelax;
         a.yaw*=kAimRelax;
+        a.roll*=kAimRelax;
+        return;
     }
+    float pitch=a.pitch+PitchOf(to)-PitchOf(forward);
+    if(pitch<kPitchMin)pitch=kPitchMin;
+    if(pitch>kPitchMax)pitch=kPitchMax;
+    const float turn=Wrap(a.yaw+Wrap(YawOf(to)-YawOf(forward)));
+    const float out=side==1 ? turn : -turn;              // side 1's limits as 4.1 has them, side 0 the mirror
+    float yaw=out>kYawStop ? kYawStop : out;
+    if(out<-kYawGiveUp) { pitch=0.0f; yaw=0.0f; }
+    float roll=-kRollShare*out;
+    if(roll>0.0f)roll=0.0f;
+    if(roll<-0.5f*kPi)roll=-0.5f*kPi;
+    if(side!=1) { yaw=-yaw; roll=-roll; }
+    a.pitch+=(pitch-a.pitch)*kAimEase;
+    a.yaw+=(yaw-a.yaw)*kAimEase;
+    a.roll+=(roll-a.roll)*kAimEase;
 }
+
+// The chest's turn. `to`: the way from the chest to the target in the body's frame.
+struct ChestAim {
+    float yaw=0.0f,wanted=0.0f;
+    int hold=0;
+    void Step(bool attacking,const float* to) noexcept {
+        if(attacking) {
+            wanted=0.5f*YawOf(to);
+            hold=kChestHold;
+        } else if(hold>0)--hold;
+        else wanted=0.0f;
+        yaw+=(wanted-yaw)*kAimEase;
+    }
+};
 
 // Row-vector 4x4 matrices (rows x, y, z, position; v' = v M), the game's layout.
 inline void Mul4(const float* a,const float* b,float* out) noexcept {
@@ -260,10 +319,20 @@ inline bool InverseAffine(const float* m,float* out) noexcept {
     return true;
 }
 
-// Rx(pitch) Ry(yaw): in the arm's own frame, +Z goes to (cos p sin y, -sin p, cos p cos y).
-inline void AimRotation(float pitch,float yaw,float* out) noexcept {
-    const float cp=std::cos(pitch),sp=std::sin(pitch),cy=std::cos(yaw),sy=std::sin(yaw);
+// Rz(roll) Rx(pitch) Ry(yaw), 4.1's order (0x22B109..0x22B186): with no roll +Z goes to (cos p sin y, -sin p, cos p cos y).
+inline void AimRotation(const ArmAim& a,float* out) noexcept {
+    const float cp=std::cos(a.pitch),sp=std::sin(a.pitch),cy=std::cos(a.yaw),sy=std::sin(a.yaw);
+    const float cr=std::cos(a.roll),sr=std::sin(a.roll);
+    const float z[16]={cr,sr,0.0f,0.0f, -sr,cr,0.0f,0.0f, 0.0f,0.0f,1.0f,0.0f, 0.0f,0.0f,0.0f,1.0f};
     const float r[16]={cy,0.0f,-sy,0.0f, sp*sy,cp,sp*cy,0.0f, cp*sy,-sp,cp*cy,0.0f, 0.0f,0.0f,0.0f,1.0f};
+    Mul4(z,r,out);
+}
+
+// A bone's local turned by `rot` in its parent's frame, about the bone itself.
+inline void TurnLocal(const float* local,const float* rot,float* out) noexcept {
+    float r[16];
+    Mul4(local,rot,r);
+    for(int i=12;i<16;++i)r[i]=local[i];
     for(int i=0;i<16;++i)out[i]=r[i];
 }
 
@@ -481,7 +550,7 @@ struct Response {
         float tilt[16]={1-k*x*x,-x,-k*x*z,0, x,y,z,0, -k*x*z,-z,1-k*z*z,0, 0,0,0,1};
         if(y<0 && h<=1e-10f)tilt[0]=-1;
         float turn[16];
-        AimRotation(0,yaw,turn);
+        AimRotation(ArmAim{0.0f,yaw,0.0f},turn);
         Mul4(turn,tilt,out);
         for(int i=0;i<3;++i)
             out[12+i]=centre[i]+offset[i]-(centre[0]*out[i]+centre[1]*out[4+i]+centre[2]*out[8+i]);

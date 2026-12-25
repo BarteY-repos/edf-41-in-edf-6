@@ -121,12 +121,12 @@ def exact_delta_gate(report: dict, files: dict[str, bytes], sgo_loader,
     rows = manifest.get('rows', [])
     by_name = {norm(x['path']): x for x in rows}
     if (manifest.get('schema') != 'EDF41_OBJECT_REFERENCE_NARROW_DELTA_R68_V1'
-            or len(rows) != 22 or len(by_name) != len(rows)
+            or len(rows) != 23 or len(by_name) != len(rows)
             or manifest.get('expected_drift_count') != len(rows)):
         errors.append('invalid or incomplete exact SHA-256 delta manifest')
     differences = report.get('hash_drifts', [])
     if differences and {norm(x['path']) for x in differences} != set(by_name):
-        errors.append('mismatch-set differs from the 22 source-audited candidate paths')
+        errors.append('mismatch-set differs from the 23 source-audited candidate paths')
     for item in differences:
         path = norm(item['path'])
         pin = by_name.get(path)
@@ -140,6 +140,11 @@ def exact_delta_gate(report: dict, files: dict[str, bytes], sgo_loader,
         payload = files.get(actual_path)
         if payload is None:
             errors.append(f'{path}: generated SGO payload not present for semantic validation')
+            continue
+        if pin['reason'] == 'HECTOR_NO_ANDROID_DEBRIS_ARCHIVE':
+            # An archive has no SGO members to check: only the exact pinned bytes pass.
+            if item.get('generated_sha256') != pin.get('generated_sha256'):
+                errors.append(f'{path}: archive differs from its pinned SHA-256')
             continue
         try:
             obj = sgo_loader(payload)

@@ -2,7 +2,7 @@
   "schema": "EDF41_OBJECT_REFERENCE_NARROW_DELTA_R68_V1",
   "source": "R67 validated 336-blob Windows cache reconciliation; exact generated checksums only",
   "policy": "EXACT_SHA256_ALLOWLIST_ONLY__CLASS_AND_SEMANTIC_GATE_REQUIRED__NO_BLANKET_EXEMPTIONS",
-  "expected_drift_count": 22,
+  "expected_drift_count": 23,
   "rows": [
     {
       "path": "OBJECT/ALIENTRAILER401.SGO",
@@ -135,6 +135,12 @@
       "generated_sha256": "be1384abf2e1a534879063279c11a67d65ced87f46c743ffc53b941b2d3cf7ea",
       "legacy_reference_sha256": "1c5106335d4c78415142c062727f427043160a1693721e0a2d87a1ba5db1b237",
       "reason": "R9_R11_R13_HECTOR_PRESENTATION_PROJECTILES"
+    },
+    {
+      "path": "OBJECT/HECTOR_VARIANTS.MRAB",
+      "generated_sha256": "e643d18b054afb8fd225eec33c93a831a4205125b61d133efc222a4898ae0676",
+      "legacy_reference_sha256": "af952ed8e956810bf0e49fa07f67aa91177de9aa0946d42be41b8bcef105697c",
+      "reason": "HECTOR_NO_ANDROID_DEBRIS_ARCHIVE"
     }
   ]
 }

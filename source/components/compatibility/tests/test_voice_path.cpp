@@ -16,5 +16,8 @@ int wmain(int argc,wchar_t**argv){
         fclose(f);
         wprintf(L"PASS %ls\n",path);
     }
+    for(auto lang:{L"en",L"JA",L"cn",L"kr",L"sc"})
+        if(!crew::voice::CaptionTable(plugin,lang,path) || GetFileAttributesW(path)==INVALID_FILE_ATTRIBUTES)return 7;
+    if(crew::voice::CaptionTable(plugin,L"zz",path) || crew::voice::CaptionTable(plugin,L"e",path))return 8;
     return crew::voice::Resolve(plugin,L"zz",path)?6:0;
 }

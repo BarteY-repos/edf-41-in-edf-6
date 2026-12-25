@@ -3471,7 +3471,8 @@ def alias_dsgo(games: 'Games', root: str, files: dict[str, bytes], a: Alias, t_d
     am = mine['animation_model']
     mrab, mdb_name = am[0][0][0], am[0][0][1]
     template_rab = rel_of(t_am.items[0].items[0])
-    fragments = list(node_path(t_am, '3/3/6').items)
+    # The template's debris are an android's armour plates: 4.1's Hector only comes apart (the voxel block) and explodes.
+    fragments: list[str] = []
     if a.shared_model:
         rab_rel = a.shared_model
         rab_bytes, armed_of = shared_model_archive(games, rab_rel, files[rel_of(mrab)], template_rab, fragments)
@@ -3499,6 +3500,7 @@ def alias_dsgo(games: 'Games', root: str, files: dict[str, bytes], a: Alias, t_d
     model.items[1] = am[1]
     model.items[2] = dsgo.Blob(mab, 2)
     grid = model.items[3]
+    grid.items[3].items[FRACTURE_TUNING] = dsgo.Node([])
     grid.items[0] = dsgo.Node([24.0, 48.0, 12.0])
     grid.items[1] = dsgo.Node([lo[0] - 0.25, lo[1] - 1.0, lo[2] - 0.25])
     grid.items[2] = dsgo.Node([hi[0] + 0.25, hi[1] + 0.25, hi[2] + 0.25])

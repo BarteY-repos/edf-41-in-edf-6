@@ -320,14 +320,91 @@ void WideOf(const void* s,wchar_t* out,std::size_t room) noexcept {
     for(std::size_t i=0;i<n;++i)out[i]=text[i];
     out[n]=0;
 }
-// Inside the caption lookup: its row lookup by the cut key (0x7B1AD8: 0x55A30(table handle, const wchar_t* name) -> row or -1),
-// whichever caller asked; with the dev probe, every name and its answer.
-constexpr std::size_t kRowByName=0x55A30,kRowByNameSite=0x7B1AD8;
+// The subtitles. The game reads mission/edf6_voicetable.<language>.sgo once, at the start (0x704160), before any mission of a
+// bundle is chosen, so the table in the bundle's override folder never reaches it: only a loose Mods/MISSION file did. The
+// plugin reads the bundle's table itself, where it loads the voices of the same language (VoiceLoadHook), and the caption lookup's row search (0x7B1AD8: 0x55A30(table handle, name) -> row or
+// -1) asks it first, in the 4.1 missions only. The lookup goes on with the handle it passed, so that is pointed at our table.
+// The game's reader of an unopened DSGO needs the data (+0x50) and no opened entries (+0x18 = 0); it only reads. A replaced
+// table is not freed: a lookup may still hold it, and the language seldom changes.
+constexpr std::size_t kRowByName=0x55A30,kRowByNameSite=0x7B1AD8,kChild=0x52DE0;
 using RowByNameFn=int(__fastcall*)(void*,const wchar_t*);
-std::atomic<long> probeRows{0};
+using ChildFn=unsigned(__fastcall*)(const void*,int);
+struct CaptionSgo {
+    unsigned char opened[0x50];
+    const unsigned char* data;
+    unsigned char rest[0x28];
+    unsigned table;              // the node of "table"
+};
+static_assert(offsetof(CaptionSgo,data)==0x50);
+struct SgoHandle {
+    const void* sgo;
+    unsigned node,pad;
+};
+std::atomic<const CaptionSgo*> captions{nullptr};
+std::atomic<long> captionHits{0},captionMisses{0},probeRows{0};
+
+int FindCaption(const CaptionSgo* own,const wchar_t* name,SgoHandle& at) noexcept {
+    at={own,own->table,0};
+    return reinterpret_cast<RowByNameFn>(image+kRowByName)(&at,name);
+}
+
+void LoadCaptions(const wchar_t* language) noexcept {
+    static wchar_t have[4]{};                           // the voices are loaded again at every pass, the table once a language
+    wchar_t path[MAX_PATH];
+    if(captions.load() && std::wcsncmp(have,language,3)==0)return;
+    captions.store(nullptr);
+    if(!voice::CaptionTable(AudioPlugin(),language,path)) {
+        Log("EDF41SOUND no subtitle table in the bundle for language %ls",language);
+        return;
+    }
+    wcsncpy_s(have,language,3);
+    const HANDLE file=CreateFileW(path,GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
+    if(file==INVALID_HANDLE_VALUE) {
+        Log("EDF41SOUND subtitles %ls: cannot be opened (%lu)",path,GetLastError());
+        return;
+    }
+    LARGE_INTEGER bytes{};
+    DWORD got=0;
+    unsigned char* data=nullptr;
+    if(GetFileSizeEx(file,&bytes) && bytes.QuadPart>=32 && bytes.QuadPart<0x4000000)
+        data=static_cast<unsigned char*>(VirtualAlloc(nullptr,static_cast<SIZE_T>(bytes.QuadPart),MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE));
+    const bool read=data && ReadFile(file,data,static_cast<DWORD>(bytes.QuadPart),&got,nullptr) && got==bytes.QuadPart;
+    CloseHandle(file);
+    auto* own=read && std::memcmp(data,"DSGO",4)==0 ?
+        static_cast<CaptionSgo*>(VirtualAlloc(nullptr,sizeof(CaptionSgo),MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE)) : nullptr;
+    int row=-1;
+    if(own) {
+        own->data=data;
+        SgoHandle root{own,0,0};
+        row=reinterpret_cast<RowByNameFn>(image+kRowByName)(&root,L"table");
+        if(row!=-1)own->table=reinterpret_cast<ChildFn>(image+kChild)(&root,row);
+    }
+    if(row==-1) {
+        if(own)VirtualFree(own,0,MEM_RELEASE);
+        if(data)VirtualFree(data,0,MEM_RELEASE);
+        Log("EDF41SOUND subtitles %ls: not a voice table",path);
+        return;
+    }
+    captions.store(own);
+    Log("EDF41SOUND subtitles %ls loaded (%lu bytes)",path,got);
+}
 int __fastcall RowByNameHook(void* table,const wchar_t* name) {
-    const int row=reinterpret_cast<RowByNameFn>(image+kRowByName)(table,name);
-    if(++probeRows<=2000)Log("EDF41SOUND probe row '%ls' -> %d (table %p, thread %lu)",name ? name : L"?",row,table,GetCurrentThreadId());
+    const CaptionSgo* own=captions.load();
+    int row=-1;
+    if(own && table && name && IsEdf41Mission()) {
+        SgoHandle at;
+        row=FindCaption(own,name,at);
+        if(row!=-1) {
+            *static_cast<SgoHandle*>(table)=at;
+            const long hits=++captionHits;
+            if(hits<=8 || (hits&(hits-1))==0)Log("EDF41SOUND subtitle '%ls' from the bundle (row %d, hit %ld)",name,row,hits);
+            return row;
+        }
+        if(++captionMisses<=40)Log("EDF41SOUND subtitle '%ls' is not in the bundle's table",name);
+    }
+    row=reinterpret_cast<RowByNameFn>(image+kRowByName)(table,name);
+    if(Cfg().edf41VoiceProbe && ++probeRows<=2000)
+        Log("EDF41SOUND probe row '%ls' -> %d (table %p, thread %lu)",name ? name : L"?",row,table,GetCurrentThreadId());
     return row;
 }
 
@@ -440,6 +517,7 @@ void LoadVoiceBank(void* manager) noexcept {
     if(index<0 || index>=kLanguageCount)return;
     const wchar_t* language=reinterpret_cast<const wchar_t* const*>(image+kLanguageTable)[index];
     if(!language || !language[0] || !language[1])return;
+    LoadCaptions(language);
     const wchar_t* const order[3]={language,L"ja",L"en"};
     const int tries=index<=1 ? 1 : 3;                  // ja and en have their own; the rest fall back
     for(int i=0;i<tries;++i) {
@@ -488,12 +566,15 @@ bool InstallEdf41Sound() noexcept {
     const bool playA=RedirectCall(image+kPlayASite,image+kPlayA,reinterpret_cast<void*>(&PlayAHook),changed);
     const bool playB=RedirectCall(image+kPlayBSite,image+kPlayB,reinterpret_cast<void*>(&PlayBHook),changed);
     Log("DIAG_RADIO hooks=%d/%d",playA ? 1 : 0,playB ? 1 : 0);
+    static const unsigned char child[]={0x4C,0x8B,0x09,0x44,0x8B,0x51,0x08,0x44,0x8B,0xC2};
+    const bool rows=Readable(image+kChild,sizeof(child)) && std::memcmp(image+kChild,child,sizeof(child))==0 &&
+        RedirectCall(image+kRowByNameSite,image+kRowByName,reinterpret_cast<void*>(&RowByNameHook),changed);
+    Log("EDF41SOUND subtitles from the bundle: rows=%d",rows ? 1 : 0);
     if(Cfg().edf41VoiceProbe) {
-        int captions=0;
+        int captionSites=0;
         for(const std::size_t site:kCaptionSites)
-            captions+=RedirectCall(image+site,image+kCaption,reinterpret_cast<void*>(&CaptionHook),changed) ? 1 : 0;
-        const bool rows=RedirectCall(image+kRowByNameSite,image+kRowByName,reinterpret_cast<void*>(&RowByNameHook),changed);
-        Log("EDF41SOUND probe on: caption sites %d/3, row lookup %d",captions,rows ? 1 : 0);
+            captionSites+=RedirectCall(image+site,image+kCaption,reinterpret_cast<void*>(&CaptionHook),changed) ? 1 : 0;
+        Log("EDF41SOUND probe on: caption sites %d/3",captionSites);
     }
     edf41c::AtGameShutdown(&ReleaseWeaponBank);   // the bank's reference given back before the sound system goes (the exit crash)
     Log("EDF41SOUND hooked: se bank load=%d lookups=%d/%d voice load=%d (awe check=%d awb toc=%d voice cue=%d/5)",ok ? 1 : 0,lookups,

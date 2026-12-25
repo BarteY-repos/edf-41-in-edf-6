@@ -21,7 +21,7 @@ Four groups (GROUPS), each written whole or not at all:
   table      MISSION/EDF6_VOICETABLE.<CN|EN|JA|KR|SC>.SGO: EDF6's own table plus one row per 4.1 cue key. The game finds a
              cue's caption by its key with one trailing '_E' or '_S' removed (EDF.dll 0x7B17F0), so a row is the cut key; no row
              prints '＊＊不明な再生キー＊＊'. The English text is captions/edf41_captions_en.txt, transcribed from the voice lines
-             for this project; every language gets it. A player with the subtitle plugin in EDF4.1/mods/Plugins gets its
+             for this project; every language gets it, except the lines captions/edf41_captions_ja.txt has in Japanese. A player with the subtitle plugin in EDF4.1/mods/Plugins gets its
              Traditional (subtitles_zh.txt) text for CN and its Simplified (subtitles.txt) for SC. A key with no line gets
              its cue name. The speaker (name) member is empty.
 
@@ -55,7 +55,7 @@ OWNER = 'edf41sound'   # pylib/ledger.py OWNERS
 # raise a group's number when its converter's output changes: that group (only) is converted again. table 2: the rows
 # gained the 'name' / 'caption' member names the game reads them by (version 1 wrote unnamed [speaker, text] lists).
 # table 5: English text from captions/. table 4: the native lookup removes one trailing _E / _S, never an embedded one (E115_001_E_B keeps its full key).
-VERSIONS = {'weapon': 1, 'voice.JA': 1, 'voice.EN': 1, 'table': 5}
+VERSIONS = {'weapon': 1, 'voice.JA': 1, 'voice.EN': 1, 'table': 6}
 STAMP = '.edf41sound.json'   # Mods/: {group: {'version': VERSIONS[group], 'source': {file: [size, mtime ns]}}}
 
 Blob = bytes | bytearray
@@ -74,6 +74,7 @@ CAPTIONS = {'CN': 'subtitles_zh.txt', 'EN': 'subtitles_en.txt', 'JA': 'subtitles
             'SC': 'subtitles.txt'}
 PLUGINS = ('mods', 'Plugins')   # under the EDF4.1 folder
 ENGLISH = os.path.join(HERE, '..', 'captions', 'edf41_captions_en.txt')   # KEY=text, as the plugin's files
+JAPANESE = os.path.join(HERE, '..', 'captions', 'edf41_captions_ja.txt')   # optional; a line it lacks stays English
 
 
 def voice_rels(lang: str) -> list[str]:
@@ -277,6 +278,8 @@ def voice_tables(root6: str, root41: str) -> dict[str, Blob]:
         raise ValueError(f'{ENGLISH}: no text for {len(lost)} voice lines, first {lost[:3]}')
     for lang, name in CAPTIONS.items():
         text = english if name == CAPTIONS['EN'] else {**english, **read_captions(plugin_path(root41, name))}
+        if lang == 'JA':
+            text = {**text, **{key: line for key, line in read_captions(JAPANESE).items() if line}}
         out[table_rel(lang)] = add_rows(game.read('MISSION', f'EDF6_VOICETABLE.{lang}.SGO'), keys, text)
     return out
 
