@@ -9,7 +9,7 @@ namespace hectorWalk {
 constexpr std::size_t kBody=0x10,kCtrl=0x18,kCentre=0x20,kNormal=0x50,kSmoothNormal=0x60,kAttached=0x70,kJump=0x80,
                       kRadius=0xB0,kJumpFrames=0xB8,kExtra=0x120;                              // in the Cling
 constexpr std::size_t kWalkBody=0x08,kWalkCtrl=0x10,kWanted=0x20,kBallistic=0x30,kState=0x91,kLeaving=0xD0,kStep=0xD8;
-constexpr std::size_t kSlopeAt=0x60;                                     // in the character body (the controller's +0)
+constexpr std::size_t kSlopeAt=0x60,kSupportAt=0x64;                    // in the character body (the controller's +0)
 constexpr std::size_t kProbe=0x6DB200,kProbeSite=0x53D6BC;
 constexpr std::size_t kWalkCtor=0x11B8B90,kWalkInit=0x11B8E10,kWalkDtor=0x11B8CE0,kWalkStep=0x11B9890,kWalkGravity=0x11B9800,
                       kWalkLayer=0x11AFA50,kRemoveBody=0x11B1710,kBodyInWorld=0x17E720,kBodyPosition=0x11B15B0,
@@ -23,7 +23,7 @@ struct Control {
     float sphereRadius;
     hector_walk::Footing footing;
     unsigned launches;
-    float slope;                 // the cosine of the slope limit, as the init made it
+    float slope;                 // the cosine of 4.1's slope limit
     bool free;                   // the limit is lifted between the steps
     float height;                // of the feet at the last step
     bool haveHeight;
@@ -90,9 +90,12 @@ bool Attach(void* self) noexcept {
     // EDF6's character body puts an upright wall into the contacts of every surface steeper than the limit (0x11DFBB9);
     // 4.1's has none, its limit only tells standing from sliding. In a gully narrower than the capsule two such walls hold
     // it for good (M121, the stream bed of SK_VALLEY01). So the limit is there for the support check of the step alone.
-    c->slope=At<float>(At<void*>(c->walk,0),kSlopeAt);
-    const bool known=std::fabs(c->slope-std::cos(info.slope))<0.001f;      // else it is not that field: left alone
-    if(known)At<float>(At<void*>(c->walk,0),kSlopeAt)=0.f;
+    // The init puts the asked limit into +0x64 (what counts as support) and leaves +0x60 at EDF6's 60 degrees.
+    c->slope=std::cos(info.slope);
+    float& limit=At<float>(At<void*>(c->walk,0),kSlopeAt);
+    const float before=limit,support=At<float>(At<void*>(c->walk,0),kSupportAt);
+    const bool known=std::fabs(before-0.5f)<0.001f && std::fabs(support-c->slope)<0.001f;   // else not those fields: left alone
+    if(known)limit=0.f;
     c->free=known;
 
     c->sphere=sphere;
@@ -104,8 +107,8 @@ bool Attach(void* self) noexcept {
     At<float>(cling,kRadius)=0.f;                         // the capsule's origin is at the feet
     const float* at=Position(body);
     Set(&At<float>(cling,kCentre),at[0],at[1],at[2]);
-    Log("HSDK walk %p: capsule at %.1f %.1f %.1f (object %.1f %.1f %.1f, sphere was %.1f) layer=%d slope=%.3f free=%d",self,at[0],at[1],at[2],
-        info.position[0],info.position[1],info.position[2],c->sphereRadius,layer,c->slope,known ? 1 : 0);
+    Log("HSDK walk %p: capsule at %.1f %.1f %.1f (object %.1f %.1f %.1f, sphere was %.1f) layer=%d slope=%.3f/%.3f free=%d",self,at[0],at[1],at[2],
+        info.position[0],info.position[1],info.position[2],c->sphereRadius,layer,before,support,known ? 1 : 0);
     return true;
 }
 
@@ -187,6 +190,16 @@ bool Move(void* cling,const float* velocity) noexcept {
     reinterpret_cast<void(__fastcall*)(void*)>(image+kWalkStep)(c->walk);
     if(c->free)slope=0.f;
     return true;
+}
+
+// The horizontal speed the controller was last told to walk at, 1 = 6 units a second (as the walk command). It is 0 while
+// a landing or the ragdoll holds the Hector. Below 0: no controller of ours.
+float Asked(const void* self) noexcept {
+    Control* c=Of(self);
+    if(!c)return -1.f;
+    if(!InWorld(At<void*>(c->walk,kWalkBody)))return 0.f;
+    const float* wanted=&At<float>(c->walk,kWanted);
+    return std::sqrt(wanted[0]*wanted[0]+wanted[2]*wanted[2])/6.f;
 }
 
 void Report(void* self) noexcept {

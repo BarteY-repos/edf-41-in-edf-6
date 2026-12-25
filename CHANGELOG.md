@@ -23,13 +23,14 @@ Fixes the crash while a mission loads, adds the missing English subtitles, and c
 - A Hector that is held by a building for about 3 seconds tries to walk around it. This differs from EDF 4.1 on purpose.
 - EDF 6 treats every slope that is too steep to stand on as a wall, EDF 4.1 does not. Two such walls could hold a Hector in a narrow stream bed for good (*Pincer*). This is now off for Hectors.
 - Hectors no longer slide forward while they play their landing animation.
+- The big dragon's animation sounds play again: the flame breath, its voice, steps, and wings. EDF 6 looks up their names in its own sound list, which does not have them. Its hit sound uses EDF 6's volume for large enemies.
 - Hectors move with the upright walking controller, as in EDF 4.1: they walk on slopes up to 63 degrees and keep walking while they fall. Before, they used the round body of EDF 6 crawling enemies, which lost its footing at about 45 degrees and did not walk in the air.
 - The plugin log now follows every Deroy (place, health, falling) and says when one is gone. This is only for finding out why some disappear.
 - The walking, turning, and shield code for Hectors is now on for everybody. Up to `v0.3.2-alpha` it only ran with a settings file (`EDF41HectorSDK.ini`) that the installer never created. With `Controller=0`, `Native=0`, or `Contacts=0` in that file a part can be switched off.
 - The Hector shield also stops explosions, as in EDF 4.1: when the shield is between the blast and the Hector, or is the nearest part to the blast. Before, it stopped only direct hits.
 - Enemy level, health, and attack for each difficulty come from EDF 4.1, for the campaign and both Mission Packs, offline and online. Before, the packs used EDF 6's numbers. The largest change is in the Mission Packs, for example Mission Pack 1 on Hard: level 44 to 70 instead of 70 to 90. Weapon drops and the online weapon and armor limits stay as in EDF 6, because players use EDF 6 equipment.
-- Tested in EDF 6 by the author: missions load without the crash, Hectors react to hits, die, and walk with the new controller, the Hector shield stops explosions, the `SK_*` ground looks right, and soldiers in *Convergence* follow the player.
-- Not tested in EDF 6 yet: the last changes to the big dragon and the Hectors listed above (attack timing and direction, armour pieces, arm aiming, walking around buildings, steep ground), the subtitles from the bundle, and online play with the new version.
+- Tested in EDF 6 by the author: missions load without the crash, the subtitles from the bundle show, the big dragon attacks as it should, Hectors turn the whole arm to aim, Hectors react to hits, die, and walk with the new controller, the Hector shield stops explosions, the `SK_*` ground looks right, and soldiers in *Convergence* follow the player.
+- Not tested in EDF 6 yet: the big dragon's sounds, Hectors in the stream bed of *Pincer* and right after landing in *Preventing Landfall* (corrected after the last test), armour pieces, and online play with the new version.
 
 ## `v0.3.2-alpha` (2026-12-22)
 

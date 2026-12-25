@@ -904,7 +904,9 @@ bool PlayCue(const wchar_t* cue,const float* pos,SoundHandle* handle,const SePar
     alignas(16) unsigned char preset[0x80];
     At<void*(__fastcall*)(void*)>(kPresetInit)(preset);
     struct { void* bank; std::int32_t cue; std::int32_t pad; } ref{nullptr,-1,0};
-    if(!At<bool(__fastcall*)(void*,void*,int,const wchar_t*)>(kCueLookup)(system,&ref,0,cue) || !ref.bank) {
+    const auto find=At<bool(__fastcall*)(void*,void*,int,const wchar_t*)>(kCueLookup);
+    if(!find(system,&ref,0,cue) || !ref.bank)ref={nullptr,-1,0};
+    if(!ref.bank && (!find(system,&ref,0x41,cue) || !ref.bank)) {   // 0x41: EDF 4.1's own dragon bank, as FillPreset
         static std::atomic<int> said{0};
         if(said.fetch_add(1)<16)Log("EDF41CLASS no sound cue %ls in the loaded banks",cue);
         return false;

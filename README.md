@@ -39,7 +39,7 @@ See [INSTALL.md](INSTALL.md) for CLI flags, prerequisites, and troubleshooting.
 
 Reference runtime build tested locally:
 - **Bundle version:** `0.5.0-active-rc1.7-hector.9-dragon.1-fort.1-flight.1-shield.1-light.6-filterdiag.1-hsdk.3-dev.41-s4.5` (`101` chars — exact max for Mod Platform's `127`-char `session_key` limit)
-- **Plugin:** `plugins/EDF41Compatibility.dll` (`854,016` bytes, SHA-256 `60774f46cea7053ee4d21a1f34c6ddce75a8b495fe6450f89ea2bf35e069d2d6`)
+- **Plugin:** `plugins/EDF41Compatibility.dll` (`861,184` bytes, SHA-256 `bb1bc908e18934c919889ae5405b0710cf0c8f8cee0134b45cf3506c2279d77b`)
 - **Target `EDF.dll` SHA-256:** `0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916` (`TimeDateStamp 0x678CCB46`)
 - **Modular C++ unit tests:** `10/10 PASS` (`/std:c++17 /O2 /W4 /WX`)
 

@@ -68,6 +68,9 @@ int main(){
  CHECK(asked==0);                                          // walking freely
  for(int i=0;i<600;++i)if(u.Step(5.f,5.f,0.f)!=0.f)++asked;
  CHECK(asked==0);                                          // standing on purpose
+ for(int i=0;i<600;++i)if(u.Step(5.f,5.f,CountedSpeed(1.f,0.f))!=0.f)++asked;
+ CHECK(asked==0);                                          // told to walk, but the landing holds it
+ CHECK(CountedSpeed(1.f,-1.f)==1.f && CountedSpeed(-1.f,2.f)==1.f && CountedSpeed(1.f,0.4f)==0.4f);
  float first=0.f,second=0.f;
  for(int i=0;i<1200;++i){const float v=u.Step(5.f,5.f,1.f);if(v!=0.f){++asked;if(first==0.f)first=v;else if(v*first<0.f)second=v;}}
  CHECK(asked>=2*kDetourFrames && first!=0.f && second!=0.f); // held: tries one side, then the other

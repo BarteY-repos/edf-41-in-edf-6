@@ -36,7 +36,7 @@
     },
     {
       "path": "OBJECT/DRAGONBIG401.SGO",
-      "generated_sha256": "e466a504c12f4595adf696062717d087b91078d49b44be0bdddf930843072dab",
+      "generated_sha256": "c06e622917b2315f8769da24a7faa743dc9c7b77400f54996ee54d07b5647f8f",
       "legacy_reference_sha256": "2c531886c7b81bc328382606185e2d463378cf9deed567ebe6c4f2ab9040eb9f",
       "reason": "DRAGONBIG_SOURCE_BRIDGE_PHYSICS_AUDIO"
     },

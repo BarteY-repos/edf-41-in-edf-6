@@ -15,9 +15,9 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
 - **Active panel collisions (`UfoMother401`):** enemies snagging on panels, Deroys climbing them, spiders falling out of bounds and blocking `CLEAR`, and "boarding-like SFX" on spawns. Up to `v0.3.2-alpha` the plugin put the panels on collision layer 0, which touches everything; `v0.4.0-alpha` uses layer 6, as EDF 4.1 does while the game runs, for the panels and for the guns under them. A Deroy looks for ground from high above the map downward, so it took a panel or gun over its head for ground. Not confirmed in game yet. The same panels are in 14 more campaign missions and in missions 7 and 23 of Mission Pack 2.
 
 ### 2. Campaign — Mission 89: *Divine* (`DragonBig401`)
-- **Clipping & audio volume:** `DragonBig401` clips into terrain, buildings, and rocks; its hit sound is too loud. EDF 6's dragon class flies lower and turns closer than EDF 4.1's; `v0.4.0-alpha` gives it the EDF 4.1 numbers. Not confirmed in game yet.
+- **Clipping & audio volume:** `DragonBig401` clips into terrain, buildings, and rocks; its hit sound is too loud. EDF 6's dragon class flies lower and turns closer than EDF 4.1's; `v0.4.0-alpha` gives it the EDF 4.1 numbers and a quieter hit sound. The quieter sound is not confirmed in game yet.
 - **Flame breath:** newer logs do record breath states `27` and `8` with a first flame, so the older report that they are never entered no longer holds. State `12` has not been seen.
-- **Original dragon bank:** `EDF41_EN_DRAGON.ACB` now loads cleanly (`PASS`, `type=0x41`), with zero `FlameBullet02 impact SE preset unavailable` warnings, but full live flame-breath listening verification is still pending.
+- **Original dragon bank:** `EDF41_EN_DRAGON.ACB` now loads cleanly (`PASS`, `type=0x41`), with zero `FlameBullet02 impact SE preset unavailable` warnings, but the flame breath was silent in game: the sounds of the dragon's animations were never played. `v0.4.0-alpha` plays them from the plugin. Not confirmed in game yet.
 
 ### 3. Campaign — Mission 16: *Fortress Siege* (`Alien4LegTank301` / Four-Legged Fortress)
 - Mission is playable and `CLEAR` works, **but**:

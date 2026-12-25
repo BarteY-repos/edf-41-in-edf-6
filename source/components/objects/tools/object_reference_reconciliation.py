@@ -166,6 +166,7 @@ def exact_delta_gate(report: dict, files: dict[str, bytes], sgo_loader,
                 flame = obj.get('edf41_flame')
                 if (cls != 'DragonSmall' or not isinstance(windows, list) or len(windows) != 3
                         or not isinstance(sound, list) or not sound
+                        or not obj.get('edf41_sound_events')
                         or not isinstance(flame, list) or not flame):
                     errors.append(f'{path}: DragonBig source flame/window/sound bridge incomplete')
             else:

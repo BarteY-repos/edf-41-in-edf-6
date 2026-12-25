@@ -43,7 +43,7 @@
 #include "mother301_parts.h"
 #include "edf41classes.h"
 #include "edf41mother_pose.h"
-#include "edf41_sound_channels.h"
+#include "edf41_animation_sounds.h"
 #include "edf41net.h"
 #include "enemy_control_legacy_mother.h"
 #include "pvp_controlled.h"
@@ -388,8 +388,8 @@ enum Group {
 const char* const kGroupNames[5]={"HatchLow","HatchMiddle","Cannon","BigCannon","Panel"};
 
 struct Wave { wchar_t path[260]{}; int count=0; int interval=1; int delay=0; float level=1.0f; bool active=false; int kind=1; };
-struct SoundKey { float time=0.0f; int kind=0,channel=-1; std::wstring name,node; bool trace=false; };
-struct SoundClip { int state=-1,clip=0; std::vector<SoundKey> events; };
+using edf41sound::SoundKey;
+using edf41sound::SoundClip;
 struct BoneSound { SoundHandle handle; int bone=-1; bool trace=false; };
 struct AnimationSounds {
     bool loaded=false;
@@ -1483,38 +1483,8 @@ void PartFrame(void* obj,Part& p,Hull& h) noexcept {
 void LoadAnimationSounds(void* obj,AnimationSounds& sounds) noexcept {
     if(sounds.loaded)return;
     sounds.loaded=true;
-    const SgoNode* table=Key(obj,L"edf41_sound_events");
-    const int count=Count(table);
-    if(count<0 || count>128) { Fail("a cannon lacks its authored sound-event table"); return; }
-    for(int i=0;i<count;++i) {
-        const SgoNode* row=Child(table,i);
-        wchar_t state[128];
-        std::int32_t clip=0;
-        if(!Text(Child(row,0),state,128) || !Int(Child(row,1),&clip)) { sounds.clips.clear(); return; }
-        SoundClip entry;
-        entry.state=StateIndex(obj,state);
-        entry.clip=clip;
-        const SgoNode* events=Child(row,2);
-        const int keys=Count(events);
-        if(keys<0 || keys>128) { sounds.clips.clear(); return; }
-        for(int k=0;k<keys;++k) {
-            const SgoNode* key=Child(events,k);
-            SoundKey event;
-            std::int32_t kind=0,channel=-1,trace=0;
-            wchar_t name[128],node[128];
-            if(!Float(Child(key,0),&event.time) || !Int(Child(key,1),&kind) || !Text(Child(key,2),name,128)
-               || !Int(Child(key,3),&channel) || !Text(Child(key,4),node,128) || !Int(Child(key,5),&trace)) {
-                sounds.clips.clear(); return;
-            }
-            event.kind=kind;
-            event.channel=channel;
-            event.name=name;
-            event.node=node;
-            event.trace=trace!=0;
-            entry.events.push_back(std::move(event));
-        }
-        sounds.clips.push_back(std::move(entry));
-    }
+    if(!edf41sound::ReadSoundEvents(Key(obj,L"edf41_sound_events"),[&](const wchar_t* state) { return StateIndex(obj,state); },sounds.clips))
+        Fail("a cannon lacks its authored sound-event table");
 }
 void SoundPoint(void* obj,int bone,float* out) noexcept {
     float matrix[16];

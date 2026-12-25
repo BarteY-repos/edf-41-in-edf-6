@@ -895,7 +895,7 @@ void Tick(void* self) noexcept {
         const hector::Drive drive=hector::Choose(routePoint,fights,e->intent.walk,
             *reinterpret_cast<const float*>(raw+0x4B8));
         const bool walks=drive.goal!=hector::Goal::None && drive.speed>0.f;
-        const float detour=e->unstick.Step(pos[0],pos[2],walks ? drive.speed : 0.f);
+        const float detour=e->unstick.Step(pos[0],pos[2],walks ? hector::CountedSpeed(drive.speed,hectorWalk::Asked(self)) : 0.f);
         if(e->unstick.detour==hector::kDetourFrames-1 && e->detours++<4)
             Log("EDF41AI hector %p is held at %.0f %.0f: detour %d",self,pos[0],pos[2],e->unstick.tries);
         if(explorer)TurnExplorer(explorer,drive.backward);

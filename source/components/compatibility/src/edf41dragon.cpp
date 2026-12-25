@@ -34,6 +34,7 @@
 // {type (0 array, 1 int, 2 float), count, value or offset of the first child from the node} or null.
 // EDF.dll TimeDateStamp 0x678CCB46.
 #include "crew.h"
+#include "edf41_animation_sounds.h"
 #include "edf41classes.h"
 #include "edf41dragon_approach.h"
 #include "edf41dragon_wake.h"
@@ -52,7 +53,8 @@
 namespace crew {
 namespace {
 constexpr std::size_t kVtable=0x17ABA40;
-constexpr std::size_t kSlotTick=7;
+constexpr std::size_t kSlotDelete=1,kSlotTick=7;
+constexpr std::size_t kDelete=0x32FBA0;
 constexpr std::size_t kTick=0x334930;
 constexpr std::size_t kCruise=0x33AC10;
 constexpr std::size_t kCruiseSites[]={0x334A21,0x334A57};
@@ -83,6 +85,7 @@ constexpr std::size_t kCasAt=0x960,kMainPlayerAt=0x5E4;
 // 0x116DFD0 accumulates as dt x the speed at +0x100, then clears it; 0x116BFC0
 // zeroes it on a new clip), +0x104 the state.
 constexpr std::size_t kPlayers=0x60,kPlayerSize=0x160,kPlayerLength=0xF0,kPlayerTime=0xE8,kPlayerState=0x104;
+constexpr std::size_t kSkeletonAt=0x6D0;         // the model +0x630 (0x32E795), its skeleton +0xA0
 constexpr std::size_t kMuzzleAt=0x1798;          // the locator 発射口 (0x32E78B)
 constexpr std::size_t kGlideStateAt=0x1514;
 constexpr std::size_t kLevelAt=0x49C,kHpAt=0x2F8,kTeamAt=0x314,kWeakAt=0x28;
@@ -167,7 +170,16 @@ struct Dragon : edf41dragon::DragonBreath {
     edf41dragon::Approach approach;
     bool wantPass=false;                 // what the attack request of this frame is
     int approachLogged=0;
+    int soundLogged=0;
+    // The sounds of its animations. EDF6 looks their names up in its own SEPRESET, which has none of them: it plays nothing.
+    std::vector<edf41sound::SoundClip> soundClips;
+    edf41sound::Timeline soundTime;
+    edf41sound::Channels<edf41c::SoundHandle> soundChannels;
 };
+void StopSounds(Dragon& d,int fade) noexcept {
+    d.soundChannels.StopAll(fade,[](edf41c::SoundHandle& sound,int frames) { edf41c::StopSound(sound,frames); });
+    d.soundTime.Reset();
+}
 
 TickFn nextTick=nullptr;
 std::mutex lock;
@@ -300,6 +312,13 @@ bool PatchSourceNativeSounds(void* self,Dragon& d) noexcept {
         }
         return false;
     }
+    // 4.1's loudness for the hit (volume 1.0, distances 5 / 100 / 50) is too much in EDF6: it plays the hit sound for weaker
+    // hits too (0x3323D0: from 0.01, 4.1 0x1EDBD0: from 0.1). These are EDF6's numbers for this cue on its own giants
+    // (SEPRESET 蜘蛛大ヒットエフェクト, エルギヌスヒットエフェクト).
+    const float volume=0.6f,pitch=1.06f,distances[3]={5.0f,75.0f,6.0f};
+    std::memcpy(hit+0x74,&volume,4);
+    std::memcpy(hit+0x70,&pitch,4);
+    std::memcpy(hit+0x10,distances,12);
     std::memcpy(entries+0*kSePresetSize,silent,kSePresetSize);
     std::memcpy(entries+1*kSePresetSize,hit,kSePresetSize);
     std::memcpy(entries+2*kSePresetSize,death,kSePresetSize);
@@ -348,6 +367,9 @@ bool Configure(void* self,Dragon& d) noexcept {
     if(!d.custom)return false;
     d.sourceNativeAudio=PatchSourceNativeSounds(self,d);
     d.sourceContactAudio=PatchSourceContactSound(self,d);
+    const bool sounds=edf41sound::ReadSoundEvents(edf41c::Key(self,L"edf41_sound_events"),
+        [&](const wchar_t* state) { return byName(cas,mainPlayer,state,true); },d.soundClips);
+    Log("EDF41DRAGON %p sounds of its animations: %s, %d clips",self,sounds ? "on" : "missing in the object",static_cast<int>(d.soundClips.size()));
     return true;
 }
 
@@ -421,7 +443,7 @@ void Breathe(char* self,Dragon& d) noexcept {
 Dragon* Find(void* self) noexcept {
     const ULONGLONG now=GetTickCount64();
     auto it=dragons.find(self);
-    if(it!=dragons.end() && now-it->second.seen>5000)dragons.erase(it), it=dragons.end();
+    if(it!=dragons.end() && now-it->second.seen>5000)StopSounds(it->second,0), dragons.erase(it), it=dragons.end();
     if(it==dragons.end()) {
         Dragon d;
         d.marked=Key(self,L"edf41_dragon")!=nullptr;
@@ -435,7 +457,8 @@ Dragon* Find(void* self) noexcept {
         it=dragons.emplace(self,d).first;
         if(dragons.size()>256)
             for(auto j=dragons.begin();j!=dragons.end();)
-                j=(j->first!=self && now-j->second.seen>5000) ? dragons.erase(j) : std::next(j);
+                if(j->first!=self && now-j->second.seen>5000)StopSounds(j->second,0), j=dragons.erase(j);
+                else ++j;
     }
     it->second.seen=now;
     return it->second.marked && it->second.ok ? &it->second : nullptr;
@@ -445,6 +468,26 @@ char* MainPlayer(char* self) noexcept {
     const int index=*reinterpret_cast<int*>(self+kMainPlayerAt);
     char* players=*reinterpret_cast<char**>(self+kCasAt+kPlayers);
     return index<0 || !players ? nullptr : players+static_cast<std::size_t>(index)*kPlayerSize;
+}
+
+void TickSounds(char* me,Dragon& d,int state,float time) noexcept {
+    const auto stop=[](edf41c::SoundHandle& sound,int fade) { edf41c::StopSound(sound,fade); };
+    d.soundTime.Step(state,time,d.soundClips,[&](const edf41sound::SoundKey& event) {
+        if(event.kind==1) { d.soundChannels.StopOne(event.channel,16,stop); return; }
+        if(event.kind!=0 || event.name.empty())return;
+        float at[3],matrix[16];
+        std::memcpy(at,me+kPosAt,12);
+        const int bone=event.node.empty() ? -1 : edf41c::BoneIndex(me+kSkeletonAt,event.node.c_str());
+        if(edf41c::BoneMatrix(me+kSkeletonAt,bone,matrix))std::memcpy(at,matrix+12,12);
+        const bool played=d.soundChannels.Start(event.channel,[&](edf41c::SoundHandle* sound) {
+            return edf41c::PlaySe(me,event.name.c_str(),at,sound);
+        },stop);
+        if(d.soundLogged<40) {
+            ++d.soundLogged;
+            Log("EDF41DRAGON %p sound %ls at %.1f of state %d, bone %d, channel %d: %s",static_cast<void*>(me),event.name.c_str(),
+                event.time,state,bone,event.channel,played ? "played" : "NOT played");
+        }
+    },[&] { d.soundChannels.StopAll(16,stop); });
 }
 
 // Post-AI work belongs to the real action lifecycle: flame windows, the
@@ -466,6 +509,7 @@ std::uint64_t TickMaintenance(void* self,std::uint64_t r) {
         Log("EDF41DRAGON %p state %d -> %d (length %.1f)",self,d->lastState,state,*reinterpret_cast<float*>(clip+kPlayerLength));
     }
     d->lastState=state;
+    TickSounds(me,*d,state,time);
     const bool knocked=state>=0 && (state==*reinterpret_cast<int*>(me+kKnockStateAt) || state==*reinterpret_cast<int*>(me+kDownStateAt));
     if(!knocked)d->knockTicks=0;
     else if(d->knockTicks++%kKnockEvery==0 && d->knockLogged<kKnockLines) {   // why it stays down (edf41dragon_wake.h)
@@ -535,6 +579,22 @@ std::uint64_t TickMaintenance(void* self,std::uint64_t r) {
 std::uint64_t __fastcall TickHook(void* self,void* arg) {
     if(!IsEdf41ObjectScope())return nextTick(self,arg);
     return TickMaintenance(self,nextTick(self,arg));
+}
+// The object goes away: a sound it holds (the breath) would play on.
+void* __fastcall DeleteHook(void* self,unsigned flags) {
+    {
+        std::lock_guard<std::mutex> hold(lock);
+        const auto it=dragons.find(self);
+        if(it!=dragons.end()) {
+            StopSounds(it->second,16);
+            dragons.erase(it);
+        }
+    }
+    return reinterpret_cast<void*(__fastcall*)(void*,unsigned)>(image+kDelete)(self,flags);
+}
+void ShutdownSounds() noexcept {
+    std::lock_guard<std::mutex> hold(lock);
+    for(auto& entry:dragons)StopSounds(entry.second,0);
 }
 std::uint64_t __fastcall ControlledTick(void* self,void*) {
     return TickMaintenance(self,0);
@@ -684,6 +744,8 @@ bool InstallEdf41Dragon() noexcept {
     }
     nextTick=reinterpret_cast<TickFn>(tick);
     const bool t=PatchVtableSlot(vtable+kSlotTick,tick,reinterpret_cast<void*>(&TickHook));
+    const bool ends=PatchVtableSlot(vtable+kSlotDelete,image+kDelete,reinterpret_cast<void*>(&DeleteHook));
+    edf41c::AtGameShutdown(&ShutdownSounds);
     // MissionBundle scope: player Enemy Control is unrelated to EDF4.1 mission playback.
     // Keep the native 4.1 dragon behavior hooks, but do not register a controllable-enemy extension.
     const bool control=true;
@@ -694,7 +756,7 @@ bool InstallEdf41Dragon() noexcept {
     const bool glide=RedirectCall(image+kGlideFireSite,image+kFireball,reinterpret_cast<void*>(&GlideFireHook),changed);
     const bool approach=RedirectCall(image+kApproachSteerSite,image+kSteer,reinterpret_cast<void*>(&ApproachSteerHook),changed);
     const bool step=RedirectCall(image+kCruiseStepSite,image+kCruiseStep,reinterpret_cast<void*>(&CruiseStepHook),changed);
-    Log("EDF41DRAGON hooked: tick=%d cruise=%d/2 step=%d glide fire=%d approach=%d (MissionBundle Enemy Control disabled)",t ? 1 : 0,cruise,step ? 1 : 0,
+    Log("EDF41DRAGON hooked: tick=%d delete=%d cruise=%d/2 step=%d glide fire=%d approach=%d (MissionBundle Enemy Control disabled)",t ? 1 : 0,ends ? 1 : 0,cruise,step ? 1 : 0,
         glide ? 1 : 0,approach ? 1 : 0);
     return t && cruise==2 && step && glide && approach;
 }

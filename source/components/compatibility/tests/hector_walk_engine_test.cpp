@@ -20,7 +20,7 @@ static Body sphere,capsule;
 static int capsuleCount;
 static bool failInit;
 static hector_walk::Info given;
-alignas(16) static unsigned char character[0x90];         // the character body: its slope cosine is at +0x60
+alignas(16) static unsigned char character[0x90];         // the character body: wall limit +0x60, support limit +0x64
 namespace crew {
 unsigned char* image;
 constexpr std::size_t kClingAt=0x1160,kPosAt=0x90,kWalkVectorAt=0x1290,kMoveSpeedAt=0xF94;
@@ -40,13 +40,13 @@ static void __fastcall Init(void* w,void*,const hector_walk::Info* info){
     events+="init ";
     if(failInit)return;
     given=*info; capsule.in=true; capsuleCount=1; std::memcpy(capsule.position,info->position,16);
-    F<void*>(w,0)=character; F<float>(character,0x60)=0.454f; F<void*>(w,8)=&capsule; F<void*>(w,0x10)=&capsuleCount;
+    F<void*>(w,0)=character; F<float>(character,0x60)=0.5f; F<float>(character,0x64)=std::cos(info->slope); F<void*>(w,8)=&capsule; F<void*>(w,0x10)=&capsuleCount;
 }
 static void __fastcall Dtor(void* w){
     if(F<void*>(w,8)){static_cast<Body*>(F<void*>(w,8))->in=false;--capsuleCount;}
     events+="dtor ";
 }
-static void __fastcall Step(void* w){events+=F<float>(character,0x60)==0.454f ? "step " : "BAD ";if(F<unsigned char>(w,0xD0))F<unsigned char>(w,0x91)=0;}
+static void __fastcall Step(void* w){events+=std::fabs(F<float>(character,0x60)-0.454f)<0.001f ? "step " : "BAD ";if(F<unsigned char>(w,0xD0))F<unsigned char>(w,0x91)=0;}
 static void __fastcall Gravity(void*,float s){events+=s==2.f?"gravity ":"BAD ";}
 static void __fastcall Layer(void*,int l){events+=l==77?"layer ":"BAD ";}
 static void __fastcall Remove(void* b){static_cast<Body*>(b)->in=false;events+=b==&sphere?"sphere-out ":"capsule-out ";}
@@ -123,7 +123,10 @@ int main(){
   hectorWalk::ProbeHook(cling,1.f/60.f);
   CHECK(F<unsigned char>(cling,0x70)==0 && F<float>(walk,0x34)==20.f && F<unsigned char>(walk,0xD0)==1);
 
+  F<float>(walk,0x20)=3.6f; F<float>(walk,0x28)=4.8f;
+  CHECK(std::fabs(hectorWalk::Asked(object)-1.f)<1e-5f && hectorWalk::Asked(other)<0.f);
   capsule.in=false; events.clear();                                                // knocked down, or dead
+  CHECK(hectorWalk::Asked(object)==0.f);
   hectorWalk::ProbeHook(cling,1.f/60.f);
   CHECK(hectorWalk::Move(cling,velocity) && events.empty() && F<float>(walk,0x34)==0.f && !F<unsigned char>(walk,0xD0));
   if(mission==0)capsule.in=true;                                                   // stands up; the second one stays dead

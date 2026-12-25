@@ -27,6 +27,7 @@
 //    roll is -0.6 of the yaw, outwards only. All ease 10 % a frame (0x22AFCA), out of an attack they shrink 5 % (0x22B001).
 //  - The chest (0x221E40) turns by half the angle to the target while a weapon attacks and 120 frames after, 10 % a frame.
 #pragma once
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -166,6 +167,11 @@ inline Drive Choose(bool routePoint,bool fights,const Walk& walk,float scriptSpe
 // another one than 4.1's) turns aside for a while. Once a second the way made is compared with the way commanded.
 constexpr float kStuckShare=0.25f,kDetourAngle=1.0f;   // radians
 constexpr int kStuckEvery=60,kStuckTimes=3,kDetourFrames=150;
+// The speed that Unstick may count: the command, but no more than the controller really passes on. A Hector that lands
+// stands still for a moment although it is told to walk; that is not "held". `asked` below 0: not known.
+inline float CountedSpeed(float command,float asked) noexcept {
+    return asked<0.0f ? command : (std::min)(std::fabs(command),asked);
+}
 struct Unstick {
     float x=0.0f,z=0.0f,wanted=0.0f;
     int frames=0,slow=0,detour=0,tries=0;

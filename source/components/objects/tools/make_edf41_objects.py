@@ -925,8 +925,14 @@ def dragon_ragdoll_fix(games: 'Games', files: dict[str, bytes]) -> None:
     target_contact_numbers = [sgo.plain(x) for x in target_contact[1:]]
     if source_contact_numbers != target_contact_numbers:
         raise ValueError(f'{rel}: source/donor ragdoll_contact physics differ: source {source_contact_numbers!r}, donor {target_contact_numbers!r}')
-    source_names = list(dict.fromkeys([*source_table, source_contact[0]]))
+    # Its breath, voice, steps and wings are sound events of its animations. EDF6 looks their names up in its own SEPRESET,
+    # which has none of them, so the plugin plays them (edf41dragon.cpp TickSounds).
+    am = members['animation_model']
+    events = edf41_sound.animation_events(files[rel_of(am[1])], mab_block(am[2]))
+    played = sorted({key[2] for _state, _clip, keys in events for key in keys if key[1] == 0 and key[2]})
+    source_names = list(dict.fromkeys([*source_table, source_contact[0], *played]))
     members['edf41_se'] = se41_exact(games, source_names)
+    members['edf41_sound_events'] = events
 
     shkt = rel_of(members['ragdoll'][0])
     have = hk2014.total_mass(files[shkt])
