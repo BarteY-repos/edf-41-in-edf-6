@@ -54,8 +54,8 @@ from modfiles import load_json, sha256, sha256_file  # noqa: E402
 OWNER = 'edf41sound'   # pylib/ledger.py OWNERS
 # raise a group's number when its converter's output changes: that group (only) is converted again. table 2: the rows
 # gained the 'name' / 'caption' member names the game reads them by (version 1 wrote unnamed [speaker, text] lists).
-# table 5: English text from captions/. table 4: the native lookup removes one trailing _E / _S, never an embedded one (E115_001_E_B keeps its full key).
-VERSIONS = {'weapon': 1, 'voice.JA': 1, 'voice.EN': 1, 'table': 6}
+# table 7: Japanese text from captions/ in the JA table. table 5: English text from captions/. table 4: the native lookup removes one trailing _E / _S, never an embedded one (E115_001_E_B keeps its full key).
+VERSIONS = {'weapon': 1, 'voice.JA': 1, 'voice.EN': 1, 'table': 7}
 STAMP = '.edf41sound.json'   # Mods/: {group: {'version': VERSIONS[group], 'source': {file: [size, mtime ns]}}}
 
 Blob = bytes | bytearray

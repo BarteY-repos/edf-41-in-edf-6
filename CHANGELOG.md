@@ -6,7 +6,8 @@ Fixes the crash while a mission loads, adds the missing English subtitles, and c
 
 - In `v0.3.0-alpha` to `v0.3.2-alpha` the installer left the routes (`map.rmpa`) of 9 maps (`IG_*` and `NW_*`) in the EDF 4.1 layout, and the tree rules (`.trb`) of 6 of them. EDF 6 cannot read this. 109 of the 147 missions use these maps, including the first mission of each pack.
 - The installer now converts these files. It checks the routes of all 16 maps and all missions, and stops if one is still in the old layout.
-- English subtitles for all EDF 4.1 voice lines (12,277). Before, the installer showed only the line's code, for example `E002_08`, unless EDF 4.1 had a subtitle plugin. The text is a speech-to-text transcription checked against a second one, so some lines can still be wrong. All game languages show it in English.
+- English subtitles for all EDF 4.1 voice lines (12,277). Before, the installer showed only the line's code, for example `E002_08`, unless EDF 4.1 had a subtitle plugin. The text is a speech-to-text transcription checked against a second one, so some lines can still be wrong. Every game language except Japanese shows it in English.
+- Japanese subtitles for the same 12,277 lines when the game language is Japanese. They are a speech-to-text transcription of the Japanese voices, corrected with a second pass, the other soldiers' voices, and the English text. Nobody has checked every line by ear, so some can still be wrong.
 - `REPAIR_EDF41_BUNDLE.bat` fixes both in a bundle built with `v0.3.0-alpha` to `v0.3.2-alpha` in a few seconds. No new build needed. The changes below are not part of the repair: they need a new build.
 - Radio lines whose name the mission puts together while it runs no longer show `%s` as the subtitle.
 - Hectors use the plugin's own class `EDF41_Hector` in all 21 objects, and walk, turn, and aim in the order EDF 4.1 does. Before, they were built on EDF 6's Berserker class.

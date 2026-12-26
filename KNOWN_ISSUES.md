@@ -43,7 +43,7 @@ This list tracks confirmed bugs and limitations as of **`dev.41-s4.5`** (`2026-1
 
 ### 6. Audio & Subtitles
 - Occasional unknown playback key marker (`【＊＊不明な再生キー＊＊】`) reported on `pass8-1`.
-- Subtitles of EDF 4.1 voice lines are a speech-to-text transcription in English, in every game language. Some lines, mostly screams and names, can be wrong.
+- Subtitles of EDF 4.1 voice lines are a speech-to-text transcription: Japanese when the game language is Japanese, English in every other language. Some lines, mostly screams, short shouts, and names, can be wrong.
 - English fallback is used for Chinese and Korean locales in some entries.
 - Some cue selections for `Hector` (footsteps, impacts, death, reload, `401` variants) need further polish.
 - 16 optional `_LIGHT` sound references are absent in both games.
