@@ -10,7 +10,19 @@
 
 ---
 
+## Required: EDF 6 Mod Platform
+
+**EDF 6 cannot load this port without the [EDF 6 Mod Platform](https://github.com/BarteY-repos/EDF6-Mod-Platform/releases/latest) (`1.2.4` or newer).** With an older mod loader, or with none, the game starts but EDF 4.1 does not show up. The `v0.4.0-alpha` installer does not install it for you.
+
+1. Close EDF 6.
+2. Download `EDF6-Mod-Platform-...-win-x64.zip` from the [newest release](https://github.com/BarteY-repos/EDF6-Mod-Platform/releases/latest).
+3. Extract it into the EDF 6 folder, next to `EDF6.exe`. Replace files if Windows asks. Afterwards `winmm.dll`, `Mods\Plugins\Patcher.dll`, and `Mods\.edf6ml\EDF6MLCore.dll` must exist there.
+
+It is a drop-in replacement for the older way of installing mods (`winmm.dll` and `Patcher.dll`): your `Mods` folder and saves stay as they are, and loose files, plugins, and Patcher patches keep loading from the same folders. Back up the old loader files first. If you use the standalone MPPP or HAKKEN runtime DLLs, remove them: the platform has its own version of both.
+
 ## Quick Start (One-Click `.bat`)
+
+Install the [EDF 6 Mod Platform](#required-edf-6-mod-platform) first if you do not have it.
 
 1. Download **`edf-41-in-edf-6-v0.4.0-alpha-installer.zip`** from **Releases**.
 2. Extract the whole ZIP to a folder **outside** your EDF 4.1 and EDF 6 game folders.
