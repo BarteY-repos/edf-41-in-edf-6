@@ -40,13 +40,13 @@ static void __fastcall Init(void* w,void*,const hector_walk::Info* info){
     events+="init ";
     if(failInit)return;
     given=*info; capsule.in=true; capsuleCount=1; std::memcpy(capsule.position,info->position,16);
-    F<void*>(w,0)=character; F<float>(character,0x60)=0.5f; F<float>(character,0x64)=std::cos(info->slope); F<void*>(w,8)=&capsule; F<void*>(w,0x10)=&capsuleCount;
+    F<void*>(w,0)=character; F<float>(character,0x60)=0.5f; F<float>(character,0x64)=std::cos(info->slope); F<float>(w,0xD4)=0.8660254f; F<void*>(w,8)=&capsule; F<void*>(w,0x10)=&capsuleCount;
 }
 static void __fastcall Dtor(void* w){
     if(F<void*>(w,8)){static_cast<Body*>(F<void*>(w,8))->in=false;--capsuleCount;}
     events+="dtor ";
 }
-static void __fastcall Step(void* w){events+=std::fabs(F<float>(character,0x60)-0.454f)<0.001f ? "step " : "BAD ";if(F<unsigned char>(w,0xD0))F<unsigned char>(w,0x91)=0;}
+static void __fastcall Step(void* w){events+=std::fabs(F<float>(character,0x60))<0.001f ? "step " : "BAD ";if(F<unsigned char>(w,0xD0))F<unsigned char>(w,0x91)=0;}
 static void __fastcall Gravity(void*,float s){events+=s==2.f?"gravity ":"BAD ";}
 static void __fastcall Layer(void*,int l){events+=l==77?"layer ":"BAD ";}
 static void __fastcall Remove(void* b){static_cast<Body*>(b)->in=false;events+=b==&sphere?"sphere-out ":"capsule-out ";}
@@ -92,7 +92,7 @@ int main(){
   CHECK(F<void*>(cling,0x10)==&capsule && F<void*>(cling,0x18)==&capsuleCount && F<float>(cling,0xB0)==0.f);
   CHECK(!sphere.in && capsule.in && sphereCount==1 && capsuleCount==1);
   void* walk=hectorWalk::controls.at(object)->walk;
-  CHECK(F<float>(walk,0xD8)==5.f && F<float>(character,0x60)==0.f);                // no upright walls in the contacts
+  CHECK(std::fabs(F<float>(walk,0xD8)-3.25f)<0.001f && std::fabs(F<float>(walk,0xD4)-std::cos(given.slope))<0.001f && F<float>(character,0x60)==0.f); // no upright walls; 63-deg wall threshold
 
   events.clear();
   hectorWalk::ProbeHook(other+0x1160,1.f/60.f);                                    // someone else's enemy

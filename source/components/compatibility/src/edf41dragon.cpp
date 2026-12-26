@@ -312,10 +312,10 @@ bool PatchSourceNativeSounds(void* self,Dragon& d) noexcept {
         }
         return false;
     }
-    // 4.1's loudness for the hit (volume 1.0, distances 5 / 100 / 50) is too much in EDF6: it plays the hit sound for weaker
-    // hits too (0x3323D0: from 0.01, 4.1 0x1EDBD0: from 0.1). These are EDF6's numbers for this cue on its own giants
-    // (SEPRESET 蜘蛛大ヒットエフェクト, エルギヌスヒットエフェクト).
-    const float volume=0.6f,pitch=1.06f,distances[3]={5.0f,75.0f,6.0f};
+    // 4.1's loudness for the hit (volume 1.0, pitch 1.0, distances 5 / 100 / 50) is too loud in EDF6: it plays the hit
+    // sound for weaker hits too (0x3323D0: from 0.01, 4.1 0x1EDBD0: from 0.1). Keep 4.1's natural pitch and distance/cull
+    // curve (pitch 1.06 and cull 6.0 sounded muffled / band-limited) and only lower the volume cleanly.
+    const float volume=0.45f,pitch=1.0f,distances[3]={5.0f,100.0f,50.0f};
     std::memcpy(hit+0x74,&volume,4);
     std::memcpy(hit+0x70,&pitch,4);
     std::memcpy(hit+0x10,distances,12);
@@ -484,7 +484,10 @@ void TickSounds(char* me,Dragon& d,int state,float time) noexcept {
         },stop);
         if(d.soundLogged<40) {
             ++d.soundLogged;
-            Log("EDF41DRAGON %p sound %ls at %.1f of state %d, bone %d, channel %d: %s",static_cast<void*>(me),event.name.c_str(),
+            char nameUtf8[256]{};
+            const int n=WideCharToMultiByte(CP_UTF8,0,event.name.c_str(),-1,nameUtf8,static_cast<int>(sizeof(nameUtf8)),nullptr,nullptr);
+            if(n<=0)std::snprintf(nameUtf8,sizeof(nameUtf8),"(utf8-err)");
+            Log("EDF41DRAGON %p sound %s at %.1f of state %d, bone %d, channel %d: %s",static_cast<void*>(me),nameUtf8,
                 event.time,state,bone,event.channel,played ? "played" : "NOT played");
         }
     },[&] { d.soundChannels.StopAll(16,stop); });

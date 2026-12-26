@@ -38,10 +38,10 @@ See [INSTALL.md](INSTALL.md) for CLI flags, prerequisites, and troubleshooting.
 ## Current Alpha State (`v0.4.0-alpha`)
 
 Reference runtime build tested locally:
-- **Bundle version:** `0.5.0-active-rc1.7-hector.9-dragon.1-fort.1-flight.1-shield.1-light.6-filterdiag.1-hsdk.3-dev.41-s4.5` (`101` chars — exact max for Mod Platform's `127`-char `session_key` limit)
-- **Plugin:** `plugins/EDF41Compatibility.dll` (`861,184` bytes, SHA-256 `bb1bc908e18934c919889ae5405b0710cf0c8f8cee0134b45cf3506c2279d77b`)
+- **Bundle version:** `0.4.0-alpha-s4.5`
+- **Plugin:** `plugins/EDF41Compatibility.dll` (`864,256` bytes, SHA-256 `e180492679171581fdcb018f13b6ce1ea924b8dbaaceba6b53c8402284fb9d39`)
 - **Target `EDF.dll` SHA-256:** `0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916` (`TimeDateStamp 0x678CCB46`)
-- **Modular C++ unit tests:** `10/10 PASS` (`/std:c++17 /O2 /W4 /WX`)
+- **Modular C++ unit tests:** `12/12 PASS` (`/std:c++17 /O2 /W4 /WX`)
 
 ### Confirmed working in-game
 - **Campaign — Mission 16: *Fortress Siege***: Playable through `CLEAR` (minor 1-frame hatch close & Hector clipping bugs).
@@ -57,7 +57,7 @@ Reference runtime build tested locally:
   - Shield-bearer camera crash fix, dark cave lighting fix, tank clipping fix in `M515`, Air Raider radio, stability/long-exit fixes (`S2`)
 
 ### Remaining Alpha Gaps
-- **Known bugs:** See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) (Mission 81 *Machine Squad* Deroy soft-lock + panel collisions + missing intro voice/subtitles; Mission 89 *Divine* `DragonBig401` clipping/audio; Mission 16 *Fortress Siege* 1-frame hatch & Hector clipping).
+- **Known bugs:** See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) (Mission 81 *Machine Squad* Deroy soft-lock + panel collisions + missing intro voice/subtitles; Mission 89 *Divine* `DragonBig401` clipping; Mission 16 *Fortress Siege* 1-frame hatch & Hector clipping).
 - **Untested items:** See [UNTESTED.md](UNTESTED.md) (most of the 147 missions, online/co-op 2-client testing, full DLC1/DLC2 playthroughs, active NAV across all 16 maps, full audio cue audit).
 
 ---

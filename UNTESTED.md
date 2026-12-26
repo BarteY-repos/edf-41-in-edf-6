@@ -19,13 +19,13 @@ This document tracks every area identified during development (Sessions **S1–S
   - Gatling muzzle flashes (`R7`) — close/far, multiple Hectors, bright/dark maps.
   - `PlasmaBullet01` explosion position edge case.
 - **Hector shield (`Shield1`):** Verify in Campaign M55 (`M121 Pincer`) that removing the physical proxy eliminated jitter/floating/blocking; check historic Shield Bearer airstrike vulnerability (`R13`).
-- **`DragonBig401` (`Dragon1`) & `SmallDragon`:** Actual live hearing of `EDF41_EN_DRAGON.ACB` flame breath, `fly_glide_attack`, and `SmallDragon` hit-reaction ragdoll.
-- **`DragonBig401` approach (`v0.4.0-alpha`):** EDF 4.1 height, distance, and time; check that it stays clear of the ground and buildings and still attacks.
-- **Hector shield against explosions (`v0.4.0-alpha`):** a rocket or grenade in front of the shield does no damage, one behind the Hector does.
-- **`EDF41_Hector` class in all 21 Hector objects (`v0.4.0-alpha`):** walking, turning, and aiming.
+- **`DragonBig401` (`Dragon1`) & `SmallDragon`:** `EDF41_EN_DRAGON.ACB` animation sounds and adjusted hit sound are confirmed OK in game; `SmallDragon` hit-reaction ragdoll still needs a pass.
+- **`DragonBig401` approach (`v0.4.0-alpha`):** confirmed attacking cleanly in game; longer playtests across all 4 dragon missions are still welcome.
+- **Hector shield against explosions (`v0.4.0-alpha`):** confirmed in game by the author.
+- **`EDF41_Hector` class in all 21 Hector objects (`v0.4.0-alpha`):** walking, aiming, M14 start pause (3–4 s then normal), and M55 stream bed (`radius=6.5` experimental) confirmed in game; watch for tighter wall clearance or unintended gaps on other maps.
 - **Earth Eater panels and guns on layer 6 (`v0.4.0-alpha`, `M412` and 16 more missions):** bullets and explosions still damage the panels and guns, enemies no longer climb or snag on them, and the mission reaches `CLEAR`.
 - **Closer squads in combat (`v0.4.0-alpha`, `M206` and every mission with soldiers to recruit):** Rangers and Fencers led by the player stay near the player while fighting and still shoot; also online.
-- **`Genocide Cannon`:** Verify explosion, contact, AoE, and FX on Mothership (historic `P0`).
+- **`Genocide Cannon`:** explosion trigger confirmed fixed in game (`RemoveLaserBullet02SkipCheck`, credit: `KittopiaCreator`); broader visual/AoE check on Mothership still open. The fix is also active in normal EDF 6 missions, which have not been checked with it.
 - **DLC insects & special enemies:** `GiantBeeQueen02`, `Nephila02L/03L`, and `Deiroi` (`M412` regression through `CLEAR`).
 - **`UfoMother301`:** Verify all 16 exhaust vent emitters in gameplay and clean shutdown.
 

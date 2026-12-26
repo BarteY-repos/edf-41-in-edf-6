@@ -9,9 +9,9 @@
 namespace hector_walk {
 constexpr std::size_t kSize=0x1D0;       // the controller (0x11B8B90 writes up to +0x1CC)
 struct alignas(16) Info {                // read by 0x11B8E10; a Humanoid's is filled at 0x464E95..0x464F46
-    float from[4]{0.f,10.f,0.f,1.f};     // the capsule from the feet up, 4.1's 0x21DAC8..0x21DBB3
+    float from[4]{0.f,6.5f,0.f,1.f};    // experimental: from.y == radius keeps feet on ground; 6.5 clears SK_VALLEY01's pinch (7.8 blocked in M55)
     float to[4]{0.f,25.f,0.f,1.f};
-    float radius=10.f;
+    float radius=6.5f;                   // experimental (4.1 is 10.f: 20 m wide, 35 m high; this: 13 m, 31.5 m); M55's stream bed narrows to 13.4 m at y=74 (15 m at y=77.4)
     float pad24[3]{};
     std::uint8_t shape=0;                // 0: a capsule
     std::uint8_t pad31[3]{};

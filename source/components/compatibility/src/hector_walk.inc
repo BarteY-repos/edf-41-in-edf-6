@@ -8,7 +8,7 @@
 namespace hectorWalk {
 constexpr std::size_t kBody=0x10,kCtrl=0x18,kCentre=0x20,kNormal=0x50,kSmoothNormal=0x60,kAttached=0x70,kJump=0x80,
                       kRadius=0xB0,kJumpFrames=0xB8,kExtra=0x120;                              // in the Cling
-constexpr std::size_t kWalkBody=0x08,kWalkCtrl=0x10,kWanted=0x20,kBallistic=0x30,kState=0x91,kLeaving=0xD0,kStep=0xD8;
+constexpr std::size_t kWalkBody=0x08,kWalkCtrl=0x10,kWanted=0x20,kBallistic=0x30,kState=0x91,kLeaving=0xD0,kWallSin=0xD4,kStep=0xD8;
 constexpr std::size_t kSlopeAt=0x60,kSupportAt=0x64;                    // in the character body (the controller's +0)
 constexpr std::size_t kProbe=0x6DB200,kProbeSite=0x53D6BC;
 constexpr std::size_t kWalkCtor=0x11B8B90,kWalkInit=0x11B8E10,kWalkDtor=0x11B8CE0,kWalkStep=0x11B9890,kWalkGravity=0x11B9800,
@@ -91,7 +91,10 @@ bool Attach(void* self) noexcept {
     // 4.1's has none, its limit only tells standing from sliding. In a gully narrower than the capsule two such walls hold
     // it for good (M121, the stream bed of SK_VALLEY01). So the limit is there for the support check of the step alone.
     // The init puts the asked limit into +0x64 (what counts as support) and leaves +0x60 at EDF6's 60 degrees.
+    // Walk_Init also puts sinf(60 deg) = 0.866 into +0xD4 (addManifoldCb 0x11B95EB), blocking slopes steeper than 30 deg.
     c->slope=std::cos(info.slope);
+    const float wallSinBefore=At<float>(c->walk,kWallSin);
+    if(std::fabs(wallSinBefore-0.8660254f)<0.01f)At<float>(c->walk,kWallSin)=c->slope;
     float& limit=At<float>(At<void*>(c->walk,0),kSlopeAt);
     const float before=limit,support=At<float>(At<void*>(c->walk,0),kSupportAt);
     const bool known=std::fabs(before-0.5f)<0.001f && std::fabs(support-c->slope)<0.001f;   // else not those fields: left alone
@@ -107,8 +110,8 @@ bool Attach(void* self) noexcept {
     At<float>(cling,kRadius)=0.f;                         // the capsule's origin is at the feet
     const float* at=Position(body);
     Set(&At<float>(cling,kCentre),at[0],at[1],at[2]);
-    Log("HSDK walk %p: capsule at %.1f %.1f %.1f (object %.1f %.1f %.1f, sphere was %.1f) layer=%d slope=%.3f/%.3f free=%d",self,at[0],at[1],at[2],
-        info.position[0],info.position[1],info.position[2],c->sphereRadius,layer,before,support,known ? 1 : 0);
+    Log("HSDK walk %p: capsule at %.1f %.1f %.1f (object %.1f %.1f %.1f, sphere was %.1f) layer=%d slope=%.3f/%.3f free=%d wall=%.3f->%.3f step=%.1f",self,at[0],at[1],at[2],
+        info.position[0],info.position[1],info.position[2],c->sphereRadius,layer,before,support,known ? 1 : 0,wallSinBefore,At<float>(c->walk,kWallSin),At<float>(c->walk,kStep));
     return true;
 }
 
@@ -186,7 +189,8 @@ bool Move(void* cling,const float* velocity) noexcept {
     c->height=y;
     c->haveHeight=true;
     float& slope=At<float>(At<void*>(c->walk,0),kSlopeAt);
-    if(c->free)slope=c->slope;
+    if(c->free)slope=0.f;    // +0x64 already holds 4.1's support limit; keep +0x60 (upright walls, 0x11DFBB9) off during Walk_Step too
+    At<float>(c->walk,kStep)=0.5f*hector_walk::Info{}.radius;   // keep 0.5*radius (0x11B914D/0x11B9D72 zero it on init/reset)
     reinterpret_cast<void(__fastcall*)(void*)>(image+kWalkStep)(c->walk);
     if(c->free)slope=0.f;
     return true;

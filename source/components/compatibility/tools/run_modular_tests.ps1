@@ -21,7 +21,9 @@ $tests = @(
     'fortress_entity_test',
     'hector_recoil_test',
     'hector_ragdoll_test',
-    'test_authoring_scope'
+    'test_authoring_scope',
+    'hector_walk_test',
+    'compat_log_filter_test'
 )
 
 foreach ($t in $tests) {

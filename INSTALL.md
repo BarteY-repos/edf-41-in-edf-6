@@ -68,7 +68,7 @@ cmake -S source\components\compatibility -B build-msvc -A x64
 cmake --build build-msvc --config Release --target EDF41Compatibility
 ```
 
-To run the 10 offline modular C++ unit tests (`/std:c++17 /O2 /W4 /WX`):
+To run the 12 offline modular C++ unit tests (`/std:c++17 /O2 /W4 /WX`):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File source\components\compatibility\tools\run_modular_tests.ps1
@@ -91,4 +91,9 @@ Mod Platform enforces `len(id + "@" + version + "/" + pack) <= 127`. For `id = "
 - **Build speed:** `edf6_nav_clearance.dll`, `edf6_nav_cluster.dll`, and `edf6cmpl.dll` in `source/components/maps/navbake/` replace slow Python loops and give the same bytes. They are in the release ZIP; from a git checkout, build them with `source/components/maps/native/build_speed_helpers.cmd` (Visual Studio Build Tools). Without them the build is much slower, and preflight prints a warning.
 - **CPU:** active NAV from scratch needs AVX2 (preflight warns if it is missing).
 - **Parallel jobs:** maps, weather files, and NAV profiles are built in separate processes: one per physical CPU core, fewer when free memory is low (1.5–3 GB per job). The number changes only the time, not the output. To set it yourself, run `set EDF_BUILD_WORKERS=2` before the installer (`1` = one at a time).
-- **Logs:** Runtime plugin logs are written to `<EDF6>\EDF41Compatibility.log`.
+- **Logs:** Runtime plugin logs are written to `<EDF6>\EDF41Compatibility.log`. By default the plugin writes only start-up results and errors. For a bug report, turn on the full log: create a text file `<EDF6>\EDF41Compatibility.ini` with the two lines below, start the game, and repeat the problem. Delete the file afterwards. Setting the environment variable `EDF41_DEBUG_LOG=1` does the same.
+
+  ```ini
+  [Debug]
+  Log=1
+  ```

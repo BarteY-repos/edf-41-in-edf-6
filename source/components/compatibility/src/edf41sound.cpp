@@ -569,7 +569,7 @@ bool InstallEdf41Sound() noexcept {
     static const unsigned char child[]={0x4C,0x8B,0x09,0x44,0x8B,0x51,0x08,0x44,0x8B,0xC2};
     const bool rows=Readable(image+kChild,sizeof(child)) && std::memcmp(image+kChild,child,sizeof(child))==0 &&
         RedirectCall(image+kRowByNameSite,image+kRowByName,reinterpret_cast<void*>(&RowByNameHook),changed);
-    Log("EDF41SOUND subtitles from the bundle: rows=%d",rows ? 1 : 0);
+    Log("EDF41SOUND subtitles from the bundle: rows=%d%s",rows ? 1 : 0,rows ? "" : " FAIL");
     if(Cfg().edf41VoiceProbe) {
         int captionSites=0;
         for(const std::size_t site:kCaptionSites)

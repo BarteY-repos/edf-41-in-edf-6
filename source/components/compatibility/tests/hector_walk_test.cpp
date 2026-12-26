@@ -7,7 +7,7 @@ static bool Near(float a,float b){return std::fabs(a-b)<1e-4f;}
 int main(){
  const Info info;
  CHECK(info.from[1]-info.radius==0.f);                      // the capsule starts at the feet
- CHECK(info.to[1]+info.radius==35.f);
+ CHECK(info.radius==6.5f && info.to[1]+info.radius==31.5f);   // experimental; 4.1: 10 and 35
  Footing f;
  CHECK(f.Step(2,false) && f.air==0);
  for(int i=0;i<kGraceFrames;++i)CHECK(f.Step(0,false));     // a bump

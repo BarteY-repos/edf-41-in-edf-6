@@ -2,6 +2,7 @@
 // 0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916
 // (file hash is enforced by the source-only builder; runtime additionally verifies PE identity and each hook's bytes).
 #include "crew.h"
+#include "compat_log_filter.h"
 #include "hector_source.h"
 #include "edf41_leaf.h"
 #include "edf41_tree.h"
@@ -52,11 +53,25 @@ const unsigned char* AddSigned(const void* p,std::int64_t d) noexcept {
 
 const Config& Cfg() noexcept { return missionCfg; }
 
+bool DebugLogEnabled() noexcept {
+    static std::atomic<int> state{-1};
+    const int cur=state.load(std::memory_order_acquire);
+    if(cur>=0)return cur!=0;
+    wchar_t value[4]{};
+    const DWORD n=GetEnvironmentVariableW(L"EDF41_DEBUG_LOG",value,4);
+    const bool on=n==1
+        ? (value[0]==L'1')
+        : (GetPrivateProfileIntW(L"Debug",L"Log",0,L".\\EDF41Compatibility.ini")==1);
+    state.store(on?1:0,std::memory_order_release);
+    return on;
+}
+
 void Log(const char* format,...) noexcept {
     char line[2048]{};
     va_list ap;va_start(ap,format);
     _vsnprintf_s(line,sizeof(line),_TRUNCATE,format,ap);
     va_end(ap);
+    if(!DebugLogEnabled() && !EssentialLogLine(line))return;
     AcquireSRWLockExclusive(&logLock);
     OutputDebugStringA("EDF41Compatibility: ");OutputDebugStringA(line);OutputDebugStringA("\n");
     if(!persistentLog) {
@@ -474,6 +489,29 @@ bool InstallVehicleCollisionFix() noexcept {
 }
 }  // namespace
 
+// RemoveLaserBullet02SkipCheck (author: KittopiaCreator, included with permission):
+// removes the LaserBullet02 explosion_skip check at RVA 0x25412f so Genocide Cannon explosions trigger.
+// It changes the game's code for every mission, EDF6's own too: the check is not tied to a mission.
+bool InstallLaserBullet02SkipFix() noexcept {
+    constexpr std::size_t kSite=0x25412f;
+    static constexpr unsigned char kExpected[12]={0x85,0xFF,0x75,0x1A,0x33,0xC0,0x89,0x83,0x00,0x0F,0x00,0x00};
+    static constexpr unsigned char kPatched[3]={0x90,0x90,0xEB};
+    unsigned char* dst=image+kSite;
+    if(!image || !Readable(dst,sizeof(kExpected)))return false;
+    if(std::memcmp(dst,kPatched,sizeof(kPatched))==0 && std::memcmp(dst+3,kExpected+3,sizeof(kExpected)-3)==0)return true;
+    if(std::memcmp(dst,kExpected,sizeof(kExpected))!=0) {
+        Log("LaserBullet02Skip: fingerprint mismatch at 0x%zX; not patched",kSite);
+        return false;
+    }
+    DWORD old=0;
+    if(!VirtualProtect(dst,sizeof(kPatched),PAGE_EXECUTE_READWRITE,&old))return false;
+    std::memcpy(dst,kPatched,sizeof(kPatched));
+    VirtualProtect(dst,sizeof(kPatched),old,&old);
+    FlushInstructionCache(GetCurrentProcess(),dst,sizeof(kPatched));
+    Log("LaserBullet02Skip: patched 0x%zX (85 ff 75 -> 90 90 eb, credit: KittopiaCreator)",kSite);
+    return true;
+}
+
 bool CompatibilityInstall() noexcept {
     if(!KnownImage()){Log("REFUSED: unsupported EDF.dll PE identity");return false;}
     bool ok=true;
@@ -493,7 +531,10 @@ bool CompatibilityInstall() noexcept {
     required("Mother401",InstallEdf41Mother401());
     required("VehicleCollision",InstallVehicleCollisionFix());
     required("LegacyTrees",InstallLegacyTreeFix());
-    Log("LEAF41 install=%d",int(leaf41::install()));
+    // Optional: another mod may have changed the same bytes; the missions work without it.
+    Log("install %-18s %s","LaserBullet02Skip",InstallLaserBullet02SkipFix()?"PASS":"FAIL (optional, skipped)");
+    const bool leaf=leaf41::install();
+    Log("LEAF41 install=%d%s",int(leaf),leaf?"":" FAIL");
     // Deliberately absent: Edf41Natives (MISSION.AC now uses EDF6 natives), Edf41MechBoost, Edf41Bike,
     // player Enemy Control, controlled PVP, RTS/support/player-vehicle systems.
     return ok;
