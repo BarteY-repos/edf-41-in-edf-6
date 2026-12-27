@@ -2,20 +2,20 @@
   "scope": "Ordered source IR, two role candidates and measured material contacts only. Original hierarchy precedes split.",
   "production_ready": false,
   "totals": {
-    "no_active_contact": 3410275,
+    "no_active_contact": 3412112,
     "tiles": 7493,
-    "faces": 5268952,
-    "links": 44664,
+    "faces": 5275097,
+    "links": 44733,
     "deck": 1343,
-    "before": 1625801,
+    "before": 1625600,
     "subresolution": 769,
-    "partial": 90273,
-    "overrides": 620,
-    "checked_links": 69683,
+    "partial": 90703,
+    "overrides": 969,
+    "checked_links": 70017,
     "seams": 13960,
-    "obstruction_only": 1565577,
-    "support_only": 292047,
-    "mixed": 1053
+    "obstruction_only": 1565696,
+    "support_only": 296193,
+    "mixed": 1096
   },
   "profiles": {
     "IG_CAVE01_BIG": {
@@ -3780,25 +3780,25 @@
     },
     "NW_KASENJIKI01_HUMAN": {
       "counts": {
-        "no_active_contact": 117550,
-        "support_only": 50508,
-        "obstruction_only": 41333,
-        "mixed": 407,
+        "no_active_contact": 118076,
+        "support_only": 53039,
+        "obstruction_only": 41349,
+        "mixed": 475,
         "tiles": 372,
-        "faces": 209798,
-        "links": 1517,
+        "faces": 212939,
+        "links": 1543,
         "deck": 0
       },
       "material_contact_mask": {
-        "0": 86048,
-        "1": 70983,
-        "2": 21427,
+        "0": 89156,
+        "1": 70980,
+        "2": 21424,
         "3": 0,
         "4": 19931,
         "5": 0,
         "6": 0,
         "7": 0,
-        "8": 11320,
+        "8": 11359,
         "9": 22,
         "10": 67,
         "11": 0,
@@ -3807,41 +3807,43 @@
         "14": 0,
         "15": 0
       },
-      "ordered_sha256": "e56c9def7eee46159899fd8fdedb6881fedfe7cf5b0d5c8f0dd13b44a526e962",
-      "source_split": "c6f5702fc2109bd8ec4e7690808e952795979ad922a91eabef5002f73dcc0a23",
-      "roles_sha256": "e4517748d3fbd45300bad7cc07476dbfedc41d73116b1c7bc597ee75c37a4d3b",
-      "graph_sha256": "3a4c85938648d37ed04ed740cc69f240fb50a334e0fd896553e9c721d0fb5a84",
+      "ordered_sha256": "ffbe07fbffca87bb1d2a6f75ba842472590259a63615ae6ee70860f32da2e7ac",
+      "source_split": "83c6fbb137dc7cf2a60daf58df2024a4b1e92e8cf0716f65d5cec6af3691157a",
+      "roles_sha256": "bc82a2366899185e008ed5f47bacf3a9b752f81303e637f3468df8419b6c2f50",
+      "graph_sha256": "e2ff534a08d761f0f9d661ec1b7c5d7415607ec87ea7d6ea1027bd46b9a9951b",
       "verified_counts": {
-        "no_active_contact": 117550,
-        "support_only": 50508,
-        "obstruction_only": 41333,
-        "mixed": 407,
+        "no_active_contact": 118076,
+        "support_only": 53039,
+        "obstruction_only": 41349,
+        "mixed": 475,
         "tiles": 372,
-        "faces": 209798,
-        "links": 1517,
+        "faces": 212939,
+        "links": 1543,
         "deck": 0,
-        "before": 46145,
+        "before": 46381,
         "subresolution": 0,
-        "partial": 11054,
-        "overrides": 613,
-        "checked_links": 8768,
+        "partial": 11095,
+        "overrides": 962,
+        "checked_links": 8796,
         "seams": 704
       },
       "roles": {
         "multiple_obstacles": 885,
-        "support_candidates_2": 593,
-        "support_candidates_1": 19,
+        "support_candidates_2": 922,
+        "support_candidates_1": 39,
         "support_candidates_5": 1
       },
       "rounding": {
-        "initial_weld_collisions": 608,
-        "weld_buckets": 98448,
-        "corrected_vertices": 3078,
-        "initial_invalid": 4273,
+        "cross_tile_fixed_aliases": 0,
+        "height_separations": 0,
+        "initial_weld_collisions": 612,
+        "weld_buckets": 99986,
+        "corrected_vertices": 3099,
+        "initial_invalid": 4303,
         "max_displacement_m": 0.0009997294572476473,
         "max_abs_parent_label_delta_m2": 0.004155368305133158,
-        "sum_abs_parent_label_delta_m2": 0.8729814688175549,
-        "signed_area_delta_m2": 0.0010669707069248403,
+        "sum_abs_parent_label_delta_m2": 0.8761703948843663,
+        "signed_area_delta_m2": 0.0010446542534975553,
         "min_area_m2": 1.0011717677116394e-08,
         "final_invalid": 0
       },
@@ -3850,16 +3852,16 @@
       "original": {
         "counts": {
           "tiles": 372,
-          "faces": 46145,
-          "clusters": 4260,
+          "faces": 46381,
+          "clusters": 4295,
           "seams": 704,
-          "links": 1350
+          "links": 1372
         },
-        "sha256": "e5f5ab310e3bf3675890e976d6e76003b0b14baf6ba5857edeb2228df0f4248a"
+        "sha256": "298b5bebc01d3fa0a4994afb0b194b60f76370cfb7a7eb5eda9157c19cfbaffa"
       },
       "inputs": [
-        "e5f5ab310e3bf3675890e976d6e76003b0b14baf6ba5857edeb2228df0f4248a",
-        "524d0a2a8f37d182c685e86df364c30b2a53a65274348e3efdc1244333e8a6f8"
+        "298b5bebc01d3fa0a4994afb0b194b60f76370cfb7a7eb5eda9157c19cfbaffa",
+        "892acd3c061ee2041aad262979fb149d37332edeec67a3a409278ca0421d20d2"
       ]
     },
     "NW_KOUSOUBLD01_BIG": {
@@ -6925,25 +6927,25 @@
     },
     "NW_SOUKOGAI01_HUMAN": {
       "counts": {
-        "no_active_contact": 80275,
-        "support_only": 15504,
-        "obstruction_only": 30758,
-        "mixed": 56,
+        "no_active_contact": 82306,
+        "support_only": 17087,
+        "obstruction_only": 30776,
+        "mixed": 31,
         "tiles": 380,
-        "faces": 126593,
-        "links": 2385,
+        "faces": 130200,
+        "links": 2430,
         "deck": 0
       },
       "material_contact_mask": {
-        "0": 34547,
+        "0": 39735,
         "1": 14,
-        "2": 2234,
+        "2": 2228,
         "3": 0,
-        "4": 2808,
+        "4": 2776,
         "5": 0,
         "6": 0,
         "7": 0,
-        "8": 86990,
+        "8": 85447,
         "9": 0,
         "10": 0,
         "11": 0,
@@ -6952,44 +6954,46 @@
         "14": 0,
         "15": 0
       },
-      "ordered_sha256": "260b7c043b4f3a0264c74be8d69691b104c6c75ab6fb8ba155594d704557cf63",
-      "source_split": "e57aca3344b06b44be15dc8185c708eea595f368c6b7b26ec5e00d7dd99c7eaf",
-      "roles_sha256": "84387bba280ce3b7b7a9b112d72bae14cd38636395d33d6d1efb09654835ce32",
-      "graph_sha256": "57eb51ccfbb4eb57a6a4c1bfb4f7f55fcaaa0ba74ff55dae3e1d4fa7581cfaff",
+      "ordered_sha256": "56c471fc095cd182c01811975a6374fbd947cad788c4e46411c3bb344dcec13d",
+      "source_split": "45d6d542c5d1de08546c78bb3ce822dd5da3b36ffc30e52a31b4f3f3bc732aab",
+      "roles_sha256": "a4cf45ad6294c272cd1243f0a5fb049ebd6679a6746cc7f37e0bfac5b0b67ddf",
+      "graph_sha256": "8b830d2580e0db7e7c98c94b93c418b4199a73457b2e7bb830d5d051169754d2",
       "verified_counts": {
-        "no_active_contact": 80275,
-        "support_only": 15504,
-        "obstruction_only": 30758,
-        "mixed": 56,
+        "no_active_contact": 82306,
+        "support_only": 17087,
+        "obstruction_only": 30776,
+        "mixed": 31,
         "tiles": 380,
-        "faces": 126593,
-        "links": 2385,
+        "faces": 130200,
+        "links": 2430,
         "deck": 0,
-        "before": 47317,
+        "before": 47758,
         "subresolution": 8,
-        "partial": 2641,
+        "partial": 3012,
         "overrides": 0,
-        "checked_links": 2115,
+        "checked_links": 2410,
         "seams": 721
       },
       "roles": {
-        "multiple_obstacles": 621
+        "multiple_obstacles": 618
       },
       "rounding": {
-        "initial_weld_collisions": 433,
-        "weld_buckets": 43731,
-        "corrected_vertices": 1468,
-        "initial_invalid": 2036,
+        "cross_tile_fixed_aliases": 0,
+        "height_separations": 0,
+        "initial_weld_collisions": 455,
+        "weld_buckets": 45805,
+        "corrected_vertices": 1600,
+        "initial_invalid": 2272,
         "max_displacement_m": 0.0009995231685058258,
-        "max_abs_parent_label_delta_m2": 0.005555488874279035,
-        "sum_abs_parent_label_delta_m2": 0.7453426271987528,
-        "signed_area_delta_m2": -0.0008370331365222898,
+        "max_abs_parent_label_delta_m2": 0.005561459674026992,
+        "sum_abs_parent_label_delta_m2": 0.7936387187371648,
+        "signed_area_delta_m2": -0.0003750851752512813,
         "min_area_m2": 1.0011717677116394e-08,
         "final_invalid": 0
       },
       "subresolution": [
         [
-          22516,
+          22920,
           [
             -1922,
             -1921
@@ -6997,7 +7001,7 @@
           7.816797834014899e-09
         ],
         [
-          25478,
+          25919,
           [
             -1912,
             -1911
@@ -7005,7 +7009,7 @@
           7.815945182731987e-09
         ],
         [
-          25478,
+          25919,
           [
             -1911,
             -1910
@@ -7013,7 +7017,7 @@
           7.816797834014899e-09
         ],
         [
-          25523,
+          25935,
           [
             -1919,
             -1918
@@ -7021,7 +7025,7 @@
           7.816797834014899e-09
         ],
         [
-          25530,
+          25942,
           [
             -2231,
             -2230
@@ -7029,7 +7033,7 @@
           7.816797834014899e-09
         ],
         [
-          25530,
+          25942,
           [
             -2230,
             -2229
@@ -7037,7 +7041,7 @@
           7.816797834014899e-09
         ],
         [
-          25530,
+          25942,
           [
             -2229,
             -2228
@@ -7045,7 +7049,7 @@
           7.816797834014899e-09
         ],
         [
-          25554,
+          25966,
           [
             -2231,
             -1917
@@ -7057,16 +7061,16 @@
       "original": {
         "counts": {
           "tiles": 380,
-          "faces": 47317,
-          "clusters": 9562,
+          "faces": 47758,
+          "clusters": 9681,
           "seams": 721,
-          "links": 2176
+          "links": 2225
         },
-        "sha256": "a9ae9202b737587f2856d1072b5862b5dc9482f258babad5d8c73c34b3971fb9"
+        "sha256": "ab4d7896b11dda62eaf76d9f1f9fd8724e53512d778281ebf84d8e1a3a0dd5a9"
       },
       "inputs": [
-        "a9ae9202b737587f2856d1072b5862b5dc9482f258babad5d8c73c34b3971fb9",
-        "0d1f311ff05077f5db7bf1ad4a25bcfe0903e08e5c40138218fa29c21eb0c8d3"
+        "ab4d7896b11dda62eaf76d9f1f9fd8724e53512d778281ebf84d8e1a3a0dd5a9",
+        "176ac33f2f1b1ade2e6ea9d02e681f159da2184fdecf6584ae4b8cf8849bdb92"
       ]
     },
     "NW_UNDERGROUND01_BIG": {
@@ -7146,15 +7150,16 @@
     },
     "NW_UNDERGROUND01_HUMAN": {
       "counts": {
-        "no_active_contact": 15965,
-        "obstruction_only": 8014,
+        "no_active_contact": 15245,
+        "obstruction_only": 8099,
+        "support_only": 32,
         "tiles": 38,
-        "faces": 23979,
-        "links": 128,
+        "faces": 23376,
+        "links": 126,
         "deck": 0
       },
       "material_contact_mask": {
-        "0": 23979,
+        "0": 23376,
         "1": 0,
         "2": 0,
         "3": 0,
@@ -7171,54 +7176,57 @@
         "14": 0,
         "15": 0
       },
-      "ordered_sha256": "cf8c0160c2ffed10edb321cba989016d2dc1a263e2946cac8e85a3602e7f526e",
-      "source_split": "4bfc861402df70c47c2f7ff8eeb71df1e1bbdf45c67eb2cebc77b8cc118af427",
-      "roles_sha256": "723ca096ea9a54f20e4ffa0c2ad842e681c942f6d87e76d51aff01a37f18b99f",
-      "graph_sha256": "b808ca8ee1668221f44dd9f9d1c110ef94380e3405084c5fd77ec2c4a5de423e",
+      "ordered_sha256": "367f990f430375ed0cd72d4564dd27c0a36dd375dd66272d4b57f3a432d4aa42",
+      "source_split": "1ca40d91fbd2f8ec998c0123b547e4a930c8c2bb713d92eb3ac2e556c1842b1f",
+      "roles_sha256": "4225d97dc5f4f2a90c51582fea615cc482b15f61405ade7b63782f607885e887",
+      "graph_sha256": "e1c960988fdf24237983867fba85120cc2aa5bda6ebf9d16999032a96ec16c59",
       "verified_counts": {
-        "no_active_contact": 15965,
-        "obstruction_only": 8014,
+        "no_active_contact": 15245,
+        "obstruction_only": 8099,
+        "support_only": 32,
         "tiles": 38,
-        "faces": 23979,
-        "links": 128,
+        "faces": 23376,
+        "links": 126,
         "deck": 0,
-        "before": 7149,
+        "before": 6271,
         "subresolution": 0,
-        "partial": 145,
+        "partial": 163,
         "overrides": 0,
-        "checked_links": 84,
+        "checked_links": 95,
         "seams": 55
       },
       "roles": {
         "multiple_obstacles": 4
       },
       "rounding": {
+        "cross_tile_fixed_aliases": 0,
+        "height_separations": 0,
         "initial_weld_collisions": 6,
-        "weld_buckets": 8666,
-        "corrected_vertices": 38,
-        "initial_invalid": 50,
+        "weld_buckets": 8834,
+        "corrected_vertices": 42,
+        "initial_invalid": 57,
         "max_displacement_m": 2.2022107513498653e-05,
         "max_abs_parent_label_delta_m2": 7.952755913132048e-05,
-        "sum_abs_parent_label_delta_m2": 0.002009698119191796,
-        "signed_area_delta_m2": -4.7444076707266544e-05,
-        "min_area_m2": 1.198759491671808e-08,
+        "sum_abs_parent_label_delta_m2": 0.0022767797181317785,
+        "signed_area_delta_m2": -7.598332196832007e-05,
+        "min_area_m2": 1.1310476111248136e-08,
         "final_invalid": 0
       },
       "subresolution": [],
-      "max_tile": 9525,
+      "max_tile": 9476,
       "original": {
         "counts": {
           "tiles": 38,
-          "faces": 7149,
-          "clusters": 544,
+          "faces": 6271,
+          "clusters": 460,
           "seams": 55,
-          "links": 125
+          "links": 123
         },
-        "sha256": "fe2efee669ca6a404e2274b52d9c0d96f92380ab55a99811e28ff5f4c396e2be"
+        "sha256": "0fce88024aeb0a260a2c55a09d0d4cb42beccc88ce612828439616c4319c14c2"
       },
       "inputs": [
-        "fe2efee669ca6a404e2274b52d9c0d96f92380ab55a99811e28ff5f4c396e2be",
-        "43e655e5e06763a97c3683aa5a58874164d007d1051b1a3a4379f2fdb933a535"
+        "0fce88024aeb0a260a2c55a09d0d4cb42beccc88ce612828439616c4319c14c2",
+        "3df709d31a4d96a42e97d9208af832a34c008dae055900cfdc1d6f5fc7ab9fac"
       ]
     },
     "SK_CRATER01_BIG": {

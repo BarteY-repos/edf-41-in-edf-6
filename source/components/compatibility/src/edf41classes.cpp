@@ -2,6 +2,7 @@
 // The factory registration and the vtable clone come from the UfoMother301 prototype (docs/edf41-ufomother301.md phase 1, real
 // runs 2026-10-13 .. 10-15); the bullet from the dragon (edf41dragon.cpp, real runs 2026-10-14).
 // EDF.dll TimeDateStamp 0x678CCB46.
+#include "code_entry.h"
 #include "edf41classes.h"
 
 #include "crew.h"
@@ -165,11 +166,20 @@ std::uint64_t __fastcall RegisterAllHook(void* a,void* b,void* c,void* d) {
 
 bool Fingerprints() noexcept {
     if(checked.exchange(true))return fingerprintsOk.load();
-    for(const Print& p:kPrints)
-        if(!Readable(image+p.rva,8) || std::memcmp(image+p.rva,p.bytes,8)!=0) {
-            Log("EDF41CLASS the code at EDF.dll+0x%zX is not what this was written for: the 4.1 classes are off",p.rva);
-            return false;
+    for(const Print& p:kPrints) {
+        if(Readable(image+p.rva,8)) {
+            const Entry entry=CheckEntry(image+p.rva,p.bytes);
+            if(entry==Entry::Stock)continue;
+            // Only the call site is patched here. The rest is called, and a call through another mod's detour is fine
+            // (EDF6GeneratorBodyBudget hooks CreateSceneObject 0x11945E0).
+            if(entry==Entry::Detoured && p.rva!=kRegisterAllSite) {
+                Log("EDF41CLASS EDF.dll+0x%zX is hooked by another mod: called through its hook",p.rva);
+                continue;
+            }
         }
+        Log("EDF41CLASS the code at EDF.dll+0x%zX is not what this was written for: the 4.1 classes are off",p.rva);
+        return false;
+    }
     fingerprintsOk=true;
     return true;
 }

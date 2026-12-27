@@ -828,10 +828,10 @@ void Tick(void* self) noexcept {
         e->ref=ref;
         e->cfg=cfg;
         const auto seed=reinterpret_cast<std::uintptr_t>(self)^(now*0x9E3779B97F4A7C15ull);
+        e->rng.Seed(seed);   // with a controller too: the shots' scatter and the head draw from it
         if(localSdk && !dead)StartController(self,*e,seed);
         if(!dead) {
             if(!e->controller.use([&](auto& logic,auto){e->cycle=logic.movement();})){
-                e->rng.Seed(seed);
                 e->cycle=hector::Begin(cfg,e->rng);
             }
             Log("EDF41AI hector %p: ranges %.0f/%.0f same=%d ai=%.0f,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f first counter %d retreat %d stop radius %.1f",self,
@@ -1072,6 +1072,39 @@ void PoseWeapon(Entry& e,int i,char* recs,std::int64_t count,bool attacking) noe
     }
 }
 
+// The world's gravity in m/s^2, read as the bullet core reads it (EDF.dll 0x231E7B..0x231E8E).
+bool WorldGravity(float* out) noexcept {
+    const char* system=Readable(image+0x20B2958,8) ? *reinterpret_cast<char* const*>(image+0x20B2958) : nullptr;
+    if(!system || !Readable(system+0x68,8))return false;
+    char* world=*reinterpret_cast<char* const*>(system+0x68);
+    if(!world || !Readable(world+0x20,8))return false;
+    void* const* vtable=*reinterpret_cast<void* const* const*>(world+0x20);
+    if(!vtable || !Readable(vtable,8))return false;
+    const float* g=reinterpret_cast<const float*(__fastcall*)(void*)>(vtable[0])(world+0x20);
+    if(!g || !Readable(g,12))return false;
+    std::memcpy(out,g,12);
+    return std::isfinite(out[0]+out[1]+out[2]);
+}
+// Who fires, at the level the mission gave it.
+hector41::Actor Shooter(const void* self,const Entry& e) noexcept {
+    auto actor=e.source;
+    if(actor.dynamic)actor=actor.bind(*reinterpret_cast<const float*>(static_cast<const char*>(self)+edf41c::kRawLevelAt));
+    if(!actor.generation){
+        actor=e.identity;
+        actor.scale=edf41c::LevelS(self);
+    }
+    return actor;
+}
+// The launch velocity of the 301 cannon's lob from `from` to the target. false: not that weapon, or no arc.
+bool PlasmaLob(const void* self,const Entry& e,int arm,const float* from,float* velocity) noexcept {
+    if(!e.native || !e.haveTarget || e.weapons.arm[arm].program.code!='C')return false;
+    const auto actor=Shooter(self,e);
+    if(actor.generation!=301)return false;
+    const auto spec=hector41::flight(301,'C',actor.scale);
+    float gravity[3];
+    return spec.life && WorldGravity(gravity) &&
+        hector41::lob(from,e.target,spec.speed,hector41::kPlasmaGravity,gravity,velocity);
+}
 // The arms' aim, after the base update (see the header). Call with tableLock held.
 void AimArms(void* self,Entry& e) noexcept {
     char* skel=static_cast<char*>(self)+kSkeletonAt;
@@ -1272,7 +1305,10 @@ void AimArms(void* self,Entry& e) noexcept {
         std::memcpy(world+12,held+12,3*sizeof(float));      // the chest's axes at the weapon
         const float ahead[3]={held[12]+held[8],held[13]+held[9],held[14]+held[10]};
         hector::InFrame(world,ahead,forward);
-        hector::InFrame(world,e.target,to);
+        float aimAt[3]={e.target[0],e.target[1],e.target[2]},velocity[3];
+        if(attacking && Finite16(held) && PlasmaLob(self,e,i,held+12,velocity))
+            for(int k=0;k<3;++k)aimAt[k]=held[12+k]+velocity[k]*100.f;   // the barrel rises to the lob (22AA90)
+        hector::InFrame(world,aimAt,to);
         hector::StepAim(e.aim[i],attacking && Finite16(held),i,forward,to);
         turn();
         if(!Finite16(world) || !Finite16(move))continue;
@@ -1641,12 +1677,7 @@ void PrepareRound(void* self,Entry& e,int i,PendingRound& pending) noexcept {
     const auto& state=e.weapons.arm[i];
     if(!state.shot || !e.haveTarget || !e.controller || e.arm[i]<0)return;
     const char code=state.program.code;
-    auto actor=e.source;
-    if(actor.dynamic)actor=actor.bind(*reinterpret_cast<const float*>(static_cast<char*>(self)+edf41c::kRawLevelAt));
-    if(!actor.generation){
-        actor=e.identity;
-        actor.scale=edf41c::LevelS(self);
-    }
+    const auto actor=Shooter(self,e);
     const auto spec=hector41::flight(actor.generation,code,actor.scale);
     const float amount=actor.damage(code);
     if(!spec.life || !(amount>0) || !std::isfinite(amount))return;
@@ -1658,10 +1689,23 @@ void PrepareRound(void* self,Entry& e,int i,PendingRound& pending) noexcept {
         dir[k]=m[8+k];
     }
     if(!(dir[0]*dir[0]+dir[1]*dir[1]+dir[2]*dir[2]>1.e-8f))return;
-    edf41c::AimMatrix(muzzle,dir,pending.matrix);
     auto& b=pending.bullet;
+    b.speed=spec.speed;
+    float velocity[3];
+    if(PlasmaLob(self,e,i,muzzle,velocity)) {
+        const float n=std::sqrt(dir[0]*dir[0]+dir[1]*dir[1]+dir[2]*dir[2]);
+        const float barrel[3]={dir[0]/n,dir[1]/n,dir[2]/n};
+        hector41::onBarrel(velocity,barrel,hector41::kPlasmaCone,dir);
+        hector41::scatter(dir,hector41::kPlasmaSpread*e.rng.Unit(),2.f*hector::kPi*e.rng.Unit());
+        b.speed=std::sqrt(velocity[0]*velocity[0]+velocity[1]*velocity[1]+velocity[2]*velocity[2]);
+        b.gravity=hector41::kPlasmaGravity;
+        static std::atomic<unsigned> said{0};
+        if(said.fetch_add(1)<16)Log("EDF41AI plasma lob actor=%p arm=%d speed=%g->%g dir=%g,%g,%g",
+            self,i,spec.speed,b.speed,dir[0],dir[1],dir[2]);
+    }
+    edf41c::AimMatrix(muzzle,dir,pending.matrix);
     b.factory=code=='G'?L"SolidBullet02":code=='C' && actor.generation==301?L"PlasmaBullet01":L"RocketBullet01";
-    static const ShotCustom g301(.5f,1,.5f,1),g401(.25f,.5f,.25f,1),launcher(0,10,0,0),c401(0,40,0,0),plasma(0,8,1,0);
+    static const ShotCustom g301(.5f,1,.5f,1),g401(.25f,.5f,.25f,1),launcher(0,10,0,0),c401(0,40,0,0),plasma(0,180,0,0);   // 180 trail segments: HECTOR301_CANNON.SGO bullet_custom_param
     static const edf41c::SeParams impact{.7079f,1,1,20,30},blast{1,1,1,50,50},beam{.7943f,1,1,50,50};
     if(code=='G'){
         b.custom=actor.generation==301?g301.node:g401.node;
@@ -1677,7 +1721,7 @@ void PrepareRound(void* self,Entry& e,int i,PendingRound& pending) noexcept {
         pending.sound={.8913f,1,1,75,50};
         b.hitCue=L"common_damages_cannonBomb";b.hitCueParams=&blast;
     }
-    b.damage=amount;b.explosion=spec.radius;b.speed=spec.speed;b.life=spec.life;b.size=spec.size;
+    b.damage=amount;b.explosion=spec.radius;b.life=spec.life;b.size=spec.size;
     std::memcpy(b.color,spec.rgba,sizeof(b.color));
     pending.ready=Finite16(pending.matrix);
 }

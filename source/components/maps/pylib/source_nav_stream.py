@@ -41,6 +41,25 @@ def source_blocks(reader,groups):
     return resolve
 
 
+# Bridges whose road carries people, by the start of the model name. A destructible object is walkable only up to 2.5 m
+# above its base, which keeps roofs out but also every raised road; EDF 6 has faces on the decks of its own bridges, tied
+# to the bridge. HUMAN only: BIG has no conditional support in EDF 6.
+DECKS={'NW_KASENJIKI01':'nw_sat_largebridge'}
+# Height in metres between a face and the object it stands on. The mesh lies 0.3 m above a road and up to 1.1 m at its
+# edge. A face of a deck without its bridge would stay open in the air when the bridge falls.
+REACH,DECK_REACH=.2,1.1
+
+
+def has_deck(level,obj,profile):
+    if level=='SK_VALLEY01':return obj.index==311
+    name=DECKS.get(level)
+    return bool(name) and profile=='HUMAN' and obj.asset.casefold().startswith(name)
+
+
+def support_reach(level,obj,profile):
+    return DECK_REACH if level in DECKS and has_deck(level,obj,profile) else REACH
+
+
 def classify(tris,origin_y,state,profile,deck=False):
     """Authoring Suite source classes plus separate conditional obstruction stream."""
     if profile not in ('HUMAN','BIG') or state not in ((0,1,2) if profile=='HUMAN' else (0,1)):

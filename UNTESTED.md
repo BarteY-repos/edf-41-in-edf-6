@@ -1,4 +1,4 @@
-# Untested & Unverified Items (`v0.4.0-alpha`)
+# Untested & Unverified Items (`v0.4.1-alpha`)
 
 This document tracks every area identified during development (Sessions **S1–S8** and execution ledger **B00–B16**) that has **not yet been confirmed in live EDF 6 gameplay**.
 
@@ -35,6 +35,8 @@ This document tracks every area identified during development (Sessions **S1–S
 - **Caves / underground maps (`IG_CAVE01`, `IG_HORNETCAVE01`, `NW_UNDERGROUND01`):** Re-check historic reports of NPCs getting stuck.
 - **`SK_*` ground shaders (`v0.4.0-alpha`):** ground texture, light, and shadows on the 7 `SK_*` maps.
 - **Steep SK terrain collision & contact materials (`B03`):** `SK_SANGAKU01/02`, `SK_STEPMOUNTAIN01`, `SK_HEIGEN02`.
+- **Soldiers' routes (`v0.4.1-alpha`):** the last changes to *Mission 28* (points next to the ramp, for the case that the bridge falls early) have not been played. The other maps with bridges have not been checked for missing decks.
+- **Mod Platform installation (`v0.4.1-alpha`):** tested with a local server and real platform files, not yet on a player's PC.
 - **Allies (`B10`):** Squad spread, Ranger/Wing Diver recruitment, NPC capsule spawn in `M304`, and building snags.
 
 ## 4. Lighting, Weather, Foliage & Water (S3, `B02`)

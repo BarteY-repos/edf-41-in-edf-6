@@ -42,6 +42,21 @@ static void __fastcall damage(void* object,void* info) {
     if(reaction)ApplyHectorResponse(object,info);
     AfterDamage(object);
 }
+// SetLevel (0x54E740) stores the level and raises event 8 once, which asks this slot. The base's answer is an empty
+// "yes": every concrete class sizes its durability here (0x4F6D00), or the actor keeps its SGO's base HP.
+static std::uint64_t __fastcall levelSet(void* object) noexcept {
+    edf41c::SizeDurability(object);
+    auto* o=static_cast<unsigned char*>(object);
+    const auto f=[o](std::size_t at){float v;std::memcpy(&v,o+at,4);return v;};
+    const float base=f(edf41c::kBaseDurabilityAt),max=f(edf41c::kMaxDurabilityAt);
+    if(base>0.f) {
+        const float scaled=max*f(0x480)/base;
+        if(std::isfinite(scaled))std::memcpy(o+0x484,&scaled,4);
+    }
+    static std::atomic<unsigned> said{0};
+    if(said.fetch_add(1)<32)Log("HSDK2 durability object=%p level=%g base=%g max=%g",object,f(edf41c::kLevelAt),base,max);
+    return 1;
+}
 static std::uint64_t __fastcall update(void* object,void* frame) {
     return UpdateHector(object,frame,true);
 }
@@ -90,6 +105,7 @@ bool arm() noexcept {
     }
     primary.slot[1]=reinterpret_cast<Ptr>(&destroy);
     primary.slot[5]=reinterpret_cast<Ptr>(&update);
+    primary.slot[6]=reinterpret_cast<Ptr>(&levelSet);
     primary.slot[16]=reinterpret_cast<Ptr>(&ShieldAccept);
     primary.slot[18]=reinterpret_cast<Ptr>(&damage);
     primary.slot[57]=reinterpret_cast<Ptr>(&input);

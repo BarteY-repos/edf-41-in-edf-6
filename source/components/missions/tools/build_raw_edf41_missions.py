@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'pylib'),str(ROOT/'community'),str(ROOT/'adapter')]
-import bvm41, cpk, crilayla, edf41dlc, rmpa_legacy, friend_spawn_contract_r131, mission_nav_source_contract_r157, mission_movement_parity_r163, mission_friend_recruit_parity_r171, mission_friend_squad_arguments_parity_r240, mission_friend_individual_group_arguments_parity_r241, mission_enemy_spawn_parity_r178, mission_route_actor_binding_parity_r179, mission_ai_speed_float_parity_r180, mission_ai_speed_expression_parity_r181, mission_ai_speed_writer_provenance_r182, mission_ai_speed_global_event_scope_r183, sgo
+import bvm41, cpk, crilayla, edf41dlc, rmpa_legacy, route_anchors, friend_spawn_contract_r131, mission_nav_source_contract_r157, mission_movement_parity_r163, mission_friend_recruit_parity_r171, mission_friend_squad_arguments_parity_r240, mission_friend_individual_group_arguments_parity_r241, mission_enemy_spawn_parity_r178, mission_route_actor_binding_parity_r179, mission_ai_speed_float_parity_r180, mission_ai_speed_expression_parity_r181, mission_ai_speed_writer_provenance_r182, mission_ai_speed_global_event_scope_r183, sgo
 from mission_util.bvm_decompiler import BvmData
 import mission_ac_engine
 from mission_ac_tool import validate_ac, _report_diagnostic_severities
@@ -182,10 +182,15 @@ def build_one(kind:str,mid:str,title:str,description:str,read,has,out:Path,work:
         friend_individual_group_arguments_contract=mission_friend_individual_group_arguments_parity_r241.inspect(
             converted,asm_path.read_text(encoding='utf-8'),
             pending_ac.read_text(encoding='utf-8-sig'))
+        if mid in route_anchors.SPREAD:   # after the contracts: they compare with EDF 4.1's own numbers
+            pending_ac.write_bytes(route_anchors.spread_groups(mid,pending_ac.read_bytes().decode('utf-8')).encode('utf-8'))
+            tr['ac_sha256']=file_sha(pending_ac)
         pending_ac.replace(target/'MISSION.AC')
     finally:
         pending_ac.unlink(missing_ok=True)
     rmpa=correct_player_ground(mid,rmpa)
+    rmpa=route_anchors.correct_route_anchors(mid,rmpa)
+    rmpa=route_anchors.correct_spawn_points(mid,rmpa)
     (target/'MISSION.RMPA').write_bytes(rmpa)
     # Every campaign/DLC mission, including the nine original online-only
     # missions that reuse build_one, receives the same preflight. This proves

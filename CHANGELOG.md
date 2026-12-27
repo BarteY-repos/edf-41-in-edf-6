@@ -1,6 +1,22 @@
 # Changelog
 
-## `v0.4.0-alpha` (unreleased)
+## `v0.4.1-alpha` (2026-12-27)
+
+The installer adds the EDF 6 Mod Platform by itself, soldiers find their way in more missions, and the Fortress and the Hectors are closer to EDF 4.1. The game changes need a new build.
+
+- **Mod Platform:** if it is missing, the installer downloads the newest release, checks its SHA-256, and installs it. EDF 6 cannot load the bundle without it. Loader files it replaces are copied to `<EDF6>\Mods\_EDF41_Backups\`. A platform you already have is never changed; the installer says so if it is too old. Without internet the build still runs, and the manual steps are shown.
+- **Soldiers walk down into the tunnel** in missions 6 and 32 (`NW_UNDERGROUND01`) and across the canal bank on `NW_SOUKOGAI01`. The walking mesh was cut in two by a ledge that a soldier can jump. The ledge limit is higher for soldiers on these two maps only.
+- **Soldiers use the road bridge** in mission 28 (`NW_KASENJIKI01`). Its deck was missing from the walking mesh.
+- Soldiers on a mission route walk straight at the next point when the game finds no path to it, instead of standing still. Only in EDF 4.1 missions.
+- Some route points that the walking mesh could not reach are moved: missions 28 and 54, and `M210`.
+- Mission 32: insects of the last ambush no longer end up behind the closed shutters. Two of the three groups appear at another place in the same hall, and each group is spread over 5 m instead of 1 m. This differs from EDF 4.1 on purpose.
+- **Fortress:** the hatch opens once and stays open for 3 s after the last enemy, as in EDF 4.1. Before, it closed and opened again over the first enemies. The Fortress walks at EDF 4.1's speed.
+- **Hector artillery** fires in a high arc with EDF 4.1's gravity and scatter. Shots no longer repeat the same scatter.
+- **Hector health** follows the difficulty. Before, Hectors kept the base value.
+- The EDF 4.1 classes also start when another mod has hooked the same function, for example a performance mod.
+- Tested in EDF 6 by the author: the hatch, the Fortress speed, the artillery arcs, Hector health on Inferno, the start with performance mods, missions 6, 18, and 32, and the bridge of mission 28. Not tested in EDF 6: the last change of mission 28 for the case that its bridge falls early, and online play.
+
+## `v0.4.0-alpha` (2026-12-26)
 
 Fixes the crash while a mission loads, brings the English subtitles back, adds Japanese ones, and corrects Hectors, the ground of the 7 `SK_*` maps, and the big dragon.
 

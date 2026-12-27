@@ -1,4 +1,4 @@
-# Installation Guide (`v0.4.0-alpha`)
+# Installation Guide (`v0.4.1-alpha`)
 
 > **Important:** Because this is an **alpha**, read [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [NOTICE.md](NOTICE.md) before installing. Back up your EDF 6 saves and any existing `Mods/MissionBundles/EDF41_Standalone` folder first.
 
@@ -9,19 +9,19 @@
    - **Earth Defense Force 4.1: The Shadow of New Despair** (Steam, with **Mission Pack 1** and **Mission Pack 2** DLCs).
    - **Earth Defense Force 6** (Steam) matching target `EDF.dll` SHA-256:
      `0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916` (`TimeDateStamp 0x678CCB46`).
-3. **Mod Loader:** EDF 6 Mod Platform supporting `legacy_import` and `runtime_plugins` in `bundle.json`.
+3. **[EDF 6 Mod Platform](https://github.com/BarteY-repos/EDF6-Mod-Platform/releases/latest)** (required, `1.2.4` or newer): it loads the bundle. The installer installs the newest release if it is missing, and copies the loader files it replaces to `<EDF6>\Mods\_EDF41_Backups\`. It does not touch your mods or saves, and it does not update a platform you already have. See the [README](README.md#required-edf-6-mod-platform) for the manual steps.
    - Do **not** keep two copies of `EDF41_Standalone` in `Mods/MissionBundles/`.
    - **All Forces is NOT required** at runtime.
 4. **CPU with AVX2** (needed for active NAV).
 5. **Free disk space:** about 15 GB on the drive with the extracted installer (temporary) and 9 GB on the EDF 6 drive. The installer checks this first.
 
-Python is **not** required: the release ZIP has its own Python 3.12 with the exact packages in `runtime\`. It does not change your system or an installed Python, and the build needs no internet access.
+Python is **not** required: the release ZIP has its own Python 3.12 with the exact packages in `runtime\`. It does not change your system or an installed Python, and the build needs no internet access. Only the download of a missing Mod Platform does.
 
 ---
 
 ## Option A — Single `.bat` Launcher (Recommended)
 
-1. Extract `edf-41-in-edf-6-v0.4.0-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
+1. Extract `edf-41-in-edf-6-v0.4.1-alpha-installer.zip` to a folder **outside** your EDF 4.1 and EDF 6 directories (for example, `C:\EDF41_Builder\`).
 2. Double-click **`INSTALL_EDF41_IN_EDF6.bat`**.
 3. Confirm the EDF 4.1 folder, then the EDF 6 folder. If the installer finds a game, press Enter. If not, drag the game folder into the window (or paste its path) and press Enter.
 4. The installer checks both games and the free space, builds everything, and installs the bundle to `<EDF6>\Mods\MissionBundles\EDF41_Standalone`. Temporary build files are removed at the end. An older bundle is moved to `<EDF6>\Mods\_EDF41_Backups\`, about 7 GB per copy; delete old copies yourself.

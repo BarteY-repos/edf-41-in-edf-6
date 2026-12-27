@@ -1,7 +1,8 @@
 import unittest
 import numpy as np
 from source_nav_pieces import pieces
-from source_nav_stream import surfaces,classify
+from source_nav_stream import surfaces,classify,has_deck
+from types import SimpleNamespace as Obj
 
 class Stream(unittest.TestCase):
     def test_sphere(self):
@@ -26,5 +27,14 @@ class Stream(unittest.TestCase):
         self.assertTrue(classify(t,-20,1,'BIG',True)['conditional_support'][0])
         with self.assertRaises(ValueError):classify(t,0,2,'BIG')
         with self.assertRaises(ValueError):classify(t,0,0,'BIG',True)
+    def test_decks(self):
+        road,house=Obj(index=50,asset='NW_Sat_LargeBridgeKb.mosb'),Obj(index=50,asset='nw_sat_highwayst1.mosb')
+        self.assertTrue(has_deck('NW_KASENJIKI01',road,'HUMAN'))
+        self.assertFalse(has_deck('NW_KASENJIKI01',road,'BIG'))
+        self.assertFalse(has_deck('NW_KASENJIKI01',house,'HUMAN'))
+        self.assertFalse(has_deck('NW_SOUKOGAI01',road,'HUMAN'))
+        valley=Obj(index=311,asset='sk_valleybridge1.mdx')
+        self.assertTrue(all(has_deck('SK_VALLEY01',valley,p) for p in ('HUMAN','BIG')))
+        self.assertFalse(has_deck('SK_VALLEY01',road,'HUMAN'))
 if __name__=='__main__':unittest.main()
 

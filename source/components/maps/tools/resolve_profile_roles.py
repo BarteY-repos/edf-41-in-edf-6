@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np
 from source_nav_clip_api import patches
-from source_nav_stream import source_blocks,classify
+from source_nav_stream import source_blocks,classify,has_deck,support_reach
 from source_nav_groups import SourceGroups
 from source_nav_contacts import vertical_hits
 from source_collision_lifecycle import placements
@@ -43,15 +43,16 @@ def resolve_high(level,groups,coords):
             if owner not in cache:
                 obj=objs[owner]
                 t=np.concatenate([t for body,part,t in resolve(obj)])
-                cache[owner]=t[classify(t,obj.position[1],1,'HUMAN')['conditional_support']]
-            for pi,ti,dy in vertical_hits(pts,cache[owner],.2000001):np.maximum.at(heights[k],pi,pts[pi,1]-dy)
+                cache[owner]=t[classify(t,obj.position[1],1,'HUMAN',level!='SK_VALLEY01' and has_deck(level,obj,'HUMAN'))['conditional_support']]
+            for pi,ti,dy in vertical_hits(pts,cache[owner],max(.2000001,support_reach(level,objs[owner],'HUMAN'))):np.maximum.at(heights[k],pi,pts[pi,1]-dy)
         for j,index in enumerate(indices):
             options=[(float(h),o) for h,o in zip(heights[:,j],pair) if np.isfinite(h)]
             if not options:
                 from source_nav_partition import surface_planes,clip,area
                 for owner in pair:
+                    reach=support_reach(level,objs[owner],'HUMAN')
                     for t in cache[owner]:
-                        poly,_=clip(tuple(map(tuple,tri[j])),surface_planes(t,-.2,.2))
+                        poly,_=clip(tuple(map(tuple,tri[j])),surface_planes(t,-reach,reach))
                         if not poly or area(poly)<1.e-12:continue
                         normal=np.cross(t[1]-t[0],t[2]-t[0])
                         p=np.mean(poly,axis=0)

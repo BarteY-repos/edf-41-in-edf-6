@@ -7,7 +7,7 @@ sys.path[1:1]=[str(p/path) for path in ('source/components/missions/tools','sour
 from build_raw_edf41_missions import ArchiveSet
 from source_nav_groups import SourceGroups
 from source_collision_lifecycle import placements
-from source_nav_stream import source_blocks,classify
+from source_nav_stream import source_blocks,classify,has_deck,support_reach
 from edf41_source_mad import e41_bodies
 archive=ArchiveSet(game)
 base=p/'source/components/maps/evidence/active_nav_source_2026_12_11'
@@ -52,11 +52,13 @@ for level in sys.argv[6:] or sorted(ref):
             t=None
             for profile,st in states.items():
                 if i not in st:continue
-                deck=level=='SK_VALLEY01' and i==311
+                deck=has_deck(level,obj,profile)
                 if deck or (profile=='HUMAN' and st[i]==1):
                     if t is None:t=np.concatenate([t for body,part,t in resolve(obj)])
                     mask=classify(t,obj.position[1],st[i],profile,deck)['conditional_support']
-                    if mask.any():indexes[profile].add(t[mask],i+1,-.2,.2)
+                    if mask.any():
+                        reach=support_reach(level,obj,profile)
+                        indexes[profile].add(t[mask],i+1,-reach,reach)
                 else:
                     hi=1.7 if profile=='HUMAN' else 6.
                     for body,solid,points in volume(obj):

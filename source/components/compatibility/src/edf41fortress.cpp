@@ -19,6 +19,11 @@
 //    its network sync writes (0x4C41D2 / 0x4C9D72): offline it never changes. When the main player starts a new clip the
 //    next step is drawn as 4.1 draws it and written there (2 straight, 0 left, 3 right).
 //    Only this optional step choice follows Edf41Ai; standing and the script message contract are required even with it off.
+//  - The belly hatch opens once and stays open. MovingFortress plays `open`, then `open_state` while it drops (0x4CAB10);
+//    4.1 has no clip for the second (0x1CBE00 plays nothing: the player rests on the last frame of `hatch_open`), and the
+//    converter's alias of it to `open` shut the hatch and opened it again over the first enemies. The state index
+//    [+0x1560] becomes -1, which the class's play call 0x116BFC0 takes as "play nothing". After the drop the class closes
+//    at once (the call at 0x4CABC0); 4.1 waits 3 s first (0x1CBEA2), and the core is open to fire for as long.
 //  - The script's ObjectAction (0x1000000D) means what it means to 4.1 (src/edf41fortress_action.h): 0..5 switch one part
 //    group on / off through the class's own 0x4CA7E0, 6 destroys it through the class's own death (0x4CB6D0: HP 0, the
 //    dead flags, the destroy state; what ApplyDamage + slot 18 0x4C60E0 do when the HP runs out). None of it reaches the
@@ -36,6 +41,7 @@
 #include "edf41net.h"
 #include "memory.h"
 
+#include <atomic>
 #include <cstdint>
 #include <cstring>
 #include <mutex>
@@ -50,11 +56,17 @@ constexpr std::size_t kUpdate=0x4C67E0;
 constexpr std::size_t kMessage=0x4C6240;
 constexpr std::size_t kKeyNode=0x528A0;     // (sgo handle*, key) -> node* or null
 constexpr std::size_t kSgoAt=0xA0;
+constexpr std::size_t kRouteAt=0x4A8,kRouteSpeedAt=0x28;   // the AI route explorer (null: none) and its speed
+constexpr std::size_t kMoveSpeedAt=0x4B8;                  // SetAiMoveSpeed
 constexpr std::size_t kTargetModeAt=0x1A88;
 constexpr std::size_t kModeAt=0x1A8C;
 constexpr std::uint32_t kMsgAction=0x1000000D;  // ObjectAction (native 3200); data: the int action
 constexpr std::size_t kPartsSwitch=0x4CA7E0;     // (this, group mask, on): every part whose mask matches (the class's 3 / 4)
 constexpr std::size_t kDie=0x4CB6D0;             // (this): once (guard [+0xE69]) HP 0, [+0x2E8] dead, destroy state 0x4CAE70
+constexpr std::size_t kHatchHoldClipAt=0x1560;   // int: core_hatch's `open_state`; read at 0x4CAB3E only
+constexpr std::size_t kHatchMachineAt=0x1810;    // the core hatch's state machine
+constexpr std::size_t kHatchCloseSite=0x4CABC0;  // call kHatchEnter(&machine, {close state}, 0)
+constexpr std::size_t kHatchEnter=0x4CA110;
 constexpr std::uint32_t kMsgDrop=0x20100;
 constexpr std::uint32_t kMsgGenerator=0x20103;
 constexpr std::size_t kDropIndexAt=0x48;
@@ -70,6 +82,7 @@ using UpdateFn=std::uint64_t(__fastcall*)(void* self,void* dt);
 using MessageFn=bool(__fastcall*)(void* self,std::uint32_t msg,void* data);
 using KeyNodeFn=void*(__fastcall*)(void* sgo,const wchar_t* key);
 using PartsSwitchFn=void(__fastcall*)(void* self,unsigned mask,int on);
+using HatchEnterFn=void(__fastcall*)(void* machine,void* state,void* arg);
 using DieFn=void(__fastcall*)(void* self);
 
 UpdateFn nextUpdate=nullptr;
@@ -145,9 +158,39 @@ bool Marked(void* self) noexcept {
     return reinterpret_cast<KeyNodeFn>(image+kKeyNode)(static_cast<char*>(self)+kSgoAt,L"edf41_fortress")!=nullptr;
 }
 
+// 4.1's fortress ignores the script's walk speed (fortress_entity.h moveSpeed).
+void KeepWalkRate(char* self) noexcept {
+    const char* route=*reinterpret_cast<char* const*>(self+kRouteAt);
+    const float routeSpeed=route ? *reinterpret_cast<const float*>(route+kRouteSpeedAt) : 1.0f;
+    float& speed=*reinterpret_cast<float*>(self+kMoveSpeedAt);
+    const float wanted=fortress41::moveSpeed(speed,routeSpeed);
+    if(wanted==speed)return;
+    static std::atomic<unsigned> said{0};
+    if(said.fetch_add(1)<16)Log("EDF41FORTRESS %p walk rate: script %g x route %g -> 1",self,speed,routeSpeed);
+    speed=wanted;
+}
+
+// The end of a drop: 4.1 leaves the hatch open for 3 s more. Asked again each frame until it closes.
+void __fastcall HatchCloseHook(void* machine,void* state,void* arg) {
+    void* self=static_cast<char*>(machine)-kHatchMachineAt;
+    if(IsEdf41ObjectScope() && Marked(self)) {
+        std::lock_guard<std::mutex> hold(entityLock);
+        if(!EnsureSlot(self,GetTickCount64()).entity.mayCloseHatch())return;
+    }
+    reinterpret_cast<HatchEnterFn>(image+kHatchEnter)(machine,state,arg);
+}
+
 std::uint64_t __fastcall UpdateHook(void* self,void* dt) {
     if(!IsEdf41ObjectScope())return nextUpdate(self,dt);
-    if(Marked(self))TickEntity(static_cast<char*>(self),Cfg().edf41Ai);
+    if(Marked(self)) {
+        TickEntity(static_cast<char*>(self),Cfg().edf41Ai);
+        KeepWalkRate(static_cast<char*>(self));
+        int& holdClip=*reinterpret_cast<int*>(static_cast<char*>(self)+kHatchHoldClipAt);
+        if(holdClip!=-1) {
+            Log("EDF41FORTRESS %p hatch: rests open, no second opening (clip %d -> -1)",self,holdClip);
+            holdClip=-1;
+        }
+    }
     return nextUpdate(self,dt);
 }
 
@@ -184,6 +227,10 @@ bool __fastcall MessageHook(void* self,std::uint32_t msg,void* data) {
     const int routed=fortress41::Fortress::routeGenerator(was);
     Log("EDF41FORTRESS %p message %X generator %d -> %d",self,msg,was,routed);
     *index=routed;
+    if(msg==kMsgDrop) {
+        std::lock_guard<std::mutex> hold(entityLock);
+        EnsureSlot(self,GetTickCount64()).entity.newDrop();
+    }
     const bool handled=nextMessage(self,msg,data);
     *index=was;
     return handled;
@@ -212,7 +259,9 @@ bool InstallEdf41Fortress() noexcept {
     nextMessage=reinterpret_cast<MessageFn>(message);
     const bool u=PatchVtableSlot(vtable+kSlotUpdate,update,reinterpret_cast<void*>(&UpdateHook));
     const bool m=PatchVtableSlot(vtable+kSlotMessage,message,reinterpret_cast<void*>(&MessageHook));
-    Log("EDF41FORTRESS hooked: update=%d messages=%d wander=%d",u ? 1 : 0,m ? 1 : 0,Cfg().edf41Ai ? 1 : 0);
+    bool changed=false;
+    const bool h=RedirectCall(image+kHatchCloseSite,image+kHatchEnter,reinterpret_cast<void*>(&HatchCloseHook),changed);
+    Log("EDF41FORTRESS hooked: update=%d messages=%d hatch=%d wander=%d",u ? 1 : 0,m ? 1 : 0,h ? 1 : 0,Cfg().edf41Ai ? 1 : 0);
     return u && m;
 }
 }  // namespace crew

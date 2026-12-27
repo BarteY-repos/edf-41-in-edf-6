@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.4.0-alpha)."""
+"""Interactive / CLI installer & local builder for EDF 4.1 in EDF 6 (v0.4.1-alpha)."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIREMENTS = ROOT / "requirements.txt"
 sys.path.append(str(ROOT / "source" / "components" / "missions" / "tools"))
 import build_pool  # noqa: E402
+import mod_platform  # noqa: E402
 TARGET_EDF6_DLL_SHA256 = "0d5092393a1b9d8f1b75b0c93d8a8f65615a36a92c46e40349c2b66c733d0916"
 BUNDLE_FOLDER = "EDF41_Standalone"
 BUILD_GB = 15  # temporary build files (7.3 GB measured before assembly, plus a margin)
@@ -160,8 +161,14 @@ def preflight(edf41: Path, edf6: Path, active_nav: bool = False) -> tuple[bool, 
         else:
             print(f"  [OK] EDF.dll matches target Steam build (0x678CCB46).")
 
-    if not (edf6 / "Mods").is_dir():
-        warnings.append(f"Mods folder not found in {edf6} — make sure EDF 6 Mod Platform is installed.")
+    platform = mod_platform.installed_version(edf6)
+    if platform is None:
+        warnings.append("EDF 6 Mod Platform is not installed. EDF 6 cannot load the finished bundle without it:\n"
+                        f"    {mod_platform.RELEASES}")
+    elif mod_platform.is_old(platform):
+        warnings.append(f"EDF 6 Mod Platform is old (version: {platform}). Please update it: {mod_platform.RELEASES}")
+    else:
+        print(f"  [OK] EDF 6 Mod Platform {platform} is installed.")
 
     pip_command = f'"{sys.executable}" -m pip install -r "{REQUIREMENTS}"'
     bad_packages = []
@@ -345,6 +352,8 @@ def main() -> int:
         print("[FAIL] Output folder must be outside EDF 4.1 and EDF 6 game directories.")
         return 1
 
+    platform_ok = mod_platform.ensure(edf6) if install_direct else mod_platform.installed_version(edf6) is not None
+
     stage_out = output_root / f"source_stage_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
     output_root.mkdir(parents=True, exist_ok=True)
     builder = ROOT / "source" / "tools" / "build_original_147_from_install.py"
@@ -492,6 +501,10 @@ def main() -> int:
             if folder is not None and folder != bundle_dest:
                 shutil.rmtree(folder, ignore_errors=True)
         print("[OK] Temporary build files removed.")
+    if not platform_ok:
+        print()
+        print("[!] ONE STEP IS LEFT: EDF 6 Mod Platform is not installed, so EDF 6 will not show EDF 4.1 yet.")
+        mod_platform.print_manual()
     return 0
 
 

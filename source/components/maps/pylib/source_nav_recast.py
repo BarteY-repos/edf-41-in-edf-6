@@ -1,6 +1,16 @@
 """Prepare profile-specific Recast input preserving solid walls but excluding walkability."""
 import numpy as np
 
+# Highest ledge in metres a HUMAN path may cross. Every other map and all BIG meshes keep the default (0.6 / 1.0).
+# Without it the street and the tunnel, or the two banks of the canal, are separate pieces and soldiers get no path.
+# A soldier jumps up to 1.7 m (7.2 m/s against a gravity of 14.7), so these ledges work in both directions.
+HUMAN_CLIMB={'NW_UNDERGROUND01':1.4,'NW_SOUKOGAI01':.8}
+
+
+def climb(level,profile):
+    """Ledge for BakeConfig.agent_max_climb. None is the default of the profile."""
+    return HUMAN_CLIMB.get(level) if profile=='HUMAN' else None
+
 
 def oriented(block):
     mask=block.masks

@@ -1,21 +1,21 @@
 {
   "scope": "Convex solids with swept clearance. Mesh surfaces only. Not final assignments.",
   "summary": {
-    "patches": 5802608,
-    "outside": 1486799,
-    "faces": 1625801,
-    "owner_contacts": 32856,
-    "obstacle_gain_m2": 819850.8093465292,
+    "patches": 5812327,
+    "outside": 1486050,
+    "faces": 1625600,
+    "owner_contacts": 32870,
+    "obstacle_gain_m2": 819854.3401620322,
     "swept_solids": 140651,
     "mesh_triangles": 18205580,
-    "support_area": 1061083.6257638207,
-    "obstacle_area": 2157763.8421424674,
-    "partial": 90273,
-    "uniform_contact": 48729,
-    "conflict": 1605,
-    "tiny_fragments": 185577,
-    "conflict_area_m2": 370.08614886846505,
-    "mixed": 126,
+    "support_area": 1063716.0713858185,
+    "obstacle_area": 2157767.37295797,
+    "partial": 90703,
+    "uniform_contact": 48847,
+    "conflict": 1633,
+    "tiny_fragments": 185824,
+    "conflict_area_m2": 370.4981887571914,
+    "mixed": 120,
     "zero_projection": 2,
     "bridge_contacts": 119,
     "verified_loss_hits": 15,
@@ -4365,19 +4365,19 @@
     "NW_KASENJIKI01_HUMAN": {
       "swept_solids": 5781,
       "mesh_triangles": 28652,
-      "patches": 146424,
-      "support_area": 101006.95685704277,
-      "obstacle_area": 1949.9170178241443,
-      "outside": 26424,
-      "uniform_contact": 8667,
-      "partial": 11054,
-      "conflict": 348,
-      "mixed": 70,
-      "faces": 46145,
-      "tiny_fragments": 2350,
-      "conflict_area_m2": 9.91806276003457,
-      "owner_contacts": 2716,
-      "obstacle_gain_m2": 257.25951477064245,
+      "patches": 155328,
+      "support_area": 109831.40541877045,
+      "obstacle_area": 1950.09412769462,
+      "outside": 26422,
+      "uniform_contact": 8864,
+      "partial": 11095,
+      "conflict": 376,
+      "mixed": 71,
+      "faces": 46381,
+      "tiny_fragments": 2588,
+      "conflict_area_m2": 10.33010264876092,
+      "owner_contacts": 2722,
+      "obstacle_gain_m2": 257.4366246411182,
       "conflicting_sets": [
         [
           1553,
@@ -4485,6 +4485,11 @@
           0.07101212317827427
         ],
         [
+          51,
+          52,
+          0.06967530959632043
+        ],
+        [
           -6301,
           -6302,
           0.06893431418473017
@@ -4520,6 +4525,11 @@
           0.0658399666937868
         ],
         [
+          57,
+          58,
+          0.06369077615834172
+        ],
+        [
           -6185,
           -6204,
           0.0636796431051853
@@ -4533,6 +4543,31 @@
           1484,
           1512,
           0.06019811893092673
+        ],
+        [
+          55,
+          56,
+          0.055743382679449144
+        ],
+        [
+          56,
+          57,
+          0.055743382679327866
+        ],
+        [
+          53,
+          54,
+          0.05573411247371551
+        ],
+        [
+          54,
+          55,
+          0.055726637756193104
+        ],
+        [
+          52,
+          53,
+          0.055726287383010054
         ],
         [
           -6241,
@@ -6086,8 +6121,8 @@
         ]
       ],
       "sha256": [
-        "e5f5ab310e3bf3675890e976d6e76003b0b14baf6ba5857edeb2228df0f4248a",
-        "524d0a2a8f37d182c685e86df364c30b2a53a65274348e3efdc1244333e8a6f8"
+        "298b5bebc01d3fa0a4994afb0b194b60f76370cfb7a7eb5eda9157c19cfbaffa",
+        "892acd3c061ee2041aad262979fb149d37332edeec67a3a409278ca0421d20d2"
       ]
     },
     "NW_KASENJIKI01_BIG": {
@@ -9913,24 +9948,24 @@
     "NW_SOUKOGAI01_HUMAN": {
       "swept_solids": 7449,
       "mesh_triangles": 5602,
-      "patches": 96498,
-      "support_area": 324625.4114433106,
-      "obstacle_area": 9475.9112997458,
-      "outside": 36227,
-      "uniform_contact": 8449,
-      "partial": 2641,
+      "patches": 97994,
+      "support_area": 318433.20725194213,
+      "obstacle_area": 9478.387771345646,
+      "outside": 36376,
+      "uniform_contact": 8370,
+      "partial": 3012,
       "conflict": 197,
-      "mixed": 13,
-      "faces": 47317,
-      "tiny_fragments": 1585,
-      "conflict_area_m2": 0.09670480565619996,
+      "mixed": 6,
+      "faces": 47758,
+      "tiny_fragments": 1593,
+      "conflict_area_m2": 0.09670480565619997,
       "owner_contacts": 2368,
-      "obstacle_gain_m2": 1689.643094359807,
+      "obstacle_gain_m2": 1692.1195659596533,
       "conflicting_sets": [
         [
           -1893,
           -2050,
-          0.003880877498999436
+          0.003880877498999437
         ],
         [
           -1919,
@@ -10728,13 +10763,23 @@
           1.9168909981825966e-06
         ],
         [
-          -1832,
-          -1833,
+          -1834,
+          -2107,
           1.9168909981825966e-06
         ],
         [
           -1833,
           -2108,
+          1.9168909981825966e-06
+        ],
+        [
+          -1832,
+          -1833,
+          1.9168909981825966e-06
+        ],
+        [
+          -2203,
+          -2204,
           1.9168909981825966e-06
         ],
         [
@@ -10750,16 +10795,6 @@
         [
           -2199,
           -2202,
-          1.9168909981825966e-06
-        ],
-        [
-          -2203,
-          -2204,
-          1.9168909981825966e-06
-        ],
-        [
-          -1834,
-          -2107,
           1.9168909981825966e-06
         ],
         [
@@ -11464,8 +11499,8 @@
         ]
       ],
       "sha256": [
-        "a9ae9202b737587f2856d1072b5862b5dc9482f258babad5d8c73c34b3971fb9",
-        "0d1f311ff05077f5db7bf1ad4a25bcfe0903e08e5c40138218fa29c21eb0c8d3"
+        "ab4d7896b11dda62eaf76d9f1f9fd8724e53512d778281ebf84d8e1a3a0dd5a9",
+        "176ac33f2f1b1ade2e6ea9d02e681f159da2184fdecf6584ae4b8cf8849bdb92"
       ]
     },
     "NW_SOUKOGAI01_BIG": {
@@ -11527,16 +11562,17 @@
     "NW_UNDERGROUND01_HUMAN": {
       "mesh_triangles": 52248,
       "swept_solids": 726,
-      "patches": 23089,
-      "obstacle_area": 197.4533083141221,
-      "outside": 7004,
-      "partial": 145,
+      "patches": 22408,
+      "obstacle_area": 198.33054234669592,
+      "support_area": 0.2012516386187906,
+      "outside": 6108,
+      "partial": 163,
       "conflict": 2,
-      "faces": 7149,
+      "faces": 6271,
       "conflict_area_m2": 0.052513899227170896,
-      "tiny_fragments": 1077,
-      "owner_contacts": 128,
-      "obstacle_gain_m2": 0.268465485637563,
+      "tiny_fragments": 1078,
+      "owner_contacts": 136,
+      "obstacle_gain_m2": 1.1456995182113872,
       "conflicting_sets": [
         [
           -300,
@@ -11550,8 +11586,8 @@
         ]
       ],
       "sha256": [
-        "fe2efee669ca6a404e2274b52d9c0d96f92380ab55a99811e28ff5f4c396e2be",
-        "43e655e5e06763a97c3683aa5a58874164d007d1051b1a3a4379f2fdb933a535"
+        "0fce88024aeb0a260a2c55a09d0d4cb42beccc88ce612828439616c4319c14c2",
+        "3df709d31a4d96a42e97d9208af832a34c008dae055900cfdc1d6f5fc7ab9fac"
       ]
     },
     "NW_UNDERGROUND01_BIG": {

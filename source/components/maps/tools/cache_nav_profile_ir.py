@@ -30,7 +30,7 @@ if __name__=='__main__':
     import ctypes
     u=p/'source/components/maps/navbake'
     sys.path[:0]=list(map(str,[u,p/'source/components/maps/tools',p/'source/components/maps/nav_backend',Path(sys.argv[5])]))
-    from source_nav_recast import inputs
+    from source_nav_recast import inputs,climb
     from valley_bridge_nav_input import original_bridge_collision
     from check_valley_ir import check
     import audit_source_nav_recast_full_sk as generator
@@ -59,7 +59,7 @@ if __name__=='__main__':
         report=dict(map=level,variants={},scope='CLASSIFIED_RECAST_IR_ONLY')
         for profile,vertices,indices,counts in inputs(world(level,objects,reader,SourceGroups(reader,bodies),field)):
             print(level,profile,len(indices),counts,flush=True)
-            cfg=import_navmesh.BakeConfig(large=profile=='BIG',agent_max_slope=50.,max_threads=int(os.environ.get('EDF_RECAST_THREADS','4')))
+            cfg=import_navmesh.BakeConfig(large=profile=='BIG',agent_max_slope=50.,agent_max_climb=climb(level,profile),max_threads=int(os.environ.get('EDF_RECAST_THREADS','4')))
             edf6native._LIB=lib
             try:nav=import_navmesh.bake_triangles(vertices,indices,config=cfg)
             finally:edf6native._LIB=False

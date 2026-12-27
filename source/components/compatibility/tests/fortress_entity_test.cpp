@@ -1,4 +1,5 @@
 #include "fortress_entity.h"
+#include <cmath>
 #include <cstdio>
 
 using namespace fortress41;
@@ -10,6 +11,11 @@ int main() {
     static_assert(kCoreGenerator == 1);
     static_assert(Fortress::routeGenerator(0) == 1);
     static_assert(Fortress::routeGenerator(1) == 1);
+
+    CHECK(moveSpeed(0.5f, 1.0f) == 1.0f);               // M117
+    CHECK(moveSpeed(0.5f, 0.5f) * 0.5f == 1.0f);
+    CHECK(moveSpeed(0.5f, 0.0f) == 0.5f && moveSpeed(0.5f, -1.0f) == 0.5f);
+    CHECK(moveSpeed(0.5f, NAN) == 0.5f && moveSpeed(0.5f, INFINITY) == 0.5f);
 
     Fortress f;
     CHECK(!f.alive());
@@ -58,6 +64,16 @@ int main() {
     CHECK(!f.spawn(1, 11));  // cannot reuse old generation
     CHECK(f.spawn(2, 11));   // strictly greater generation succeeds
     CHECK(f.alive() && !f.destroying() && f.activeMask() == 0);
+
+    // The hatch stays open for 180 frames after a drop, each drop anew.
+    int held = 0;
+    while(!f.mayCloseHatch()) ++held;
+    CHECK(held == 180);
+    for(int i = 0; i < 100; ++i) CHECK(!f.mayCloseHatch());
+    f.newDrop();
+    held = 0;
+    while(!f.mayCloseHatch()) ++held;
+    CHECK(held == 180);
 
     std::printf("fortress_entity_test PASS\n");
     return 0;

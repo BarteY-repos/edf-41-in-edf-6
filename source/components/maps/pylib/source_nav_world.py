@@ -1,7 +1,7 @@
 """Stream source collision and per-profile masks in MAPB order, without exporting a mesh."""
 from dataclasses import dataclass
 import numpy as np
-from source_nav_stream import source_blocks,classify
+from source_nav_stream import source_blocks,classify,has_deck
 from source_nav_layout import source_slots
 
 @dataclass(frozen=True)
@@ -39,7 +39,6 @@ def world(level,objects,reader,groups,field=None):
     resolve=source_blocks(reader,groups)
     for obj in objects:
         i=obj.index
-        deck=level=='SK_VALLEY01' and i==311
         if obj.asset.lower().endswith('.shfb'):
             if field is None or any(i in v for v in states.values()):raise ValueError('Field is not static')
             blocks=((None,None,field(i)),)
@@ -54,9 +53,9 @@ def world(level,objects,reader,groups,field=None):
                 for profile,table in states.items():
                     state=table.get(i,0)
                     # BIG sees low HUMAN objects as ordinary collision, as in native_nav_rebuild.
-                    masks=classify(t,obj.position[1],state,profile,deck)
+                    masks=classify(t,obj.position[1],state,profile,has_deck(level,obj,profile))
                     out[profile]=SurfaceBlock(i,body,None if part is None else part.source_slot,t,masks)
                 yield out
         if not count and any(i in v for v in states.values()):raise ValueError(('Owner without shape',level,i))
-        if deck and count!=2738:raise ValueError('Valley deck geometry changed')
+        if level=='SK_VALLEY01' and i==311 and count!=2738:raise ValueError('Valley deck geometry changed')
 

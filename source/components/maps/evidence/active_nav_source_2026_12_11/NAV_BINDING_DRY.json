@@ -3,14 +3,14 @@
   "production_ready": false,
   "totals": {
     "tiles": 7493,
-    "faces": 5268952,
+    "faces": 5275097,
     "a": 79229,
     "b": 42076,
     "c": 69871,
-    "cost0": 3788585,
+    "cost0": 3795372,
     "active": 36772,
-    "cost1": 1199004,
-    "cost2": 281363
+    "cost1": 1198394,
+    "cost2": 281331
   },
   "profiles": {
     "IG_CAVE01_BIG": {
@@ -142,16 +142,16 @@
     "NW_KASENJIKI01_HUMAN": {
       "counts": {
         "tiles": 372,
-        "faces": 209798,
+        "faces": 212939,
         "a": 6532,
         "b": 3341,
-        "c": 5063,
+        "c": 5064,
         "active": 3265,
-        "cost0": 169208,
-        "cost1": 21307,
+        "cost0": 172350,
+        "cost1": 21306,
         "cost2": 19283
       },
-      "ordered_rows_sha256": "5810e537cce716a24bc4368b2d100a5de5aaffce49761d2accc9e0afc489d8c9"
+      "ordered_rows_sha256": "87e35ab6a667bcd52442e08c66c552b023b8a0392f7742184f2bbcf0ae3d8c72"
     },
     "NW_KOUSOUBLD01_BIG": {
       "counts": {
@@ -226,16 +226,16 @@
     "NW_SOUKOGAI01_HUMAN": {
       "counts": {
         "tiles": 380,
-        "faces": 126593,
+        "faces": 130200,
         "a": 3198,
         "b": 2580,
-        "c": 4199,
+        "c": 4192,
         "active": 2540,
-        "cost0": 121637,
-        "cost1": 2234,
-        "cost2": 2722
+        "cost0": 125282,
+        "cost1": 2228,
+        "cost2": 2690
       },
-      "ordered_rows_sha256": "aed818ac66ef6715b543e93ed32635902ef41843bcc23e323f7ac9d66fd8c2bc"
+      "ordered_rows_sha256": "9da1b21782776c845a5f8e78ed5cef1132090817447dfa924b7e59ac00f151ee"
     },
     "NW_UNDERGROUND01_BIG": {
       "counts": {
@@ -254,16 +254,16 @@
     "NW_UNDERGROUND01_HUMAN": {
       "counts": {
         "tiles": 38,
-        "faces": 23979,
+        "faces": 23376,
         "a": 394,
         "b": 393,
-        "c": 657,
+        "c": 663,
         "active": 263,
         "cost0": 0,
-        "cost1": 23979,
+        "cost1": 23376,
         "cost2": 0
       },
-      "ordered_rows_sha256": "455609b8895a897ed9d3260a7977721c78174459156064baa732c27abd0975f3"
+      "ordered_rows_sha256": "386c79f5ef3f53ac2dc78865f8f8a0981edb5ae663a4b7f357f96709bcf18c9c"
     },
     "SK_CRATER01_BIG": {
       "counts": {
